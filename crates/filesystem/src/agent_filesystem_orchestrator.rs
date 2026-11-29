@@ -993,10 +993,3 @@ impl FilesystemOrchestrator {
         )
     }
 }
-
-// ─── Memory-cap unit tests ──────────────────────────────────────────────
-// The cap logic runs inside `build_file_index_impl_capped` against real
-// filesystem deps (workspace root resolution, parser, graph). Testing it in
-// isolation requires a full `FilesystemOrchestratorDeps` stub spanning four
-// traits; covered indirectly by integration tests instead. The cap constant is
-// `FILE_INDEX_CONTENT_CAP_BYTES` (256 MiB) in shared_common.
