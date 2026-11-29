@@ -87,6 +87,33 @@ pub fn collect_scan_with_progress<F>(
 where
     F: FnMut(String, usize, usize),
 {
+    let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(move || {
+        collect_scan_with_progress_inner(opts, &mut on_progress)
+    }));
+    match result {
+        Ok(r) => r,
+        Err(payload) => {
+            let msg = if let Some(s) = payload.downcast_ref::<String>() {
+                s.clone()
+            } else if let Some(s) = payload.downcast_ref::<&str>() {
+                s.to_string()
+            } else {
+                "unknown panic".to_string()
+            };
+            eprintln!("lint-arwaky: scan aborted (internal panic); see logs above");
+            eprintln!("{}", msg);
+            std::process::exit(134);
+        }
+    }
+}
+
+fn collect_scan_with_progress_inner<F>(
+    opts: ScanOptions,
+    on_progress: &mut F,
+) -> Result<Vec<ViolationItem>, String>
+where
+    F: FnMut(String, usize, usize),
+{
     on_progress("Starting scan".to_string(), 0, 0);
     let root = match &opts.path {
         Some(p) => p.value().to_string(),
@@ -124,7 +151,7 @@ where
             &report_target,
             &workspace_root,
             agg,
-            &mut on_progress,
+            on_progress,
         ),
         None => {
             // Subprocess fallback is forbidden (current_exe self-invocation

@@ -355,7 +355,11 @@ pub fn discover_source_files(root: &Path, ignored: &[String]) -> Vec<String> {
     }
 
     let mut builder = ignore::WalkBuilder::new(root);
-    builder.hidden(false).git_ignore(true);
+    // Pin follow_links(false) explicitly: in ignore 0.4.34 WalkBuilder
+    // defaults to false, but the per-entry walkdir flips to true for a
+    // file root, so a symlinked directory inside the tree can still be
+    // traversed. Pinning here keeps the guard documented and stable.
+    builder.hidden(false).git_ignore(true).follow_links(false);
     for pat in &merged_ignored {
         builder.add_ignore(pat.as_str());
     }
@@ -373,11 +377,14 @@ pub fn discover_source_files(root: &Path, ignored: &[String]) -> Vec<String> {
                 .unwrap_or(false)
         })
         .filter(|e| {
-            let abs_path = e
-                .path()
-                .canonicalize()
-                .unwrap_or_else(|_| e.path().to_path_buf());
-            let rel_path = abs_path.strip_prefix(&abs_root).unwrap_or(e.path());
+            // Skip any file whose relative path contains a symlinked directory
+            // component: the walker must not descend into links to outside trees.
+            let path = e.path();
+            if !no_symlink_component(path, root) {
+                return false;
+            }
+            let abs_path = path.canonicalize().unwrap_or_else(|_| path.to_path_buf());
+            let rel_path = abs_path.strip_prefix(&abs_root).unwrap_or(path);
             let rel_str = rel_path.to_string_lossy();
             !crate::utility_path_filter::is_path_ignored(&rel_str, &merged_ignored)
         })
@@ -390,10 +397,12 @@ fn scan_directory_paths(root: &Path) -> Vec<PathBuf> {
     let walker = ignore::WalkBuilder::new(root)
         .hidden(false)
         .git_ignore(true)
+        .follow_links(false)
         .build();
     walker
         .filter_map(|e| e.ok())
         .filter(|e| e.file_type().map(|ft| ft.is_file()).unwrap_or(false))
+        .filter(|e| no_symlink_component(e.path(), root))
         .map(|e| e.path().to_path_buf())
         .collect()
 }
@@ -411,7 +420,33 @@ pub fn discover_files(root: &Path) -> Vec<String> {
     scan_directory(root)
 }
 
-/// Builds a lexicographically-sorted index of file stems → file paths.
+/// Returns true if none of the components of `path` between `root` (exclusive)
+/// and `path` (exclusive) is a symbolic link. Root itself is allowed to be a
+/// symlink. Canonicalizes `root` so trailing slashes, `.`/`..`, or
+/// relative-vs-absolute differences between `root` and `path` do not break
+/// the comparison.
+pub(crate) fn no_symlink_component(path: &Path, root: &Path) -> bool {
+    let root = match root.canonicalize() {
+        Ok(canon) => canon,
+        Err(_) => root.to_path_buf(),
+    };
+    let mut cur = path.parent();
+    while let Some(p) = cur {
+        if p == root {
+            break;
+        }
+        if let Ok(meta) = std::fs::symlink_metadata(p) {
+            if meta.file_type().is_symlink() {
+                return false;
+            }
+        }
+        if p == p.parent().unwrap_or(p) {
+            break;
+        }
+        cur = p.parent();
+    }
+    true
+}
 pub fn build_stem_index(file_paths: &[String]) -> HashMap<String, Vec<String>> {
     let mut stem_index: HashMap<String, Vec<String>> = HashMap::new();
     for f in file_paths {

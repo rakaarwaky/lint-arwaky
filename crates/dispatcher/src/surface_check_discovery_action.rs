@@ -97,7 +97,18 @@ pub(crate) fn build_skip_dirs(
     skip_dirs
 }
 
-/// BFS into every subdirectory of `scan_root`, collecting lintable source
+pub(crate) const DISCOVERY_COUNT_THRESHOLD: usize = 50_000;
+
+pub(crate) fn check_discovery_count(count: usize, threshold: usize) -> Option<String> {
+    if count > threshold {
+        Some(format!(
+            "scan target looks unusual: {} files discovered (expected far fewer); aborting to protect memory",
+            count
+        ))
+    } else {
+        None
+    }
+}
 /// files (`discovered` is extended in place).
 pub(crate) fn bfs_enter_subdirs(
     seam: &FilesystemSeam,
@@ -115,6 +126,25 @@ pub(crate) fn bfs_enter_subdirs(
             .into_paths()
         {
             let entry_path = std::path::Path::new(&entry);
+            // Symlinks (to files or directories) are never descended into:
+            // following them can leave the scan root and inflate discovery.
+            if std::fs::symlink_metadata(entry_path)
+                .map(|m| m.file_type().is_symlink())
+                .unwrap_or(false)
+            {
+                let rel_str = entry_path
+                    .strip_prefix(scan_root)
+                    .map(|rel| rel.to_string_lossy().to_string())
+                    .unwrap_or_else(|_| entry_path.to_string_lossy().to_string());
+                tracing::info!(
+                    target: "lint_arwaky::audit",
+                    event = "walker_skip",
+                    reason = "symlink",
+                    dir = rel_str.as_str(),
+                    "skipping symlinked entry (symlinked directories are not followed; add to ignored_paths to scan them)"
+                );
+                continue;
+            }
             if !entry_path.is_dir() {
                 continue;
             }
@@ -757,6 +787,29 @@ mod discovery_tests {
         let scoped = map.get("/a.rs").expect("scoped file present");
         assert_eq!(scoped.len(), 1);
         assert_eq!(scoped[0].source_file, PathBuf::from("/a.rs"));
+    }
+
+    #[test]
+    fn check_discovery_count_below_threshold_returns_none() {
+        assert!(check_discovery_count(1, DISCOVERY_COUNT_THRESHOLD).is_none());
+        assert!(
+            check_discovery_count(DISCOVERY_COUNT_THRESHOLD, DISCOVERY_COUNT_THRESHOLD).is_none()
+        );
+    }
+
+    #[test]
+    fn check_discovery_count_above_threshold_returns_message() {
+        let err = check_discovery_count(DISCOVERY_COUNT_THRESHOLD + 1, DISCOVERY_COUNT_THRESHOLD)
+            .expect("above threshold should produce an error");
+        let count_str = (DISCOVERY_COUNT_THRESHOLD + 1).to_string();
+        assert!(
+            err.contains(count_str.as_str()),
+            "error mentions the count: {err}"
+        );
+        assert!(
+            err.contains("files discovered"),
+            "error mentions file count: {err}"
+        );
     }
 }
 
