@@ -50,6 +50,7 @@ pub use taxonomy_common_vo::SuffixPolicyVO;
 pub use taxonomy_common_vo::Timestamp;
 pub use taxonomy_default_constant::DEFAULT_IGNORED_PATHS;
 pub use taxonomy_default_constant::DEFAULT_RULE_EXCEPTIONS;
+pub use taxonomy_default_constant::FILE_INDEX_CONTENT_CAP_BYTES;
 pub use taxonomy_error_vo::ErrorCode;
 pub use taxonomy_error_vo::ErrorId;
 pub use taxonomy_format_vo::Format;

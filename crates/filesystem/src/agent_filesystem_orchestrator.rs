@@ -563,6 +563,14 @@ impl FilesystemOrchestrator {
     }
 
     pub fn build_file_index_impl(&self, root: &Path, extra_ignored: &[String]) {
+        self.build_file_index_impl_capped(
+            root,
+            extra_ignored,
+            shared_common::FILE_INDEX_CONTENT_CAP_BYTES,
+        );
+    }
+
+    fn build_file_index_impl_capped(&self, root: &Path, extra_ignored: &[String], cap: usize) {
         let effective_ignored: Vec<String> = {
             let mut ig: Vec<String> = DEFAULT_IGNORED_PATHS
                 .iter()
@@ -630,6 +638,8 @@ impl FilesystemOrchestrator {
             .collect();
         let mut entries = Vec::new();
         let mut all_imports = Vec::new();
+        let mut retained_bytes: usize = 0;
+        let mut capped_count: usize = 0;
         for path in &scanned {
             let language = self
                 .deps
@@ -645,7 +655,17 @@ impl FilesystemOrchestrator {
                 ConfigLanguage::TypeScript => Language::TypeScript,
             };
             all_imports.extend(self.deps.parser.extract(path, &content, lang_enum));
-            let parse_ok = !content.is_empty() && lang_enum != Language::Unknown;
+            let over_cap = retained_bytes.saturating_add(content.len()) > cap;
+            let (content_to_store, parse_ok) = if over_cap {
+                capped_count += 1;
+                (String::new(), false)
+            } else {
+                retained_bytes += content.len();
+                (
+                    content.clone(),
+                    !content.is_empty() && lang_enum != Language::Unknown,
+                )
+            };
             let extension = path
                 .extension()
                 .and_then(|e| e.to_str())
@@ -656,10 +676,18 @@ impl FilesystemOrchestrator {
                 extension,
                 language: lang_enum,
                 size: content.len() as u64,
-                content,
+                content: content_to_store,
                 parse_ok,
                 parse_metadata: None,
             });
+        }
+        if capped_count > 0 {
+            tracing::warn!(
+                target: "lint_arwaky::audit",
+                event = "memory_cap_reached",
+                files_capped = capped_count,
+                "file index content cap reached; remaining files recorded without content"
+            );
         }
         self.deps.parser.parse_all(&mut entries);
         self.deps.parser.resolve_barrel_imports(&abs_root);

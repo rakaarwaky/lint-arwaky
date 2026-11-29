@@ -129,6 +129,13 @@ pub(crate) fn run_all_linters_in_process(
     let discover_start = Instant::now();
     let discovered = discover_lintable_files(&seam, &scan_root, &ignored);
     let total_files = discovered.len();
+    if let Some(err) = crate::surface_check_discovery_action::check_discovery_count(
+        total_files,
+        crate::surface_check_discovery_action::DISCOVERY_COUNT_THRESHOLD,
+    ) {
+        eprintln!("{}", err);
+        std::process::exit(1);
+    }
     tracing::info!(
         target: "lint_arwaky::audit",
         event = "files_discovered",
