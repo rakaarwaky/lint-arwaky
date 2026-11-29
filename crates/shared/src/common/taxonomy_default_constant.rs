@@ -23,6 +23,11 @@ pub const DEFAULT_IGNORED_PATHS: &[&str] = &[
     ".ruff_cache",
 ];
 
+/// Hard cap on total file content bytes retained in the warm file index.
+/// Protects against unbounded memory growth when a scan discovers an
+/// abnormal number of files (e.g. through symlinked outside trees).
+pub const FILE_INDEX_CONTENT_CAP_BYTES: usize = 256 * 1024 * 1024;
+
 /// Default file exceptions for rule checkers (naming, import, quality, orphan).
 /// These files are barrel/entry-point files that should NOT be checked by rules.
 /// Config exceptions are merged ON TOP of these defaults.
