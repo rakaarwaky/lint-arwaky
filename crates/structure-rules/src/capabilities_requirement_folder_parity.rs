@@ -181,8 +181,7 @@ fn audit_pr_la_documents(root: &Path, ws_root: &Path) -> Vec<StructureFinding> {
 
     // Collect every crate folder that any PR-<segment> heading title names,
     // so the reverse presence check can report folders reached by no id.
-    let mut named_folders: std::collections::BTreeSet<String> =
-        std::collections::BTreeSet::new();
+    let mut named_folders: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
 
     for (doc_name, contents) in &documents {
         for lane in &lanes {
@@ -271,10 +270,7 @@ impl FolderLane {
 /// member's folders the titles actually name — never by assuming segment order
 /// equals member dir order. A segment whose titles name no folder is audited
 /// against every member's merged folder names.
-fn member_lanes(
-    members: &[PathBuf],
-    segment_ids: &[(String, Vec<String>)],
-) -> Vec<FolderLane> {
+fn member_lanes(members: &[PathBuf], segment_ids: &[(String, Vec<String>)]) -> Vec<FolderLane> {
     let owners: Vec<(PathBuf, String)> = members
         .iter()
         .map(|member| (member.clone(), member_name(member)))
@@ -350,10 +346,7 @@ fn member_lanes(
 /// titles are skipped. A segment binds to the member all its non-empty titles
 /// consistently name; a title naming no folder, or titles naming folders under
 /// multiple members, leaves the segment unbound.
-fn bound_members_for_segment(
-    members: &[PathBuf],
-    titles: &[String],
-) -> Vec<(PathBuf, String)> {
+fn bound_members_for_segment(members: &[PathBuf], titles: &[String]) -> Vec<(PathBuf, String)> {
     let non_empty: Vec<&str> = titles
         .iter()
         .map(|t| t.as_str())
@@ -465,11 +458,7 @@ fn missing_frd_finding(frd: &Path, ws_root: &Path, folder_name: &str) -> Structu
 /// Finding: a feature crate folder is named by no `PR-<segment>` heading.
 /// Presence check (Option A): each folder needs at least one id naming it;
 /// numbering no longer maps positionally.
-fn folder_without_pr_id_finding(
-    folder: &str,
-    member: &str,
-    path: &str,
-) -> StructureFinding {
+fn folder_without_pr_id_finding(folder: &str, member: &str, path: &str) -> StructureFinding {
     StructureFinding::new(
         consts::RULE_CODE_PR_LA_FOLDER,
         consts::PR_VIOLATION_FOLDER_WITHOUT_PR_ID,
@@ -507,10 +496,7 @@ fn fr_mismatch_finding(
 /// Finding: a `PR-<segment>` heading names no existing crate folder.
 /// Presence check (Option A): the heading title must name a real folder;
 /// the numeric id is not positionally mapped to a folder index.
-fn dangling_pr_id_finding(
-    doc_name: &str,
-    pr_id: &str,
-) -> StructureFinding {
+fn dangling_pr_id_finding(doc_name: &str, pr_id: &str) -> StructureFinding {
     StructureFinding::new(
         consts::RULE_CODE_PR_LA_FOLDER,
         consts::PR_VIOLATION_PR_ID_MISMATCH,

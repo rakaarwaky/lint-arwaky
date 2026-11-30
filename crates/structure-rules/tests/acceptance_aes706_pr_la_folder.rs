@@ -41,8 +41,7 @@ fn mapping_findings(findings: &[(String, String, String)]) -> Vec<(String, Strin
         .iter()
         .filter(|(code, violation, _)| {
             code == "AES706"
-                && (violation == "pr_id_mismatch"
-                    || violation == "pr_folder_without_pr_id")
+                && (violation == "pr_id_mismatch" || violation == "pr_folder_without_pr_id")
         })
         .cloned()
         .collect()
@@ -177,12 +176,12 @@ fn inserting_folder_does_not_renumber_existing_ids() {
     let tmp = tempfile::tempdir().expect("temp dir must be creatable");
     let root = tmp.path();
     // Two conforming folders: cli + filesystem, each named by one PR id.
-    for (folder, pr_num, fr_prefix) in [
-        ("cli", "001", "Cli"),
-        ("filesystem", "002", "Filesystem"),
-    ] {
+    for (folder, _pr_num, fr_prefix) in [("cli", "001", "Cli"), ("filesystem", "002", "Filesystem")]
+    {
         write(
-            &root.join(format!("crates/{folder}/src/agent_{folder}_orchestrator.rs")),
+            &root.join(format!(
+                "crates/{folder}/src/agent_{folder}_orchestrator.rs"
+            )),
             &format!("//! {folder} orchestrator\n"),
         );
         write(
@@ -202,9 +201,7 @@ fn inserting_folder_does_not_renumber_existing_ids() {
     // Baseline: zero AES706 findings.
     let baseline = audit(root);
     assert!(
-        !baseline
-            .iter()
-            .any(|(code, _, _)| code == "AES706"),
+        !baseline.iter().any(|(code, _, _)| code == "AES706"),
         "two conforming folders with two matching PR ids must be clean; got {baseline:?}"
     );
 
