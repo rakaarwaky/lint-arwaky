@@ -559,6 +559,6 @@ project-root/
 | Field | Value |
 | ----- | ----- |
 | Severity | MEDIUM (report) |
-| Fires when | `pr_missing_frd` (a module folder holds no FRD.md), `pr_fr_id_mismatch` (a module folder's FRD carries an FR id whose prefix does not match the folder name), `pr_id_mismatch` (a `PR-<segment>-001..N` id does not map to a crate folder by order, or its heading title names a different folder), or `pr_folder_without_id` (a crate folder position no `PR-<segment>` id reaches) |
+| Fires when | `pr_missing_frd` (a module folder holds no FRD.md), `pr_fr_id_mismatch` (a module folder's FRD carries an FR id whose prefix does not match the folder name), `pr_id_mismatch` (a `PR-<segment>` heading names no existing crate folder), or `pr_folder_without_pr_id` (a crate folder is named by no `PR-<segment>` heading) |
 | Scope | `PRD.md`, `ROADMAP.md`, and feature module folders under `crates/` / `modules/` / `packages/`. `<segment>` is the project's own id token (`LA`, `PSD`, `CALC`, …); each member dir is ordered on its own, so a Python sequence is never compared against TypeScript folders, and caches/build output (`__pycache__`, `node_modules`, `target`, `dist`, …) never take a position |
 | Fix | Create the missing module folder, rename mismatched FR ids to `FR-<Feature>-NNN`, or add the missing FRD.md |

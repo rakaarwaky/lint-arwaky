@@ -1,18 +1,16 @@
-// PURPOSE: RequirementFolderParity — AES706: PR-<segment> id to crate folder mapping.
+// PURPOSE: RequirementFolderParity — AES706: PR-<segment> id to crate folder presence.
 //
 // Every crate folder's FRD.md carries FR ids whose feature prefix matches the
-// folder name (crates/filesystem → FR-Filesystem-NNN), and every PR-<segment>-001..N
-// id in PRD.md / ROADMAP.md maps 1:1 to a crate folder by order
-// (PR-<segment>-001 → the first folder, `filesystem`). A mismatch fires AES706 so the
-// linter enforces the 1:1 contract between spec ids and crate folders.
+// folder name (crates/filesystem → FR-Filesystem-NNN). Every PR-<segment>-NNN
+// heading in PRD.md / ROADMAP.md must name an existing crate folder in its
+// title, and every feature crate folder must be named by at least one
+// PR-<segment> heading. A mismatch fires AES706 so the linter enforces the
+// 1:1 presence contract between spec ids and crate folders.
 //
 // The `<segment>` token belongs to the audited project (`LA`, `PSD`, `CALC`, …),
 // never to lint-arwaky, so no violation name and no message may hardcode one
-// project's segment. The folder order is likewise derived from the folder names
-// that are actually crate folders: language caches (`__pycache__`), build
-// output (`target`, `dist`), and dependency trees never take a position, because
-// a single phantom folder at position 0 shifts every id onto its neighbour's
-// folder.
+// project's segment. Caches, build output, and dependency trees are excluded
+// from the folder set so they never appear in it.
 
 use shared_doc_rules::taxonomy_doc_audit_context_vo::MemberRole;
 use shared_structure_rules::contract_structure_protocol::IStructurePrLaProtocol;
@@ -29,7 +27,7 @@ use std::path::{Path, PathBuf};
 // ─── Block 1: Module Declaration ────────────────────────────────────────────
 
 /// AES706: checks that every crate folder's FR ids match its folder name and
-/// that every PR-<segment>-001..N id maps to a real crate folder by order.
+/// that every PR-<segment> heading names an existing crate folder.
 pub struct RequirementFolderParity {}
 
 impl RequirementFolderParity {
@@ -48,7 +46,7 @@ impl Default for RequirementFolderParity {
 
 impl IStructurePrLaProtocol for RequirementFolderParity {
     /// AES706 — Part A: feature folders' FR ids vs folder name.
-    /// Part B: PR-<segment> ids in PRD/ROADMAP vs crate folders by order.
+    /// Part B: PR-<segment> ids in PRD/ROADMAP vs crate folders by name.
     fn audit_pr_la_folder(&self, request: StructureRequest) -> StructureResponse {
         let StructureRequest::AuditAll { root } = request;
         let ws_root = workspace_root(&root);
@@ -114,26 +112,31 @@ fn fr_id_matches_folder(fr_id: &str, prefix: &str) -> bool {
         .starts_with(&format!("FR-{}", prefix.to_ascii_uppercase()))
 }
 
-/// Part B: every `PR-<segment>-001..N` id in PRD.md / ROADMAP.md maps to a real
-/// crate folder by order (`PR-<segment>-001` → first folder), and the heading's
-/// title names that folder.
+/// Part B: every `PR-<segment>` id in PRD.md / ROADMAP.md must name an
+/// existing crate folder in its heading title. The reverse check requires
+/// every crate folder to be named by at least one `PR-<segment>` heading.
 ///
-/// Folder order is scoped by language whenever the spec documents are: a
+/// Folders are matched by name, not by position: inserting or removing a
+/// folder does not cascade-rename existing ids. A heading that names no
+/// folder fires `pr_id_mismatch`; a folder named by no id fires
+/// `pr_folder_without_pr_id`.
+///
+/// Folder names are scoped by language whenever the spec documents are: a
 /// document that carries one `PR-<segment>` sequence per language (`PR-PY-…`
 /// rows for the Python modules, `PR-TS-…` rows for the TypeScript packages)
-/// audits each sequence against its own member dir's folder order, so the
+/// audits each sequence against its own member dir's folder names, so the
 /// Python rows never get compared against a TypeScript folder. A document with
 /// a single sequence spans the whole tree by design, and is audited against the
-/// folder order of every member dir in turn.
+/// folder names of every member dir in turn.
 ///
-/// The order itself comes from the crate folders that actually exist — caches,
-/// build output, and dependency trees never take a position — so AES706 can
+/// The folder set comes from the crate folders that actually exist — caches,
+/// build output, and dependency trees are never counted — so AES706 can
 /// lint any project, not just lint-arwaky itself.
 fn audit_pr_la_documents(root: &Path, ws_root: &Path) -> Vec<StructureFinding> {
     let members = utility_structure_parsers::scoped_member_dirs(root, ws_root);
     // Read every spec document once: the segment set spans both, so a folder
     // reached by an id in either document counts as covered.
-    let documents: Vec<(&str, PathBuf, String)> = consts::PR_LA_DOCUMENTS
+    let documents: Vec<(&str, String)> = consts::PR_LA_DOCUMENTS
         .iter()
         .filter_map(|doc_name| {
             let doc = ws_root.join(doc_name);
@@ -141,7 +144,7 @@ fn audit_pr_la_documents(root: &Path, ws_root: &Path) -> Vec<StructureFinding> {
                 return None;
             }
             let contents = std::fs::read_to_string(&doc).ok()?;
-            Some((*doc_name, doc, contents))
+            Some((*doc_name, contents))
         })
         .collect();
     // No spec document: the reverse check has nothing to agree with, so a
@@ -152,7 +155,7 @@ fn audit_pr_la_documents(root: &Path, ws_root: &Path) -> Vec<StructureFinding> {
 
     let segments = documents
         .iter()
-        .flat_map(|(_, _, contents)| document_segments(contents))
+        .flat_map(|(_, contents)| document_segments(contents))
         .fold(Vec::<String>::new(), |mut all, segment| {
             if !all.contains(&segment) {
                 all.push(segment);
@@ -160,64 +163,62 @@ fn audit_pr_la_documents(root: &Path, ws_root: &Path) -> Vec<StructureFinding> {
             all
         });
     // Every `PR-<segment>` id across the spec documents, grouped by segment as
-    // (position, title). Used to bind each segment to the member dir whose
+    // (title). Used to bind each segment to the member dir whose
     // folders its ids actually reference, so segment order need not match
     // member dir order.
-    let segment_ids: Vec<(String, Vec<(usize, String)>)> = segments
+    let segment_ids: Vec<(String, Vec<String>)> = segments
         .iter()
         .map(|segment| {
-            let ids: Vec<(usize, String)> = documents
+            let titles: Vec<String> = documents
                 .iter()
-                .flat_map(|(_, _, contents)| segment_id_positions(contents, segment))
+                .flat_map(|(_, contents)| segment_id_titles(contents, segment))
                 .collect();
-            (segment.clone(), ids)
+            (segment.clone(), titles)
         })
         .collect();
-    let mut lanes = member_lanes(&members, &segment_ids);
+    let lanes = member_lanes(&members, &segment_ids);
     let mut findings = Vec::new();
 
-    for (doc_name, doc, contents) in &documents {
-        for lane in lanes.iter_mut() {
+    // Collect every crate folder that any PR-<segment> heading title names,
+    // so the reverse presence check can report folders reached by no id.
+    let mut named_folders: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
+
+    for (doc_name, contents) in &documents {
+        for lane in &lanes {
             // Only segment-bound lanes process ids. Unbound-member lanes
             // (segment == None) exist solely to report their folders as
             // unreached in the reverse check below.
             let Some(segment) = lane.segment.as_deref() else {
                 continue;
             };
-            for (position, pr_id, title) in extract_pr_ids(contents, Some(segment)) {
-                lane.covered_positions.insert(position);
-                let Some(expected_folder) = lane.order.get(position) else {
-                    findings.push(dangling_pr_id_finding(
-                        doc, ws_root, &pr_id, position, doc_name,
-                    ));
+            for (pr_id, title) in extract_pr_ids(contents, Some(segment)) {
+                if title.is_empty() {
+                    continue;
+                }
+                // The id's heading must name an existing crate folder in this
+                // lane. A title naming no folder cannot be satisfied.
+                let matched = lane
+                    .order
+                    .iter()
+                    .find(|folder| title_names_folder(&title, folder));
+                let Some(expected_folder) = matched else {
+                    findings.push(dangling_pr_id_finding(doc_name, &pr_id));
                     continue;
                 };
-                if !title.is_empty() && !title_names_folder(&title, expected_folder) {
-                    findings.push(title_mismatch_finding(
-                        doc,
-                        ws_root,
-                        &pr_id,
-                        &title,
-                        expected_folder,
-                        &lane.label(),
-                    ));
-                }
+                named_folders.insert(expected_folder.clone());
             }
         }
     }
 
-    // Reverse check: every crate folder position in a lane's order must be
-    // reached by a `PR-<segment>` id in at least one spec document. Runs per
-    // lane because a position only means something inside its own member:
-    // merging members first would report one language's folder position
-    // against another language's folder.
+    // Reverse presence check: every crate folder in a lane's folder names must be
+    // named by at least one `PR-<segment>` heading. Runs per lane because a
+    // folder name only means something inside its own member.
     for lane in &lanes {
-        for (position, folder) in lane.order.iter().enumerate() {
-            if lane.covered_positions.contains(&position) {
+        for folder in &lane.order {
+            if named_folders.contains(folder) {
                 continue;
             }
             findings.push(folder_without_pr_id_finding(
-                position,
                 folder,
                 &lane.label(),
                 &lane.rel_path(folder),
@@ -228,8 +229,8 @@ fn audit_pr_la_documents(root: &Path, ws_root: &Path) -> Vec<StructureFinding> {
     findings
 }
 
-/// One audit lane: a set of member dirs, the crate folder order over them, and
-/// the `PR-<segment>` token the document uses for that order.
+/// One audit lane: a set of member dirs, the crate folder names over them, and
+/// the `PR-<segment>` token the document uses for that set.
 struct FolderLane {
     /// The member dirs this lane orders, each paired with its own name.
     owners: Vec<(PathBuf, String)>,
@@ -238,9 +239,6 @@ struct FolderLane {
     /// The `PR-<segment>` token this lane audits, e.g. `PSD`. `None` audits
     /// every segment present in the documents.
     segment: Option<String>,
-    /// Positions the spec documents reached, so the reverse check can report
-    /// the folders no id maps onto.
-    covered_positions: std::collections::BTreeSet<usize>,
 }
 
 impl FolderLane {
@@ -267,15 +265,12 @@ impl FolderLane {
 
 /// Build the audit lanes *members* owe the spec documents as a set.
 ///
-/// `segment_ids` pairs each `PR-<segment>` token with its `(position, title)`
-/// ids across every spec document, so lanes bind segment→member by which
+/// `segment_ids` pairs each `PR-<segment>` token with its heading titles
+/// across every spec document, so lanes bind segment→member by which
 /// member's folders the titles actually name — never by assuming segment order
 /// equals member dir order. A segment whose titles name no folder is audited
-/// against every member's merged order, and no position is silently excused.
-fn member_lanes(
-    members: &[PathBuf],
-    segment_ids: &[(String, Vec<(usize, String)>)],
-) -> Vec<FolderLane> {
+/// against every member's merged folder names.
+fn member_lanes(members: &[PathBuf], segment_ids: &[(String, Vec<String>)]) -> Vec<FolderLane> {
     let owners: Vec<(PathBuf, String)> = members
         .iter()
         .map(|member| (member.clone(), member_name(member)))
@@ -289,20 +284,19 @@ fn member_lanes(
     }
     if segment_ids.is_empty() {
         // A spec document exists but declares no `PR-<segment>` id at all, so
-        // no position can be reached: one lane over the merged order reports
+        // no folder can be named: one lane over the merged folder names reports
         // every crate folder, which is how the missing ids surface.
         return vec![FolderLane {
             order: crate_folder_names(members),
             owners,
             segment: None,
-            covered_positions: std::collections::BTreeSet::new(),
         }];
     }
     // Bind each segment to the member dir whose crate folders its titles name,
     // matching titles to folder names. Empty titles are skipped; a segment
     // binds to the member all its non-empty titles consistently name, and a
     // segment whose titles name no folder stays audited against every member's
-    // merged order.
+    // merged folder names.
     let mut lanes: Vec<FolderLane> = Vec::new();
     let mut laned: Vec<(PathBuf, String)> = Vec::new();
     for (segment, ids) in segment_ids {
@@ -316,24 +310,22 @@ fn member_lanes(
                 owners: vec![(member.clone(), name.clone())],
                 order: crate_folder_names(std::slice::from_ref(&member)),
                 segment: Some(segment.clone()),
-                covered_positions: std::collections::BTreeSet::new(),
             });
             continue;
         }
         // Segment binds to no single member: audit it against every member's
-        // merged order, so all members are treated as laned.
+        // merged folder names, so all members are treated as laned.
         laned.extend(owners.clone());
         let order = crate_folder_names(members);
         lanes.push(FolderLane {
             owners: owners.clone(),
             order: order.clone(),
             segment: Some(segment.clone()),
-            covered_positions: std::collections::BTreeSet::new(),
         });
     }
     // Members bound to no segment keep their folders unreached: one fallback
-    // lane reports every folder they hold, so `pr_folder_without_id` still
-    // fires for folders with no spec id.
+    // lane reports every folder they hold, so `pr_folder_without_pr_id` still
+    // fires for folders with no spec id naming them.
     let unbound: Vec<(PathBuf, String)> = owners
         .into_iter()
         .filter(|(m, _)| !laned.iter().any(|(b, _)| b == m))
@@ -345,32 +337,26 @@ fn member_lanes(
             owners: unbound,
             order,
             segment: None,
-            covered_positions: std::collections::BTreeSet::new(),
         });
     }
     lanes
 }
 
-/// The member dirs whose crate folders are named by *ids*' titles. Empty
+/// The member dirs whose crate folders are named by *titles*. Empty
 /// titles are skipped. A segment binds to the member all its non-empty titles
 /// consistently name; a title naming no folder, or titles naming folders under
 /// multiple members, leaves the segment unbound.
-fn bound_members_for_segment(
-    members: &[PathBuf],
-    ids: &[(usize, String)],
-) -> Vec<(PathBuf, String)> {
-    // Non-empty titles only: an untitled heading (`### PR-LA-001`) names no
-    // folder and must not veto a segment whose other titles bind cleanly.
-    let titles: Vec<&str> = ids
+fn bound_members_for_segment(members: &[PathBuf], titles: &[String]) -> Vec<(PathBuf, String)> {
+    let non_empty: Vec<&str> = titles
         .iter()
-        .map(|(_, t)| t.as_str())
+        .map(|t| t.as_str())
         .filter(|t| !t.is_empty())
         .collect();
-    if titles.is_empty() {
+    if non_empty.is_empty() {
         return Vec::new(); // segment has no titles at all → unbound
     }
     let mut bound: Option<(PathBuf, String)> = None;
-    for title in titles {
+    for title in &non_empty {
         let folder = named_folder(members, title);
         let Some(folder) = folder else {
             return Vec::new(); // a title names no folder → unbound
@@ -422,7 +408,7 @@ fn owning_member(members: &[PathBuf], folder: &str) -> (PathBuf, String) {
 /// The distinct `PR-<segment>` tokens a document uses, in first-seen order.
 fn document_segments(contents: &str) -> Vec<String> {
     let mut segments: Vec<String> = Vec::new();
-    for (_, pr_id, _) in extract_pr_ids(contents, None) {
+    for (pr_id, _) in extract_pr_ids(contents, None) {
         let token = pr_id.split('-').nth(1).unwrap_or_default().to_string();
         if !token.is_empty() && !segments.contains(&token) {
             segments.push(token);
@@ -431,13 +417,14 @@ fn document_segments(contents: &str) -> Vec<String> {
     segments
 }
 
-/// Every `PR-<segment>-NNN` id in *contents* whose segment equals *segment*,
-/// as `(position, title)` pairs. Used to bind a segment to the member dir
-/// whose folders its titles name.
-fn segment_id_positions(contents: &str, segment: &str) -> Vec<(usize, String)> {
+/// Every `PR-<segment>` heading title in *contents* whose segment equals
+/// *segment*, deduplicated. Used to bind a segment to the member dir whose
+/// folders its titles name.
+fn segment_id_titles(contents: &str, segment: &str) -> Vec<String> {
     extract_pr_ids(contents, Some(segment))
         .into_iter()
-        .map(|(position, _id, title)| (position, title))
+        .map(|(_id, title)| title)
+        .filter(|t| !t.is_empty())
         .collect()
 }
 
@@ -468,28 +455,20 @@ fn missing_frd_finding(frd: &Path, ws_root: &Path, folder_name: &str) -> Structu
     )
 }
 
-/// Finding: a crate folder exists at a position in its member's crate order
-/// that no PR-<segment>-NNN id in PRD.md / ROADMAP.md reaches.
-fn folder_without_pr_id_finding(
-    position: usize,
-    folder: &str,
-    member: &str,
-    path: &str,
-) -> StructureFinding {
-    let one_based = position + 1;
+/// Finding: a feature crate folder is named by no `PR-<segment>` heading.
+/// Presence check (Option A): each folder needs at least one id naming it;
+/// numbering no longer maps positionally.
+fn folder_without_pr_id_finding(folder: &str, member: &str, path: &str) -> StructureFinding {
     StructureFinding::new(
         consts::RULE_CODE_PR_LA_FOLDER,
-        consts::PR_VIOLATION_FOLDER_WITHOUT_ID,
+        consts::PR_VIOLATION_FOLDER_WITHOUT_PR_ID,
         path,
-        format!(
-            "'{folder}' sits at {member} crate position {one_based} but no PR-<segment> id maps to it"
-        ),
+        format!("'{folder}' in {member} is named by no PR-<segment> id"),
     )
     .with_reason(
-        "PR-<segment> ids map 1:1 to crate folders by order, so every crate folder position needs a PR-<segment> id.",
+        "Every feature crate folder must be named by at least one PR-<segment> heading in PRD.md or ROADMAP.md.",
         format!(
-            "Add a 'PR-<segment>-{pos:03}' heading to PRD.md and ROADMAP.md that names '{folder}', where pos = {position} + 1.",
-            pos = one_based,
+            "Add a 'PR-<segment>-NNN: {folder}' heading to PRD.md and ROADMAP.md that names '{folder}'."
         ),
     )
 }
@@ -514,57 +493,27 @@ fn fr_mismatch_finding(
     )
 }
 
-/// Finding: a PR-<segment> id has no crate folder at its position.
-fn dangling_pr_id_finding(
-    doc: &Path,
-    ws_root: &Path,
-    pr_id: &str,
-    position: usize,
-    doc_name: &str,
-) -> StructureFinding {
-    let one_based = position + 1;
+/// Finding: a `PR-<segment>` heading names no existing crate folder.
+/// Presence check (Option A): the heading title must name a real folder;
+/// the numeric id is not positionally mapped to a folder index.
+fn dangling_pr_id_finding(doc_name: &str, pr_id: &str) -> StructureFinding {
     StructureFinding::new(
         consts::RULE_CODE_PR_LA_FOLDER,
         consts::PR_VIOLATION_PR_ID_MISMATCH,
-        rel_posix(doc, ws_root),
-        format!("'{pr_id}' has no crate folder at position {one_based}"),
+        doc_name,
+        format!("'{pr_id}' names no existing crate folder"),
     )
     .with_reason(
-        "PR-<segment> ids map 1:1 to crate folders by order, so a position with no folder cannot be satisfied.",
+        "Every PR-<segment> id must name a real crate folder in its heading.",
         format!(
-            "Add a crate folder for position {one_based}, or remove the dangling '{pr_id}' from '{doc_name}'."
+            "Rename '{pr_id}' to mention an existing crate folder, or remove it from '{doc_name}'."
         ),
     )
 }
 
-/// Finding: the heading title does not name the expected folder.
-fn title_mismatch_finding(
-    doc: &Path,
-    ws_root: &Path,
-    pr_id: &str,
-    title: &str,
-    expected_folder: &str,
-    member: &str,
-) -> StructureFinding {
-    StructureFinding::new(
-        consts::RULE_CODE_PR_LA_FOLDER,
-        consts::PR_VIOLATION_PR_ID_MISMATCH,
-        rel_posix(doc, ws_root),
-        format!(
-            "'{pr_id}' titles '{title}' but maps to '{member}/{expected_folder}' at its position"
-        ),
-    )
-    .with_reason(
-        "The heading title of a PR-<segment> id should name the crate folder it maps to.",
-        format!(
-            "Rename '{pr_id}'s heading to mention '{expected_folder}', or remap it to the folder named by '{title}'."
-        ),
-    )
-}
-
-/// Every immediate subdirectory of a member dir is a candidate crate folder,
-/// except the non-crate ones: a language cache, build output, or dependency
-/// tree must never take a position in the order.
+/// The immediate subdirectories of a member dir are candidate crate folders;
+/// language caches, build output, and dependency trees are excluded so they
+/// never appear in the folder set.
 fn crate_folders(member: &Path) -> Vec<PathBuf> {
     let Ok(entries) = std::fs::read_dir(member) else {
         return Vec::new();
@@ -587,15 +536,15 @@ fn is_non_crate_dir(folder: &Path) -> bool {
 }
 
 /// True when *folder* is a shared crate. A shared folder is exempt from the
-/// PR id / FRD requirement, so it takes no position in the PR order.
+/// PR id / FRD requirement, so it is omitted from the PR-id folder set.
 fn is_kernel_dir(folder: &Path) -> bool {
     let name = folder.file_name().and_then(|n| n.to_str()).unwrap_or("");
     name == "shared"
 }
 
-/// Sorted names of every crate folder under *members*, the folder order a
-/// `PR-<segment>` sequence maps onto. Derived from the actual member layouts so
-/// AES706 can lint any project — not just lint-arwaky itself.
+/// Sorted names of every crate folder under *members*, excluding the shared
+/// kernel crate. Derived from the actual member layouts so AES706 can lint any
+/// project — not just lint-arwaky itself.
 fn crate_folder_names(members: &[PathBuf]) -> Vec<String> {
     let mut names: Vec<String> = members
         .iter()
@@ -731,17 +680,17 @@ pub fn has_surface_cargo_deps(folder: &Path) -> bool {
         || text.contains("dispatcher")
 }
 
-/// Extract every `PR-<segment>-NNN` id from document contents as
-/// `(position, id, title)`. The position is the id's slot in the crate folder
-/// order (`PR-<segment>-001` → 0), so it stays stable even when an id is
-/// mentioned more than once. The title is the heading text after the colon
-/// (empty when the heading has none), e.g. `### PR-PSD-001: Multi-language
-/// scanning (Rust, Python, JS/TS)`.
+/// Extract every `PR-<segment>-NNN` heading id from document contents as
+/// `(id, title)` pairs. The id is the full `PR-<segment>-NNN` string, kept as
+/// a stable identifier for the heading. The title is the heading text after
+/// the colon (empty when the heading has none), e.g.
+/// `### PR-PSD-001: Multi-language scanning (Rust, Python, JS/TS)` yields
+/// `("PR-PSD-001", "Multi-language scanning (Rust, Python, JS/TS)")`.
 ///
 /// *segment* narrows the scan to one project token (`PSD`, `CALC`, …) when the
 /// document carries one id sequence per language; `None` returns every
 /// `PR-<segment>-<number>` shape.
-fn extract_pr_ids(contents: &str, segment: Option<&str>) -> Vec<(usize, String, String)> {
+fn extract_pr_ids(contents: &str, segment: Option<&str>) -> Vec<(String, String)> {
     let mut ids = Vec::new();
     for line in contents.lines() {
         // PR-<segment>-NNN ids appear inside markdown headings
@@ -777,14 +726,10 @@ fn extract_pr_ids(contents: &str, segment: Option<&str>) -> Vec<(usize, String, 
                 continue;
             }
 
-            let position = digits
-                .parse::<usize>()
-                .map(|n| n.saturating_sub(1))
-                .unwrap_or(usize::MAX);
             let after = &after_dash[digits.len()..];
             let title_raw = after.trim_start_matches([':', '|', ' ', '\t']);
             let title = title_raw.split('|').next().unwrap_or("").trim();
-            ids.push((position, format!("PR-{token}-{digits}"), title.to_string()));
+            ids.push((format!("PR-{token}-{digits}"), title.to_string()));
             search_from = start + 3 + token.len() + 1 + digits.len();
         }
     }
