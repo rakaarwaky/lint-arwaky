@@ -1,10 +1,11 @@
-// PURPOSE: acceptance test for AES706 — PR-<segment> id to crate folder mapping.
+// PURPOSE: acceptance test for AES706 — PR-<segment> id to crate folder presence.
 //
 // Every crate folder's FRD.md carries FR ids whose feature prefix matches the
-// folder name, and every PR-<segment>-001..N id in PRD.md / ROADMAP.md maps 1:1
-// to a crate folder by order (the project picks the segment: `LA`, `PSD`,
-// `CALC`, …). A mismatch fires AES706 so the linter enforces the 1:1 contract
-// between spec ids and crate folders.
+// folder name. Every PR-<segment>-NNN heading must name an existing crate
+// folder, and every feature crate folder must be named by at least one
+// PR-<segment> heading (the project picks the segment: `LA`, `PSD`, `CALC`,
+// …). A mismatch fires AES706 so the linter enforces the 1:1 presence
+// contract between spec ids and crate folders.
 use shared_structure_rules::taxonomy_structure_rules_request::StructureRequest;
 use shared_structure_rules::taxonomy_structure_rules_response::StructureResponse;
 use structure_rules_lint_arwaky::root_structure_rules_container::RootStructureRulesContainer;
@@ -40,7 +41,8 @@ fn mapping_findings(findings: &[(String, String, String)]) -> Vec<(String, Strin
         .iter()
         .filter(|(code, violation, _)| {
             code == "AES706"
-                && (violation == "pr_id_mismatch" || violation == "pr_folder_without_id")
+                && (violation == "pr_id_mismatch"
+                    || violation == "pr_folder_without_pr_id")
         })
         .cloned()
         .collect()
@@ -67,7 +69,7 @@ fn write_conforming_workspace(root: &Path) {
 
 /// A workspace with every AES706 defect at once.
 fn write_faulty_workspace(root: &Path) {
-    // PR-LA-001 maps to `filesystem` by order — but no crates/filesystem exists.
+    // PR-LA-001 names `filesystem`, but no crates/filesystem exists.
     write(
         &root.join("PRD.md"),
         "# PRD\n\n### PR-LA-001: Multi-language scanning\n",
@@ -154,7 +156,7 @@ fn missing_frd_fires_aes706() {
 }
 
 #[test]
-fn pr_la_id_position_maps_to_existing_folder() {
+fn pr_la_id_naming_existing_folder_reports_clean() {
     let tmp = tempfile::tempdir().expect("temp dir must be creatable");
     let root = tmp.path();
     write_conforming_workspace(root);
@@ -164,12 +166,87 @@ fn pr_la_id_position_maps_to_existing_folder() {
 
     assert!(
         !codes.contains("AES706"),
-        "PR-LA-001 mapping to an existing crates/filesystem must be clean; got {codes:?}"
+        "PR-LA-001 naming existing crates/filesystem must be clean; got {codes:?}"
+    );
+}
+
+/// Inserting a new crate folder into an already-conforming workspace must not
+/// cascade-rename existing PR ids. Only the new folder's id is missing.
+#[test]
+fn inserting_folder_does_not_renumber_existing_ids() {
+    let tmp = tempfile::tempdir().expect("temp dir must be creatable");
+    let root = tmp.path();
+    // Two conforming folders: cli + filesystem, each named by one PR id.
+    for (folder, pr_num, fr_prefix) in [
+        ("cli", "001", "Cli"),
+        ("filesystem", "002", "Filesystem"),
+    ] {
+        write(
+            &root.join(format!("crates/{folder}/src/agent_{folder}_orchestrator.rs")),
+            format!("//! {folder} orchestrator\n"),
+        );
+        write(
+            &root.join(format!("crates/{folder}/FRD.md")),
+            format!("# FRD — {folder}\n\n### FR-{fr_prefix}-001\n"),
+        );
+    }
+    write(
+        &root.join("PRD.md"),
+        "# PRD\n\n### PR-LA-001: CLI commands\n\n### PR-LA-002: Filesystem scanning\n",
+    );
+    write(
+        &root.join("ROADMAP.md"),
+        "# ROADMAP\n\n### PR-LA-001: CLI commands\n\n### PR-LA-002: Filesystem scanning\n",
+    );
+
+    // Baseline: zero AES706 findings.
+    let baseline = audit(root);
+    assert!(
+        !baseline
+            .iter()
+            .any(|(code, _, _)| code == "AES706"),
+        "two conforming folders with two matching PR ids must be clean; got {baseline:?}"
+    );
+
+    // Insert a new crate folder `logger` alphabetically between `cli` and
+    // `filesystem` — but only add one new PR id for it. Existing ids keep
+    // their numbers; no cascade is expected.
+    write(
+        &root.join("crates/logger/src/agent_logger_orchestrator.rs"),
+        "//! logger orchestrator\n",
+    );
+    write(
+        &root.join("crates/logger/FRD.md"),
+        "# FRD — logger\n\n### FR-Logger-001\n",
+    );
+    write(
+        &root.join("PRD.md"),
+        "# PRD\n\n\
+         ### PR-LA-001: CLI commands\n\n\
+         ### PR-LA-002: Filesystem scanning\n\n\
+         ### PR-LA-003: Logger pipeline\n",
+    );
+    write(
+        &root.join("ROADMAP.md"),
+        "# ROADMAP\n\n\
+         ### PR-LA-001: CLI commands\n\n\
+         ### PR-LA-002: Filesystem scanning\n\n\
+         ### PR-LA-003: Logger pipeline\n",
+    );
+
+    let after_insert = audit(root);
+    let aes706: Vec<_> = after_insert
+        .iter()
+        .filter(|(code, _, _)| code == "AES706")
+        .collect();
+    assert!(
+        aes706.is_empty(),
+        "inserting a third folder with a new PR id must not fire AES706; got {aes706:?}"
     );
 }
 
 /// Folders are all correct, but the spec titles are not: `crates/filesystem`
-/// exists at position 0 while both PRD.md and ROADMAP.md title PR-LA-001 with
+/// exists while both PRD.md and ROADMAP.md title PR-LA-001 with
 /// "Multi-language scanning", which names no folder.
 fn write_wrong_title_workspace(root: &Path) {
     fs::create_dir_all(root.join("crates/filesystem")).unwrap();
@@ -202,11 +279,11 @@ fn pr_la_title_not_naming_folder_fires_in_prd_and_roadmap() {
 
     assert!(
         mismatch_targets.contains(&"PRD.md"),
-        "PRD.md titled 'Multi-language scanning' while position 0 is `filesystem` must fire pr_id_mismatch; got {mismatch_targets:?}"
+        "PRD.md titled 'Multi-language scanning' while crates/filesystem exists must fire pr_id_mismatch; got {mismatch_targets:?}"
     );
     assert!(
         mismatch_targets.contains(&"ROADMAP.md"),
-        "ROADMAP.md titled 'Multi-language scanning' while position 0 is `filesystem` must fire pr_id_mismatch; got {mismatch_targets:?}"
+        "ROADMAP.md titled 'Multi-language scanning' while crates/filesystem exists must fire pr_id_mismatch; got {mismatch_targets:?}"
     );
 }
 
@@ -272,14 +349,13 @@ fn violation_names_carry_no_hardcoded_project_segment() {
     );
 }
 
-// ─── Sub-issue 2: phantom folders never take a position in the order ───────
+// ─── Sub-issue 2: phantom folders never appear in the folder set ─────────
 
 /// A Python member dir holds `__pycache__` beside its real modules once the
-/// project has been imported. `_` sorts before every letter, so counting the
-/// cache as a crate folder pushes `PR-<segment>-001` onto `animator` and reports
-/// every id against its predecessor's folder. The cache must take no position.
+/// project has been imported. The cache must not appear in the folder set,
+/// so no id can name it and no folder check reports it.
 #[test]
-fn cache_directory_does_not_shift_the_folder_order() {
+fn cache_directory_is_not_in_the_folder_set() {
     let tmp = tempfile::tempdir().expect("temp dir must be creatable");
     let root = tmp.path();
     write(
@@ -317,13 +393,13 @@ fn cache_directory_does_not_shift_the_folder_order() {
 
     assert!(
         aes706.is_empty(),
-        "modules/__pycache__ must not take crate position 0; got {aes706:#?}"
+        "modules/__pycache__ must not appear in the folder set; got {aes706:#?}"
     );
 }
 
-/// The same shift through a build/dependency directory: `node_modules` in a
-/// TypeScript member dir is not a package, and must not be reported as a
-/// folder without a `PR-<segment>` id either.
+/// A build/dependency directory: `node_modules` in a TypeScript member dir
+/// is not a package, and must not be reported as a folder without a
+/// `PR-<segment>` id either.
 #[test]
 fn dependency_directory_is_not_reported_as_a_crate_folder() {
     let tmp = tempfile::tempdir().expect("temp dir must be creatable");
@@ -364,11 +440,11 @@ fn dependency_directory_is_not_reported_as_a_crate_folder() {
     );
 }
 
-// ─── Sub-issue 3: one folder order per language ─────────────────────────────
+// ─── Sub-issue 3: one folder set per language ──────────────────────────────
 
 /// A multi-language project documents one `PR-<segment>` sequence per language.
-/// Each sequence must be audited against its own member dir's folder order, not
-/// against one alphabetically flattened list of every language's folders.
+/// Each sequence must be audited against its own member dir's folder names,
+/// not against one flattened list of every language's folders.
 #[test]
 fn multi_language_document_scopes_each_sequence_to_its_own_member() {
     let tmp = tempfile::tempdir().expect("temp dir must be creatable");
@@ -416,18 +492,18 @@ fn multi_language_document_scopes_each_sequence_to_its_own_member() {
 
     assert!(
         mismatches.is_empty(),
-        "each language's PR sequence must match its own member's folder order; got {mismatches:#?}"
+        "each language's PR sequence must match its own member's folder names; got {mismatches:#?}"
     );
 }
 
-// ─── Sub-issue 4: lane binding is content-driven, not positional ──────────
+// ─── Sub-issue 4: lane binding is content-driven ───────────────────────────
 
 /// `member_lanes` used to bind spec segments to member dirs positionally via
 /// `members.iter().zip(segments)` whenever the counts matched. That assumed
 /// segment order equals member dir order (`crates`, `modules`, `packages`), so
 /// a document listing `PR-PY-…` then `PR-RS-…` while members are ordered
 /// `crates`, `modules` would bind `crates`→`PY` and `modules`→`RS`, emitting
-/// false `pr_id_mismatch`/`pr_folder_without_id` findings. The binding now
+/// false `pr_id_mismatch`/`pr_folder_without_pr_id` findings. The binding now
 /// derives from which member's folders the segment's titles actually name, so
 /// segment order never has to match member dir order.
 #[test]
@@ -490,7 +566,7 @@ fn segment_order_does_not_match_member_order_does_not_misbind() {
 /// When the number of declared `PR-<segment>` sequences differs from the
 /// number of member dirs, each segment must still bind to the member whose
 /// folders its titles name, and a member with no segment must not be folded
-/// into another segment's merged order.
+/// into another segment's merged folder set.
 #[test]
 fn segment_count_mismatch_binds_each_segment_to_its_own_member() {
     let tmp = tempfile::tempdir().expect("temp dir must be creatable");
@@ -522,7 +598,7 @@ fn segment_count_mismatch_binds_each_segment_to_its_own_member() {
 
     // 2 segments (RS, PY) vs 3 members (crates, modules, packages): count
     // mismatch. RS→crates/viewer, PY→modules/animator; packages/auth has no
-    // segment so its folder is reported as unreached.
+    // segment so its folder is named by no id.
     write(
         &root.join("PRD.md"),
         "# PRD\n\n\
@@ -537,21 +613,21 @@ fn segment_count_mismatch_binds_each_segment_to_its_own_member() {
     );
 
     let findings = audit(root);
-    let folder_without_id: Vec<&str> = findings
+    let folder_without_pr_id: Vec<&str> = findings
         .iter()
-        .filter(|(code, violation, _)| code == "AES706" && violation == "pr_folder_without_id")
+        .filter(|(code, violation, _)| code == "AES706" && violation == "pr_folder_without_pr_id")
         .map(|(_, _, file)| file.as_str())
         .collect();
 
-    // packages/auth holds no PR-<segment> id, so it is correctly reported once.
+    // packages/auth holds no PR-<segment> id naming it, so it is reported once.
     assert!(
-        folder_without_id.contains(&"packages/auth"),
-        "a member with no segment must report its unreached folder; got {folder_without_id:#?}"
+        folder_without_pr_id.contains(&"packages/auth"),
+        "a member with no segment must report its folder named by no id; got {folder_without_pr_id:#?}"
     );
     assert_eq!(
-        folder_without_id.len(),
+        folder_without_pr_id.len(),
         1,
-        "only packages/auth is unreached; crates/viewer and modules/animator are covered; got {folder_without_id:#?}"
+        "only packages/auth is named by no id; crates/viewer and modules/animator are named; got {folder_without_pr_id:#?}"
     );
 
     // No pr_id_mismatch: RS and PY bind to the right members.
@@ -569,9 +645,9 @@ fn segment_count_mismatch_binds_each_segment_to_its_own_member() {
 // ─── Sub-issue 5: shared folders are exempt from PR id requirement ─────────
 
 /// A `shared` (or `kernel`) crate folder is a shared contract layer exempt
-/// from the PR id / FRD requirement, so it must not take a position in the
-/// PR-<segment> order. When a member dir holds `packages/shared` alongside
-/// feature packages, the sequence maps only onto the feature folders.
+/// from the PR id / FRD requirement, so it must not appear in the
+/// PR-<segment> folder set. When a member dir holds `packages/shared` alongside
+/// feature packages, the sequence names only the feature folders.
 #[test]
 fn shared_folder_is_exempt_from_pr_id_requirement() {
     let tmp = tempfile::tempdir().expect("temp dir must be creatable");
@@ -605,7 +681,7 @@ fn shared_folder_is_exempt_from_pr_id_requirement() {
 
     assert!(
         aes706.is_empty(),
-        "packages/shared must take no position in the PR order; got {aes706:#?}"
+        "packages/shared must not appear in the PR folder set; got {aes706:#?}"
     );
 }
 
@@ -643,7 +719,7 @@ fn shared_folder_in_rust_member_is_exempt() {
 
     assert!(
         aes706.is_empty(),
-        "crates/shared must take no position in the PR order; got {aes706:#?}"
+        "crates/shared must not appear in the PR folder set; got {aes706:#?}"
     );
 }
 
@@ -680,6 +756,6 @@ fn shared_folder_in_python_member_is_exempt() {
 
     assert!(
         aes706.is_empty(),
-        "modules/shared must take no position in the PR order; got {aes706:#?}"
+        "modules/shared must not appear in the PR folder set; got {aes706:#?}"
     );
 }
