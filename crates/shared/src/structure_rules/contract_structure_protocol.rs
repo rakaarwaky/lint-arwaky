@@ -38,13 +38,14 @@ pub trait IStructureTestSuiteProtocol: Send + Sync {
     fn audit_test_suite(&self, request: StructureRequest) -> StructureResponse;
 }
 
-/// AES706 — PR-<segment> id to crate folder mapping.
+/// AES706 — PR-<segment> id to crate folder presence.
 ///
-/// Every `PR-<segment>-001..N` id in PRD.md / ROADMAP.md maps 1:1 to a crate
-/// folder by order (first id → first folder), and every crate folder's FRD.md
-/// carries FR ids whose feature prefix matches the folder name. A mismatch
-/// fires AES706. The segment belongs to the audited project (`LA`, `PSD`,
-/// `CALC`, …), so neither the violation names nor the messages hardcode one.
+/// Every `PR-<segment>` heading in PRD.md / ROADMAP.md must name an existing
+/// crate folder in its title, and every crate folder must be named by at
+/// least one `PR-<segment>` heading. Every crate folder's FRD.md carries FR
+/// ids whose feature prefix matches the folder name. A mismatch fires AES706.
+/// The segment belongs to the audited project (`LA`, `PSD`, `CALC`, …), so
+/// neither the violation names nor the messages hardcode one.
 pub trait IStructurePrLaProtocol: Send + Sync {
     /// Report every PR / FR id to crate folder mismatch.
     fn audit_pr_la_folder(&self, request: StructureRequest) -> StructureResponse;
