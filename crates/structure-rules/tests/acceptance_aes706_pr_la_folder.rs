@@ -183,11 +183,11 @@ fn inserting_folder_does_not_renumber_existing_ids() {
     ] {
         write(
             &root.join(format!("crates/{folder}/src/agent_{folder}_orchestrator.rs")),
-            format!("//! {folder} orchestrator\n"),
+            &format!("//! {folder} orchestrator\n"),
         );
         write(
             &root.join(format!("crates/{folder}/FRD.md")),
-            format!("# FRD — {folder}\n\n### FR-{fr_prefix}-001\n"),
+            &format!("# FRD — {folder}\n\n### FR-{fr_prefix}-001\n"),
         );
     }
     write(
