@@ -432,18 +432,6 @@ fn conforming_workspace_reports_no_findings() {
         root.join("crates/calculator/BACKLOG.md").as_path(),
         "# Calculator — BACKLOG",
     );
-    // the shared layer mirror that a complete feature owes (AES702).
-    write(
-        root.join("crates/shared/src/calculator/contract_calculator_protocol.rs")
-            .as_path(),
-        "pub trait CalculatorProtocol {}",
-    );
-    // the root container a complete feature owes (AES702)
-    write(
-        root.join("crates/calculator/src/root_calculator_container.rs")
-            .as_path(),
-        "pub struct CalculatorContainer;",
-    );
     for prefix in [
         "contract_",
         "unit_",

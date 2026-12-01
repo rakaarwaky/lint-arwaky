@@ -53,13 +53,12 @@ The structure-rules crate enforces the 7-layer AES folder discipline by auditing
 
 ### FR-STR-002: Feature Folder Health and Documentation
 
-**Description:** The structure auditor shall validate feature folder health and documentation by ensuring every feature folder contains its required orchestrator, capabilities, root container, documentation pair, and shared mirror.
+**Description:** The structure auditor shall validate feature folder health and documentation by ensuring every feature folder contains its required orchestrator, capabilities, and root container, and carries its documentation pair.
 
 #### Business Logic
 
 - Every feature folder shall hold an agent orchestrator, at least one capability, and a root container.
 - Every feature folder shall carry its documentation pair consisting of FRD.md and BACKLOG.md.
-- Every feature folder shall be mirrored as a shared layer subfolder in its member.
 - A documentation pair folder without an orchestrator shall fire an AES702 finding.
 - A feature folder lacking capabilities or root container shall fire an AES702 finding.
 - An audit root that is itself a member directory is scanned for feature folders beneath it; a loose layer file at the member root fires AES705.
@@ -69,7 +68,6 @@ The structure-rules crate enforces the 7-layer AES folder discipline by auditing
 - When a feature folder defines a language-extension root container, the auditor shall accept it as valid container composition.
 - When capabilities exist without an orchestrator, the auditor shall fire an orchestrator-missing finding.
 - When an orchestrator exists without capabilities, the auditor shall fire a capability-missing finding.
-- When a feature lacks a shared layer mirror subfolder, the auditor shall emit an AES702 missing mirror finding.
 - When an unreadable subtree is encountered, the auditor shall skip it and continue auditing.
 
 #### Technical Specification

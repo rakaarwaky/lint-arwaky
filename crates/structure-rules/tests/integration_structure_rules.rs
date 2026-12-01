@@ -39,7 +39,7 @@ fn has(findings: &[(String, String)], code: &str, violation_type: &str) -> bool 
 }
 
 /// A complete feature folder: both layers plus its doc pair, and the shared
-/// layer subfolder that mirrors the feature.
+/// kernel layer the workspace owes.
 fn write_feature(root: &Path, layout: &str, name: &str) {
     let feature = root.join(layout).join(name);
     write(
@@ -56,14 +56,6 @@ fn write_feature(root: &Path, layout: &str, name: &str) {
     );
     write(&feature.join("FRD.md"), "# FRD\n");
     write(&feature.join("BACKLOG.md"), "# BACKLOG\n");
-    // The shared layer mirror every feature owes (AES702)
-    write(
-        &root
-            .join(layout)
-            .join("shared")
-            .join(format!("src/{name}/contract_{name}_protocol.rs")),
-        &format!("pub trait {}Protocol {{}}\n", name.to_ascii_uppercase()),
-    );
     // The root container every feature owes (AES702)
     write(
         &feature.join(format!("src/root_{name}_container.rs")),
@@ -101,8 +93,7 @@ fn container_orchestrator_answers_a_request_over_a_workspace() {
     let root = tmp.path();
     write_feature(root, "crates", "calc");
     write_complete_test_suite(root, "crates", "calc");
-    // write_feature creates the shared mirror subfolder, so the layer now owes
-    // its doc pair; a complete workspace supplies it.
+    // A complete workspace supplies the shared layer doc pair.
     write(&root.join("crates/shared/DATA.md"), "# DATA\n");
     write(&root.join("crates/shared/BACKLOG.md"), "# BACKLOG\n");
     write(&root.join("crates/shared/FRD.md"), "# Shared — FRD\n");

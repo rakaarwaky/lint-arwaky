@@ -1,14 +1,16 @@
 // PURPOSE: structure invariant rule codes, violation types, and folder vocabulary for AES701–AES703
 
-/// ─── AES701 — Shared folder rules ───────────────────────────────────────────
-/// `shared/` is the layer: taxonomy, utility, and contract files only.
-/// Shared folders carry DATA.md (spec) and BACKLOG.md (tracking).
+/// ─── AES701 — Kernel crate purity rules ────────────────────────────────────
+/// The single kernel crate (`<member>/shared/`, e.g. `crates/shared/`) is the
+/// layer: taxonomy, utility, and contract files only. It carries DATA.md
+/// (spec) and BACKLOG.md (tracking). Feature crate dirs are not subject to
+/// this check.
 pub const RULE_CODE_SHARED_PURITY: &str = "AES701";
 
-/// A shared folder holds a file whose layer does not belong there.
+/// The kernel crate (`<member>/shared/`) holds a file whose layer does not belong there.
 pub const SHARED_PURITY_VIOLATION_FORBIDDEN_FILES: &str = "shared_has_forbidden_files";
 
-/// A shared (layer) folder is missing its required DATA.md + BACKLOG.md pair.
+/// The kernel crate (`<member>/shared/`) is missing its required DATA.md + BACKLOG.md pair.
 pub const SHARED_PURITY_VIOLATION_NO_DOC_PAIR: &str = "shared_missing_doc_pair";
 
 /// ─── AES702 — Feature folder rules ──────────────────────────────────────────
@@ -32,11 +34,6 @@ pub const FEATURE_HEALTH_VIOLATION_NO_DOC_PAIR: &str = "feature_missing_doc_pair
 /// A feature folder has no `root_*` composition file inside it and the
 /// member root holds none on its behalf either.
 pub const FEATURE_HEALTH_VIOLATION_MISSING_ROOT_CONTAINER: &str = "feature_missing_root_container";
-
-/// A feature folder is not mirrored as a `shared/src/<feature>/` subfolder in
-/// its member's layer, so its contract and taxonomy modules have no home.
-pub const FEATURE_HEALTH_VIOLATION_MISSING_SHARED_SUBFOLDER: &str =
-    "feature_missing_shared_subfolder";
 
 /// A folder carries a doc pair but holds no orchestrator; reverse-direction check.
 pub const FEATURE_HEALTH_VIOLATION_REVERSE_MISSING_ORCHESTRATOR: &str =
@@ -123,13 +120,14 @@ pub const TEST_SUITE_CATEGORY_PURPOSE: &[(&str, &str)] = &[
 ];
 
 /// ─── Shape constants ────────────────────────────────────────────────────────
-/// The shared folder name, locked across every language member.
+/// The name of the single kernel crate (`<member>/shared/`, e.g.
+/// `crates/shared/`), locked across every language member.
 pub const KERNEL_DIR: &str = "shared";
 
 /// The workspace member directories that hold feature folders.
 pub const MEMBER_DIRS: &[&str] = &["crates", "modules", "packages"];
 
-/// Layer prefixes a shared folder rejects.
+/// Layer prefixes the kernel crate (`<member>/shared/`) rejects.
 pub const SHARED_FORBIDDEN_PREFIXES: &[&str] = &["capabilities_", "agent_", "surface_"];
 
 /// Layer prefixes forbidden in a feature folder: they belong in shared or a surface folder.
