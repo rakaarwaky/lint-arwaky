@@ -40,7 +40,7 @@ impl IStructureSurfacePurityProtocol for SurfacePurityAuditor {
             // Check subdirectories (feature/surface folders). The member dir
             // itself is a container, not a surface folder.
             for folder in utility_structure_parsers::feature_dirs(member) {
-                // Skip the single kernel crate (`<member>/shared/`, e.g. `crates/shared`).
+                // Skip the shared crate (`<member>/shared/`, e.g. `crates/shared`).
                 if folder_name(&folder) == consts::KERNEL_DIR {
                     continue;
                 }

@@ -3376,9 +3376,6 @@ dependencies = [
 [[package]]
 name = "shared-structure-rules-lint-arwaky"
 version = "3.18.7"
-dependencies = [
- "shared-naming-rules-lint-arwaky",
-]
 
 [[package]]
 name = "shared-tui-lint-arwaky"

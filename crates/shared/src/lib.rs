@@ -1,4 +1,4 @@
-// common — truly shared types used by multiple features
+// shared crate — truly shared types used by multiple features
 pub mod taxonomy_adapter_error;
 pub mod taxonomy_adapter_name_vo;
 pub mod taxonomy_ast_vo;

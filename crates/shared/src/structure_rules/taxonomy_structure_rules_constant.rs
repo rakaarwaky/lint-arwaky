@@ -1,16 +1,16 @@
 // PURPOSE: structure invariant rule codes, violation types, and folder vocabulary for AES701–AES703
 
-/// ─── AES701 — Kernel crate purity rules ────────────────────────────────────
-/// The single kernel crate (`<member>/shared/`, e.g. `crates/shared/`) is the
-/// layer: taxonomy, utility, and contract files only. It carries DATA.md
+/// ─── AES701 — Shared crate purity rules ─────────────────────────────────────
+/// The shared crate (`<member>/shared/`, e.g. `crates/shared/`) is the layer:
+/// taxonomy, utility, and contract files only. It carries DATA.md
 /// (spec) and BACKLOG.md (tracking). Feature crate dirs are not subject to
 /// this check.
 pub const RULE_CODE_SHARED_PURITY: &str = "AES701";
 
-/// The kernel crate (`<member>/shared/`) holds a file whose layer does not belong there.
+/// The shared crate (`<member>/shared/`) holds a file whose layer does not belong there.
 pub const SHARED_PURITY_VIOLATION_FORBIDDEN_FILES: &str = "shared_has_forbidden_files";
 
-/// The kernel crate (`<member>/shared/`) is missing its required DATA.md + BACKLOG.md pair.
+/// The shared crate (`<member>/shared/`) is missing its required DATA.md + BACKLOG.md pair.
 pub const SHARED_PURITY_VIOLATION_NO_DOC_PAIR: &str = "shared_missing_doc_pair";
 
 /// ─── AES702 — Feature folder rules ──────────────────────────────────────────
@@ -120,7 +120,7 @@ pub const TEST_SUITE_CATEGORY_PURPOSE: &[(&str, &str)] = &[
 ];
 
 /// ─── Shape constants ────────────────────────────────────────────────────────
-/// The name of the single kernel crate (`<member>/shared/`, e.g.
+/// The name of the shared crate (`<member>/shared/`, e.g.
 /// `crates/shared/`), locked across every language member.
 pub const KERNEL_DIR: &str = "shared";
 

@@ -1,4 +1,4 @@
-// PURPOSE: SharedPurityAuditor — AES701: single kernel crate (`shared/`) purity and docs
+// PURPOSE: SharedPurityAuditor — AES701: shared crate (`shared/`) purity and docs
 
 use shared_structure_rules::utility_structure_parsers;
 
@@ -13,7 +13,7 @@ use shared_structure_rules::taxonomy_structure_rules_response::StructureResponse
 
 // ─── Block 1: Module Declaration ────────────────────────────
 
-/// AES701: checks that the single kernel crate (`<member>/shared/`, e.g.
+/// AES701: checks that the shared crate (`<member>/shared/`, e.g.
 /// `crates/shared/`) contains only taxonomy, utility, and contract files, and
 /// documents itself with DATA.md + BACKLOG.md. Feature crate dirs
 /// (`crates/<feature>/src/`) are never checked by AES701.
@@ -36,7 +36,7 @@ impl IStructureSharedPurityProtocol for SharedPurityAuditor {
         let mut findings = Vec::new();
 
         for member in utility_structure_parsers::scoped_member_dirs(&root, &ws_root) {
-            // AES701 applies solely to the single kernel crate (`<member>/shared/`),
+            // AES701 applies solely to the shared crate (`<member>/shared/`),
             // never to feature crate dirs (`<member>/<feature>/`).
             let shared = member.join(consts::KERNEL_DIR);
             if !shared.is_dir() {
