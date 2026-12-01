@@ -5,8 +5,8 @@ mod mock_filesystem;
 
 use mock_filesystem::{mock_filesystem, mock_workspace};
 use orphan_rules_lint_arwaky::root_orphan_detector_container::OrphanContainer;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_severity_vo::Severity;
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_severity_vo::Severity;
 use shared_config_system::ArchitectureConfig;
 use shared_orphan_rules::{OrphanFileListVO, OrphanRequest};
 
@@ -83,7 +83,7 @@ fn analyzer_scan_orphans_on_empty_dir() {
     let (context, results) = analyzer
         .execute(OrphanRequest::scan(
             &root,
-            &shared_common::taxonomy_common_vo::PatternList::new(Vec::<String>::new()),
+            &shared::taxonomy_common_vo::PatternList::new(Vec::<String>::new()),
         ))
         .into_scan_outcome();
     // Empty filesystem → no entry points → NO_ENTRY_POINT finding (UX-S1-001).
@@ -100,7 +100,7 @@ fn analyzer_scan_orphans_on_empty_dir() {
 
 #[test]
 fn analyzer_returns_empty_for_disabled_config() {
-    use shared_common::taxonomy_common_vo::BooleanVO;
+    use shared::taxonomy_common_vo::BooleanVO;
     let fs = mock_filesystem();
     let config = ArchitectureConfig {
         enabled: BooleanVO::new(false),

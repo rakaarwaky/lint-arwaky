@@ -15,7 +15,7 @@ pub use capabilities_subscriber_init::SubscriberInit;
 pub use root_logging_container::LoggingContainer;
 
 // Re-exported so CLI and MCP entry points can import from this crate
-// without adding a second shared-common import.
+// without adding a second shared import.
 pub use shared_logging::AUDIT_TARGET;
 pub use shared_logging::ILoggingAggregate;
 pub use shared_logging::ISubscriberInitProtocol;

@@ -11,16 +11,16 @@
 //   - Maps ESLint severity (1=warning, 2=error) to AES severity levels
 
 use serde_json::Value;
+use shared::taxonomy_adapter_name_vo::AdapterName;
+use shared::taxonomy_adapter_name_vo::ToolName;
+use shared::taxonomy_common_vo::{ColumnNumber, LineNumber};
+use shared::taxonomy_error_vo::ErrorCode;
+use shared::taxonomy_lint_vo::LocationList;
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_severity_vo::Severity;
+use shared::{ComplianceStatus, LintMessage};
+use shared::{ErrorMessage, ScanError};
 use shared_cli_commands::taxonomy_result_vo::{LintResult, LintResultList};
-use shared_common::taxonomy_adapter_name_vo::AdapterName;
-use shared_common::taxonomy_adapter_name_vo::ToolName;
-use shared_common::taxonomy_common_vo::{ColumnNumber, LineNumber};
-use shared_common::taxonomy_error_vo::ErrorCode;
-use shared_common::taxonomy_lint_vo::LocationList;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_severity_vo::Severity;
-use shared_common::{ComplianceStatus, LintMessage};
-use shared_common::{ErrorMessage, ScanError};
 use shared_external_lint::ICommandExecutorProtocol;
 use shared_external_lint::IJsToolResolutionProtocol;
 use shared_external_lint::contract_external_lint_protocol::ILinterAdapterProtocol;
@@ -101,7 +101,7 @@ impl ILinterAdapterProtocol for ESLintAdapter {
                 error_code: None,
                 adapter_name: Some(self.name()),
                 cause: None,
-                error_id: shared_common::ErrorId::raw(2),
+                error_id: shared::ErrorId::raw(2),
             })
         })?;
 

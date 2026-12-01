@@ -6,8 +6,8 @@
 // the only guard between the MCP `base` argument and a `git` argument list.
 use dispatcher_lint_arwaky::surface_fix_action::FixReport;
 use dispatcher_lint_arwaky::surface_git_action::validate_git_base_ref;
-use shared_common::ExitCode;
-use shared_common::LintResult;
+use shared::ExitCode;
+use shared::LintResult;
 
 #[test]
 fn git_base_ref_accepts_ordinary_refs() {
@@ -149,7 +149,7 @@ fn build_fix_entries_skips_an_ignored_directory() {
     std::fs::write(src.join("lib.rs"), "pub fn good_name() {}\n").expect("src file");
     std::fs::write(fixtures.join("bad.rs"), "pub fn BadName() {}\n").expect("fixture file");
 
-    let root = shared_common::FilePath::new(dir.path().to_string_lossy()).expect("root");
+    let root = shared::FilePath::new(dir.path().to_string_lossy()).expect("root");
     let ignored = vec!["fixtures".to_string()];
 
     let entries = dispatcher_lint_arwaky::surface_fix_action::build_fix_entries(
@@ -174,7 +174,7 @@ fn build_fix_entries_skips_an_ignored_directory() {
 
 #[test]
 fn build_fix_entries_returns_nothing_for_a_missing_root() {
-    let root = shared_common::FilePath::new("/nonexistent/fix-root-xyz").expect("root");
+    let root = shared::FilePath::new("/nonexistent/fix-root-xyz").expect("root");
     let entries =
         dispatcher_lint_arwaky::surface_fix_action::build_fix_entries(&fs_aggregate(), &root, &[]);
     assert!(entries.is_empty());

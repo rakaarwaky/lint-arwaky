@@ -1,6 +1,6 @@
 // PURPOSE: ConfigYamlReader — implements IConfigReadProtocol (FR-001: Config Discovery)
-use shared_common::taxonomy_language_vo::ConfigLanguage;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_language_vo::ConfigLanguage;
+use shared::taxonomy_path_vo::FilePath;
 use shared_config_system::contract_config_protocol::IConfigReadProtocol;
 use shared_config_system::taxonomy_config_system_error::ConfigError;
 use shared_config_system::taxonomy_config_system_vo::ConfigSource;
@@ -158,7 +158,7 @@ impl IConfigReadProtocol for ConfigYamlReader {
                                     shared_config_system::taxonomy_config_system_vo::ConfigKey::new(
                                         "config.list",
                                     ),
-                                    shared_common::ErrorMessage::new(format!(
+                                    shared::ErrorMessage::new(format!(
                                         "Failed to create FilePath: {}",
                                         e
                                     )),

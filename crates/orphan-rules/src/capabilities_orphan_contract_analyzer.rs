@@ -1,5 +1,5 @@
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_severity_vo::Severity;
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_severity_vo::Severity;
 use shared_orphan_rules::contract_orphan_protocol::IContractOrphanProtocol;
 use shared_orphan_rules::taxonomy_orphan_rules_vo::FileParseResultVO;
 use shared_orphan_rules::utility_orphan_filename::{
@@ -266,8 +266,8 @@ impl ContractOrphanAnalyzer {
     ) -> bool {
         for cf in search_files {
             let cb = file_basename(cf);
-            // Barrel file check (single source: shared_common::DEFAULT_RULE_EXCEPTIONS)
-            if !shared_common::DEFAULT_RULE_EXCEPTIONS.contains(&cb.as_str()) {
+            // Barrel file check (single source: shared::DEFAULT_RULE_EXCEPTIONS)
+            if !shared::DEFAULT_RULE_EXCEPTIONS.contains(&cb.as_str()) {
                 continue;
             }
             let barrel_content = content_map.get(cf).cloned().unwrap_or_default();

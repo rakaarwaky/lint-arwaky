@@ -4,7 +4,7 @@
 // for 7 client formats (Claude, Cursor, Windsurf, Copilot, Hermes, VS Code, All)
 // and resolves the lint-arwaky-mcp binary path.
 
-use shared_common::taxonomy_job_vo::McpConfigVO;
+use shared::taxonomy_job_vo::McpConfigVO;
 use shared_project_setup::contract_setup_protocol::IMcpConfigGenerationProtocol;
 use shared_project_setup::taxonomy_project_setup_vo::McpBinaryNameVO;
 

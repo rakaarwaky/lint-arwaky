@@ -9,9 +9,9 @@ use crate::taxonomy_role_rules_constant::LAYER_ROOT;
 use crate::taxonomy_role_rules_constant::LAYER_SURFACES;
 use crate::taxonomy_role_rules_constant::LAYER_TAXONOMY;
 use crate::taxonomy_role_rules_constant::LAYER_UTILITY;
-use shared_common::taxonomy_layer_vo::LayerNameVO;
-use shared_common::taxonomy_message_vo::LintMessage;
-use shared_common::taxonomy_name_vo::SymbolName;
+use shared::taxonomy_layer_vo::LayerNameVO;
+use shared::taxonomy_message_vo::LintMessage;
+use shared::taxonomy_name_vo::SymbolName;
 
 // ─── Block marker value object (AES403) ──────────────────────────────────
 

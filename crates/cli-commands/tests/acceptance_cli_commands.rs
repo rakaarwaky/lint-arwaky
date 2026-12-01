@@ -1,6 +1,6 @@
 // Acceptance tests — cli commands produce valid output.
+use shared::FilePath;
 use shared_cli_commands::Format;
-use shared_common::FilePath;
 use std::sync::Arc;
 
 #[test]
@@ -15,7 +15,7 @@ fn acceptance_scan_command_returns_exit_code() {
             Option<Arc<dyn shared_config_system::IConfigOrchestratorAggregate>>,
             Option<String>,
             Option<String>,
-        ) -> shared_common::ExitCode,
+        ) -> shared::ExitCode,
     >();
 }
 
@@ -29,7 +29,7 @@ fn acceptance_quality_command_compiles() {
             Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
             Option<String>,
             Vec<String>,
-        ) -> shared_common::ExitCode,
+        ) -> shared::ExitCode,
     >();
 }
 
@@ -44,7 +44,7 @@ fn acceptance_role_command_compiles() {
             Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
             Option<String>,
             Vec<String>,
-        ) -> shared_common::ExitCode,
+        ) -> shared::ExitCode,
     >();
 }
 
@@ -59,7 +59,7 @@ fn acceptance_import_command_compiles() {
             Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
             Option<String>,
             Vec<String>,
-        ) -> shared_common::ExitCode,
+        ) -> shared::ExitCode,
     >();
 }
 
@@ -74,6 +74,6 @@ fn acceptance_naming_command_compiles() {
             Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
             Option<String>,
             Vec<String>,
-        ) -> shared_common::ExitCode,
+        ) -> shared::ExitCode,
     >();
 }

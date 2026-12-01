@@ -2,7 +2,7 @@ mod mock_common;
 
 // PURPOSE: Test path normalization utility functions from shared_external_lint::utility_path_normalization
 
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePath;
 use shared_external_lint::utility_path_normalization::{normalize_path, resolve_capabilities_path};
 
 // ── normalize_path ──────────────────────────────────────────

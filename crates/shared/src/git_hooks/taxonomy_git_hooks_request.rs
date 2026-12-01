@@ -1,6 +1,6 @@
 // PURPOSE: GitHooksRequest — request payload for the git_hooks aggregate
 
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePath;
 
 pub enum GitHooksRequest {
     /// Run the full staged-file check on a path.

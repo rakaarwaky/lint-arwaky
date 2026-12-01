@@ -9,8 +9,8 @@
 use dispatcher_lint_arwaky::surface_check_action::{
     FilesystemSeam, ScanAggregates, ScanOptions, collect_scan_with_progress,
 };
-use shared_common::ViolationItem;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::ViolationItem;
+use shared::taxonomy_path_vo::FilePath;
 use std::sync::Arc;
 
 /// A capability slot swapped for its panicking fake.
@@ -201,7 +201,7 @@ impl shared_config_system::IConfigOrchestratorAggregate for CleanConfig {
         match request {
             shared_config_system::ConfigRequest::IgnoredPaths { .. } => {
                 shared_config_system::ConfigResponse::IgnoredPaths {
-                    patterns: shared_common::PatternList::new(Vec::<String>::new()),
+                    patterns: shared::PatternList::new(Vec::<String>::new()),
                 }
             }
             _ => shared_config_system::ConfigResponse::DiscoverWorkspaces {

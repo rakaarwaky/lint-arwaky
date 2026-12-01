@@ -1,6 +1,6 @@
 // PURPOSE: JsonFormatter — implements IJsonFormatProtocol for JSON output (FR-002).
+use shared::taxonomy_message_vo::DisplayContent;
 use shared_cli_commands::{Format, ScanReport};
-use shared_common::taxonomy_message_vo::DisplayContent;
 use shared_report_formatter::contract_report_formatter_protocol::IJsonFormatProtocol;
 use shared_report_formatter::taxonomy_report_formatter_vo::{
     JsonDiagnostic, JsonReportDto, JsonSummary, JsonViolation,
@@ -53,17 +53,17 @@ fn render_json(report: &ScanReport) -> DisplayContent {
 
     for r in &report.results {
         match r.severity {
-            shared_common::Severity::CRITICAL => crit += 1,
-            shared_common::Severity::HIGH => high += 1,
-            shared_common::Severity::MEDIUM => med += 1,
-            shared_common::Severity::LOW => low += 1,
+            shared::Severity::CRITICAL => crit += 1,
+            shared::Severity::HIGH => high += 1,
+            shared::Severity::MEDIUM => med += 1,
+            shared::Severity::LOW => low += 1,
             _ => {}
         }
 
         // INFO results are excluded from the summary, so they must not land
         // in the violations array either — otherwise total_violations could
         // not equal violations.len().
-        if r.severity == shared_common::Severity::INFO {
+        if r.severity == shared::Severity::INFO {
             continue;
         }
 

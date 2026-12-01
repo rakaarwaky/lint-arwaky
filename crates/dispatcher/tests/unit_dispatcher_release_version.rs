@@ -43,7 +43,7 @@ fn root_package_version() -> String {
 #[test]
 fn release_version_matches_the_root_package() {
     assert_eq!(
-        shared_common::RELEASE_VERSION,
+        shared::RELEASE_VERSION,
         root_package_version(),
         "VERSION file and root Cargo.toml must agree"
     );
@@ -51,7 +51,7 @@ fn release_version_matches_the_root_package() {
 
 #[test]
 fn release_version_looks_like_a_release() {
-    let version = shared_common::RELEASE_VERSION;
+    let version = shared::RELEASE_VERSION;
     assert!(!version.is_empty(), "version must not be empty");
     assert!(
         version.starts_with(|c: char| c.is_ascii_digit()),
@@ -66,5 +66,5 @@ fn release_version_looks_like_a_release() {
 #[test]
 fn version_action_reports_the_release_version() {
     let report = dispatcher_lint_arwaky::surface_version_action::collect_version();
-    assert_eq!(report.version, shared_common::RELEASE_VERSION);
+    assert_eq!(report.version, shared::RELEASE_VERSION);
 }

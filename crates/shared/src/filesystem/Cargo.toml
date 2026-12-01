@@ -15,7 +15,7 @@ path = "mod.rs"
 workspace = true
 
 [dependencies]
-shared-common.workspace = true
+shared.workspace = true
 serde.workspace = true
 tracing.workspace = true
 tree-sitter = "0.27.0"

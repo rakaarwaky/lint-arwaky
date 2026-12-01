@@ -10,7 +10,7 @@ workspace = true
 
 [dependencies]
 shared-auto-fix.workspace = true
-shared-common.workspace = true
+shared.workspace = true
 shared-filesystem.workspace = true
 shared-quality-rules.workspace = true
 tracing.workspace = true

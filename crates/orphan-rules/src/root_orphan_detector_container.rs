@@ -1,5 +1,5 @@
 use crate::agent_orphan_orchestrator::{ArchOrphanAnalyzer, ArchOrphanDeps};
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePath;
 use shared_config_system::{ArchitectureConfig, IConfigOrchestratorAggregate};
 use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use shared_filesystem::contract_filesystem_protocol::IWorkspaceProtocol;
@@ -26,10 +26,10 @@ impl OrphanContainer {
         workspace: Arc<dyn IWorkspaceProtocol>,
     ) -> Self {
         let config = ArchitectureConfig {
-            ignored_paths: shared_common::taxonomy_path_vo::FilePathList::new(
+            ignored_paths: shared::taxonomy_path_vo::FilePathList::new(
                 ignored_paths
                     .into_iter()
-                    .filter_map(|p| shared_common::taxonomy_path_vo::FilePath::new(p).ok())
+                    .filter_map(|p| shared::taxonomy_path_vo::FilePath::new(p).ok())
                     .collect(),
             ),
             ..Default::default()

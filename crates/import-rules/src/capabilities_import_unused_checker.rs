@@ -3,8 +3,8 @@
 // When a trait import appears unused, checks if any type used in the file
 // implements that trait anywhere in the project (needed for method dispatch).
 
+use shared::{FilePath, LintMessage, Severity, SymbolName};
 use shared_cli_commands::LintResult;
-use shared_common::{FilePath, LintMessage, Severity, SymbolName};
 use shared_filesystem::taxonomy_filesystem_vo::ImportEntry;
 use shared_import_rules::contract_import_protocol::IUnusedImportProtocol;
 use shared_import_rules::taxonomy_import_rules_constant::AES203_RULE_CODE;

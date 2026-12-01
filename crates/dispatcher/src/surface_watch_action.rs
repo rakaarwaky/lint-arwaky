@@ -6,8 +6,8 @@
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use shared_common::ExitCode;
-use shared_common::FilePath;
+use shared::ExitCode;
+use shared::FilePath;
 use shared_file_watch::{
     IWatchAggregate, WatchConfig, WatchOutputEvent, WatchRequest, WatchResponse,
 };

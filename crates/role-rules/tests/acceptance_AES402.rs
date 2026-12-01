@@ -24,7 +24,7 @@ fn make_file(path: &str, lang: Language, content: &str) -> FileEntry {
     }
 }
 
-fn run_audit(files: Vec<FileEntry>) -> Vec<shared_common::LintResult> {
+fn run_audit(files: Vec<FileEntry>) -> Vec<shared::LintResult> {
     let config = ArchitectureConfig::default();
     let container = RoleContainer::new_with_config(config);
     let orch = container.orchestrator();

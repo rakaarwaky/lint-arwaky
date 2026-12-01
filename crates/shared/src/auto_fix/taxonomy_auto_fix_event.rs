@@ -1,10 +1,10 @@
 // PURPOSE: FixApplied — domain event published when a lint fix is applied
 use serde::{Deserialize, Serialize};
-use shared_common::taxonomy_adapter_name_vo::AdapterName;
-use shared_common::taxonomy_common_vo::Count;
-use shared_common::taxonomy_common_vo::Timestamp;
-use shared_common::taxonomy_error_vo::ErrorCode;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_adapter_name_vo::AdapterName;
+use shared::taxonomy_common_vo::Count;
+use shared::taxonomy_common_vo::Timestamp;
+use shared::taxonomy_error_vo::ErrorCode;
+use shared::taxonomy_path_vo::FilePath;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct FixApplied {

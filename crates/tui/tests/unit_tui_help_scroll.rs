@@ -53,7 +53,7 @@ fn no_op_executor() -> Arc<SurfaceLintExecutor> {
     impl IWorkspaceProtocol for Ws {
         fn workspace_root(
             &self,
-            _start: &shared_common::taxonomy_path_vo::FilePath,
+            _start: &shared::taxonomy_path_vo::FilePath,
         ) -> Option<std::path::PathBuf> {
             None
         }
@@ -63,10 +63,10 @@ fn no_op_executor() -> Arc<SurfaceLintExecutor> {
         ) -> Result<std::path::PathBuf, std::io::Error> {
             Err(std::io::Error::new(std::io::ErrorKind::NotFound, "stub"))
         }
-        fn is_member_path(&self, _path: &shared_common::taxonomy_path_vo::FilePath) -> bool {
+        fn is_member_path(&self, _path: &shared::taxonomy_path_vo::FilePath) -> bool {
             false
         }
-        fn is_leaf_member_path(&self, _path: &shared_common::taxonomy_path_vo::FilePath) -> bool {
+        fn is_leaf_member_path(&self, _path: &shared::taxonomy_path_vo::FilePath) -> bool {
             false
         }
         fn detect_source_dir(&self, _project_root: &std::path::Path) -> std::path::PathBuf {
@@ -75,13 +75,13 @@ fn no_op_executor() -> Arc<SurfaceLintExecutor> {
         fn detect_language_from_path(
             &self,
             _path: &str,
-        ) -> shared_common::taxonomy_language_vo::ConfigLanguage {
-            shared_common::taxonomy_language_vo::ConfigLanguage::Rust
+        ) -> shared::taxonomy_language_vo::ConfigLanguage {
+            shared::taxonomy_language_vo::ConfigLanguage::Rust
         }
         fn check_wired_in_container(
             &self,
             _workspace_root: &std::path::Path,
-            _identifiers: &shared_common::taxonomy_common_vo::PatternList,
+            _identifiers: &shared::taxonomy_common_vo::PatternList,
         ) -> bool {
             false
         }
@@ -122,7 +122,7 @@ fn no_op_executor() -> Arc<SurfaceLintExecutor> {
             &self,
             _path: &std::path::Path,
             _content: &str,
-            _language: shared_common::taxonomy_language_vo::Language,
+            _language: shared::taxonomy_language_vo::Language,
         ) -> Vec<shared_filesystem::taxonomy_filesystem_vo::ImportEntry> {
             Vec::new()
         }
@@ -135,47 +135,47 @@ fn no_op_executor() -> Arc<SurfaceLintExecutor> {
     impl IToolResolutionProtocol for T {
         fn is_executable_in_path(
             &self,
-            _executable: &shared_common::taxonomy_adapter_name_vo::ToolName,
+            _executable: &shared::taxonomy_adapter_name_vo::ToolName,
         ) -> bool {
             false
         }
         fn is_binary_available(
             &self,
-            _bin_name: &shared_common::taxonomy_adapter_name_vo::ToolName,
+            _bin_name: &shared::taxonomy_adapter_name_vo::ToolName,
         ) -> bool {
             false
         }
         fn has_local_bin(
             &self,
             _working_dir: &std::path::Path,
-            _executable: &shared_common::taxonomy_adapter_name_vo::ToolName,
+            _executable: &shared::taxonomy_adapter_name_vo::ToolName,
         ) -> bool {
             false
         }
         fn resolve_js_cmd(
             &self,
-            _executable: &shared_common::taxonomy_adapter_name_vo::ToolName,
+            _executable: &shared::taxonomy_adapter_name_vo::ToolName,
             _args: Vec<String>,
-            _working_dir: &shared_common::taxonomy_path_vo::FilePath,
+            _working_dir: &shared::taxonomy_path_vo::FilePath,
         ) -> Option<Vec<String>> {
             None
         }
         fn resolve_js_working_dir(
             &self,
-            path: &shared_common::taxonomy_path_vo::FilePath,
-        ) -> shared_common::taxonomy_path_vo::FilePath {
+            path: &shared::taxonomy_path_vo::FilePath,
+        ) -> shared::taxonomy_path_vo::FilePath {
             path.clone()
         }
         fn resolve_cargo_working_dir(
             &self,
-            path: &shared_common::taxonomy_path_vo::FilePath,
-        ) -> shared_common::taxonomy_path_vo::FilePath {
+            path: &shared::taxonomy_path_vo::FilePath,
+        ) -> shared::taxonomy_path_vo::FilePath {
             path.clone()
         }
         fn resolve_cargo_lock_working_dir(
             &self,
-            path: &shared_common::taxonomy_path_vo::FilePath,
-        ) -> shared_common::taxonomy_path_vo::FilePath {
+            path: &shared::taxonomy_path_vo::FilePath,
+        ) -> shared::taxonomy_path_vo::FilePath {
             path.clone()
         }
         fn has_config_file(&self, _dir: &std::path::Path) -> bool {
@@ -183,26 +183,23 @@ fn no_op_executor() -> Arc<SurfaceLintExecutor> {
         }
         fn has_cargo_toml(
             &self,
-            _path: &shared_common::taxonomy_path_vo::FilePath,
-        ) -> Option<shared_common::taxonomy_path_vo::FilePath> {
+            _path: &shared::taxonomy_path_vo::FilePath,
+        ) -> Option<shared::taxonomy_path_vo::FilePath> {
             None
         }
         fn has_cargo_lock(
             &self,
-            _path: &shared_common::taxonomy_path_vo::FilePath,
-        ) -> Option<shared_common::taxonomy_path_vo::FilePath> {
+            _path: &shared::taxonomy_path_vo::FilePath,
+        ) -> Option<shared::taxonomy_path_vo::FilePath> {
             None
         }
-        fn is_python_file_recursive(
-            &self,
-            _path: &shared_common::taxonomy_path_vo::FilePath,
-        ) -> bool {
+        fn is_python_file_recursive(&self, _path: &shared::taxonomy_path_vo::FilePath) -> bool {
             false
         }
         fn default_working_dir(
             &self,
-            path: &shared_common::taxonomy_path_vo::FilePath,
-        ) -> shared_common::taxonomy_path_vo::FilePath {
+            path: &shared::taxonomy_path_vo::FilePath,
+        ) -> shared::taxonomy_path_vo::FilePath {
             path.clone()
         }
     }

@@ -2,9 +2,9 @@
 // These functions produce taxonomy VOs from raw YAML, so they belong in taxonomy layer.
 use crate::taxonomy_config_system_vo::ArchitectureConfig;
 use crate::taxonomy_config_system_vo::ValidationResult;
-use shared_common::taxonomy_common_vo::BooleanVO;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_path_vo::FilePathList;
+use shared::taxonomy_common_vo::BooleanVO;
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePathList;
 use std::sync::OnceLock;
 
 static DEFAULT_CONFIG: OnceLock<ArchitectureConfig> = OnceLock::new();
@@ -742,7 +742,7 @@ pub fn parse_adapter_entries_from_yaml(
     yaml_str: &str,
 ) -> Vec<crate::taxonomy_config_system_vo::AdapterEntry> {
     use crate::taxonomy_config_system_vo::{AdapterEntry, AdapterStatus};
-    use shared_common::taxonomy_adapter_name_vo::AdapterName;
+    use shared::taxonomy_adapter_name_vo::AdapterName;
     let raw: serde_yaml_ng::Value = match serde_yaml_ng::from_str(yaml_str) {
         Ok(v) => v,
         Err(_) => return Vec::new(),
@@ -790,7 +790,7 @@ pub fn parse_adapter_entries_from_yaml(
 /// An adapter absent from the config is enabled by default.
 pub fn is_adapter_enabled(
     config: &crate::taxonomy_config_system_vo::ProjectConfig,
-    adapter_name: &shared_common::taxonomy_adapter_name_vo::AdapterName,
+    adapter_name: &shared::taxonomy_adapter_name_vo::AdapterName,
 ) -> bool {
     for adapter in &config.adapters {
         if adapter.name == *adapter_name {

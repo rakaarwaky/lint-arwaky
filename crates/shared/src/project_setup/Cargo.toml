@@ -20,6 +20,6 @@ workspace = true
 
 [dependencies]
 shared-cli-commands.workspace = true
-shared-common.workspace = true
+shared.workspace = true
 serde.workspace = true
 dirs.workspace = true

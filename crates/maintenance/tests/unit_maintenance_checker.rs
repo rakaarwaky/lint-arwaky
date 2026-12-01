@@ -3,7 +3,7 @@ use maintenance_lint_arwaky::{
     IAdapterHealthProtocol, IDependencyReportProtocol, IDoctorProtocol, IProjectStatsProtocol,
     ISecurityScanProtocol, ISelfUpdateProtocol,
 };
-use shared_common::FilePath;
+use shared::FilePath;
 
 fn make_io()
 -> std::sync::Arc<dyn shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol> {

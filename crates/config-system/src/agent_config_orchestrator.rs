@@ -1,7 +1,7 @@
 use dashmap::DashMap;
-use shared_common::taxonomy_cache_key_vo::CacheKey;
-use shared_common::taxonomy_common_vo::PatternList;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_cache_key_vo::CacheKey;
+use shared::taxonomy_common_vo::PatternList;
+use shared::taxonomy_path_vo::FilePath;
 use shared_config_system::contract_config_orchestrator_aggregate::IConfigOrchestratorAggregate;
 use shared_config_system::contract_config_protocol::{
     IConfigMergeProtocol, IConfigReadProtocol, IWorkspaceMembersProtocol,
@@ -13,7 +13,7 @@ use shared_config_system::contract_config_protocol::{
 // - ignored_paths_from_config()
 // - default_config_for_language()
 // These are imported via their modules below.
-use shared_common::taxonomy_language_vo::ConfigLanguage;
+use shared::taxonomy_language_vo::ConfigLanguage;
 use shared_config_system::taxonomy_config_system_request::ConfigRequest;
 use shared_config_system::taxonomy_config_system_response::ConfigResponse;
 use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;

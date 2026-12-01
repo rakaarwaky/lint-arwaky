@@ -5,7 +5,7 @@
 use std::sync::Arc;
 use tracing::debug;
 
-use shared_common::FilePath;
+use shared::FilePath;
 use shared_config_system::{
     ArchitectureConfig, ConfigLanguage, ConfigRequest, IConfigOrchestratorAggregate,
 };
@@ -16,7 +16,7 @@ use crate::surface_check_action::FilesystemSeam;
 use shared_orphan_rules::IOrphanAggregate;
 use shared_orphan_rules::OrphanRequest;
 
-use shared_common::ViolationItem;
+use shared::ViolationItem;
 
 /// Factory function type: creates a fresh filesystem aggregate (uncached pipeline).
 pub type FilesystemFactory = dyn Fn() -> FilesystemSeam + Send + Sync;

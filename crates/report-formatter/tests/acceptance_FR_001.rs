@@ -1,8 +1,8 @@
 // FR-001 — Text Format Output
 use report_formatter_lint_arwaky::capabilities_text_formatter::TextFormatter;
+use shared::{AdapterName, ErrorCode, FilePath, LineNumber, LintMessage, Severity};
 use shared_cli_commands::DiagnosticSeverity;
 use shared_cli_commands::{LintResult, PipelineDiagnostic, ScanReport};
-use shared_common::{AdapterName, ErrorCode, FilePath, LineNumber, LintMessage, Severity};
 use shared_report_formatter::ITextFormatProtocol;
 
 fn result(code: &str, sev: Severity, tool: &str) -> LintResult {
@@ -24,7 +24,7 @@ fn report_with_aes_violations() -> ScanReport {
             result("AES301", Severity::HIGH, "architecture"),
         ],
         diagnostics: vec![],
-        score: Some(shared_common::Score::new(80.0)),
+        score: Some(shared::Score::new(80.0)),
     }
 }
 

@@ -2,8 +2,8 @@
 use quality_rules_lint_arwaky::CodeAnalysisContainer;
 use quality_rules_lint_arwaky::contains_critical_severity;
 
+use shared::Severity;
 use shared_cli_commands::LintResult;
-use shared_common::Severity;
 use shared_quality_rules::CodeAnalysisRequest;
 
 #[test]
@@ -27,7 +27,7 @@ fn basic_check_on_simple_file() {
     let entries = vec![FileEntry {
         path: PathBuf::from("src/simple.rs"),
         extension: "rs".to_string(),
-        language: shared_common::taxonomy_language_vo::Language::Rust,
+        language: shared::taxonomy_language_vo::Language::Rust,
         size: 50,
         content: "fn main() {}\n".to_string(),
         parse_ok: true,
@@ -43,7 +43,7 @@ fn basic_check_on_simple_file() {
 #[test]
 fn score_calculation_smoke() {
     use shared_quality_rules::utility_compliance_score::compute_score;
-    let score = shared_common::Score::new(compute_score(&[]));
+    let score = shared::Score::new(compute_score(&[]));
     assert!(score.value() >= 100.0);
 }
 

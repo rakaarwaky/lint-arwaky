@@ -15,7 +15,7 @@
 //   8. `others` (matching files) resolved at output time only for flagged files,
 //      avoiding per-window HashSet cloning and String key allocations.
 
-use shared_common::LintMessage;
+use shared::LintMessage;
 use shared_config_system::ArchitectureConfig;
 use shared_quality_rules::contract_quality_protocol::ICodeMetricAnalyzerProtocol;
 use shared_quality_rules::taxonomy_quality_rules_vo::AesCodeAnalysisViolation;

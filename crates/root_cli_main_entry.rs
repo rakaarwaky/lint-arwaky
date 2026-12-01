@@ -7,9 +7,9 @@ use std::sync::Arc;
 
 use logging::LogVerbosity;
 use logging::root_logging_container::LoggingContainer;
+use shared::{FilePath, GitBranchName, Threshold};
 use shared_cli_commands::Format;
 use shared_cli_commands::ScanGroup;
-use shared_common::{FilePath, GitBranchName, Threshold};
 
 fn init_tracing(verbosity: LogVerbosity) {
     LoggingContainer::new().init(verbosity, true);
@@ -201,7 +201,7 @@ struct GroupScanDeps {
 
 /// Dispatch `scan`/`check` to a single linter group or all linters based on
 /// the `--group` flag.
-fn dispatch_group_scan(values: &GroupScanValues, deps: &GroupScanDeps) -> shared_common::ExitCode {
+fn dispatch_group_scan(values: &GroupScanValues, deps: &GroupScanDeps) -> shared::ExitCode {
     let group = values.group.as_ref();
     let path = &values.path;
     let format = &values.format;
@@ -414,7 +414,7 @@ fn main() {
                 ))
                 .into_sync_config(),
         ),
-        Arc::new(shared_common::LayerMapVO::new(
+        Arc::new(shared::LayerMapVO::new(
             config_orchestrator
                 .execute(shared_config_system::ConfigRequest::load_sync(
                     &FilePath::new(".".to_string()).unwrap_or_default(),
@@ -675,9 +675,9 @@ fn main() {
                     );
                     println!("{}", report.message);
                     if report.success {
-                        shared_common::ExitCode::OK
+                        shared::ExitCode::OK
                     } else {
-                        shared_common::ExitCode::RUNTIME_ERROR
+                        shared::ExitCode::RUNTIME_ERROR
                     }
                 }
                 Err(e) => {
@@ -690,7 +690,7 @@ fn main() {
                         "CLI git-hook action failed"
                     );
                     eprintln!("{e}");
-                    shared_common::ExitCode::RUNTIME_ERROR
+                    shared::ExitCode::RUNTIME_ERROR
                 }
             }
         }
@@ -713,9 +713,9 @@ fn main() {
                     );
                     println!("{}", report.message);
                     if report.success {
-                        shared_common::ExitCode::OK
+                        shared::ExitCode::OK
                     } else {
-                        shared_common::ExitCode::RUNTIME_ERROR
+                        shared::ExitCode::RUNTIME_ERROR
                     }
                 }
                 Err(e) => {
@@ -728,14 +728,14 @@ fn main() {
                         "CLI git-hook action failed"
                     );
                     eprintln!("{e}");
-                    shared_common::ExitCode::RUNTIME_ERROR
+                    shared::ExitCode::RUNTIME_ERROR
                 }
             }
         }
         Command::Version => {
             let report = dispatcher::surface_version_action::collect_version();
             println!("lint-arwaky {}", report.version);
-            shared_common::ExitCode::OK
+            shared::ExitCode::OK
         }
     };
 

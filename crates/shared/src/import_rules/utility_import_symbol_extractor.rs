@@ -1,6 +1,6 @@
 // PURPOSE: utility_import_symbol_extractor — AST-based unused import detection.
-use shared_common::taxonomy_layer_vo::Identity;
-use shared_common::taxonomy_name_vo::SymbolName;
+use shared::taxonomy_layer_vo::Identity;
+use shared::taxonomy_name_vo::SymbolName;
 use shared_filesystem::taxonomy_filesystem_vo::ImportEntry;
 use std::collections::{HashMap, HashSet};
 

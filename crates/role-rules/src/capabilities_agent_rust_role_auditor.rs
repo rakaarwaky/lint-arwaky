@@ -6,8 +6,8 @@
 // annotation) live in utility_agent_role_checker.rs so all three auditors
 // share one copy; the rest are Rust-specific and stay here.
 
-use shared_common::taxonomy_lint_vo::LintResult;
-use shared_common::taxonomy_severity_vo::Severity;
+use shared::taxonomy_lint_vo::LintResult;
+use shared::taxonomy_severity_vo::Severity;
 use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
 use shared_role_rules::contract_role_protocol::IAgentRoleProtocol;
 use shared_role_rules::taxonomy_role_rules_constant::AGENT_FORBIDDEN_IO_RUST;

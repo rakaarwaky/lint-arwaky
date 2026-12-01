@@ -1,6 +1,6 @@
 use crate::surface_lint_action::SurfaceLintExecutor;
 use crate::{ConfirmState, LintExecutionResult, ScanUpdate};
-use shared_common::FilePath;
+use shared::FilePath;
 use shared_tui::outcome_label;
 
 use crate::surface_tui_layout::HitTarget;

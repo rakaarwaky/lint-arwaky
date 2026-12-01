@@ -3,9 +3,9 @@ use shared_quality_rules::taxonomy_quality_rules_vo::{
     GraphAnalysisContext, OrphanIndicatorResult, ReachabilityResult,
 };
 
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePath;
 
-use shared_common::taxonomy_severity_vo::Severity;
+use shared::taxonomy_severity_vo::Severity;
 use shared_config_system::ArchitectureConfig;
 use shared_orphan_rules::IOrphanAggregate;
 use shared_orphan_rules::{OrphanRequest, OrphanResponse, PROGRESS_INTERVAL, ctrl_c_flag};
@@ -18,10 +18,10 @@ use shared_orphan_rules::{
     ISurfacesOrphanProtocol, ITaxonomyOrphanProtocol, IUtilityOrphanProtocol,
 };
 
-use shared_common::taxonomy_common_vo::BooleanVO;
-use shared_common::taxonomy_layer_vo::LayerDefinition;
-use shared_common::taxonomy_layer_vo::OrphanRuleVO;
-use shared_common::{
+use shared::taxonomy_common_vo::BooleanVO;
+use shared::taxonomy_layer_vo::LayerDefinition;
+use shared::taxonomy_layer_vo::OrphanRuleVO;
+use shared::{
     AdapterName, ColumnNumber, ErrorCode, LayerNameVO, LineNumber, LintMessage, LocationList,
 };
 use shared_role_rules::taxonomy_role_rules_constant::{
@@ -557,9 +557,9 @@ impl ArchOrphanAnalyzer {
             }
         };
         let filename =
-            shared_common::utility_architecture_layer_detector::extract_filename(file_fp.value());
+            shared::utility_architecture_layer_detector::extract_filename(file_fp.value());
         let base_layer =
-            shared_common::utility_architecture_layer_detector::detect_layer_from_prefix(filename);
+            shared::utility_architecture_layer_detector::detect_layer_from_prefix(filename);
         if filename.contains("surface") {
             trace!(
                 file = f,
@@ -573,13 +573,12 @@ impl ArchOrphanAnalyzer {
             trace!(file = f, filename = filename, "SKIP no layer prefix");
             return None;
         };
-        let layer_str =
-            shared_common::utility_architecture_layer_detector::resolve_specialized_layer(
-                &base_layer,
-                file_fp.value(),
-                layer_keys,
-            );
-        let definition = shared_common::utility_architecture_layer_detector::get_layer_def(
+        let layer_str = shared::utility_architecture_layer_detector::resolve_specialized_layer(
+            &base_layer,
+            file_fp.value(),
+            layer_keys,
+        );
+        let definition = shared::utility_architecture_layer_detector::get_layer_def(
             &layer_str,
             &self.config.layers,
         )
@@ -672,9 +671,9 @@ impl ArchOrphanAnalyzer {
         top_root: &str,
         content_map: &HashMap<String, String>,
     ) -> OrphanIndicatorResult {
-        // Barrel file exceptions (single source: shared_common::DEFAULT_RULE_EXCEPTIONS)
+        // Barrel file exceptions (single source: shared::DEFAULT_RULE_EXCEPTIONS)
         let basename = f.rsplit(['/', '\\']).next().unwrap_or(f);
-        if shared_common::DEFAULT_RULE_EXCEPTIONS.contains(&basename) {
+        if shared::DEFAULT_RULE_EXCEPTIONS.contains(&basename) {
             return OrphanIndicatorResult::not_orphan(Severity::HIGH);
         }
 

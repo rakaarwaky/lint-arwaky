@@ -1,6 +1,6 @@
 // PURPOSE: ImportRequest — request payload for the import aggregate
 
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePath;
 use shared_filesystem::taxonomy_filesystem_vo::{FileEntry, ImportEntry};
 use std::collections::HashMap;
 

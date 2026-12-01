@@ -11,8 +11,8 @@ use crate::surface_check_scope_action::{
     violation_in_scan_scope,
 };
 use crate::surface_ci_action::run_isolated;
-use shared_common::taxonomy_common_vo::PatternList;
-use shared_common::{FilePath, ViolationItem};
+use shared::taxonomy_common_vo::PatternList;
+use shared::{FilePath, ViolationItem};
 use shared_config_system::ConfigRequest;
 use shared_external_lint::taxonomy_external_lint_vo::ExternalLintContext;
 use shared_filesystem::FilesystemRequest;

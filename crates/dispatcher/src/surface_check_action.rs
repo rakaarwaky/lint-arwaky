@@ -3,8 +3,8 @@
 // In-process mode (W10): when `scan_aggregates` is provided, all 7 linters run
 // in-process through their aggregate entry points. Subprocess self-invocation
 // remains the fallback when aggregates are absent (`scan_aggregates: None`).
-use shared_common::FilePath;
-use shared_common::ViolationItem;
+use shared::FilePath;
+use shared::ViolationItem;
 use shared_config_system::{ConfigRequest, IConfigOrchestratorAggregate};
 use shared_doc_rules::IDocRunnerAggregate;
 use shared_external_lint::IExternalLintAggregate;
@@ -580,15 +580,15 @@ mod bfs_tests {
 #[cfg(test)]
 mod retain_scope_tests {
     use super::*;
+    use shared::{ErrorCode, LineNumber, LintMessage, Severity};
     use shared_cli_commands::ScanScope;
-    use shared_common::{ErrorCode, LineNumber, LintMessage, Severity};
 
     fn mk_violation(file: &str, code: &str) -> ViolationItem {
         ViolationItem {
             code: ErrorCode::raw(code.to_string()),
             file: FilePath::new(file.to_string()).unwrap(),
             line: LineNumber::new(0),
-            column: shared_common::ColumnNumber::new(0),
+            column: shared::ColumnNumber::new(0),
             message: LintMessage::new("test violation".to_string()),
             severity: Severity::INFO,
             violation_name: String::new(),

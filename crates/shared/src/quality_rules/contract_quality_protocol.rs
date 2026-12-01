@@ -6,8 +6,8 @@
 // and never carries unimplemented stubs.
 
 use crate::taxonomy_quality_rules_vo::AesCodeAnalysisViolation;
-use shared_common::taxonomy_layer_vo::LayerDefinition;
-use shared_common::taxonomy_lint_vo::LintResult;
+use shared::taxonomy_layer_vo::LayerDefinition;
+use shared::taxonomy_lint_vo::LintResult;
 
 // Whole-file line marker (UX-S5-003). Findings about a file as a whole —
 // AES301/AES302 line counts, AES303 missing definition, AES305 duplication

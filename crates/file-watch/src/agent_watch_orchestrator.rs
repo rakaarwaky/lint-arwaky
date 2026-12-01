@@ -7,7 +7,7 @@ use std::time::Duration;
 
 use tracing::{error, info, warn};
 
-use shared_common::ExitCode;
+use shared::ExitCode;
 use shared_file_watch::contract_watch_aggregate::IWatchAggregate;
 use shared_file_watch::contract_watch_protocol::{
     IChangeFilterProtocol, IChangeLintProtocol, IWatchLifecycleProtocol,
@@ -52,7 +52,7 @@ impl WatchOrchestrator {
             .linter
             .execute(CodeAnalysisRequest::RunAnalysis { files: vec![] })
             .into_violations();
-        let score = shared_common::Score::new(
+        let score = shared::Score::new(
             shared_quality_rules::utility_compliance_score::compute_score(&results),
         );
         info!(
@@ -62,7 +62,7 @@ impl WatchOrchestrator {
         );
         let critical = results
             .iter()
-            .filter(|r| r.severity == shared_common::Severity::CRITICAL)
+            .filter(|r| r.severity == shared::Severity::CRITICAL)
             .count();
         InitialLint {
             violations: results.len(),
@@ -81,7 +81,7 @@ impl WatchOrchestrator {
             path: config.path.value().to_string(),
         });
         info!(
-            version = shared_common::RELEASE_VERSION,
+            version = shared::RELEASE_VERSION,
             target = config.path.value(),
             "Watch mode started, press Ctrl+C to stop"
         );

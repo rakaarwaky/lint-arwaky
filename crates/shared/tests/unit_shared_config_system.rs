@@ -1,5 +1,5 @@
 // Unit tests — shared/config_system taxonomy types.
-use shared_common::taxonomy_language_vo::ConfigLanguage;
+use shared::taxonomy_language_vo::ConfigLanguage;
 use shared_config_system::taxonomy_config_system_error::ConfigError;
 use shared_config_system::taxonomy_config_system_vo::ConfigKey;
 use shared_config_system::taxonomy_config_system_vo::ValidationResult;
@@ -76,11 +76,11 @@ fn adapter_status_variants() {
 
 #[test]
 fn adapter_entry_helpers() {
-    let entry = AdapterEntry::enabled(shared_common::AdapterName::raw("ruff"));
+    let entry = AdapterEntry::enabled(shared::AdapterName::raw("ruff"));
     assert!(entry.is_active());
     assert!((entry.timeout - 60.0).abs() < 1e-9);
     let custom = AdapterEntry::with_timeout(
-        shared_common::AdapterName::raw("mypy"),
+        shared::AdapterName::raw("mypy"),
         AdapterStatus::Disabled,
         2.0,
         30.0,
@@ -178,7 +178,7 @@ fn validation_result_ok_and_fail() {
 fn config_error_display() {
     let error = ConfigError::new(
         ConfigKey::new("thresholds.score"),
-        shared_common::ErrorMessage::new("below minimum"),
+        shared::ErrorMessage::new("below minimum"),
     );
     let rendered = error.to_string();
     assert!(rendered.contains("thresholds.score"));
@@ -187,7 +187,7 @@ fn config_error_display() {
 
 #[test]
 fn config_error_default_fields() {
-    let error = ConfigError::new(ConfigKey::new("x"), shared_common::ErrorMessage::new("m"));
+    let error = ConfigError::new(ConfigKey::new("x"), shared::ErrorMessage::new("m"));
     assert_eq!(error.config_file.value(), "");
 }
 
@@ -207,7 +207,7 @@ fn config_key_parts_parent_leaf() {
 #[test]
 fn workspace_info_new() {
     let info = WorkspaceInfo::new(
-        shared_common::FilePath::new("crates/core").expect("path"),
+        shared::FilePath::new("crates/core").expect("path"),
         "crate".to_string(),
         ArchitectureConfig::default(),
     );

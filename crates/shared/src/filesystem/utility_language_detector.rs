@@ -1,7 +1,7 @@
 // PURPOSE: Language detection — pure, stateless taxonomy utility.
-use shared_common::taxonomy_language_vo::Language;
-use shared_common::taxonomy_language_vo::LanguageInfo;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_language_vo::Language;
+use shared::taxonomy_language_vo::LanguageInfo;
+use shared::taxonomy_path_vo::FilePath;
 
 /// Detect the programming language of a file from its extension.
 pub fn detect_language(path: &FilePath) -> Language {

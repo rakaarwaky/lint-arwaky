@@ -1,7 +1,7 @@
 // PURPOSE: Utility functions for cycle detection — pure functions only, no contract dependencies
 use crate::taxonomy_import_rules_vo::DependencyEdge;
 use crate::taxonomy_import_rules_vo::GraphColorVO;
-use shared_common::taxonomy_name_vo::SymbolName;
+use shared::taxonomy_name_vo::SymbolName;
 use std::collections::{HashMap, HashSet};
 
 pub fn normalize_to_layer(name: &str) -> String {

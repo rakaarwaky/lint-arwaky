@@ -1,7 +1,7 @@
 // Integration tests — full DI wiring via ConfigContainer.
 mod mock_common;
 
-use shared_common::FilePath;
+use shared::FilePath;
 use shared_config_system::ConfigRequest;
 use shared_config_system::{ConfigLanguage, ProjectConfig};
 

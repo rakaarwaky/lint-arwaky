@@ -17,8 +17,8 @@ use dispatcher::surface_setup_action::{collect_init, collect_install, collect_mc
 use dispatcher::surface_version_action::collect_version;
 
 use crate::{ActionFlags, LintExecutionResult, LintOutcome};
+use shared::FilePath;
 use shared_auto_fix::IFixAggregate;
-use shared_common::FilePath;
 use shared_config_system::{IConfigFileReaderAggregate, IConfigOrchestratorAggregate};
 use shared_external_lint::IExternalLintAggregate;
 use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
@@ -413,7 +413,7 @@ external, structure, doc, and config aggregates."
             Ok(path) => path,
             Err(error) => return error,
         });
-        let threshold = shared_common::Threshold::new(flags.threshold);
+        let threshold = shared::Threshold::new(flags.threshold);
         match collect_ci(deps, fp, threshold) {
             Ok(report) => {
                 let status = if report.pass { "PASS" } else { "FAIL" };
@@ -759,7 +759,7 @@ external, structure, doc, and config aggregates."
 /// it the panel showed an unmarked list beside a single global total, so going
 /// from "437 violations" to "which rows" meant reading the preview and matching
 /// paths back by eye (#1322).
-fn count_by_file(violations: &[shared_common::ViolationItem]) -> Vec<(String, usize)> {
+fn count_by_file(violations: &[shared::ViolationItem]) -> Vec<(String, usize)> {
     let mut counts: Vec<(String, usize)> = Vec::new();
     for v in violations {
         let path = v.file.value.to_string();
@@ -771,7 +771,7 @@ fn count_by_file(violations: &[shared_common::ViolationItem]) -> Vec<(String, us
     counts
 }
 
-fn format_violations(path: &str, violations: &[shared_common::ViolationItem]) -> String {
+fn format_violations(path: &str, violations: &[shared::ViolationItem]) -> String {
     if violations.is_empty() {
         return format!("No violations found for {}.", path);
     }

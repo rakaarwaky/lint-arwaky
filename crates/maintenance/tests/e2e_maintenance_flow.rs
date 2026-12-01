@@ -1,5 +1,5 @@
 // E2E tests — full maintenance flow: diagnose → health check → stats → doctor.
-use shared_common::FilePath;
+use shared::FilePath;
 use shared_maintenance::IMaintenanceAggregate;
 use shared_maintenance::MaintenanceRequest;
 

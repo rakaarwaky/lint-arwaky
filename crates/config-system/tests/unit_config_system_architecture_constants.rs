@@ -8,15 +8,15 @@ use shared_config_system::utility_config_architecture_rules::hardcoded_default_a
 use shared_config_system::utility_config_merger::merge_config;
 
 fn merged() -> std::collections::HashMap<
-    shared_common::taxonomy_layer_vo::LayerNameVO,
-    shared_common::taxonomy_layer_vo::LayerDefinition,
+    shared::taxonomy_layer_vo::LayerNameVO,
+    shared::taxonomy_layer_vo::LayerDefinition,
 > {
     merge_config(&hardcoded_default_architecture()).0
 }
 
-fn layer(name: &str) -> shared_common::taxonomy_layer_vo::LayerDefinition {
+fn layer(name: &str) -> shared::taxonomy_layer_vo::LayerDefinition {
     merged()
-        .get(&shared_common::taxonomy_layer_vo::LayerNameVO::new(name))
+        .get(&shared::taxonomy_layer_vo::LayerNameVO::new(name))
         .cloned()
         .unwrap_or_else(|| panic!("missing layer {name}"))
 }
@@ -45,7 +45,7 @@ fn all_seven_layers_are_defined() {
         assert!(
             config
                 .layers
-                .contains_key(&shared_common::taxonomy_layer_vo::LayerNameVO::new(name)),
+                .contains_key(&shared::taxonomy_layer_vo::LayerNameVO::new(name)),
             "missing layer {name}"
         );
     }
@@ -188,9 +188,8 @@ fn utility_forbids_everything_except_taxonomy() {
 #[test]
 fn suffix_policies_match_the_specification() {
     let config = hardcoded_default_architecture();
-    let naming = |name: &str| {
-        &config.layers[&shared_common::taxonomy_layer_vo::LayerNameVO::new(name)].naming
-    };
+    let naming =
+        |name: &str| &config.layers[&shared::taxonomy_layer_vo::LayerNameVO::new(name)].naming;
 
     for strict in ["taxonomy", "contract", "agent", "surface", "root"] {
         assert_eq!(naming(strict).suffix_policy.value, "strict", "{strict}");

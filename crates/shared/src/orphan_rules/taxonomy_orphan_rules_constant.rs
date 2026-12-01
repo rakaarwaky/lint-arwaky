@@ -1,7 +1,7 @@
 // PURPOSE: orphan-rules constants — consumer layers consumed by orphan analysis
 // Used by: orphan-rules (UtilityOrphanAnalyzer) to identify layers that consume utilities
 
-use shared_common::taxonomy_severity_vo::Severity;
+use shared::taxonomy_severity_vo::Severity;
 
 /// Layers that are valid consumers of utility files.
 pub const CONSUMER_LAYERS: &[&str] = &["capabilities", "agent", "surface", "root"];

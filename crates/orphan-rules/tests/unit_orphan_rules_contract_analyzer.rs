@@ -8,8 +8,8 @@ fn empty_reachability() -> ReachabilityResult {
     ReachabilityResult::new(HashSet::new())
 }
 
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_severity_vo::Severity;
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_severity_vo::Severity;
 use shared_orphan_rules::taxonomy_orphan_rules_vo::*;
 use std::collections::HashMap;
 use std::sync::Arc;

@@ -1,6 +1,6 @@
 // Acceptance test — FR-002: Environment file generation produces valid .env with PHANTOM_ROOT.
 use project_setup_lint_arwaky::root_project_setup_container::SetupContainer;
-use shared_common::taxonomy_path_vo::DirectoryPath;
+use shared::taxonomy_path_vo::DirectoryPath;
 use tempfile::TempDir;
 
 fn make_container() -> SetupContainer {

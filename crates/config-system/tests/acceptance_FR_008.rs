@@ -2,7 +2,7 @@
 // Tests default ignored paths, config additions, deduplication, and empty string filtering.
 mod mock_common;
 
-use shared_common::FilePath;
+use shared::FilePath;
 use shared_config_system::{ConfigRequest, IConfigOrchestratorAggregate};
 use std::fs;
 use tempfile::TempDir;

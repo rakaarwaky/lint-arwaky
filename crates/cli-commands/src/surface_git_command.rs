@@ -1,6 +1,6 @@
 // PURPOSE: Git diff — CLI thin wrapper
 // Calls dispatcher for git-diff business logic, only adds CLI output.
-use shared_common::{ExitCode, GitBranchName};
+use shared::{ExitCode, GitBranchName};
 use shared_quality_rules::ICodeAnalysisAggregate;
 use std::sync::Arc;
 use tracing::error;
@@ -20,10 +20,7 @@ pub fn handle_git_diff(
         filter,
     ) {
         Ok(report) => {
-            println!(
-                "Lint Arwaky v{} (Git-Diff Mode)",
-                shared_common::RELEASE_VERSION
-            );
+            println!("Lint Arwaky v{} (Git-Diff Mode)", shared::RELEASE_VERSION);
             println!("Base: {} (changed files)", report.base);
             println!("Files changed: {}", report.files.len());
             println!();

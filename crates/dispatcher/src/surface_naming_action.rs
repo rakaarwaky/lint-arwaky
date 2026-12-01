@@ -8,7 +8,7 @@
 // filesystem aggregate.
 use std::sync::Arc;
 
-use shared_common::FilePath;
+use shared::FilePath;
 use shared_filesystem::FilesystemRequest;
 use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use shared_naming_rules::INamingRunnerAggregate;
@@ -16,7 +16,7 @@ use shared_naming_rules::taxonomy_naming_audit_stats_vo::NamingAuditStats;
 use shared_naming_rules::taxonomy_naming_rules_request::NamingRequest;
 use shared_naming_rules::taxonomy_naming_rules_response::NamingResponse;
 
-use shared_common::ViolationItem;
+use shared::ViolationItem;
 
 use crate::surface_entries_store;
 

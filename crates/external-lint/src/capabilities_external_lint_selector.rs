@@ -1,5 +1,5 @@
-use shared_common::AdapterNameList;
-use shared_common::taxonomy_adapter_name_vo::AdapterName;
+use shared::AdapterNameList;
+use shared::taxonomy_adapter_name_vo::AdapterName;
 use shared_external_lint::contract_external_lint_protocol::IExternalLintSelectorProtocol;
 
 // ─── Block 1: Module Declaration ────────────────────────────

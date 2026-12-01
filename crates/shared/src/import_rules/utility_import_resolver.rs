@@ -1,5 +1,5 @@
-use shared_common::taxonomy_common_vo::LineNumber;
-use shared_common::taxonomy_layer_vo::{Identity, LayerNameVO};
+use shared::taxonomy_common_vo::LineNumber;
+use shared::taxonomy_layer_vo::{Identity, LayerNameVO};
 use shared_filesystem::taxonomy_filesystem_vo::ImportEntry;
 
 // ═══════════════════════════════════════════════════════════════
@@ -145,7 +145,7 @@ pub fn resolve_scope(scope: &Identity) -> (LayerNameVO, Vec<Identity>) {
 pub fn extract_layer_from_import(segment: &Identity) -> Option<LayerNameVO> {
     let segment_str = segment.value();
     if let Some(layer) =
-        shared_common::utility_architecture_layer_detector::detect_layer_from_prefix(segment_str)
+        shared::utility_architecture_layer_detector::detect_layer_from_prefix(segment_str)
     {
         return Some(LayerNameVO::new(layer));
     }
@@ -184,9 +184,9 @@ pub fn find_import_line_number(content: &str, alias: &str) -> LineNumber {
 }
 
 /// Check if a filename is a barrel/re-export file.
-/// Uses shared_common::DEFAULT_RULE_EXCEPTIONS as single source of truth.
+/// Uses shared::DEFAULT_RULE_EXCEPTIONS as single source of truth.
 pub fn is_barrel_file(filename: &str) -> bool {
-    shared_common::DEFAULT_RULE_EXCEPTIONS.contains(&filename)
+    shared::DEFAULT_RULE_EXCEPTIONS.contains(&filename)
 }
 
 /// Check if a symbol is a Python `__future__` import.

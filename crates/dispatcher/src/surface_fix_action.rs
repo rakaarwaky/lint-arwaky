@@ -2,11 +2,11 @@
 // Runs lint → apply auto-fixes → re-lint to measure improvement.
 // Supports dry-run mode (preview only) via the fix_orchestrator_factory closure.
 // Adapted: sync (no async_trait, no tokio).
+use shared::ExitCode;
+use shared::FilePath;
 use shared_auto_fix::{FixRequest, IFixAggregate};
 use shared_cli_commands::FixDelta;
 use shared_cli_commands::LintResult;
-use shared_common::ExitCode;
-use shared_common::FilePath;
 use shared_filesystem::FilesystemRequest;
 use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use shared_filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
@@ -144,7 +144,7 @@ fn build_report(
     before: &[LintResult],
     after: Option<&[LintResult]>,
     output: String,
-    error: Option<shared_common::ErrorMessage>,
+    error: Option<shared::ErrorMessage>,
 ) -> FixReport {
     let fixable: Vec<LintResult> = before
         .iter()

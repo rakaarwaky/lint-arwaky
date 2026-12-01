@@ -33,7 +33,7 @@ fn assert_iaggregate<T: IOrphanAggregate>() {}
 fn fr001_orchestration_steps_are_inherent_agent_methods() {
     let _graph_ctx: fn(
         &ArchOrphanAnalyzer,
-        &shared_common::taxonomy_path_vo::FilePath,
+        &shared::taxonomy_path_vo::FilePath,
     )
         -> shared_quality_rules::taxonomy_quality_rules_vo::GraphAnalysisContext =
         ArchOrphanAnalyzer::build_orphan_graph_context;

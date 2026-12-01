@@ -9,11 +9,11 @@ pub use crate::taxonomy_project_setup_vo::{
     CreateConfigDirResult, McpBinaryNameVO, PackageManagerStatus, PreFlightResult,
     ProjectLanguageVO, ProjectLanguagesVO, WriteConfigResult,
 };
-use shared_common::taxonomy_common_vo::PatternList;
-use shared_common::taxonomy_job_vo::EnvContentVO;
-use shared_common::taxonomy_job_vo::McpConfigVO;
-use shared_common::taxonomy_job_vo::SuccessStatus;
-use shared_common::taxonomy_path_vo::DirectoryPath;
+use shared::taxonomy_common_vo::PatternList;
+use shared::taxonomy_job_vo::EnvContentVO;
+use shared::taxonomy_job_vo::McpConfigVO;
+use shared::taxonomy_job_vo::SuccessStatus;
+use shared::taxonomy_path_vo::DirectoryPath;
 
 pub type InstallPackagesResult = Result<(), SetupError>;
 

@@ -3,8 +3,8 @@
 // Implements IEnvGenerationProtocol. Generates .env content with PHANTOM_ROOT
 // for JS/TS IDE integration during project initialization.
 
-use shared_common::taxonomy_job_vo::EnvContentVO;
-use shared_common::taxonomy_path_vo::DirectoryPath;
+use shared::taxonomy_job_vo::EnvContentVO;
+use shared::taxonomy_path_vo::DirectoryPath;
 use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use shared_project_setup::contract_setup_protocol::IEnvGenerationProtocol;
 

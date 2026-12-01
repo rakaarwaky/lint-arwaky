@@ -7,9 +7,9 @@ use filesystem_lint_arwaky::capabilities_filesystem_io::CapabilitiesFileSystemIO
 use filesystem_lint_arwaky::capabilities_tool_resolution::CapabilitiesToolResolution;
 use filesystem_lint_arwaky::capabilities_workspace_root_finder::CapabilitiesWorkspace;
 use filesystem_lint_arwaky::root_filesystem_container::FilesystemContainer;
-use shared_common::PatternList;
-use shared_common::taxonomy_language_vo::Language;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::PatternList;
+use shared::taxonomy_language_vo::Language;
+use shared::taxonomy_path_vo::FilePath;
 use shared_filesystem::FilesystemRequest;
 use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use shared_filesystem::contract_filesystem_protocol::IParserProtocol;
@@ -250,10 +250,7 @@ fn e2e_workspace_detection_in_pipeline() {
 
     // Language detection
     let lang = workspace.detect_language_from_path("src/main.rs");
-    assert_eq!(
-        lang,
-        shared_common::taxonomy_language_vo::ConfigLanguage::Rust
-    );
+    assert_eq!(lang, shared::taxonomy_language_vo::ConfigLanguage::Rust);
 
     // Source dir detection — look for crates/packages/modules, not src/
     let source_dir = workspace.detect_source_dir(tmp.path());

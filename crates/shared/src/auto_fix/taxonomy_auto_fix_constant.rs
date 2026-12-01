@@ -1,6 +1,6 @@
 // PURPOSE: Shared constants for the auto-fix feature.
 
-use shared_common::ErrorCode;
+use shared::ErrorCode;
 
 /// Error codes that auto-fix can handle.
 pub static FIXABLE_CODES: once_cell::sync::Lazy<Vec<ErrorCode>> =

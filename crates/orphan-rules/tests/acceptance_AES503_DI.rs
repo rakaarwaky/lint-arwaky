@@ -14,7 +14,7 @@ mod di_aware_orphan_tests {
     use filesystem::capabilities_tool_resolution::CapabilitiesToolResolution;
     use filesystem::capabilities_workspace_root_finder::CapabilitiesWorkspace;
     use orphan_rules_lint_arwaky::capabilities_orphan_contract_analyzer::ContractOrphanAnalyzer;
-    use shared_common::taxonomy_path_vo::FilePath;
+    use shared::taxonomy_path_vo::FilePath;
     use shared_filesystem::FilesystemRequest;
     use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
     use shared_orphan_rules::contract_orphan_protocol::IContractOrphanProtocol;

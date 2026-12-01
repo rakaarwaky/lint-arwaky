@@ -1,7 +1,7 @@
 // PURPOSE: utility_report_renderer — print the summary table and its deltas.
 // Text only; the scan report's own renderers own the per-violation output.
-use shared_common::ReportDelta;
-use shared_common::ReportSnapshot;
+use shared::ReportDelta;
+use shared::ReportSnapshot;
 
 /// Print the report: counts per member, counts per AES rule code,
 /// and what changed since the last run.

@@ -4,8 +4,8 @@
 // to other crates. Produces human-readable output with severity badges,
 // violation counts grouped by rule code (descending), severity breakdown,
 // external lint results section, diagnostics section, and compliance score.
+use shared::taxonomy_message_vo::DisplayContent;
 use shared_cli_commands::{Format, LintResult, ScanReport};
-use shared_common::taxonomy_message_vo::DisplayContent;
 use shared_report_formatter::contract_report_formatter_protocol::ITextFormatProtocol;
 use std::collections::BTreeMap;
 
@@ -191,7 +191,7 @@ fn format_text_report(report: &ScanReport) -> DisplayContent {
     let violation_count = report
         .results
         .iter()
-        .filter(|r| r.severity != shared_common::Severity::INFO)
+        .filter(|r| r.severity != shared::Severity::INFO)
         .count();
     out.push_str(&format!("Total violations: {}\n", violation_count));
     if let Some(score) = &report.score {
@@ -207,7 +207,7 @@ fn format_text_report(report: &ScanReport) -> DisplayContent {
 /// the `scan` text output, and the TUI cannot drift into three vocabularies.
 /// The old ASCII ladder (`[!!!]`, `[!! ]`, ...) encoded its level in trailing
 /// whitespace, which any copy-paste or grep strip away.
-fn severity_badge(sev: &shared_common::Severity) -> &'static str {
+fn severity_badge(sev: &shared::Severity) -> &'static str {
     sev.badge()
 }
 
@@ -240,11 +240,11 @@ fn count_by_severity(results: &[&LintResult]) -> SeverityCounts {
     };
     for r in results {
         match r.severity {
-            shared_common::Severity::CRITICAL => counts.critical += 1,
-            shared_common::Severity::HIGH => counts.high += 1,
-            shared_common::Severity::MEDIUM => counts.medium += 1,
-            shared_common::Severity::LOW => counts.low += 1,
-            shared_common::Severity::INFO => counts.info += 1,
+            shared::Severity::CRITICAL => counts.critical += 1,
+            shared::Severity::HIGH => counts.high += 1,
+            shared::Severity::MEDIUM => counts.medium += 1,
+            shared::Severity::LOW => counts.low += 1,
+            shared::Severity::INFO => counts.info += 1,
         }
     }
     counts

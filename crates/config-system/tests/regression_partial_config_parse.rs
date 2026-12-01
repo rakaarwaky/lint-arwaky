@@ -10,7 +10,7 @@
 mod mock_common;
 
 use config_system_lint_arwaky::capabilities_parser_provider::ConfigParserProvider;
-use shared_common::FilePath;
+use shared::FilePath;
 use shared_config_system::IConfigMergeProtocol;
 use std::fs;
 use tempfile::TempDir;

@@ -5,7 +5,7 @@
 // Utility: stateless standalone functions
 
 use crate::taxonomy_filesystem_vo::ProjectLanguagesVO;
-use shared_common::taxonomy_language_vo::ConfigLanguage;
+use shared::taxonomy_language_vo::ConfigLanguage;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
@@ -215,7 +215,7 @@ fn path_contains_component(path: &std::path::Path, component: &str) -> bool {
 /// Walks the directory tree (or inspects a single file) and reports whether
 /// Rust (`.rs`), Python (`.py`), JS/TS (`.js`/`.jsx`/`.ts`/`.tsx`), and
 /// Markdown (`.md`/`.markdown`) files are present. Ignores directories in
-/// `shared_common::DEFAULT_IGNORED_PATHS` and every symbolic link.
+/// `shared::DEFAULT_IGNORED_PATHS` and every symbolic link.
 ///
 /// Symbolic links are skipped rather than followed. Following them would let a
 /// link decide the answer for files that are not in the project at all, and a
@@ -239,7 +239,7 @@ pub fn detect_project_languages(root: &std::path::Path) -> ProjectLanguagesVO {
             }
             if meta.is_dir() {
                 let name = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
-                if shared_common::DEFAULT_IGNORED_PATHS.contains(&name) {
+                if shared::DEFAULT_IGNORED_PATHS.contains(&name) {
                     continue;
                 }
                 if walk(&path, flags) {
@@ -317,7 +317,7 @@ pub fn confine_under_root(root: &Path, candidate: &Path) -> Option<PathBuf> {
 pub fn check_dir_containers(dir: &Path, identifiers: &[String]) -> bool {
     for path in list_dir_entries(dir) {
         let name = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
-        if shared_common::DEFAULT_IGNORED_PATHS.contains(&name) {
+        if shared::DEFAULT_IGNORED_PATHS.contains(&name) {
             continue;
         }
         if path.is_dir() && check_dir_containers(&path, identifiers) {
@@ -341,10 +341,10 @@ pub fn check_dir_containers(dir: &Path, identifiers: &[String]) -> bool {
 /// Discover source files under root, skipping ignored directories during traversal.
 /// Uses `ignore::WalkBuilder` for efficient directory skipping plus a post-walk
 /// filter using `is_path_ignored` to handle all config-specified patterns.
-/// Uses shared_common::DEFAULT_IGNORED_PATHS as built-in defaults.
+/// Uses shared::DEFAULT_IGNORED_PATHS as built-in defaults.
 pub fn discover_source_files(root: &Path, ignored: &[String]) -> Vec<String> {
     // Merge single-source defaults + caller-provided patterns
-    let mut merged_ignored: Vec<String> = shared_common::DEFAULT_IGNORED_PATHS
+    let mut merged_ignored: Vec<String> = shared::DEFAULT_IGNORED_PATHS
         .iter()
         .map(|s| s.to_string())
         .collect();

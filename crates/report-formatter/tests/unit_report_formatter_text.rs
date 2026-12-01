@@ -1,8 +1,8 @@
 // Unit tests — TextFormatter (FR-001): human-readable output with severity badges.
 use report_formatter_lint_arwaky::capabilities_text_formatter::TextFormatter;
+use shared::{AdapterName, ErrorCode, FilePath, LineNumber, LintMessage, Severity};
 use shared_cli_commands::DiagnosticSeverity;
 use shared_cli_commands::{Format, LintResult, PipelineDiagnostic, ScanReport};
-use shared_common::{AdapterName, ErrorCode, FilePath, LineNumber, LintMessage, Severity};
 
 use shared_report_formatter::ITextFormatProtocol;
 
@@ -211,7 +211,7 @@ fn parse_warn_diagnostics_section_rendered() {
 
 #[test]
 fn score_line_included_when_present() {
-    let report = ScanReport::new(vec![], vec![]).with_score(shared_common::Score::new(92.5));
+    let report = ScanReport::new(vec![], vec![]).with_score(shared::Score::new(92.5));
     let text = TextFormatter::new()
         .format_text(&report)
         .value()

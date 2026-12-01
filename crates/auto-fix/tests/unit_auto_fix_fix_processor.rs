@@ -5,11 +5,11 @@ use auto_fix_lint_arwaky::capabilities_bypass_fix::BypassFix;
 use auto_fix_lint_arwaky::capabilities_symbol_rename::SymbolRename;
 use auto_fix_lint_arwaky::capabilities_unused_import_fix::UnusedImportFix;
 use auto_fix_lint_arwaky::capabilities_violation_report::ViolationReport;
+use shared::{ContentString, FilePath, Severity, SymbolName};
 use shared_auto_fix::{
     FixOutcome, IBypassFixProtocol, ISymbolRenameProtocol, IUnusedImportFixProtocol,
     IViolationReportProtocol,
 };
-use shared_common::{ContentString, FilePath, Severity, SymbolName};
 use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use std::collections::HashMap;
 use std::io;
@@ -17,13 +17,13 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
 /// Build a LintResult with the given code for FR-004 manual-report tests.
-fn violation(code: &str, severity: Severity) -> shared_common::LintResult {
-    shared_common::LintResult {
+fn violation(code: &str, severity: Severity) -> shared::LintResult {
+    shared::LintResult {
         file: FilePath::new("src/main.rs").unwrap(),
-        line: shared_common::LineNumber::new(3),
-        code: shared_common::ErrorCode::raw(code),
-        message: shared_common::LintMessage::new(format!("violation {code}")),
-        source: Some(shared_common::AdapterName::raw("architecture")),
+        line: shared::LineNumber::new(3),
+        code: shared::ErrorCode::raw(code),
+        message: shared::LintMessage::new(format!("violation {code}")),
+        source: Some(shared::AdapterName::raw("architecture")),
         severity,
         ..Default::default()
     }
@@ -113,11 +113,11 @@ impl IFileSystemIOProtocol for MockIO {
     fn scan_directory_with_ignored(
         &self,
         _dir: &Path,
-        _ignored: &shared_common::PatternList,
+        _ignored: &shared::PatternList,
     ) -> Vec<PathBuf> {
         vec![]
     }
-    fn is_ignored_dir(&self, _dir: &Path, _ignored: &shared_common::PatternList) -> bool {
+    fn is_ignored_dir(&self, _dir: &Path, _ignored: &shared::PatternList) -> bool {
         false
     }
     fn read_dir_entries_as_pathbuf(&self, _dir: &Path) -> Result<Vec<PathBuf>, io::Error> {
@@ -165,7 +165,7 @@ impl IFileSystemIOProtocol for MockIO {
     }
     fn run_external_command_in(
         &self,
-        _name: &shared_common::ToolName,
+        _name: &shared::ToolName,
         _args: &[&str],
         _current_dir: &str,
     ) -> (String, String, bool) {
@@ -226,7 +226,7 @@ fn fix_result_exit_code_contract_failed_outcomes_trigger_error() {
     let fp = "/tmp/nonexistent.rs";
     // Target file does not exist in MockIO → produces FailReason::FileNotFound
     let p = make_bypass_fix(HashMap::new());
-    let outcome = p.fix_bypass_comments(fp, shared_common::LineNumber::new(1));
+    let outcome = p.fix_bypass_comments(fp, shared::LineNumber::new(1));
     assert_eq!(outcome, FixOutcome::Failed(FailReason::FileNotFound));
 
     // Display implementation works and formats reason without debug punctuation
@@ -254,7 +254,7 @@ fn fix_outcome_display_formatting() {
 fn fix_bypass_strips_allow_attr() {
     let fp = "/tmp/allow.rs";
     let p = make_bypass_fix(make_files(&[(fp, "#[allow(dead_code)]\nfn unused() {}\n")]));
-    let outcome = p.fix_bypass_comments(fp, shared_common::LineNumber::new(1));
+    let outcome = p.fix_bypass_comments(fp, shared::LineNumber::new(1));
     assert!(matches!(outcome, FixOutcome::Applied { .. }));
 }
 
@@ -262,7 +262,7 @@ fn fix_bypass_strips_allow_attr() {
 fn fix_bypass_strips_hack_comment() {
     let fp = "/tmp/hack.rs";
     let p = make_bypass_fix(make_files(&[(fp, "// HACK: workaround\nfn main() {}\n")]));
-    let outcome = p.fix_bypass_comments(fp, shared_common::LineNumber::new(1));
+    let outcome = p.fix_bypass_comments(fp, shared::LineNumber::new(1));
     assert!(matches!(outcome, FixOutcome::Applied { .. }));
 }
 
@@ -270,7 +270,7 @@ fn fix_bypass_strips_hack_comment() {
 fn fix_bypass_strips_noqa_inline() {
     let fp = "/tmp/noqa.rs";
     let p = make_bypass_fix(make_files(&[(fp, "let x = foo()  # noqa\n")]));
-    let outcome = p.fix_bypass_comments(fp, shared_common::LineNumber::new(1));
+    let outcome = p.fix_bypass_comments(fp, shared::LineNumber::new(1));
     assert!(matches!(outcome, FixOutcome::Applied { .. }));
 }
 
@@ -278,7 +278,7 @@ fn fix_bypass_strips_noqa_inline() {
 fn fix_bypass_replaces_unwrap() {
     let fp = "/tmp/unwrap.rs";
     let p = make_bypass_fix(make_files(&[(fp, "let x = foo().unwrap();\n")]));
-    let outcome = p.fix_bypass_comments(fp, shared_common::LineNumber::new(1));
+    let outcome = p.fix_bypass_comments(fp, shared::LineNumber::new(1));
     assert!(matches!(outcome, FixOutcome::Applied { .. }));
 }
 
@@ -286,7 +286,7 @@ fn fix_bypass_replaces_unwrap() {
 fn fix_bypass_skips_unsafe_macros() {
     let fp = "/tmp/panic.rs";
     let p = make_bypass_fix(make_files(&[(fp, "panic!(\"not implemented\");\n")]));
-    let outcome = p.fix_bypass_comments(fp, shared_common::LineNumber::new(1));
+    let outcome = p.fix_bypass_comments(fp, shared::LineNumber::new(1));
     assert!(matches!(outcome, FixOutcome::Skipped(_)));
 }
 
@@ -294,7 +294,7 @@ fn fix_bypass_skips_unsafe_macros() {
 fn fix_bypass_skips_expect_with_message() {
     let fp = "/tmp/expect.rs";
     let p = make_bypass_fix(make_files(&[(fp, "foo().expect(\"msg\");\n")]));
-    let outcome = p.fix_bypass_comments(fp, shared_common::LineNumber::new(1));
+    let outcome = p.fix_bypass_comments(fp, shared::LineNumber::new(1));
     assert!(matches!(outcome, FixOutcome::Skipped(_)));
 }
 
@@ -302,7 +302,7 @@ fn fix_bypass_skips_expect_with_message() {
 fn fix_bypass_skips_nonexistent_line() {
     let fp = "/tmp/short.rs";
     let p = make_bypass_fix(make_files(&[(fp, "fn main() {}\n")]));
-    let outcome = p.fix_bypass_comments(fp, shared_common::LineNumber::new(999));
+    let outcome = p.fix_bypass_comments(fp, shared::LineNumber::new(999));
     assert!(matches!(outcome, FixOutcome::Skipped(_)));
 }
 
@@ -310,7 +310,7 @@ fn fix_bypass_skips_nonexistent_line() {
 fn fix_bypass_skips_non_bypass_line() {
     let fp = "/tmp/clean.rs";
     let p = make_bypass_fix(make_files(&[(fp, "fn main() {}\n")]));
-    let outcome = p.fix_bypass_comments(fp, shared_common::LineNumber::new(1));
+    let outcome = p.fix_bypass_comments(fp, shared::LineNumber::new(1));
     assert!(matches!(outcome, FixOutcome::Skipped(_)));
 }
 
@@ -323,7 +323,7 @@ fn fix_unused_removes_use_line() {
         fp,
         "use std::collections::HashMap;\nfn main() {}\n",
     )]));
-    let outcome = p.fix_unused_import(fp, shared_common::LineNumber::new(1));
+    let outcome = p.fix_unused_import(fp, shared::LineNumber::new(1));
     assert!(matches!(outcome, FixOutcome::Applied { .. }));
 }
 
@@ -334,7 +334,7 @@ fn fix_unused_removes_js_require() {
         fp,
         "const fs = require('fs');\nconsole.log(1);\n",
     )]));
-    let outcome = p.fix_unused_import(fp, shared_common::LineNumber::new(1));
+    let outcome = p.fix_unused_import(fp, shared::LineNumber::new(1));
     assert!(matches!(outcome, FixOutcome::Applied { .. }));
 }
 
@@ -342,7 +342,7 @@ fn fix_unused_removes_js_require() {
 fn fix_unused_removes_python_import() {
     let fp = "/tmp/import.py";
     let p = make_unused_import_fix(make_files(&[(fp, "import os\nprint('hello')\n")]));
-    let outcome = p.fix_unused_import(fp, shared_common::LineNumber::new(1));
+    let outcome = p.fix_unused_import(fp, shared::LineNumber::new(1));
     assert!(matches!(outcome, FixOutcome::Applied { .. }));
 }
 
@@ -351,7 +351,7 @@ fn fix_unused_skips_multiline() {
     let fp = "/tmp/multi.rs";
     let content = "use std::collections::{\n    HashMap,\n    BTreeMap,\n};\nfn main() {}\n";
     let p = make_unused_import_fix(make_files(&[(fp, content)]));
-    let outcome = p.fix_unused_import(fp, shared_common::LineNumber::new(1));
+    let outcome = p.fix_unused_import(fp, shared::LineNumber::new(1));
     assert!(matches!(outcome, FixOutcome::Skipped(_)));
 }
 
@@ -359,7 +359,7 @@ fn fix_unused_skips_multiline() {
 fn fix_unused_skips_non_import_line() {
     let fp = "/tmp/code.rs";
     let p = make_unused_import_fix(make_files(&[(fp, "fn main() {}\n")]));
-    let outcome = p.fix_unused_import(fp, shared_common::LineNumber::new(1));
+    let outcome = p.fix_unused_import(fp, shared::LineNumber::new(1));
     assert!(matches!(outcome, FixOutcome::Skipped(_)));
 }
 
@@ -534,11 +534,11 @@ impl IFileSystemIOProtocol for SharedMockIO {
     fn scan_directory_with_ignored(
         &self,
         _dir: &Path,
-        _ignored: &shared_common::PatternList,
+        _ignored: &shared::PatternList,
     ) -> Vec<PathBuf> {
         vec![]
     }
-    fn is_ignored_dir(&self, _dir: &Path, _ignored: &shared_common::PatternList) -> bool {
+    fn is_ignored_dir(&self, _dir: &Path, _ignored: &shared::PatternList) -> bool {
         false
     }
     fn read_dir_entries_as_pathbuf(&self, _path: &Path) -> Result<Vec<PathBuf>, io::Error> {
@@ -586,7 +586,7 @@ impl IFileSystemIOProtocol for SharedMockIO {
     }
     fn run_external_command_in(
         &self,
-        _name: &shared_common::ToolName,
+        _name: &shared::ToolName,
         _args: &[&str],
         _current_dir: &str,
     ) -> (String, String, bool) {
@@ -626,7 +626,7 @@ fn fix_unused_import_preserves_missing_trailing_newline() {
         fp,
         "use std::collections::HashMap;\nfn main() {}",
     )]));
-    let outcome = fix.fix_unused_import(fp, shared_common::LineNumber::new(1));
+    let outcome = fix.fix_unused_import(fp, shared::LineNumber::new(1));
     assert!(matches!(outcome, FixOutcome::Applied { .. }));
     let content = io.read(fp).unwrap();
     assert_eq!(content, "fn main() {}");
@@ -644,7 +644,7 @@ fn fix_unused_import_preserves_trailing_newline() {
         fp,
         "use std::collections::HashMap;\nfn main() {}\n",
     )]));
-    let outcome = fix.fix_unused_import(fp, shared_common::LineNumber::new(1));
+    let outcome = fix.fix_unused_import(fp, shared::LineNumber::new(1));
     assert!(matches!(outcome, FixOutcome::Applied { .. }));
     let content = io.read(fp).unwrap();
     assert_eq!(content, "fn main() {}\n");
@@ -660,7 +660,7 @@ fn fix_unused_import_preserves_trailing_newline() {
 fn fix_bypass_preserves_missing_trailing_newline() {
     let fp = "/tmp/bnotrail.rs";
     let (fix, io) = shared_bypass_fix(make_files(&[(fp, "#[allow(dead_code)]\nfn x() {}")]));
-    let outcome = fix.fix_bypass_comments(fp, shared_common::LineNumber::new(1));
+    let outcome = fix.fix_bypass_comments(fp, shared::LineNumber::new(1));
     assert!(matches!(outcome, FixOutcome::Applied { .. }));
     let content = io.read(fp).unwrap();
     assert_eq!(content, "fn x() {}");

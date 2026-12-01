@@ -1,7 +1,7 @@
 // Smoke test — verify the config-system crate boots and core operations respond.
 mod mock_common;
 
-use shared_common::FilePath;
+use shared::FilePath;
 use shared_config_system::ConfigRequest;
 use tempfile::TempDir;
 

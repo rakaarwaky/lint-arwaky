@@ -4,7 +4,7 @@
 // boundary. Config merging tests are in unit_config_system_orchestrator.rs.
 mod mock_common;
 
-use shared_common::FilePath;
+use shared::FilePath;
 use shared_config_system::{ConfigLanguage, IConfigReadProtocol};
 use std::fs;
 use tempfile::TempDir;

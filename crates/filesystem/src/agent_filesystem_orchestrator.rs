@@ -1,6 +1,6 @@
 // Agent layer — orchestrates FR-001 through FR-005
 // Only orchestration: delegates to capabilities & utility
-use shared_common::{
+use shared::{
     taxonomy_common_vo::{FileContentPair, PatternList},
     taxonomy_default_constant::DEFAULT_IGNORED_PATHS,
     taxonomy_language_vo::ConfigLanguage,
@@ -217,7 +217,7 @@ impl IFilesystemAggregate for FilesystemOrchestrator {
                     available: self
                         .deps
                         .tool_resolution
-                        .is_binary_available(&shared_common::ToolName::new(bin_name.clone())),
+                        .is_binary_available(&shared::ToolName::new(bin_name.clone())),
                 }
             }
             FilesystemRequest::IsMemberPath { path } => FilesystemResponse::IsMember {
@@ -403,7 +403,7 @@ impl FilesystemOrchestrator {
                 .file_name()
                 .and_then(|n| n.to_str())
                 .unwrap_or_default();
-            if shared_common::DEFAULT_IGNORED_PATHS.contains(&name) {
+            if shared::DEFAULT_IGNORED_PATHS.contains(&name) {
                 continue;
             }
             let rel_str = path
@@ -483,7 +483,7 @@ impl FilesystemOrchestrator {
                 .unwrap_or_default();
             // An ignored name prunes the whole subtree: that is what a config
             // pattern like `slow_tests` means.
-            if shared_common::DEFAULT_IGNORED_PATHS.contains(&name)
+            if shared::DEFAULT_IGNORED_PATHS.contains(&name)
                 || utility_path_filter::is_path_ignored(name, ignored)
             {
                 continue;
@@ -566,7 +566,7 @@ impl FilesystemOrchestrator {
         self.build_file_index_impl_capped(
             root,
             extra_ignored,
-            shared_common::FILE_INDEX_CONTENT_CAP_BYTES,
+            shared::FILE_INDEX_CONTENT_CAP_BYTES,
         );
     }
 

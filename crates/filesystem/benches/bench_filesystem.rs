@@ -6,9 +6,9 @@ use filesystem_lint_arwaky::capabilities_dependency_graph::DependencyGraph;
 use filesystem_lint_arwaky::capabilities_filesystem_io::CapabilitiesFileSystemIO;
 use filesystem_lint_arwaky::capabilities_tool_resolution::CapabilitiesToolResolution;
 use filesystem_lint_arwaky::capabilities_workspace_root_finder::CapabilitiesWorkspace;
-use shared_common::taxonomy_common_vo::PatternList;
-use shared_common::taxonomy_language_vo::Language;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_common_vo::PatternList;
+use shared::taxonomy_language_vo::Language;
+use shared::taxonomy_path_vo::FilePath;
 use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use shared_filesystem::contract_filesystem_protocol::IGraphProtocol;
 use shared_filesystem::contract_filesystem_protocol::IParserProtocol;
@@ -314,7 +314,7 @@ fn bench_tool_resolution(c: &mut Criterion) {
     group.sample_size(30);
 
     let tool = CapabilitiesToolResolution::new();
-    let sh_name = shared_common::taxonomy_adapter_name_vo::ToolName::new("sh");
+    let sh_name = shared::taxonomy_adapter_name_vo::ToolName::new("sh");
 
     group.bench_function("is_binary_available", |b| {
         b.iter(|| {

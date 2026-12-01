@@ -13,7 +13,7 @@
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use shared_common::FilePath;
+use shared::FilePath;
 use shared_config_system::taxonomy_config_system_vo::AdapterEntry;
 use shared_external_lint::ExternalLintRequest;
 use shared_external_lint::IExternalLintAggregate;
@@ -21,7 +21,7 @@ use shared_external_lint::taxonomy_external_lint_vo::ExternalLintContext;
 use shared_filesystem::FilesystemRequest;
 use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 
-use shared_common::ViolationItem;
+use shared::ViolationItem;
 
 /// Direct external lint scan — no subprocess. Used by the CLI `external`
 /// subcommand so that subprocess self-invocation from `scan` terminates.
@@ -453,11 +453,11 @@ pub fn run_member_external_batches(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use shared_common::taxonomy_adapter_name_vo::AdapterNameList;
-    use shared_common::taxonomy_common_vo::{ColumnNumber, LineNumber};
-    use shared_common::taxonomy_error_vo::ErrorCode;
-    use shared_common::taxonomy_lint_vo::{LintResult, LintResultList};
-    use shared_common::taxonomy_message_vo::LintMessage;
+    use shared::taxonomy_adapter_name_vo::AdapterNameList;
+    use shared::taxonomy_common_vo::{ColumnNumber, LineNumber};
+    use shared::taxonomy_error_vo::ErrorCode;
+    use shared::taxonomy_lint_vo::{LintResult, LintResultList};
+    use shared::taxonomy_message_vo::LintMessage;
     use shared_external_lint::ExternalLintResponse;
     use std::sync::{Arc, Mutex};
 

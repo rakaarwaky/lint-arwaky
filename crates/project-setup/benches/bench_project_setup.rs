@@ -1,6 +1,6 @@
 use criterion::{Criterion, criterion_group, criterion_main};
 use project_setup_lint_arwaky::root_project_setup_container::SetupContainer;
-use shared_common::taxonomy_path_vo::DirectoryPath;
+use shared::taxonomy_path_vo::DirectoryPath;
 use shared_project_setup::SetupRequest;
 
 fn bench_container_creation(c: &mut Criterion) {

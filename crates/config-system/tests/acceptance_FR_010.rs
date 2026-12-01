@@ -3,7 +3,7 @@
 mod mock_common;
 
 use config_system_lint_arwaky::capabilities_yaml_reader::ConfigYamlReader;
-use shared_common::FilePath;
+use shared::FilePath;
 use shared_config_system::IConfigReadProtocol;
 use std::fs;
 use tempfile::TempDir;

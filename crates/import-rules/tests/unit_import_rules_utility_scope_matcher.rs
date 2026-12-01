@@ -1,5 +1,5 @@
 // Unit tests for utility_scope_matcher — scope-based file matching helpers.
-use shared_common::Identity;
+use shared::Identity;
 use shared_import_rules::utility_scope_matcher::{
     extract_file_stem, extract_layer_prefix, extract_suffix, file_belongs_to_scope,
 };

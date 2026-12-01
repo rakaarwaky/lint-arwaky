@@ -12,7 +12,7 @@
 // a maintainer acts on. A violation that moved to a different line is a new
 // finding as far as the report is concerned, which is the honest reading: the
 // fixer is expected to be deterministic.
-use shared_common::taxonomy_lint_vo::LintResult;
+use shared::taxonomy_lint_vo::LintResult;
 use std::collections::HashSet;
 
 /// What a fix run changed. Pure data; the caller decides the exit code.

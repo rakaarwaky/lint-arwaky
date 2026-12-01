@@ -1,7 +1,7 @@
 // Acceptance tests — AES505: Agent orphan detection.
 use orphan_rules_lint_arwaky::capabilities_orphan_agent_analyzer::AgentOrphanAnalyzer;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_severity_vo::Severity;
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_severity_vo::Severity;
 use shared_orphan_rules::IAgentOrphanProtocol;
 use shared_quality_rules::taxonomy_quality_rules_vo::ReachabilityResult;
 use std::collections::HashMap;
@@ -213,7 +213,7 @@ fn aes505_no_aggregate_traits_not_in_alive_set_is_orphan() {
 
 #[test]
 fn aes505_no_aggregate_traits_in_alive_set_is_not_orphan() {
-    use shared_common::taxonomy_path_vo::FilePath as FP;
+    use shared::taxonomy_path_vo::FilePath as FP;
     use std::collections::HashSet;
 
     let analyzer = agent_analyzer();

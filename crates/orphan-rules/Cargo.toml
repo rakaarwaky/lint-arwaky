@@ -12,7 +12,7 @@ workspace = true
 
 [dependencies]
 shared-cli-commands.workspace = true
-shared-common.workspace = true
+shared.workspace = true
 shared-config-system.workspace = true
 shared-filesystem.workspace = true
 shared-orphan-rules.workspace = true

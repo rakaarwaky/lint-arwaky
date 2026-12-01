@@ -8,7 +8,7 @@ use config_system_lint_arwaky::capabilities_parser_provider::ConfigParserProvide
 // ConfigRulesValidator removed: validation is a shared utility function
 use config_system_lint_arwaky::capabilities_workspace_detector::WorkspaceDetector;
 use config_system_lint_arwaky::capabilities_yaml_reader::ConfigYamlReader;
-use shared_common::FilePath;
+use shared::FilePath;
 use shared_config_system::{ConfigLanguage, ConfigRequest, IConfigOrchestratorAggregate};
 
 use std::fs;
@@ -103,7 +103,7 @@ fn load_config_for_language_injects_defaults_when_no_layers() {
 #[test]
 fn load_config_sync_returns_defaults_for_empty_dir() {
     let tmp = TempDir::new().unwrap();
-    let fp = shared_common::taxonomy_path_vo::FilePath::new(tmp.path().to_str().unwrap()).unwrap();
+    let fp = shared::taxonomy_path_vo::FilePath::new(tmp.path().to_str().unwrap()).unwrap();
     let config = make_orchestrator()
         .execute(ConfigRequest::load_sync(&fp))
         .into_sync_config();
@@ -119,7 +119,7 @@ fn load_config_sync_finds_config_in_current_dir() {
     )
     .unwrap();
     fs::write(tmp.path().join("Cargo.toml"), "[package]\nname=\"x\"\n").unwrap();
-    let fp = shared_common::taxonomy_path_vo::FilePath::new(tmp.path().to_str().unwrap()).unwrap();
+    let fp = shared::taxonomy_path_vo::FilePath::new(tmp.path().to_str().unwrap()).unwrap();
     let config = make_orchestrator()
         .execute(ConfigRequest::load_sync(&fp))
         .into_sync_config();
@@ -130,7 +130,7 @@ fn load_config_sync_finds_config_in_current_dir() {
 #[test]
 fn ignored_paths_includes_hardcoded_defaults() {
     let tmp = TempDir::new().unwrap();
-    let fp = shared_common::taxonomy_path_vo::FilePath::new(tmp.path().to_str().unwrap()).unwrap();
+    let fp = shared::taxonomy_path_vo::FilePath::new(tmp.path().to_str().unwrap()).unwrap();
     let paths = make_orchestrator()
         .execute(ConfigRequest::ignored_paths(&fp))
         .into_patterns();
@@ -200,7 +200,7 @@ fn load_config_sync_locks_architecture_section() {
     )
     .unwrap();
     fs::write(tmp.path().join("Cargo.toml"), "[package]\nname=\"x\"\n").unwrap();
-    let fp = shared_common::taxonomy_path_vo::FilePath::new(tmp.path().to_str().unwrap()).unwrap();
+    let fp = shared::taxonomy_path_vo::FilePath::new(tmp.path().to_str().unwrap()).unwrap();
     let config = make_orchestrator()
         .execute(ConfigRequest::load_sync(&fp))
         .into_sync_config();

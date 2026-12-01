@@ -1,6 +1,6 @@
 // PURPOSE: CodeAnalysisResponse — response payload for the code_analysis aggregate
 
-use shared_common::taxonomy_lint_vo::LintResult;
+use shared::taxonomy_lint_vo::LintResult;
 
 pub enum CodeAnalysisResponse {
     Analysis { violations: Vec<LintResult> },

@@ -5,8 +5,8 @@ use std::time::Duration;
 
 use notify::{RecommendedWatcher, RecursiveMode};
 use notify_debouncer_mini::{DebouncedEventBatch, new_debouncer};
-use shared_common::taxonomy_common_vo::BooleanVO;
-use shared_common::taxonomy_message_vo::LintMessage;
+use shared::taxonomy_common_vo::BooleanVO;
+use shared::taxonomy_message_vo::LintMessage;
 use shared_file_watch::contract_watch_protocol::IWatchLifecycleProtocol;
 use shared_file_watch::taxonomy_file_watch_error::WatchServiceError;
 use shared_file_watch::taxonomy_file_watch_vo::WatchConfig;

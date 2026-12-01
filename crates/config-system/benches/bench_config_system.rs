@@ -3,8 +3,8 @@
 use config_system_lint_arwaky::capabilities_workspace_detector::WorkspaceDetector;
 use config_system_lint_arwaky::root_config_system_container::ConfigContainer;
 use criterion::{BenchmarkId, Criterion, Throughput, criterion_group, criterion_main};
-use shared_common::taxonomy_adapter_name_vo::AdapterName;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_adapter_name_vo::AdapterName;
+use shared::taxonomy_path_vo::FilePath;
 use shared_config_system::ConfigRequest;
 use shared_config_system::contract_config_protocol::IWorkspaceMembersProtocol;
 use shared_config_system::taxonomy_config_system_vo::{AdapterEntry, AdapterStatus, ProjectConfig};

@@ -4,7 +4,7 @@ use crate::taxonomy_config_system_vo::ArchitectureConfig;
 use crate::taxonomy_config_system_vo::ConfigResult;
 use crate::taxonomy_config_system_vo::ConfigSource;
 use crate::taxonomy_config_system_vo::WorkspaceInfo;
-use shared_common::taxonomy_common_vo::PatternList;
+use shared::taxonomy_common_vo::PatternList;
 
 pub enum ConfigResponse {
     LoadProjectConfig { result: ConfigResult },

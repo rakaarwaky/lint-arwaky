@@ -4,11 +4,11 @@
 use shared_quality_rules::ICodeAnalysisAggregate;
 use std::sync::Arc;
 
-use shared_common::FilePath;
+use shared::FilePath;
 use shared_filesystem::FilesystemRequest;
 use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 
-use shared_common::ViolationItem;
+use shared::ViolationItem;
 use shared_quality_rules::CodeAnalysisRequest;
 
 pub fn collect_quality(

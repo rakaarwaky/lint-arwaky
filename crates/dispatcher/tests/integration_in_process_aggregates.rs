@@ -16,8 +16,8 @@ use std::sync::Arc;
 use dispatcher_lint_arwaky::surface_check_action::{
     FilesystemSeam, ScanAggregates, ScanOptions, collect_scan, collect_scan_json,
 };
-use shared_common::ViolationItem;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::ViolationItem;
+use shared::taxonomy_path_vo::FilePath;
 use shared_doc_rules::taxonomy_doc_rules_constant::{MEMBER_DOC_VIOLATION, MISSING_DOC_VIOLATION};
 
 // ── Container wiring — mirrors crates/root_cli_main_entry.rs ──────────────
@@ -66,7 +66,7 @@ fn build_scan_aggregates(root: &str) -> ScanAggregates {
             &FilePath::new(root.to_string()).unwrap_or_default(),
         ))
         .into_sync_config();
-    let layer_map = shared_common::LayerMapVO::new(sync_config.layers.clone());
+    let layer_map = shared::LayerMapVO::new(sync_config.layers.clone());
     let naming_container = naming_rules::root_naming_rules_container::NamingContainer::new(
         Arc::new(sync_config.clone()),
         Arc::new(layer_map),

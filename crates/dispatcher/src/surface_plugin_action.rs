@@ -1,5 +1,5 @@
 // PURPOSE: PluginCommandsSurface — adapter/plugin listing business logic, no formatting.
-use shared_common::AdapterNameList;
+use shared::AdapterNameList;
 use shared_external_lint::IExternalLintAggregate;
 use shared_filesystem::FilesystemRequest;
 use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;

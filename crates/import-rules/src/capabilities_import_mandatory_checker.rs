@@ -1,11 +1,11 @@
 // PURPOSE: ArchImportMandatoryChecker — AES202: enforce mandatory import rules
 // Uses ImportEntry fields directly — no text-based parsing, no bridge functions.
 
+use shared::taxonomy_layer_vo::LayerMapVO;
+use shared::taxonomy_layer_vo::LayerNameVO;
+use shared::utility_architecture_layer_detector;
+use shared::{FilePath, FilePathList, Identity, Severity};
 use shared_cli_commands::{LintResult, LintResultList};
-use shared_common::taxonomy_layer_vo::LayerMapVO;
-use shared_common::taxonomy_layer_vo::LayerNameVO;
-use shared_common::utility_architecture_layer_detector;
-use shared_common::{FilePath, FilePathList, Identity, Severity};
 use shared_filesystem::taxonomy_filesystem_vo::ImportEntry;
 
 use shared_config_system::ArchitectureConfig;
@@ -277,7 +277,7 @@ impl ArchImportMandatoryChecker {
                     .map(|n| n.to_string_lossy().to_string())
                     .unwrap_or_default();
                 let resolved_layer =
-                    shared_common::utility_architecture_layer_detector::detect_layer_from_prefix(
+                    shared::utility_architecture_layer_detector::detect_layer_from_prefix(
                         &resolved_file,
                     );
                 let layer_matches = resolved_layer.as_deref() == Some(layer_str);

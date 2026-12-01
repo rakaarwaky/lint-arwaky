@@ -5,7 +5,7 @@
 
 use std::collections::BTreeMap;
 
-use shared_common::ViolationItem;
+use shared::ViolationItem;
 
 /// Format a violation location as "file:line:column".
 pub fn format_location(file: &str, line: i64, column: i64) -> String {
@@ -152,7 +152,7 @@ fn render_text(
     _is_specific_member: bool,
     _is_single_file: bool,
 ) {
-    let ver = shared_common::RELEASE_VERSION;
+    let ver = shared::RELEASE_VERSION;
     println!("Lint Arwaky v{ver} — Scan Report");
     println!("Target: {target_path}");
     println!();
@@ -226,7 +226,7 @@ pub fn hierarchy_key(rel: &str) -> (String, String, String) {
         1 => ("root".to_string(), String::new(), segments[0].to_string()),
         2 => (
             segments[0].to_string(),
-            // `crates/shared_common` is a finding about the member folder;
+            // `crates/shared` is a finding about the member folder;
             // `crates/root_violation.rs` is a finding about a file. A source
             // extension tells them apart, because a member dir has none.
             match is_file_segment(segments[1]) {
@@ -352,7 +352,7 @@ fn render_json(
 // ─── SARIF ──────────────────────────────────────────────────
 
 fn render_sarif(grouped: &BTreeMap<String, Vec<&ViolationItem>>) {
-    let ver = shared_common::RELEASE_VERSION;
+    let ver = shared::RELEASE_VERSION;
     let runs: Vec<serde_json::Value> = grouped
         .iter()
         .map(|(member_name, results)| {

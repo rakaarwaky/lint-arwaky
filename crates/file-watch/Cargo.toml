@@ -12,7 +12,7 @@ workspace = true
 watch = []
 
 [dependencies]
-shared-common.workspace = true
+shared.workspace = true
 shared-file-watch.workspace = true
 shared-quality-rules.workspace = true
 notify.workspace = true

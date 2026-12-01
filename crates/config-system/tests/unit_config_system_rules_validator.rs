@@ -1,6 +1,6 @@
 // Unit tests for config system validation utilities.
-use shared_common::AdapterName;
-use shared_common::{Count, Score};
+use shared::AdapterName;
+use shared::{Count, Score};
 use shared_config_system::Thresholds;
 use shared_config_system::taxonomy_config_system_vo::{AdapterEntry, AdapterStatus, ProjectConfig};
 use shared_config_system::utility_config_parser::{is_adapter_enabled, validate_thresholds};

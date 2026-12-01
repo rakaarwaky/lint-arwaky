@@ -1,6 +1,6 @@
 //! Test helpers for `dispatcher` integration tests.
 
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePath;
 
 #[allow(dead_code)]
 pub fn fp(path: &str) -> FilePath {
@@ -63,7 +63,7 @@ pub fn build_scan_aggregates(
 
     let naming_container = naming_rules::root_naming_rules_container::NamingContainer::new(
         std::sync::Arc::new(sync_config.clone()),
-        std::sync::Arc::new(shared_common::LayerMapVO::new(sync_config.layers.clone())),
+        std::sync::Arc::new(shared::LayerMapVO::new(sync_config.layers.clone())),
     );
     let naming = naming_container.orchestrator();
 

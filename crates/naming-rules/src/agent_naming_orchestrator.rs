@@ -1,8 +1,8 @@
 // PURPOSE: NamingOrchestrator — agent that orchestrates naming rule checks
-use shared_common::taxonomy_layer_vo::LayerMapVO;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_path_vo::FilePathList;
-use shared_common::taxonomy_violation_item_vo::ViolationItem;
+use shared::taxonomy_layer_vo::LayerMapVO;
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePathList;
+use shared::taxonomy_violation_item_vo::ViolationItem;
 use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
 use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
 use shared_naming_rules::contract_naming_checker_protocol::{

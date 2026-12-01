@@ -20,8 +20,8 @@ use crate::taxonomy_naming_finding_vo::NamingFinding;
 use crate::taxonomy_naming_rules_constant::{
     RULE_CODE_NAMING_CONVENTION, RULE_CODE_SUFFIX_PREFIX, RULE_CODE_TEST_FILE_PREFIX,
 };
-use shared_common::taxonomy_severity_vo::Severity;
-use shared_common::taxonomy_violation_item_vo::ViolationItem;
+use shared::taxonomy_severity_vo::Severity;
+use shared::taxonomy_violation_item_vo::ViolationItem;
 
 /// The width budget for one rendered line of a naming finding.
 ///

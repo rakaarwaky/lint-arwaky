@@ -12,16 +12,16 @@ use import_rules_lint_arwaky::capabilities_import_forbidden_checker::{
 };
 use import_rules_lint_arwaky::capabilities_import_mandatory_checker::ArchImportMandatoryChecker;
 use import_rules_lint_arwaky::capabilities_import_unused_checker::UnusedImportRuleChecker;
-use shared_cli_commands::LintResult;
-use shared_common::taxonomy_adapter_name_vo::ToolName;
-use shared_common::taxonomy_language_vo::ConfigLanguage;
-use shared_common::taxonomy_layer_vo::Identity;
-use shared_common::taxonomy_lint_vo::LintResultList;
-use shared_common::taxonomy_message_vo::{DescriptionVO, LintMessage};
-use shared_common::{
+use shared::taxonomy_adapter_name_vo::ToolName;
+use shared::taxonomy_language_vo::ConfigLanguage;
+use shared::taxonomy_layer_vo::Identity;
+use shared::taxonomy_lint_vo::LintResultList;
+use shared::taxonomy_message_vo::{DescriptionVO, LintMessage};
+use shared::{
     BooleanVO, ContentString, Count, ErrorCode, ErrorMessage, FilePath, FilePathList,
     LayerDefinition, LayerMapVO, LayerNameVO, NamingConfig, PatternList, Severity, SymbolName,
 };
+use shared_cli_commands::LintResult;
 use shared_config_system::ArchitectureConfig;
 use shared_config_system::taxonomy_config_system_vo::ArchitectureRule;
 use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;

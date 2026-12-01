@@ -1,11 +1,11 @@
 // PURPOSE: E2E tests — full pipeline from temp dir with violation files through audit.
 use import_rules_lint_arwaky::root_import_rules_container::ImportContainer;
-use shared_common::NamingConfig;
-use shared_common::taxonomy_common_vo::{BooleanVO, Count, PatternList};
-use shared_common::taxonomy_layer_vo::LayerDefinition;
-use shared_common::taxonomy_layer_vo::LayerNameVO;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_path_vo::FilePathList;
+use shared::NamingConfig;
+use shared::taxonomy_common_vo::{BooleanVO, Count, PatternList};
+use shared::taxonomy_layer_vo::LayerDefinition;
+use shared::taxonomy_layer_vo::LayerNameVO;
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePathList;
 use shared_config_system::ArchitectureConfig;
 use shared_filesystem::FilesystemRequest;
 use shared_import_rules::IImportRunnerAggregate;

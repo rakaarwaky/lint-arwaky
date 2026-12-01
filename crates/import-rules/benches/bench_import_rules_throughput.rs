@@ -5,7 +5,7 @@
 // unused/exported/dispatch classification.
 use criterion::{BenchmarkId, Criterion, Throughput, criterion_group, criterion_main};
 use import_rules_lint_arwaky::capabilities_import_unused_checker::UnusedImportRuleChecker;
-use shared_common::{FilePath, SymbolName};
+use shared::{FilePath, SymbolName};
 use shared_filesystem::taxonomy_filesystem_vo::{ImportEntry, ImportType, Language};
 use shared_import_rules::IUnusedImportProtocol;
 use std::path::PathBuf;

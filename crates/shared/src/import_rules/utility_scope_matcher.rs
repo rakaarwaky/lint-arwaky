@@ -2,7 +2,7 @@
 // Extracted from forbidden/mandatory checkers to eliminate duplicated
 // stem/suffix extraction and scope-membership logic.
 
-use shared_common::taxonomy_layer_vo::{Identity, LayerNameVO};
+use shared::taxonomy_layer_vo::{Identity, LayerNameVO};
 
 /// Check if a file belongs to a given scope rule based on its filename.
 ///
@@ -18,7 +18,7 @@ use shared_common::taxonomy_layer_vo::{Identity, LayerNameVO};
 /// # Examples
 /// ```rust
 /// use shared_import_rules_lint_arwaky::utility_scope_matcher::file_belongs_to_scope;
-/// use shared_common::taxonomy_layer_vo::Identity;
+/// use shared::taxonomy_layer_vo::Identity;
 ///
 /// // "surface_auth.rs" belongs to layer "surface" (no suffix constraint)
 /// let result = file_belongs_to_scope("surface_auth.rs", &Identity::new("surface"));

@@ -86,14 +86,14 @@ impl CommonDeps {
             Arc::new(
                 config_orchestrator
                     .execute(shared_config_system::ConfigRequest::load_sync(
-                        &shared_common::taxonomy_path_vo::FilePath::new(".").unwrap_or_default(),
+                        &shared::taxonomy_path_vo::FilePath::new(".").unwrap_or_default(),
                     ))
                     .into_sync_config(),
             ),
-            Arc::new(shared_common::LayerMapVO::new(
+            Arc::new(shared::LayerMapVO::new(
                 config_orchestrator
                     .execute(shared_config_system::ConfigRequest::load_sync(
-                        &shared_common::taxonomy_path_vo::FilePath::new(".").unwrap_or_default(),
+                        &shared::taxonomy_path_vo::FilePath::new(".").unwrap_or_default(),
                     ))
                     .into_sync_config()
                     .layers
@@ -122,7 +122,7 @@ impl CommonDeps {
         let role_container = role_rules::root_role_rules_container::RoleContainer::new_with_config(
             config_orchestrator
                 .execute(shared_config_system::ConfigRequest::load_sync(
-                    &shared_common::taxonomy_path_vo::FilePath::new(".").unwrap_or_default(),
+                    &shared::taxonomy_path_vo::FilePath::new(".").unwrap_or_default(),
                 ))
                 .into_sync_config(),
         );
@@ -172,7 +172,7 @@ impl CommonDeps {
         });
 
         let git_container = git_hooks::root_git_hooks_container::GitContainer::new(
-            shared_common::taxonomy_path_vo::FilePath::new(".").unwrap_or_default(),
+            shared::taxonomy_path_vo::FilePath::new(".").unwrap_or_default(),
             filesystem.clone(),
             filesystem_io.clone(),
             code_analysis_linter.clone(),

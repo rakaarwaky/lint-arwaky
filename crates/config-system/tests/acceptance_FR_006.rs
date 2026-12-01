@@ -2,8 +2,8 @@
 // Tests threshold validation and adapter enablement per FR-006 spec.
 mod mock_common;
 
-use shared_common::AdapterName;
-use shared_common::{Count, Score};
+use shared::AdapterName;
+use shared::{Count, Score};
 use shared_config_system::utility_config_parser::validate_thresholds;
 use shared_config_system::{AdapterEntry, AdapterStatus, ProjectConfig, Thresholds};
 

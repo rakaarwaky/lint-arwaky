@@ -46,7 +46,7 @@ The Agentic Engineering System is a layered, AI-native architecture pattern. It 
 | AES608 | Doc       | DATA Document         | HIGH            |
 | AES609 | Doc       | FRD Document          | HIGH            |
 | AES610 | Doc       | DESIGN Document       | HIGH            |
-| AES701 | Structure | Kernel-Crate Purity   | MEDIUM          |
+| AES701 | Structure | Shared-Crate Purity   | MEDIUM          |
 | AES702 | Structure | Feature Folder Health | MEDIUM          |
 | AES703 | Structure | Surface Folder Purity | MEDIUM          |
 | AES704 | Structure | Test Suite Coverage   | MEDIUM          |
@@ -453,12 +453,12 @@ project-root/
 | Surface     | `crates/<name-surfaces>/` | `surface_*`                               | `DESIGN.md` + `BACKLOG.md` |
 | Shared      | `crates/shared/` | `contract_*` + `taxonomy_*` + `utility_*` | `DATA.md` + `BACKLOG.md`   |
 
-### AES701 — Kernel-Crate Purity
+### AES701 — Shared-Crate Purity
 
 | Field      | Value                                                                                                                                                                           |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Fires when | The single kernel crate (`<member>/shared/`, e.g. `crates/shared/`) holds a `capabilities_*`, `agent_*`, or `surface_*` file (`shared_has_forbidden_files`), or lacks its DATA.md + BACKLOG.md doc pair (`shared_missing_doc_pair`) |
-| Scope      | The single `shared/` kernel crate under each member dir                                                                                                                         |
+| Fires when | The single flat `shared` crate (`<member>/shared/`) holds a `capabilities_*`, `agent_*`, or `surface_*` file (`shared_has_forbidden_files`), or lacks its DATA.md + BACKLOG.md doc pair (`shared_missing_doc_pair`) |
+| Scope      | The single `shared/` folder under each member dir                                                                                                                               |
 | Fix        | Move misplaced layer files to a feature or surface folder; add DATA.md and BACKLOG.md                                                                                           |
 
 ### AES702 — Feature Folder Health

@@ -1,6 +1,6 @@
 // E2E tests — cli command flow.
+use shared::FilePath;
 use shared_cli_commands::Format;
-use shared_common::FilePath;
 use std::sync::Arc;
 
 #[test]
@@ -15,7 +15,7 @@ fn e2e_scan_command_full_flow() {
             Option<Arc<dyn shared_config_system::IConfigOrchestratorAggregate>>,
             Option<String>,
             Option<String>,
-        ) -> shared_common::ExitCode,
+        ) -> shared::ExitCode,
     >();
 }
 
@@ -29,6 +29,6 @@ fn e2e_quality_command_full_flow() {
             Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
             Option<String>,
             Vec<String>,
-        ) -> shared_common::ExitCode,
+        ) -> shared::ExitCode,
     >();
 }

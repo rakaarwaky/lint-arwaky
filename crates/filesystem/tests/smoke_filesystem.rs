@@ -1,7 +1,7 @@
 // Smoke test — verify the filesystem crate boots and core operations respond within 5s.
 use filesystem_lint_arwaky::root_filesystem_container::FilesystemContainer;
-use shared_common::PatternList;
-use shared_common::taxonomy_language_vo::Language;
+use shared::PatternList;
+use shared::taxonomy_language_vo::Language;
 use shared_filesystem::FilesystemRequest;
 use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
 use std::path::PathBuf;
@@ -70,10 +70,7 @@ fn filesystem_workspace_detection_responds() {
     let container = FilesystemContainer::new();
     let workspace = container.workspace();
     let lang = workspace.detect_language_from_path("src/main.rs");
-    assert_eq!(
-        lang,
-        shared_common::taxonomy_language_vo::ConfigLanguage::Rust
-    );
+    assert_eq!(lang, shared::taxonomy_language_vo::ConfigLanguage::Rust);
     let elapsed = start.elapsed();
     assert!(
         elapsed.as_secs() < 5,
@@ -87,7 +84,7 @@ fn filesystem_tool_resolution_responds() {
     let start = std::time::Instant::now();
     let container = FilesystemContainer::new();
     let tools = container.tool_resolution();
-    let name = shared_common::taxonomy_adapter_name_vo::ToolName::new("sh");
+    let name = shared::taxonomy_adapter_name_vo::ToolName::new("sh");
     assert!(tools.is_binary_available(&name));
     let elapsed = start.elapsed();
     assert!(

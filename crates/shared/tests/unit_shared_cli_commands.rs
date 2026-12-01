@@ -1,5 +1,7 @@
 // Unit tests — shared/cli_commands taxonomy types.
 use clap::Parser;
+use shared::Score;
+use shared::taxonomy_severity_vo::Severity;
 use shared_cli_commands::Format;
 use shared_cli_commands::ScanGroup;
 use shared_cli_commands::taxonomy_cli_commands_request::{ScanMode, ScanRequest, ScanTarget};
@@ -11,8 +13,6 @@ use shared_cli_commands::taxonomy_cli_commands_vo::{
 use shared_cli_commands::taxonomy_cli_commands_vo::{
     TransportEndpoint, TransportProtocol, TransportUrlVO,
 };
-use shared_common::Score;
-use shared_common::taxonomy_severity_vo::Severity;
 
 // ── Cli / Commands (clap) ───────────────────────────────────
 #[test]
@@ -266,7 +266,7 @@ fn scan_mode_default_is_check() {
 // ── ScanReport / diagnostics ────────────────────────────────
 #[test]
 fn scan_report_violation_count_ignores_info() {
-    use shared_common::LintResult;
+    use shared::LintResult;
     let info = LintResult::new_arch("a.rs", 1, "AES101", Severity::INFO, "info");
     let high = LintResult::new_arch("b.rs", 1, "AES101", Severity::HIGH, "bad");
     let report = ScanReport::new(vec![info, high], Vec::new());
@@ -297,7 +297,7 @@ fn pipeline_diagnostic_new() {
 /// files survive.
 #[test]
 fn scan_report_suppresses_parser_diagnostic_when_parse_result_exists() {
-    use shared_common::LintResult;
+    use shared::LintResult;
     let parse_result = LintResult::new_arch(
         "src/bad.rs",
         1,

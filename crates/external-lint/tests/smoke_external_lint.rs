@@ -10,11 +10,11 @@ mod mock_filesystem;
 use std::sync::Arc;
 use std::time::Instant;
 
-use shared_common::taxonomy_adapter_error::LinterOperationError;
-use shared_common::taxonomy_adapter_name_vo::AdapterName;
-use shared_common::taxonomy_job_vo::ResponseData;
-use shared_common::taxonomy_message_vo::ComplianceStatus;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_adapter_error::LinterOperationError;
+use shared::taxonomy_adapter_name_vo::AdapterName;
+use shared::taxonomy_job_vo::ResponseData;
+use shared::taxonomy_message_vo::ComplianceStatus;
+use shared::taxonomy_path_vo::FilePath;
 use shared_external_lint::ICommandExecutorProtocol;
 use shared_external_lint::IJsToolResolutionProtocol;
 use shared_external_lint::contract_external_lint_protocol::IExternalLintSelectorProtocol;
@@ -27,7 +27,7 @@ struct MockCmdExecutor;
 impl ICommandExecutorProtocol for MockCmdExecutor {
     fn execute_command(
         &self,
-        _: shared_common::taxonomy_common_vo::PatternList,
+        _: shared::taxonomy_common_vo::PatternList,
         _: FilePath,
         _: Option<shared_external_lint::taxonomy_duration_vo::Timeout>,
     ) -> anyhow::Result<ResponseData> {
@@ -61,7 +61,7 @@ struct MockJsResolution;
 impl IJsToolResolutionProtocol for MockJsResolution {
     fn resolve_js_cmd(
         &self,
-        _: &shared_common::taxonomy_adapter_name_vo::ToolName,
+        _: &shared::taxonomy_adapter_name_vo::ToolName,
         _: Vec<String>,
         _: &FilePath,
     ) -> Option<Vec<String>> {
@@ -73,7 +73,7 @@ impl IJsToolResolutionProtocol for MockJsResolution {
     fn js_apply_fix(
         &self,
         _: &FilePath,
-        _: &shared_common::taxonomy_adapter_name_vo::ToolName,
+        _: &shared::taxonomy_adapter_name_vo::ToolName,
         _: &str,
     ) -> Result<ComplianceStatus, LinterOperationError> {
         Ok(ComplianceStatus::new(false))

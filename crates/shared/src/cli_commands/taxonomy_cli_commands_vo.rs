@@ -5,17 +5,17 @@ use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 
 use crate::taxonomy_action_vo::ActionName;
-use shared_common::taxonomy_format_vo::Format;
-use shared_common::taxonomy_lint_vo::LintResult;
-use shared_common::taxonomy_message_vo::DescriptionVO;
-use shared_common::taxonomy_message_vo::Suggestion;
+use shared::taxonomy_format_vo::Format;
+use shared::taxonomy_lint_vo::LintResult;
+use shared::taxonomy_message_vo::DescriptionVO;
+use shared::taxonomy_message_vo::Suggestion;
 
 // ─── Cli and Commands (from taxonomy_cli_vo) ──────────────────────────
 
 #[derive(Parser, Debug)]
 #[command(name = "lint-arwaky")]
 #[command(about = "Lint Arwaky CLI: Autonomous Code Quality Gatekeeper.", long_about = None)]
-#[command(version = shared_common::RELEASE_VERSION)]
+#[command(version = shared::RELEASE_VERSION)]
 pub struct Cli {
     /// Show debug information
     #[arg(short, long, global = true)]
@@ -164,7 +164,7 @@ pub enum Commands {
 
 // ─── Transport / protocol VOs (from taxonomy_protocol_vo) ─────────────
 
-use shared_common::string_value_object;
+use shared::string_value_object;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct TransportEndpoint {
@@ -432,7 +432,7 @@ impl std::error::Error for PipelineError {}
 pub struct ScanReport {
     pub results: Vec<LintResult>,
     pub diagnostics: Vec<PipelineDiagnostic>,
-    pub score: Option<shared_common::taxonomy_common_vo::Score>,
+    pub score: Option<shared::taxonomy_common_vo::Score>,
 }
 
 impl ScanReport {
@@ -477,12 +477,12 @@ impl ScanReport {
     pub fn violation_count(&self) -> usize {
         self.results
             .iter()
-            .filter(|r| r.severity != shared_common::taxonomy_severity_vo::Severity::INFO)
+            .filter(|r| r.severity != shared::taxonomy_severity_vo::Severity::INFO)
             .count()
     }
 
     /// Attach a score to the report.
-    pub fn with_score(mut self, score: shared_common::taxonomy_common_vo::Score) -> Self {
+    pub fn with_score(mut self, score: shared::taxonomy_common_vo::Score) -> Self {
         self.score = Some(score);
         self
     }

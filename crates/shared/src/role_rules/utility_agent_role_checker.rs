@@ -19,8 +19,8 @@ use crate::taxonomy_role_rules_entity::{
     scan_implementor, scan_type_declarations, workspace_root,
 };
 
-use shared_common::taxonomy_lint_vo::LintResult;
-use shared_common::taxonomy_severity_vo::Severity;
+use shared::taxonomy_lint_vo::LintResult;
+use shared::taxonomy_severity_vo::Severity;
 use shared_filesystem::taxonomy_filesystem_vo::{FileEntry, Language, ParseMetadata};
 
 /// True when `layer` names the agent layer, as a bare name or a parameterised

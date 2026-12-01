@@ -1,6 +1,6 @@
 // PURPOSE: Plugin list — CLI thin wrapper
 // Calls dispatcher for plugin business logic, only adds CLI output.
-use shared_common::ExitCode;
+use shared::ExitCode;
 use shared_external_lint::IExternalLintAggregate;
 use std::sync::Arc;
 

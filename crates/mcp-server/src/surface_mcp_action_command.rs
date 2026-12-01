@@ -7,9 +7,9 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use dispatcher::surface_orphan_action::OrphanFactory;
+use shared::Threshold;
+use shared::taxonomy_path_vo::FilePath;
 use shared_auto_fix::IFixAggregate;
-use shared_common::Threshold;
-use shared_common::taxonomy_path_vo::FilePath;
 use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
 use shared_config_system::{IConfigOrchestratorAggregate, IConfigReadProtocol};
 use shared_doc_rules::IDocRunnerAggregate;
@@ -288,7 +288,7 @@ impl McpActionSurface {
             Err(error) => return error,
         };
         let linter = self.deps.code_analysis_linter.clone();
-        let base = shared_common::GitBranchName::new(base.to_string());
+        let base = shared::GitBranchName::new(base.to_string());
         let path_owned = fp.value.clone();
         let git_result = match Self::run_blocking(move || {
             dispatcher::surface_git_action::collect_git_diff(
@@ -448,9 +448,9 @@ impl McpActionSurface {
                     "partial"
                 };
                 serde_json::json!({
-                    "status": if verdict == shared_common::ExitCode::OK {
+                    "status": if verdict == shared::ExitCode::OK {
                         "ok"
-                    } else if verdict == shared_common::ExitCode::POLICY_FAIL {
+                    } else if verdict == shared::ExitCode::POLICY_FAIL {
                         "warning"
                     } else {
                         "error"

@@ -1,7 +1,7 @@
 // PURPOSE: NamingResponse — response payload for the naming aggregate
 
 use crate::taxonomy_naming_audit_stats_vo::NamingAuditStats;
-use shared_common::taxonomy_violation_item_vo::ViolationItem;
+use shared::taxonomy_violation_item_vo::ViolationItem;
 
 pub enum NamingResponse {
     /// Violations found by the audit, with the per-rule counts of the run.

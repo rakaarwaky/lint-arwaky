@@ -17,10 +17,10 @@
 // }
 // ```
 
-use shared_common::taxonomy_common_vo::ErrorMessage;
-use shared_common::taxonomy_layer_vo::LayerNameVO;
-use shared_common::taxonomy_name_vo::SymbolName;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_common_vo::ErrorMessage;
+use shared::taxonomy_layer_vo::LayerNameVO;
+use shared::taxonomy_name_vo::SymbolName;
+use shared::taxonomy_path_vo::FilePath;
 use std::fmt;
 
 /// Domain-level errors for import analysis.

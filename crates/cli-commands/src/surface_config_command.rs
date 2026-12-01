@@ -1,6 +1,6 @@
 // PURPOSE: Config show — CLI thin wrapper
 // Calls dispatcher for config business logic, only adds CLI output.
-use shared_common::ExitCode;
+use shared::ExitCode;
 use shared_config_system::IConfigOrchestratorAggregate;
 use std::sync::Arc;
 use tracing::warn;

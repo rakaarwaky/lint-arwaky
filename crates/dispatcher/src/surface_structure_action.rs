@@ -9,7 +9,7 @@
 // the document chain.
 use std::sync::Arc;
 
-use shared_common::ViolationItem;
+use shared::ViolationItem;
 use shared_structure_rules::IStructureAggregate;
 use shared_structure_rules::taxonomy_structure_rules_request::StructureRequest;
 use shared_structure_rules::taxonomy_structure_rules_response::StructureResponse;
@@ -40,13 +40,13 @@ pub fn collect_structure(
         .into_iter()
         .filter(|f| !crate::surface_suppression_hook::is_rule_suppressed(&suppressed, &f.code))
         .map(|f| {
-            let code = shared_common::ErrorCode::raw(f.code.clone());
+            let code = shared::ErrorCode::raw(f.code.clone());
             // Structure findings carry paths relative to the audit's findings
             // base — the workspace parent for a member-dir target, the target
             // itself otherwise. Resolve against that base, or a finding that
             // names a file inside a member arrives as `member/file.rs`,
             // which the report cannot place in its tree.
-            let file = shared_common::FilePath::new(
+            let file = shared::FilePath::new(
                 shared_structure_rules::utility_structure_parsers::findings_base(
                     std::path::Path::new(root),
                 )
@@ -55,14 +55,14 @@ pub fn collect_structure(
                 .into_owned(),
             )
             .unwrap_or_default();
-            let message = shared_common::LintMessage::new(f.message.clone());
+            let message = shared::LintMessage::new(f.message.clone());
             ViolationItem {
                 code,
                 file,
-                line: shared_common::LineNumber::default(),
-                column: shared_common::ColumnNumber::default(),
+                line: shared::LineNumber::default(),
+                column: shared::ColumnNumber::default(),
                 message,
-                severity: shared_common::Severity::MEDIUM,
+                severity: shared::Severity::MEDIUM,
                 violation_name: f.violation_type,
                 why: f.why,
                 fix: f.fix,

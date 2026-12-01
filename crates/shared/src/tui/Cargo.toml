@@ -17,5 +17,5 @@ workspace = true
 [dependencies]
 ratatui.workspace = true
 arboard.workspace = true
-shared-common.workspace = true
+shared.workspace = true
 shared-maintenance.workspace = true

@@ -447,7 +447,7 @@ fn project_setup_contracts_are_send_sync() {
 // ── Core VOs are Send + Sync (used across async boundaries) ─
 #[test]
 fn core_value_objects_are_send_sync() {
-    use shared_common::{
+    use shared::{
         AdapterError, ErrorCode, FilePath, Identity, JobId, Language, LintResult, Score, Severity,
         Threshold,
     };
@@ -459,7 +459,7 @@ fn core_value_objects_are_send_sync() {
     assert_send_sync::<ErrorCode>();
     assert_send_sync::<JobId>();
     assert_send_sync::<Language>();
-    assert_send_sync::<shared_common::taxonomy_language_vo::ConfigLanguage>();
+    assert_send_sync::<shared::taxonomy_language_vo::ConfigLanguage>();
     assert_send_sync::<Severity>();
     assert_send_sync::<Score>();
     assert_send_sync::<Threshold>();

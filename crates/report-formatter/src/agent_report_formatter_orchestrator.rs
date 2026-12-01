@@ -2,8 +2,8 @@
 //! ReportFormatterOrchestrator — agent layer that coordinates report formatting.
 //! Implements IReportFormatterAggregate by routing to the specific protocol
 //! of the formatter selected for the requested Format.
+use shared::taxonomy_message_vo::DisplayContent;
 use shared_cli_commands::{Format, ScanReport};
-use shared_common::taxonomy_message_vo::DisplayContent;
 use shared_report_formatter::contract_report_formatter_aggregate::IReportFormatterAggregate;
 use shared_report_formatter::contract_report_formatter_protocol::IJUnitFormatProtocol;
 use shared_report_formatter::contract_report_formatter_protocol::IJsonFormatProtocol;

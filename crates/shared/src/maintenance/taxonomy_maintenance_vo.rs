@@ -3,14 +3,14 @@
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
-use shared_common::taxonomy_adapter_name_vo::AdapterName;
-use shared_common::taxonomy_common_error::ErrorMessage;
-use shared_common::taxonomy_common_vo::Count;
-use shared_common::taxonomy_common_vo::Score;
-use shared_common::taxonomy_message_vo::ComplianceStatus;
-use shared_common::taxonomy_message_vo::DescriptionVO;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_path_vo::FilePathList;
+use shared::taxonomy_adapter_name_vo::AdapterName;
+use shared::taxonomy_common_error::ErrorMessage;
+use shared::taxonomy_common_vo::Count;
+use shared::taxonomy_common_vo::Score;
+use shared::taxonomy_message_vo::ComplianceStatus;
+use shared::taxonomy_message_vo::DescriptionVO;
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePathList;
 
 // ─── Doctor diagnostics ───────────────────────────────────────────────
 

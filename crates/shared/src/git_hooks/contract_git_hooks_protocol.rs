@@ -8,13 +8,13 @@
 
 use crate::taxonomy_git_hooks_error::GitHookError;
 use crate::taxonomy_git_hooks_vo::HookIgnoreUpdateVO;
-use shared_common::taxonomy_git_vo::GitBranchName;
-use shared_common::taxonomy_job_vo::SuccessStatus;
-use shared_common::taxonomy_layer_vo::Identity;
-use shared_common::taxonomy_lint_vo::LintResultList;
-use shared_common::taxonomy_message_vo::DescriptionVO;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_path_vo::FilePathList;
+use shared::taxonomy_git_vo::GitBranchName;
+use shared::taxonomy_job_vo::SuccessStatus;
+use shared::taxonomy_layer_vo::Identity;
+use shared::taxonomy_lint_vo::LintResultList;
+use shared::taxonomy_message_vo::DescriptionVO;
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePathList;
 use shared_file_watch::taxonomy_file_watch_vo::GitDiffResultVO;
 
 /// FR-GitHooks-001: identify changed files via git diff and run the lint

@@ -10,7 +10,7 @@ use git_hooks_lint_arwaky::capabilities_config_init::ConfigInit;
 use git_hooks_lint_arwaky::capabilities_hook_installer::HookInstaller;
 use git_hooks_lint_arwaky::capabilities_hook_uninstaller::HookUninstaller;
 use git_hooks_lint_arwaky::root_git_hooks_container::GitContainer;
-use shared_common::FilePath;
+use shared::FilePath;
 use shared_git_hooks::GitHooksRequest;
 use shared_git_hooks::contract_git_hooks_aggregate::IGitHooksAggregate;
 use shared_git_hooks::{

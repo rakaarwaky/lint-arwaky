@@ -1,7 +1,7 @@
-use shared_common::taxonomy_job_vo::SuccessStatus;
-use shared_common::taxonomy_layer_vo::Identity;
-use shared_common::taxonomy_message_vo::LintMessage;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_job_vo::SuccessStatus;
+use shared::taxonomy_layer_vo::Identity;
+use shared::taxonomy_message_vo::LintMessage;
+use shared::taxonomy_path_vo::FilePath;
 
 use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use shared_filesystem::taxonomy_filesystem_vo::FileMode;

@@ -9,13 +9,13 @@
 // set of well-known files, so the capability walks the workspace itself.
 use std::sync::Arc;
 
-use shared_common::ColumnNumber;
-use shared_common::ErrorCode;
-use shared_common::FilePath;
-use shared_common::LineNumber;
-use shared_common::LintMessage;
-use shared_common::Severity;
-use shared_common::ViolationItem;
+use shared::ColumnNumber;
+use shared::ErrorCode;
+use shared::FilePath;
+use shared::LineNumber;
+use shared::LintMessage;
+use shared::Severity;
+use shared::ViolationItem;
 use shared_doc_rules::DocRulesConfig;
 use shared_doc_rules::IDocRunnerAggregate;
 use shared_doc_rules::StrictModeOverride;

@@ -1,8 +1,8 @@
 // PURPOSE: utility_report_delta — compare two scans' counts. Pure arithmetic,
 // no I/O, so the arithmetic can be tested without a snapshot file.
-use shared_common::MemberDelta;
-use shared_common::ReportDelta;
-use shared_common::ReportSnapshot;
+use shared::MemberDelta;
+use shared::ReportDelta;
+use shared::ReportSnapshot;
 
 /// Compare `now` against `previous`.
 ///

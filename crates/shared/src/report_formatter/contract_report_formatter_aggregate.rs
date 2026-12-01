@@ -5,9 +5,9 @@
 // Surface layer depends on this aggregate to format ScanReport output.
 // The aggregate delegates to the appropriate capabilities formatter
 // (text, json, sarif, junit) based on the requested format.
+use shared::taxonomy_format_vo::Format;
+use shared::taxonomy_message_vo::DisplayContent;
 use shared_cli_commands::taxonomy_cli_commands_vo::ScanReport;
-use shared_common::taxonomy_format_vo::Format;
-use shared_common::taxonomy_message_vo::DisplayContent;
 
 /// IReportFormatterAggregate — aggregate protocol for report formatting.
 ///

@@ -1,6 +1,6 @@
 // Unit tests for NamingConventionChecker — AES101 file naming validation.
 use naming_rules_lint_arwaky::capabilities_naming_convention_checker::NamingConventionChecker;
-use shared_common::{LayerMapVO, LayerNameVO};
+use shared::{LayerMapVO, LayerNameVO};
 use shared_naming_rules::INamingConventionProtocol;
 
 fn checker() -> NamingConventionChecker {
@@ -11,7 +11,7 @@ fn layer_map() -> LayerMapVO {
     let mut map = LayerMapVO::default();
     map.values.insert(
         LayerNameVO::new("taxonomy"),
-        shared_common::LayerDefinition::default(),
+        shared::LayerDefinition::default(),
     );
     map
 }
@@ -132,17 +132,17 @@ fn min_words_above_cache_table_is_honored_exactly() {
     // method so `min_words_from_config` + `naming_regex` are exercised.
     let checker = checker();
     let mut config = shared_config_system::ArchitectureConfig::default();
-    config.naming.word_count = shared_common::taxonomy_common_vo::Count::new(11);
-    let mut results = Vec::<shared_common::ViolationItem>::new();
+    config.naming.word_count = shared::taxonomy_common_vo::Count::new(11);
+    let mut results = Vec::<shared::ViolationItem>::new();
     // 10-word stem with a recognized layer prefix (violates min_words=11).
-    let files = shared_common::FilePathList::new(vec![
-        shared_common::FilePath::new("capabilities_a_b_c_d_e_f_g_h_i.rs".to_string()).unwrap(),
+    let files = shared::FilePathList::new(vec![
+        shared::FilePath::new("capabilities_a_b_c_d_e_f_g_h_i.rs".to_string()).unwrap(),
     ]);
     checker.check_file_naming(
         &config,
         &layer_map(),
         &files,
-        &shared_common::FilePath::new(".").unwrap(),
+        &shared::FilePath::new(".").unwrap(),
         &mut results,
     );
     assert!(
@@ -151,23 +151,23 @@ fn min_words_above_cache_table_is_honored_exactly() {
     );
 }
 
-fn run_min_words(min_words: u64, files: &[&str]) -> Vec<shared_common::ViolationItem> {
+fn run_min_words(min_words: u64, files: &[&str]) -> Vec<shared::ViolationItem> {
     let checker = checker();
     let mut config = shared_config_system::ArchitectureConfig::default();
     config.naming.word_count =
-        shared_common::taxonomy_common_vo::Count::new(min_words.try_into().unwrap());
-    let mut results = Vec::<shared_common::ViolationItem>::new();
-    let path_list = shared_common::FilePathList::new(
+        shared::taxonomy_common_vo::Count::new(min_words.try_into().unwrap());
+    let mut results = Vec::<shared::ViolationItem>::new();
+    let path_list = shared::FilePathList::new(
         files
             .iter()
-            .map(|f| shared_common::FilePath::new(*f).unwrap())
+            .map(|f| shared::FilePath::new(*f).unwrap())
             .collect(),
     );
     checker.check_file_naming(
         &config,
         &layer_map(),
         &path_list,
-        &shared_common::FilePath::new(".").unwrap(),
+        &shared::FilePath::new(".").unwrap(),
         &mut results,
     );
     results

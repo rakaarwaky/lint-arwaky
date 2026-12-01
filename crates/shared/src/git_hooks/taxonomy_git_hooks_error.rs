@@ -1,12 +1,12 @@
 // PURPOSE: GitHookError — structured error type for git hook operation failures
-use shared_common::domain_error_vo;
+use shared::domain_error_vo;
 
 domain_error_vo!(GitHookError, "Git Hook Error", "GIT_HOOK", 3001u16);
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use shared_common::taxonomy_message_vo::LintMessage;
+    use shared::taxonomy_message_vo::LintMessage;
 
     #[test]
     fn git_hook_error_has_expected_shape() {

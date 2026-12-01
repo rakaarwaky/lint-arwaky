@@ -2,7 +2,7 @@
 mod mock_common;
 
 use config_system_lint_arwaky::capabilities_parser_provider::ConfigParserProvider;
-use shared_common::FilePath;
+use shared::FilePath;
 use shared_config_system::IConfigMergeProtocol;
 use std::fs;
 use tempfile::TempDir;
@@ -157,7 +157,7 @@ architecture:
     );
     let (merged, _warnings) = make_parser().merge_config_with_defaults(
         &parsed,
-        shared_common::taxonomy_language_vo::ConfigLanguage::Python,
+        shared::taxonomy_language_vo::ConfigLanguage::Python,
     );
     let aes305 = merged
         .rules

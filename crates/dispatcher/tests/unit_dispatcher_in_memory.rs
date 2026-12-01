@@ -8,7 +8,7 @@
 mod mock_common;
 
 use dispatcher_lint_arwaky::surface_check_action::collect_scan;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePath;
 
 fn opts_without_aggregates() -> dispatcher_lint_arwaky::surface_check_action::ScanOptions {
     dispatcher_lint_arwaky::surface_check_action::ScanOptions {

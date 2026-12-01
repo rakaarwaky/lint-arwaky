@@ -7,12 +7,12 @@
 use naming_rules_lint_arwaky::capabilities_naming_convention_checker::NamingConventionChecker;
 use naming_rules_lint_arwaky::capabilities_suffix_policy_checker::SuffixPolicyChecker;
 use naming_rules_lint_arwaky::capabilities_test_file_prefix_checker::TestFilePrefixChecker;
-use shared_common::PatternList;
-use shared_common::SuffixPolicyVO;
-use shared_common::taxonomy_layer_vo::LayerNameVO;
-use shared_common::taxonomy_layer_vo::{LayerDefinition, LayerMapVO};
-use shared_common::taxonomy_severity_vo::Severity;
-use shared_common::taxonomy_violation_item_vo::ViolationItem;
+use shared::PatternList;
+use shared::SuffixPolicyVO;
+use shared::taxonomy_layer_vo::LayerNameVO;
+use shared::taxonomy_layer_vo::{LayerDefinition, LayerMapVO};
+use shared::taxonomy_severity_vo::Severity;
+use shared::taxonomy_violation_item_vo::ViolationItem;
 use shared_naming_rules::NAMING_LINE_WIDTH;
 use shared_naming_rules::SUFFIX_POLICY_STRICT;
 use shared_naming_rules::taxonomy_naming_audit_stats_vo::NamingAuditStats;

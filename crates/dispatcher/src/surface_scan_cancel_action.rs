@@ -7,8 +7,8 @@
 //
 // `CancellableScanOutcome` and `collect_scan_with_cancel` are re-exported from
 // `surface_check_action` so existing import paths stay valid.
-use shared_common::FilePath;
-use shared_common::ViolationItem;
+use shared::FilePath;
+use shared::ViolationItem;
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
 
@@ -248,7 +248,7 @@ fn run_all_linters_in_process_cancel(
         .orphan
         .execute(OrphanRequest::scan(
             &root_fp,
-            &shared_common::taxonomy_common_vo::PatternList::new(ignored.clone()),
+            &shared::taxonomy_common_vo::PatternList::new(ignored.clone()),
         ))
         .into_detailed_scan_outcome();
     if orphan_unread > 0 {

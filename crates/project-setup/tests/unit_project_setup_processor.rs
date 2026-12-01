@@ -1,5 +1,5 @@
 // Unit tests — capability protocol methods for each capability separately.
-use shared_common::taxonomy_path_vo::DirectoryPath;
+use shared::taxonomy_path_vo::DirectoryPath;
 use shared_project_setup::{
     IEnvGenerationProtocol, ILanguageDetectionProtocol, IMcpConfigGenerationProtocol,
 };

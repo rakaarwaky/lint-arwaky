@@ -8,8 +8,8 @@
 // capability and this agent holds it as a dependency and delegates to it.
 
 use rayon::prelude::*;
-use shared_common::taxonomy_lint_vo::LintResult;
-use shared_common::taxonomy_severity_vo::Severity;
+use shared::taxonomy_lint_vo::LintResult;
+use shared::taxonomy_severity_vo::Severity;
 use shared_filesystem::taxonomy_filesystem_vo::{ExternalReferenceMap, FileEntry};
 use shared_role_rules::contract_role_protocol::IAgentRoleProtocol;
 use shared_role_rules::contract_role_protocol::ICapabilitiesRoleProtocol;
@@ -167,8 +167,8 @@ impl RoleOrchestrator {
             .unwrap_or_default();
         let basename = stem;
 
-        // Skip barrel files (single source: shared_common::DEFAULT_RULE_EXCEPTIONS)
-        if shared_common::DEFAULT_RULE_EXCEPTIONS.contains(&filename) || filename == "main.rs" {
+        // Skip barrel files (single source: shared::DEFAULT_RULE_EXCEPTIONS)
+        if shared::DEFAULT_RULE_EXCEPTIONS.contains(&filename) || filename == "main.rs" {
             return;
         }
 

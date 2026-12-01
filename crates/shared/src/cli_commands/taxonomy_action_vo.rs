@@ -5,8 +5,8 @@
 // `string_value_object!` macro.
 //
 // JobId is re-exported from common for backward compatibility.
-use shared_common::string_value_object;
-pub use shared_common::taxonomy_job_vo::JobId;
+use shared::string_value_object;
+pub use shared::taxonomy_job_vo::JobId;
 
 string_value_object!(ActionName);
 

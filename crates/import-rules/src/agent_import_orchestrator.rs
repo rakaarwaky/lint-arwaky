@@ -7,10 +7,10 @@ use std::collections::HashMap;
 use std::path::Path;
 use std::sync::Arc;
 
-use shared_cli_commands::LintResult;
-use shared_common::{
+use shared::{
     ContentString, ErrorMessage, FilePath, FilePathList, ScanError, Severity, SymbolName,
 };
+use shared_cli_commands::LintResult;
 use shared_config_system::ArchitectureConfig;
 use shared_filesystem::FilesystemRequest;
 use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
@@ -32,7 +32,7 @@ use shared_import_rules::taxonomy_import_rules_constant::{
 use shared_import_rules::taxonomy_import_rules_request::ImportRequest;
 use shared_import_rules::taxonomy_import_rules_response::ImportResponse;
 
-use shared_common::taxonomy_layer_vo::LayerMapVO;
+use shared::taxonomy_layer_vo::LayerMapVO;
 use tracing::warn;
 
 // ─── Block 1: Module Declaration ───────────────────────────

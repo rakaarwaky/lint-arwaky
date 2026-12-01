@@ -1,7 +1,7 @@
 // PURPOSE: Fix command — CLI thin wrapper
 // Calls dispatcher for fix business logic, only adds CLI output.
+use shared::{ExitCode, FilePath};
 use shared_auto_fix::IFixAggregate;
-use shared_common::{ExitCode, FilePath};
 use shared_quality_rules::ICodeAnalysisAggregate;
 use std::sync::Arc;
 use tracing::{error, info};

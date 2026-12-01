@@ -6,7 +6,7 @@
 //   1. Config YAML staged into `OUT_DIR` for
 //      `shared-project-setup-lint-arwaky`.
 //   2. Release version emitted into `OUT_DIR/release_version.rs` for
-//      `shared-common-lint-arwaky`.
+//      `shared-lint-arwaky`.
 //   3. Comrak codegen of the doc-linter shape constants into
 //      `OUT_DIR/doc_generated.rs` for `shared-doc-rules-lint-arwaky`.
 //
@@ -15,8 +15,8 @@
 // package to an isolated directory, so any path above the crate root is
 // missing there). `resolve_assets` walks up from the manifest dir to the
 // ancestor that carries `config/`; the three manifest
-// layouts (`crates/shared/src/{project_setup,common,doc_rules}`) all land
-// on `crates/shared/` in a workspace build.
+// layouts (`crates/shared` and `crates/shared/src/{project_setup,doc_rules}`)
+// all land on `crates/shared/` in a workspace build.
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -146,7 +146,7 @@ fn stage_release_version(manifest_dir: &Path, out_dir: &Path) {
 }
 
 /// Walk up from `start` to the directory carrying `VERSION`. The crate sits
-/// at `crates/shared/src/common`, so the workspace root is three levels up;
+/// at `crates/shared`, so the workspace root is two levels up;
 /// the loop also covers the packaged layout where the file is copied in
 /// beside the manifest.
 fn find_version_file(start: &Path) -> Option<PathBuf> {

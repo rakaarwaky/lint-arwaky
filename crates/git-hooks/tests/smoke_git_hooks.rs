@@ -1,6 +1,6 @@
 // Smoke tests — verify container creation and aggregate access complete within 5s.
 use git_hooks_lint_arwaky::root_git_hooks_container::GitContainer;
-use shared_common::FilePath;
+use shared::FilePath;
 use shared_quality_rules::ICodeAnalysisAggregate;
 use std::sync::Arc;
 

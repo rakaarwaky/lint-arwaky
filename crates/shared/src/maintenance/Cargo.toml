@@ -15,5 +15,5 @@ path = "mod.rs"
 workspace = true
 
 [dependencies]
-shared-common.workspace = true
+shared.workspace = true
 serde.workspace = true

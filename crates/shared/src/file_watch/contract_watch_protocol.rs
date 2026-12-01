@@ -8,7 +8,7 @@
 use crate::taxonomy_file_watch_error::WatchServiceError;
 use crate::taxonomy_file_watch_vo::WatchConfig;
 use crate::taxonomy_file_watch_vo::WatchEvent;
-use shared_common::taxonomy_common_vo::BooleanVO;
+use shared::taxonomy_common_vo::BooleanVO;
 
 /// FR-FileWatch-001: Watch Filesystem Lifecycle.
 ///

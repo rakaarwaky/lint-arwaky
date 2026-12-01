@@ -14,7 +14,7 @@ use crate::taxonomy_maintenance_vo::{
     DependencyReport, DoctorResultVO, HealthCheckResult, SecurityScanReport, SelfUpdateResultVO,
     ToolchainDiagnostics,
 };
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePath;
 
 /// FR-Maintenance-001: Environment Health Check (doctor + toolchain).
 pub trait IDoctorProtocol: Send + Sync {

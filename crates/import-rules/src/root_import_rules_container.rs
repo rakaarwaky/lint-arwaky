@@ -1,6 +1,6 @@
 // PURPOSE: ImportContainer — wiring for import-rules feature (root layer, wiring only)
 use crate::agent_import_orchestrator::{ImportOrchestrator, ImportOrchestratorDeps};
-use shared_common::FilePath;
+use shared::FilePath;
 use shared_config_system::{ArchitectureConfig, IConfigOrchestratorAggregate};
 
 use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;

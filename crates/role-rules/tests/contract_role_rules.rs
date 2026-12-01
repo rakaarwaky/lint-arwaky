@@ -18,7 +18,7 @@ use role_rules_lint_arwaky::capabilities_taxonomy_role_auditor::TaxonomyRoleChec
 use role_rules_lint_arwaky::capabilities_utility_python_role_auditor::UtilityPythonRoleAuditor;
 use role_rules_lint_arwaky::capabilities_utility_rust_role_auditor::UtilityRustRoleAuditor;
 use role_rules_lint_arwaky::capabilities_utility_ts_role_auditor::UtilityTypeScriptRoleAuditor;
-use shared_common::LintResult;
+use shared::LintResult;
 use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
 use shared_role_rules::taxonomy_role_rules_request::RoleRequest;
 use shared_role_rules::{

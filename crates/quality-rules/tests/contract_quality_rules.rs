@@ -17,7 +17,7 @@ use shared_quality_rules::IDeadInheritanceProtocol;
 use shared_quality_rules::ILineCheckerProtocol;
 use shared_quality_rules::IMandatoryClassProtocol;
 
-use shared_common::LayerMapVO;
+use shared::LayerMapVO;
 use shared_config_system::ArchitectureConfig;
 
 // ── ArchLineChecker → ILineCheckerProtocol ──────────────────

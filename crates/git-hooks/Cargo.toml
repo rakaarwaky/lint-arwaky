@@ -10,7 +10,7 @@ workspace = true
 
 [dependencies]
 shared-cli-commands.workspace = true
-shared-common.workspace = true
+shared.workspace = true
 shared-file-watch.workspace = true
 shared-filesystem.workspace = true
 shared-git-hooks.workspace = true

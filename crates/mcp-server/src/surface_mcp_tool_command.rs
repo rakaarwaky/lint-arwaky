@@ -234,10 +234,7 @@ impl ServerHandler for LintArwakyMcpServer {
         builder.tools = Some(ToolsCapability::default());
         let capabilities = builder.build();
         ServerConfig::new(capabilities)
-            .with_server_info(Implementation::new(
-                "lint-arwaky",
-                shared_common::RELEASE_VERSION,
-            ))
+            .with_server_info(Implementation::new("lint-arwaky", shared::RELEASE_VERSION))
             .with_protocol_version(ProtocolVersion::default())
     }
 }

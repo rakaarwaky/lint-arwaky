@@ -1,6 +1,6 @@
 // Integration tests — cli-commands with real filesystem.
+use shared::FilePath;
 use shared_cli_commands::Format;
-use shared_common::FilePath;
 use std::sync::Arc;
 
 #[test]
@@ -14,7 +14,7 @@ fn integration_scan_command_accepts_filesystem_aggregate() {
             Option<Arc<dyn shared_config_system::IConfigOrchestratorAggregate>>,
             Option<String>,
             Option<String>,
-        ) -> shared_common::ExitCode,
+        ) -> shared::ExitCode,
     >();
 }
 
@@ -30,6 +30,6 @@ fn integration_orphan_command_accepts_config_aggregate() {
             Arc<dyn shared_report_formatter::IReportFormatterAggregate>,
             Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
             Option<String>,
-        ) -> shared_common::ExitCode,
+        ) -> shared::ExitCode,
     >();
 }

@@ -5,8 +5,8 @@
 // no aggregate exists for git subprocess execution. This is a known gap —
 // a GitCommandsAggregate should be created in a git-operations crate to
 // abstract subprocess calls behind a contract trait.
+use shared::{FilePath, GitBranchName};
 use shared_cli_commands::LintResult;
-use shared_common::{FilePath, GitBranchName};
 use shared_git_hooks::{GitHooksRequest, IGitHooksAggregate};
 use shared_quality_rules::CodeAnalysisRequest;
 use shared_quality_rules::ICodeAnalysisAggregate;

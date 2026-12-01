@@ -18,7 +18,7 @@ fn analyzer_with_rulevo(
 ) -> CodeDuplicationAnalyzer {
     let mut config = ArchitectureConfig::default();
     config.rules.push(shared_config_system::ArchitectureRule {
-        name: shared_common::taxonomy_message_vo::DescriptionVO::new("AES305".to_string()),
+        name: shared::taxonomy_message_vo::DescriptionVO::new("AES305".to_string()),
         code_analysis: rulevo,
         ..Default::default()
     });

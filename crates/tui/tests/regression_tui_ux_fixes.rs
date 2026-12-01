@@ -4,7 +4,7 @@
 //! that issue described cannot come back silently.
 
 use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
-use shared_common::Severity;
+use shared::Severity;
 use shared_tui::utility_tui_theme as theme;
 use tui_lint_arwaky::surface_bindings_store::{ShortcutAction, action_for};
 use tui_lint_arwaky::surface_tui_command::{from_key_event, too_small_message};

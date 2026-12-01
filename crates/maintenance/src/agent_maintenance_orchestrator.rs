@@ -1,5 +1,5 @@
-use shared_common::taxonomy_job_vo::JobId;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_job_vo::JobId;
+use shared::taxonomy_path_vo::FilePath;
 
 use shared_maintenance::contract_maintenance_aggregate::IMaintenanceAggregate;
 use shared_maintenance::contract_maintenance_protocol::{

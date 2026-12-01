@@ -1,7 +1,7 @@
 // PURPOSE: ConfigCommandsSurface — config show business logic, no formatting.
 // Adapted: sync — iterates known languages using read_config (sync) instead of
 // list_config_files (async). No tokio runtime needed.
-use shared_common::FilePath;
+use shared::FilePath;
 use shared_config_system::{ConfigLanguage, ConfigRequest, IConfigOrchestratorAggregate};
 use std::sync::Arc;
 

@@ -2,7 +2,7 @@
 // Shared across all crates that need file I/O, parsing, or dependency graph types.
 
 use serde::{Deserialize, Serialize};
-pub use shared_common::taxonomy_language_vo::Language;
+pub use shared::taxonomy_language_vo::Language;
 use std::collections::HashMap;
 use std::path::PathBuf;
 

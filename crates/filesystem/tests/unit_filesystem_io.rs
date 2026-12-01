@@ -1,6 +1,6 @@
 // Unit tests for CapabilitiesFileSystemIO — FR-003: File I/O & Directory Operations.
 use filesystem_lint_arwaky::capabilities_filesystem_io::CapabilitiesFileSystemIO;
-use shared_common::PatternList;
+use shared::PatternList;
 use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use shared_filesystem::taxonomy_filesystem_vo::FileExtension;
 use std::path::Path;

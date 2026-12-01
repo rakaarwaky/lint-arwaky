@@ -1,12 +1,12 @@
 // PURPOSE: DependencyCycleAnalyzer — AES205: circular dependency detection
 use rayon::iter::IntoParallelRefIterator;
 use rayon::iter::ParallelIterator;
+use shared::taxonomy_layer_vo::LayerMapVO;
+use shared::taxonomy_layer_vo::LayerNameVO;
+use shared::taxonomy_name_vo::SymbolName;
+use shared::utility_architecture_layer_detector;
+use shared::{FilePath, FilePathList, Severity};
 use shared_cli_commands::LintResult;
-use shared_common::taxonomy_layer_vo::LayerMapVO;
-use shared_common::taxonomy_layer_vo::LayerNameVO;
-use shared_common::taxonomy_name_vo::SymbolName;
-use shared_common::utility_architecture_layer_detector;
-use shared_common::{FilePath, FilePathList, Severity};
 use shared_filesystem::taxonomy_filesystem_vo::ImportEntry;
 
 use shared_config_system::ArchitectureConfig;

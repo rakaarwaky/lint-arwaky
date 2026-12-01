@@ -4,7 +4,7 @@ use crate::surface_check_action::{
     FilesystemSeam, ScanAggregates, canonicalize_via, detect_language_from_path,
     run_all_linters_in_process,
 };
-use shared_common::ViolationItem;
+use shared::ViolationItem;
 use shared_filesystem::FilesystemRequest;
 use shared_filesystem::utility_filesystem_io::is_source_file;
 use shared_filesystem::utility_path_filter;
@@ -77,7 +77,7 @@ pub(crate) fn build_skip_dirs(
     scan_root: &std::path::Path,
 ) -> std::collections::HashSet<&'static str> {
     let mut skip_dirs: std::collections::HashSet<&str> =
-        shared_common::taxonomy_default_constant::DEFAULT_IGNORED_PATHS
+        shared::taxonomy_default_constant::DEFAULT_IGNORED_PATHS
             .iter()
             .copied()
             .collect();
@@ -419,7 +419,7 @@ pub(crate) fn run_all_linters_json(
 #[cfg(test)]
 mod discovery_tests {
     use super::*;
-    use shared_common::taxonomy_language_vo::Language;
+    use shared::taxonomy_language_vo::Language;
     use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
     use shared_filesystem::taxonomy_filesystem_vo::{
         FileEntry, ImportEntry, ImportType, ParseMetadata, RustMetadata,

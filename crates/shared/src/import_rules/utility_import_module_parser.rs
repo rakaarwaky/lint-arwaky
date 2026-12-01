@@ -1,6 +1,6 @@
 // PURPOSE: taxonomy_parser_helper — pure utility functions for import parsing
 // Uses resolved_path from filesystem's barrel resolution — no local barrel logic.
-use shared_common::taxonomy_name_vo::SymbolName;
+use shared::taxonomy_name_vo::SymbolName;
 use shared_filesystem::taxonomy_filesystem_vo::ImportEntry;
 
 // ═══════════════════════════════════════════════════════════════

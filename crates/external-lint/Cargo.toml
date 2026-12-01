@@ -8,7 +8,7 @@ repository = "https://github.com/rakaarwaky/lint-arwaky"
 
 [dependencies]
 shared-cli-commands.workspace = true
-shared-common.workspace = true
+shared.workspace = true
 shared-external-lint.workspace = true
 shared-filesystem.workspace = true
 shared-quality-rules.workspace = true

@@ -2,7 +2,7 @@
 use criterion::{Criterion, criterion_group, criterion_main};
 use git_hooks_lint_arwaky::capabilities_hook_installer::HookInstaller;
 use git_hooks_lint_arwaky::capabilities_hook_uninstaller::HookUninstaller;
-use shared_common::FilePath;
+use shared::FilePath;
 use shared_git_hooks::{IHookInstallProtocol, IHookUninstallProtocol};
 use tempfile::TempDir;
 

@@ -47,7 +47,7 @@ mod tests {
 
     fn entry(name: &str, timeout: f64) -> AdapterEntry {
         let mut e = AdapterEntry::new(
-            shared_common::taxonomy_adapter_name_vo::AdapterName::new(name).unwrap(),
+            shared::taxonomy_adapter_name_vo::AdapterName::new(name).unwrap(),
             AdapterStatus::Enabled,
             1.0,
         );

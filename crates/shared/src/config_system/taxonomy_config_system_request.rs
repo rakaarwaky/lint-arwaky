@@ -1,7 +1,7 @@
 // PURPOSE: ConfigRequest — request payload for the config aggregate
 
 use crate::taxonomy_language_vo::ConfigLanguage;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePath;
 
 pub enum ConfigRequest {
     /// Load config for the detected language of a project.

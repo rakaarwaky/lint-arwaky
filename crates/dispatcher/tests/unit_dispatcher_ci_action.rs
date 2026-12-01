@@ -10,7 +10,7 @@
 mod mock_common;
 
 use dispatcher_lint_arwaky::surface_ci_action::{CI_RULE_GROUPS, collect_ci};
-use shared_common::{FilePath, Threshold};
+use shared::{FilePath, Threshold};
 
 fn threshold(value: u32) -> Threshold {
     Threshold::try_new(value).expect("threshold in range")

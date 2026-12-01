@@ -6,7 +6,7 @@ use crate::surface_check_action::{
     FilesystemSeam, ScanAggregates, canonicalize_via, detect_language_from_path,
 };
 use crate::surface_ci_action::run_isolated;
-use shared_common::ViolationItem;
+use shared::ViolationItem;
 use shared_doc_rules::taxonomy_doc_rules_request::DocRequest;
 use shared_doc_rules::taxonomy_doc_rules_response::DocResponse;
 use shared_filesystem::FilesystemRequest;
@@ -100,8 +100,7 @@ pub(crate) fn doc_violations_in_scope(target: &str, agg: &ScanAggregates) -> Vec
             // Store the resolved path, not `finding.doc`. A bare relative name
             // cannot be placed in the report's folder tree, so it would fall
             // back to the scan root and appear to belong to no member.
-            let file =
-                shared_common::FilePath::new(doc_path.to_string_lossy().into_owned()).ok()?;
+            let file = shared::FilePath::new(doc_path.to_string_lossy().into_owned()).ok()?;
             // Missing-doc findings (missing_required_doc / missing_member_doc)
             // describe a file that does not yet exist on disk — the existence
             // guard must not drop them (Decision Q2). All other doc findings
@@ -119,21 +118,21 @@ pub(crate) fn doc_violations_in_scope(target: &str, agg: &ScanAggregates) -> Vec
             if !exists && !is_missing_doc {
                 return None;
             }
-            let message = shared_common::LintMessage::new(format!(
+            let message = shared::LintMessage::new(format!(
                 "[{}] {}",
                 finding.violation_type, finding.message
             ));
             Some(ViolationItem {
-                code: shared_common::ErrorCode::raw(finding.code),
+                code: shared::ErrorCode::raw(finding.code),
                 file,
                 // The finding already carries the line it anchored to;
                 // hardcoding 1 sent every doc finding to the top of the file.
-                line: shared_common::LineNumber::new(finding.line as i64),
+                line: shared::LineNumber::new(finding.line as i64),
                 // Doc findings anchor to a line, not a column. Reporting a
                 // column of 1 would claim a precision the check does not have.
-                column: shared_common::ColumnNumber::new(0),
+                column: shared::ColumnNumber::new(0),
                 message,
-                severity: shared_common::Severity::HIGH,
+                severity: shared::Severity::HIGH,
                 violation_name: finding.violation_type.to_string(),
                 why: finding.why,
                 fix: finding.fix,
@@ -243,7 +242,7 @@ pub(crate) fn run_single_file_scan(
     seam: &FilesystemSeam,
     scan_root: &std::path::Path,
     agg: &ScanAggregates,
-    root_fp: &shared_common::taxonomy_path_vo::FilePath,
+    root_fp: &shared::taxonomy_path_vo::FilePath,
     ignored: &[String],
 ) -> Vec<ViolationItem> {
     let content = seam
@@ -333,7 +332,7 @@ pub(crate) fn run_single_file_scan(
             .orphan
             .execute(OrphanRequest::scan(
                 root_fp,
-                &shared_common::taxonomy_common_vo::PatternList::new(ignored.to_vec()),
+                &shared::taxonomy_common_vo::PatternList::new(ignored.to_vec()),
             ))
             .into_scan_outcome();
         orphan_violations
@@ -630,12 +629,12 @@ mod tests {
 
     fn make_violation(path: &std::path::Path, code: &str) -> ViolationItem {
         ViolationItem {
-            code: shared_common::ErrorCode::raw(code),
-            file: shared_common::FilePath::new(path.to_string_lossy().to_string()).unwrap(),
-            line: shared_common::LineNumber::new(1),
-            column: shared_common::ColumnNumber::new(0),
-            message: shared_common::LintMessage::new("test"),
-            severity: shared_common::Severity::INFO,
+            code: shared::ErrorCode::raw(code),
+            file: shared::FilePath::new(path.to_string_lossy().to_string()).unwrap(),
+            line: shared::LineNumber::new(1),
+            column: shared::ColumnNumber::new(0),
+            message: shared::LintMessage::new("test"),
+            severity: shared::Severity::INFO,
             violation_name: String::new(),
             why: String::new(),
             fix: String::new(),

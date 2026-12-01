@@ -31,7 +31,7 @@ fn make_file(path: &str, lang: Language, content: &str) -> FileEntry {
     }
 }
 
-fn run_audit(files: Vec<FileEntry>) -> Vec<shared_common::LintResult> {
+fn run_audit(files: Vec<FileEntry>) -> Vec<shared::LintResult> {
     let config = ArchitectureConfig::default();
     let container = RoleContainer::new_with_config(config);
     let orch = container.orchestrator();
@@ -55,7 +55,7 @@ const PY_BANNERS: &str = "# ─── Block 1: Module Declaration ───\n\
 
 /// Run the audit and keep only the AES403 findings, which is what every test
 /// in this file asserts on.
-fn aes403_findings(files: Vec<FileEntry>) -> Vec<shared_common::LintResult> {
+fn aes403_findings(files: Vec<FileEntry>) -> Vec<shared::LintResult> {
     run_audit(files)
         .into_iter()
         .filter(|r| r.code.code() == "AES403")
@@ -100,7 +100,7 @@ fn aes403_too_many_types_detected() {
         !aes403.is_empty(),
         "capability with 4 types should trigger AES403"
     );
-    assert_eq!(aes403[0].severity, shared_common::Severity::HIGH);
+    assert_eq!(aes403[0].severity, shared::Severity::HIGH);
 }
 
 // ── Valid capability with implementor → no violation ──
@@ -209,7 +209,7 @@ fn aes403_block_order_inherent_before_protocol_detected() {
         !aes403.is_empty(),
         "inherent impl before protocol impl should trigger AES403"
     );
-    assert_eq!(aes403[0].severity, shared_common::Severity::HIGH);
+    assert_eq!(aes403[0].severity, shared::Severity::HIGH);
     assert_eq!(
         aes403[0].violation_name.as_str(),
         "CAPABILITY_BLOCK_ORDER",
@@ -267,7 +267,7 @@ fn aes403_local_constant_detected() {
         !aes403.is_empty(),
         "file-level const in a capability should trigger AES403"
     );
-    assert_eq!(aes403[0].severity, shared_common::Severity::MEDIUM);
+    assert_eq!(aes403[0].severity, shared::Severity::MEDIUM);
     assert!(
         aes403[0].message.to_string().contains("MAX_RETRIES"),
         "message should name the constant"
@@ -298,7 +298,7 @@ fn aes403_embedded_test_detected() {
         1,
         "an inline test module should produce exactly one AES403 finding"
     );
-    assert_eq!(aes403[0].severity, shared_common::Severity::LOW);
+    assert_eq!(aes403[0].severity, shared::Severity::LOW);
 }
 
 // ── Public helper → CapabilityPublicHelper ──
@@ -328,7 +328,7 @@ fn aes403_public_helper_detected() {
         1,
         "a non-constructor pub helper with no external caller should produce exactly one AES403 finding"
     );
-    assert_eq!(aes403[0].severity, shared_common::Severity::MEDIUM);
+    assert_eq!(aes403[0].severity, shared::Severity::MEDIUM);
     assert!(
         aes403[0].message.to_string().contains("internal_helper"),
         "message should name the helper"
@@ -379,7 +379,7 @@ fn aes403_typescript_helper_before_protocol_flagged() {
         1,
         "a TS helper before the protocol method should flag exactly once"
     );
-    assert_eq!(aes403[0].severity, shared_common::Severity::HIGH);
+    assert_eq!(aes403[0].severity, shared::Severity::HIGH);
     assert_eq!(
         aes403[0].violation_name.as_str(),
         "CAPABILITY_BLOCK_ORDER",
@@ -486,7 +486,7 @@ fn aes403_python_embedded_test_detected() {
         1,
         "a python `def test_*` should produce exactly one AES403 finding"
     );
-    assert_eq!(aes403[0].severity, shared_common::Severity::LOW);
+    assert_eq!(aes403[0].severity, shared::Severity::LOW);
 }
 
 #[test]
@@ -509,7 +509,7 @@ fn aes403_typescript_embedded_test_detected() {
         1,
         "a TypeScript describe block should produce exactly one AES403 finding"
     );
-    assert_eq!(aes403[0].severity, shared_common::Severity::LOW);
+    assert_eq!(aes403[0].severity, shared::Severity::LOW);
 }
 
 // ──────────────────────────────────────────────────────────
@@ -670,7 +670,7 @@ fn aes403_multi_protocol_rust_detected() {
     assert_eq!(
         aes403
             .iter()
-            .filter(|r| r.severity == shared_common::Severity::MEDIUM)
+            .filter(|r| r.severity == shared::Severity::MEDIUM)
             .count(),
         1,
         "multi-protocol violation should be MEDIUM"
@@ -778,7 +778,7 @@ const THREE_BANNERS: &str = "// ─── Block 1: Module Declaration ───\
      // ─── Block 3: Module Helpers ───\n\
      impl BannerProbe { fn helper(&self) -> usize { 2 } }\n";
 
-fn marker_findings(results: &[shared_common::LintResult]) -> Vec<String> {
+fn marker_findings(results: &[shared::LintResult]) -> Vec<String> {
     results
         .iter()
         .filter(|r| r.code.code() == "AES403" && r.message.to_string().contains("block marker"))

@@ -1,5 +1,5 @@
 // Acceptance tests — verify maintenance operations produce valid results.
-use shared_common::FilePath;
+use shared::FilePath;
 use shared_maintenance::IMaintenanceAggregate;
 use shared_maintenance::MaintenanceRequest;
 

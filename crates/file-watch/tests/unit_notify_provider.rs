@@ -27,10 +27,8 @@ async fn real_debounced_event_is_not_discarded() {
     fs::write(&target, "initial").expect("write probe");
 
     let config = WatchConfig {
-        path: shared_common::taxonomy_path_vo::FilePath::new(
-            path_buf.to_string_lossy().into_owned(),
-        )
-        .expect("valid path"),
+        path: shared::taxonomy_path_vo::FilePath::new(path_buf.to_string_lossy().into_owned())
+            .expect("valid path"),
         recursive: false,
         debounce_ms: 50,
         ignore_patterns: Vec::new(),
@@ -87,7 +85,7 @@ async fn ignored_pattern_is_not_forwarded_but_other_paths_are() {
     fs::write(&ignored, "a").expect("write ignored");
 
     let config = WatchConfig {
-        path: shared_common::taxonomy_path_vo::FilePath::new(root.to_string_lossy().into_owned())
+        path: shared::taxonomy_path_vo::FilePath::new(root.to_string_lossy().into_owned())
             .expect("valid path"),
         recursive: false,
         debounce_ms: 50,

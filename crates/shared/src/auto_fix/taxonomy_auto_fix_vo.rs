@@ -1,8 +1,8 @@
 // PURPOSE: FixResult, FixOutcome — value objects for auto-fix application outcomes
 use serde::{Deserialize, Serialize};
 
-use shared_common::taxonomy_common_error::ErrorMessage;
-use shared_common::taxonomy_message_vo::DescriptionVO;
+use shared::taxonomy_common_error::ErrorMessage;
+use shared::taxonomy_message_vo::DescriptionVO;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
 pub struct FixResult {

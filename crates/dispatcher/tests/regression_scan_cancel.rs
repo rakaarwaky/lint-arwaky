@@ -11,7 +11,7 @@ mod mock_common;
 
 use std::sync::atomic::AtomicBool;
 
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePath;
 
 /// Many-file fixture (100+ linted files across crates/modules/packages) so a
 /// full scan is not trivially fast.

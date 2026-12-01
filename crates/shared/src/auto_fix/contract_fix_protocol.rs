@@ -10,11 +10,11 @@
 
 use crate::taxonomy_auto_fix_vo::FixOutcome;
 use crate::taxonomy_auto_fix_vo::FixResult;
-use shared_common::taxonomy_common_vo::LineNumber;
-use shared_common::taxonomy_lint_vo::LintResult;
-use shared_common::taxonomy_message_vo::LintMessage;
-use shared_common::taxonomy_name_vo::SymbolName;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_common_vo::LineNumber;
+use shared::taxonomy_lint_vo::LintResult;
+use shared::taxonomy_message_vo::LintMessage;
+use shared::taxonomy_name_vo::SymbolName;
+use shared::taxonomy_path_vo::FilePath;
 pub trait IUnusedImportFixProtocol: Send + Sync {
     /// FR-001: Remove unused import at the specified line.
     fn fix_unused_import(&self, file_path: &str, line: LineNumber) -> FixOutcome;

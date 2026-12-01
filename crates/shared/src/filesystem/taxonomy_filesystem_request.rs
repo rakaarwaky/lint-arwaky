@@ -1,8 +1,8 @@
 // PURPOSE: FilesystemRequest — request payload for the filesystem aggregate
 
 use crate::taxonomy_filesystem_vo::ImportEntry;
-use shared_common::taxonomy_common_vo::PatternList;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_common_vo::PatternList;
+use shared::taxonomy_path_vo::FilePath;
 use std::path::{Path, PathBuf};
 
 pub enum FilesystemRequest {
@@ -84,7 +84,7 @@ pub enum FilesystemRequest {
     /// Check whether a named binary is available on the system PATH.
     BinaryAvailable { bin_name: String },
     /// Check whether a path belongs to a workspace member.
-    IsMemberPath { path: shared_common::FilePath },
+    IsMemberPath { path: shared::FilePath },
     /// Parse a batch of file entries and fill `parse_metadata` in place.
     ParseAll { entries: Vec<crate::FileEntry> },
     /// Return the cached imports for a single source file.
@@ -265,7 +265,7 @@ impl FilesystemRequest {
             bin_name: bin_name.to_string(),
         }
     }
-    pub fn is_member_path(path: shared_common::FilePath) -> Self {
+    pub fn is_member_path(path: shared::FilePath) -> Self {
         Self::IsMemberPath { path }
     }
     pub fn parse_all(entries: Vec<crate::FileEntry>) -> Self {

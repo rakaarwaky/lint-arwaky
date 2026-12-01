@@ -4,7 +4,7 @@ use crate::taxonomy_project_setup_vo::{
     CreateConfigDirResult, PreFlightResult, ProjectLanguageVO, ProjectLanguagesVO, SetupError,
     WriteConfigResult,
 };
-use shared_common::taxonomy_job_vo::{EnvContentVO, McpConfigVO, SuccessStatus};
+use shared::taxonomy_job_vo::{EnvContentVO, McpConfigVO, SuccessStatus};
 
 pub enum SetupResponse {
     CheckHttp { status: SuccessStatus },

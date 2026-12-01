@@ -1,7 +1,7 @@
 // E2E tests — full config lifecycle from filesystem to validated output.
 mod mock_common;
 
-use shared_common::FilePath;
+use shared::FilePath;
 use shared_config_system::ConfigLanguage;
 use shared_config_system::ConfigRequest;
 use std::fs;

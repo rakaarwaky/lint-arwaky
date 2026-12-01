@@ -2,7 +2,7 @@
 use role_rules_lint_arwaky::capabilities_capabilities_python_role_auditor::CapabilitiesPythonRoleAuditor;
 use role_rules_lint_arwaky::capabilities_capabilities_rust_role_auditor::CapabilitiesRustRoleAuditor;
 use role_rules_lint_arwaky::capabilities_capabilities_ts_role_auditor::CapabilitiesTypeScriptRoleAuditor;
-use shared_common::Severity;
+use shared::Severity;
 use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
 use shared_role_rules::ICapabilitiesRoleProtocol;
 

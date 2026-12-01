@@ -1,11 +1,11 @@
 // PURPOSE: SuffixPolicyChecker — AES102 suffix/prefix policy enforcement capability
 use rayon::prelude::{IntoParallelRefIterator, ParallelIterator};
-use shared_common::taxonomy_layer_vo::LayerNameVO;
-use shared_common::taxonomy_layer_vo::{LayerDefinition, LayerMapVO};
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_path_vo::FilePathList;
-use shared_common::taxonomy_severity_vo::Severity;
-use shared_common::taxonomy_violation_item_vo::ViolationItem;
+use shared::taxonomy_layer_vo::LayerNameVO;
+use shared::taxonomy_layer_vo::{LayerDefinition, LayerMapVO};
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePathList;
+use shared::taxonomy_severity_vo::Severity;
+use shared::taxonomy_violation_item_vo::ViolationItem;
 use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
 use shared_naming_rules::contract_naming_checker_protocol::ISuffixPolicyProtocol;
 use shared_naming_rules::taxonomy_naming_rules_constant::{

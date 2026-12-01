@@ -2,10 +2,10 @@
 // Calls dispatcher for business logic, only adds CLI output.
 use dispatcher::surface_check_action::FilesystemSeam;
 use dispatcher::surface_orphan_action::OrphanFactory;
-use shared_common::ExitCode;
-use shared_common::FilePath;
-use shared_common::ViolationItem;
-use shared_common::format_as_str;
+use shared::ExitCode;
+use shared::FilePath;
+use shared::ViolationItem;
+use shared::format_as_str;
 use shared_config_system::IConfigOrchestratorAggregate;
 use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use shared_quality_rules::ICodeAnalysisAggregate;

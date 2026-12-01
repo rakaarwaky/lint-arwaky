@@ -2,17 +2,17 @@
 
 use std::collections::HashMap;
 
-use shared_common::taxonomy_common_vo::{BooleanVO, ColumnNumber, Count, LineNumber, Score};
-use shared_common::taxonomy_error_vo::ErrorCode;
-use shared_common::taxonomy_layer_vo::LayerNameVO;
-use shared_common::taxonomy_layer_vo::{LayerDefinition, LayerMapVO, NamingConfig};
-use shared_common::taxonomy_lint_vo::{LintResult, LintResultList};
-use shared_common::taxonomy_lint_vo::{Location, LocationList};
-use shared_common::taxonomy_message_vo::DescriptionVO;
-use shared_common::taxonomy_message_vo::LintMessage;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_path_vo::FilePathList;
-use shared_common::taxonomy_severity_vo::Severity;
+use shared::taxonomy_common_vo::{BooleanVO, ColumnNumber, Count, LineNumber, Score};
+use shared::taxonomy_error_vo::ErrorCode;
+use shared::taxonomy_layer_vo::LayerNameVO;
+use shared::taxonomy_layer_vo::{LayerDefinition, LayerMapVO, NamingConfig};
+use shared::taxonomy_lint_vo::{LintResult, LintResultList};
+use shared::taxonomy_lint_vo::{Location, LocationList};
+use shared::taxonomy_message_vo::DescriptionVO;
+use shared::taxonomy_message_vo::LintMessage;
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePathList;
+use shared::taxonomy_severity_vo::Severity;
 use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
 
 /// Build a full lint result chain: Config → LayerMap → LintResult.
@@ -165,8 +165,8 @@ fn lintresultlist_mutation_and_iteration() {
 #[test]
 fn layer_definition_customization() {
     let ld = LayerDefinition {
-        allowed: shared_common::taxonomy_common_vo::PatternList::new(vec!["*_vo.rs"]),
-        forbidden: shared_common::taxonomy_common_vo::PatternList::new(vec!["*_test.rs"]),
+        allowed: shared::taxonomy_common_vo::PatternList::new(vec!["*_vo.rs"]),
+        forbidden: shared::taxonomy_common_vo::PatternList::new(vec!["*_test.rs"]),
         word_count: Count::new(2),
         ..Default::default()
     };

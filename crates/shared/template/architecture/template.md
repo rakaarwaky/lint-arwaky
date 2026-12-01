@@ -46,7 +46,7 @@ The Agentic Engineering System is a layered, AI-native architecture pattern. It 
 | AES608 | Doc       | DATA Document         | HIGH            |
 | AES609 | Doc       | FRD Document          | HIGH            |
 | AES610 | Doc       | DESIGN Document       | HIGH            |
-| AES701 | Structure | Kernel-Crate Purity   | MEDIUM          |
+| AES701 | Structure | Shared-Crate Purity   | MEDIUM          |
 | AES702 | Structure | Feature Folder Health | MEDIUM          |
 | AES703 | Structure | Surface Folder Purity | MEDIUM          |
 | AES704 | Structure | Test Suite Coverage   | MEDIUM          |
@@ -294,7 +294,7 @@ Group 4 enforces role-specific constraints to ensure each layer maintains its in
 | ------ | ------ |
 | Purpose | Reusable low-level mechanics shared across capabilities |
 | Role naming | Unlimited; chosen to describe technical responsibility |
-| Location | In a feature crate's flat `src/`, or in the `shared` kernel crate's `src/`; `utility_*` in a surface folder → AES703 |
+| Location | In a feature crate's flat `src/`, or in the `shared` crate's `src/`; `utility_*` in a surface folder → AES703 |
 | Rules | Stateless standalone functions only; no stateful objects, behavior definitions, or contract impls; no business decisions |
 
 #### Agent (AES405)
@@ -508,15 +508,15 @@ project-root/
 | ----------- | ----------- | ------- | ---------- | --------- |
 | Features | `crates/<name-features>/` | `capabilities_*` + `agent_*_orchestrator` | a feature folder | `FRD.md` + `BACKLOG.md` |
 | Surface | `crates/<name-surfaces>/` | `surface_*` | a surface folder | `DESIGN.md` + `BACKLOG.md` |
-| Shared | `crates/shared/` | `contract_*` + `taxonomy_*` + `utility_*` | the shared kernel crate | `DATA.md` + `BACKLOG.md` |
+| Shared | `crates/shared/` | `contract_*` + `taxonomy_*` + `utility_*` | the shared crate | `DATA.md` + `BACKLOG.md` |
 
-### AES701 — Kernel-Crate Purity
+### AES701 — Shared-Crate Purity
 
 | Field | Value |
 | ----- | ----- |
 | Severity | MEDIUM (report) |
-| Fires when | The single kernel crate (`<member>/shared/`, e.g. `crates/shared/`) holds a `capabilities_*`, `agent_*`, or `surface_*` file (`shared_has_forbidden_files`), or lacks its DATA.md + BACKLOG.md doc pair (`shared_missing_doc_pair`) |
-| Scope | The single `shared/` kernel crate under each member dir |
+| Fires when | The single flat `shared` crate (`<member>/shared/`) holds a `capabilities_*`, `agent_*`, or `surface_*` file (`shared_has_forbidden_files`), or lacks its DATA.md + BACKLOG.md doc pair (`shared_missing_doc_pair`) |
+| Scope | The single `shared/` folder under each member dir |
 | Fix | Move misplaced layer files to a feature or surface folder; add DATA.md and BACKLOG.md |
 
 ### AES702 — Feature Folder Health

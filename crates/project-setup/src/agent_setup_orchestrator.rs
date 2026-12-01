@@ -11,7 +11,7 @@
 //   - Adapter installation (pip for Python, npm for JS)
 //   - Language detection
 
-use shared_common::taxonomy_job_vo::SuccessStatus;
+use shared::taxonomy_job_vo::SuccessStatus;
 use shared_project_setup::contract_setup_aggregate::ISetupAggregate;
 use shared_project_setup::taxonomy_project_setup_request::SetupRequest;
 use shared_project_setup::taxonomy_project_setup_response::SetupResponse;

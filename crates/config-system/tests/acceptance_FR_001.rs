@@ -1,7 +1,7 @@
 // FR-001 — Project Config Discovery
 mod mock_common;
 
-use shared_common::FilePath;
+use shared::FilePath;
 use shared_config_system::ConfigRequest;
 use std::fs;
 use tempfile::TempDir;

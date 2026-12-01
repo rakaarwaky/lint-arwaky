@@ -3,7 +3,6 @@ resolver = "2"
 members = [
     "crates/shared/src/auto_fix",
     "crates/shared/src/cli_commands",
-    "crates/shared/src/common",
     "crates/shared/src/config_system",
     "crates/shared/src/doc_rules",
     "crates/shared/src/external_lint",
@@ -21,6 +20,7 @@ members = [
     "crates/shared/src/role_rules",
     "crates/shared/src/structure_rules",
     "crates/shared/src/tui",
+    "crates/shared",
     "crates/filesystem",
     "crates/config-system",
     # Layer 2: Lint rules
@@ -69,7 +69,7 @@ too_many_arguments = "allow"
 # Workspace member crates (path deps; each crate publishes at its own version)
 shared-auto-fix = { package = "shared-auto-fix-lint-arwaky", path = "crates/shared/src/auto_fix" }
 shared-cli-commands = { package = "shared-cli-commands-lint-arwaky", path = "crates/shared/src/cli_commands" }
-shared-common = { package = "shared-common-lint-arwaky", path = "crates/shared/src/common" }
+shared = { package = "shared-lint-arwaky", path = "crates/shared" }
 shared-config-system = { package = "shared-config-system-lint-arwaky", path = "crates/shared/src/config_system" }
 shared-doc-rules = { package = "shared-doc-rules-lint-arwaky", path = "crates/shared/src/doc_rules" }
 shared-external-lint = { package = "shared-external-lint-lint-arwaky", path = "crates/shared/src/external_lint" }
@@ -176,7 +176,7 @@ path = "crates/root_tui_main_entry.rs"
 # Workspace member crates
 shared-auto-fix.workspace = true
 shared-cli-commands.workspace = true
-shared-common.workspace = true
+shared.workspace = true
 shared-config-system.workspace = true
 shared-doc-rules.workspace = true
 shared-external-lint.workspace = true

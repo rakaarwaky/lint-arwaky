@@ -11,12 +11,12 @@ use crate::taxonomy_filesystem_vo::{
 use crate::taxonomy_filesystem_vo::{
     DefinitionEntry, FileEntry, ImplEntry, ImportEntry, ParseWarning, ProjectLanguagesVO,
 };
-use shared_common::taxonomy_adapter_name_vo::ToolName;
-use shared_common::taxonomy_common_vo::PatternList;
-use shared_common::taxonomy_language_vo::ConfigLanguage;
-use shared_common::taxonomy_language_vo::Language;
-use shared_common::taxonomy_lint_vo::ContentString;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_adapter_name_vo::ToolName;
+use shared::taxonomy_common_vo::PatternList;
+use shared::taxonomy_language_vo::ConfigLanguage;
+use shared::taxonomy_language_vo::Language;
+use shared::taxonomy_lint_vo::ContentString;
+use shared::taxonomy_path_vo::FilePath;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
@@ -35,11 +35,7 @@ pub trait IFileSystemIOProtocol: Send + Sync {
     fn is_file(&self, path: &Path) -> bool;
 
     /// Check if path should be ignored.
-    fn should_ignore(
-        &self,
-        path: &shared_common::taxonomy_path_vo::FilePath,
-        ignored: &[String],
-    ) -> bool;
+    fn should_ignore(&self, path: &shared::taxonomy_path_vo::FilePath, ignored: &[String]) -> bool;
 
     /// Canonicalize path (resolve symlinks).
     fn canonicalize(&self, path: &Path) -> Result<PathBuf, std::io::Error>;

@@ -1,6 +1,6 @@
 // Unit tests for ArchImportForbiddenChecker — AES201 forbidden import rules.
 use import_rules_lint_arwaky::capabilities_import_forbidden_checker::ArchImportForbiddenChecker;
-use shared_common::{
+use shared::{
     BooleanVO, Count, FilePathList, LayerDefinition, LayerMapVO, LayerNameVO, NamingConfig,
     PatternList,
 };

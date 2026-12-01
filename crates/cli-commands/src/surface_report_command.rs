@@ -1,11 +1,11 @@
 // PURPOSE: report command — counts per member plus what changed since the last
 // run. Runs the same scan as `scan`, then prints a table instead of violations.
 use dispatcher::surface_check_action::{FilesystemSeam, ScanOptions};
+use shared::{ExitCode, FilePath};
 use shared_cli_commands::ReportSnapshot;
 use shared_cli_commands::utility_report_delta::compare;
 use shared_cli_commands::utility_report_renderer::render_report;
 use shared_cli_commands::utility_report_snapshot::{read_store, target_key, write_store};
-use shared_common::{ExitCode, FilePath};
 use shared_filesystem::FilesystemRequest;
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -31,7 +31,7 @@ pub struct ReportCommandParams {
 /// The key is the same `{top}/{member}` path the scan report groups by, so a
 /// member counts identically whether the scan covered one member or the whole
 /// workspace — otherwise a baseline would compare two different definitions.
-pub fn count_by_member(violations: &[shared_common::ViolationItem]) -> BTreeMap<String, usize> {
+pub fn count_by_member(violations: &[shared::ViolationItem]) -> BTreeMap<String, usize> {
     let mut counts: BTreeMap<String, usize> = BTreeMap::new();
     for v in violations {
         let member = member_key(&v.file.value);
@@ -44,7 +44,7 @@ pub fn count_by_member(violations: &[shared_common::ViolationItem]) -> BTreeMap<
 ///
 /// Only codes starting with `"AES"` count — PARSE_ and external results are
 /// excluded so the table is an AES-code summary, not every rule in the scan.
-pub fn count_by_code(violations: &[shared_common::ViolationItem]) -> BTreeMap<String, usize> {
+pub fn count_by_code(violations: &[shared::ViolationItem]) -> BTreeMap<String, usize> {
     let mut counts: BTreeMap<String, usize> = BTreeMap::new();
     for v in violations {
         let code = v.code.code();

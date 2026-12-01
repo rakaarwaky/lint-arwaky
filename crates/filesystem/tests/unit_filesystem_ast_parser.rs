@@ -1,6 +1,6 @@
 // Unit tests for ASTParser — FR-001: AST Parsing & Import Extraction.
 use filesystem_lint_arwaky::capabilities_ast_parser::ASTParser;
-use shared_common::taxonomy_language_vo::Language;
+use shared::taxonomy_language_vo::Language;
 use shared_filesystem::contract_filesystem_protocol::IParserProtocol;
 use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
 use std::path::PathBuf;

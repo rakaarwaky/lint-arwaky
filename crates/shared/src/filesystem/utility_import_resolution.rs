@@ -76,10 +76,9 @@ fn resolve_external_crate_import(
     }
     // Fallback: a workspace dependency *key* is the ident a consumer writes in
     // `use`, while both the package name and the member directory may differ
-    // from it — e.g. `shared-common = { package = "shared-common-lint-arwaky",
-    // path = "crates/shared/src/common" }` is reached as `shared_common::…`
-    // from a directory three levels deep. Only the workspace manifest ties the
-    // three together.
+    // from it — e.g. $`shared = { package = "shared-lint-arwaky",
+    // path = "crates/shared" }` is reached as `shared::…` from `crates/`. Only
+    // the workspace manifest ties the three together.
     if let Some(src_dir) = workspace_dep_src_dir(top_root, crate_name) {
         if let Some(path) = resolve_sub_path(&src_dir, sub_path, all_files_set) {
             return Some(path);
@@ -182,7 +181,7 @@ fn resolve_sub_path(
             format!("{}/mod.rs", candidate_base),
         ];
         if i == 0 {
-            // Crate-root re-export (`use shared_common::FilePath`). A package
+            // Crate-root re-export (`use shared::FilePath`). A package
             // whose `[lib] path = "mod.rs"` has no `lib.rs`, so its root is
             // `<src_dir>/mod.rs` — the last resort after the `lib` patterns.
             rust_candidates.push(format!("{}/mod.rs", src_dir));

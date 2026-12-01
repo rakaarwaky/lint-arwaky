@@ -1,6 +1,6 @@
 // Unit tests — SetupInstallerAdapter edge cases.
 use project_setup_lint_arwaky::capabilities_setup_installer_adapter::SetupInstallerAdapter;
-use shared_common::taxonomy_common_vo::PatternList;
+use shared::taxonomy_common_vo::PatternList;
 use shared_project_setup::IAdapterInstallationProtocol;
 
 #[test]

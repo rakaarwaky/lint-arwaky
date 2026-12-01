@@ -1,12 +1,12 @@
 // PURPOSE: Acceptance tests — AES201 forbidden import detection.
 // Verifies: taxonomy→capabilities, surface→agent, capabilities→agent, etc.
 use import_rules_lint_arwaky::capabilities_import_forbidden_checker::ArchImportForbiddenChecker;
-use shared_common::NamingConfig;
-use shared_common::taxonomy_common_vo::{BooleanVO, Count, PatternList};
-use shared_common::taxonomy_layer_vo::LayerNameVO;
-use shared_common::taxonomy_layer_vo::{LayerDefinition, LayerMapVO};
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_path_vo::FilePathList;
+use shared::NamingConfig;
+use shared::taxonomy_common_vo::{BooleanVO, Count, PatternList};
+use shared::taxonomy_layer_vo::LayerNameVO;
+use shared::taxonomy_layer_vo::{LayerDefinition, LayerMapVO};
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePathList;
 use shared_config_system::ArchitectureConfig;
 use shared_import_rules::IImportForbiddenProtocol;
 use std::collections::HashMap;

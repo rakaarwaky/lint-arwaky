@@ -8,7 +8,7 @@ use quality_rules_lint_arwaky::capabilities_check_bypass_checker::BypassChecker;
 use quality_rules_lint_arwaky::capabilities_code_duplication_analyzer::CodeDuplicationAnalyzer;
 use quality_rules_lint_arwaky::capabilities_line_checker::ArchLineChecker;
 
-use shared_common::{Count, LayerDefinition};
+use shared::{Count, LayerDefinition};
 use shared_config_system::ArchitectureConfig;
 use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
 use shared_quality_rules::CodeAnalysisRequest;
@@ -120,7 +120,7 @@ fn bench_full_analysis(c: &mut Criterion) {
         .map(|i| FileEntry {
             path: PathBuf::from(format!("src/file_{}.rs", i)),
             extension: "rs".to_string(),
-            language: shared_common::taxonomy_language_vo::Language::Rust,
+            language: shared::taxonomy_language_vo::Language::Rust,
             size: violating.len() as u64,
             content: violating.clone(),
             parse_ok: true,
@@ -140,7 +140,7 @@ fn bench_full_analysis(c: &mut Criterion) {
         .map(|i| FileEntry {
             path: PathBuf::from(format!("src/clean_{}.rs", i)),
             extension: "rs".to_string(),
-            language: shared_common::taxonomy_language_vo::Language::Rust,
+            language: shared::taxonomy_language_vo::Language::Rust,
             size: 50,
             content: "fn main() {\n    println!(\"hello\");\n}\n".to_string(),
             parse_ok: true,

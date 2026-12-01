@@ -5,11 +5,11 @@
 // `# Block N: Module <Name>` (Python). Only name/mismatch banners
 // are rewritten — marker count/order violations require manual review.
 
+use shared::LineNumber;
+use shared::taxonomy_path_vo::FilePath;
 use shared_auto_fix::contract_fix_protocol::IBlockMarkerFixProtocol;
 use shared_auto_fix::taxonomy_auto_fix_constant::NAMES;
 use shared_auto_fix::{FailReason, FixOutcome, SkipReason};
-use shared_common::LineNumber;
-use shared_common::taxonomy_path_vo::FilePath;
 use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use std::path::Path;
 use std::sync::Arc;

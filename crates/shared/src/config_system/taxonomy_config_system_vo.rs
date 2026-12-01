@@ -6,21 +6,21 @@
 // taxonomy_source_vo, and taxonomy_validation_vo modules.
 use crate::taxonomy_language_vo::ConfigLanguage;
 use serde::{Deserialize, Serialize};
-use shared_common::string_value_object;
-use shared_common::taxonomy_adapter_name_vo::AdapterName;
-use shared_common::taxonomy_code_analysis_vo::CodeAnalysisRuleVO;
-use shared_common::taxonomy_common_vo::BooleanVO;
-use shared_common::taxonomy_common_vo::Count;
-use shared_common::taxonomy_common_vo::PatternList;
-use shared_common::taxonomy_common_vo::Score;
-use shared_common::taxonomy_error_vo::ErrorCode;
-pub use shared_common::taxonomy_layer_vo::LayerDefinition;
-use shared_common::taxonomy_layer_vo::LayerNameVO;
-use shared_common::taxonomy_layer_vo::NamingConfig;
-use shared_common::taxonomy_layer_vo::OrphanRuleVO;
-use shared_common::taxonomy_message_vo::DescriptionVO;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_path_vo::FilePathList;
+use shared::string_value_object;
+use shared::taxonomy_adapter_name_vo::AdapterName;
+use shared::taxonomy_code_analysis_vo::CodeAnalysisRuleVO;
+use shared::taxonomy_common_vo::BooleanVO;
+use shared::taxonomy_common_vo::Count;
+use shared::taxonomy_common_vo::PatternList;
+use shared::taxonomy_common_vo::Score;
+use shared::taxonomy_error_vo::ErrorCode;
+pub use shared::taxonomy_layer_vo::LayerDefinition;
+use shared::taxonomy_layer_vo::LayerNameVO;
+use shared::taxonomy_layer_vo::NamingConfig;
+use shared::taxonomy_layer_vo::OrphanRuleVO;
+use shared::taxonomy_message_vo::DescriptionVO;
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePathList;
 use std::collections::HashMap;
 
 // ─── Architecture definition ─────────────────────────────────────────────
@@ -67,7 +67,7 @@ pub struct NamingRuleVO {
     #[serde(default)]
     pub naming_convention: BooleanVO,
     #[serde(default)]
-    pub suffix_policy: shared_common::taxonomy_common_vo::SuffixPolicyVO,
+    pub suffix_policy: shared::taxonomy_common_vo::SuffixPolicyVO,
     #[serde(default, alias = "allowed_suffix")]
     pub allowed_suffix: PatternList,
     #[serde(default, alias = "forbidden_suffix")]

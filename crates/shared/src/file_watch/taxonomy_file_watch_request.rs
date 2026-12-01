@@ -2,7 +2,7 @@
 
 use crate::taxonomy_file_watch_vo::WatchConfig;
 use crate::taxonomy_file_watch_vo::WatchOutputEvent;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePath;
 use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 

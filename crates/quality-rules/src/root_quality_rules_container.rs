@@ -9,10 +9,10 @@ use shared_quality_rules::{
     IDeadInheritanceProtocol, ILineCheckerProtocol, IMandatoryClassProtocol,
 };
 
-use shared_common::FilePath;
+use shared::FilePath;
 use shared_config_system::{ArchitectureConfig, IConfigOrchestratorAggregate};
 
-use shared_common::LayerMapVO;
+use shared::LayerMapVO;
 use std::sync::Arc;
 
 pub struct CodeAnalysisContainer {

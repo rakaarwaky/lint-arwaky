@@ -1,7 +1,7 @@
 // PURPOSE: Integration tests — CodeAnalysisContainer wiring and full check pipeline
 use quality_rules_lint_arwaky::CodeAnalysisContainer;
 
-use shared_common::FilePath;
+use shared::FilePath;
 use shared_config_system::ArchitectureConfig;
 use shared_quality_rules::CodeAnalysisRequest;
 
@@ -20,7 +20,7 @@ fn default_container_creates_successfully() {
 #[test]
 fn container_with_custom_config_creates_successfully() {
     let config = ArchitectureConfig::default();
-    let layer_map = shared_common::LayerMapVO::new(std::collections::HashMap::new());
+    let layer_map = shared::LayerMapVO::new(std::collections::HashMap::new());
     let container = CodeAnalysisContainer::new_with_config(config, layer_map);
     let linter = container.code_analysis_linter();
     assert_eq!(
@@ -50,18 +50,18 @@ fn disabled_aes304_rule_is_skipped_and_named() {
 
     let mut config = ArchitectureConfig::default();
     config.rules.push(shared_config_system::ArchitectureRule {
-        name: shared_common::taxonomy_message_vo::DescriptionVO::new("AES304".to_string()),
-        enabled: shared_common::BooleanVO::new(false),
+        name: shared::taxonomy_message_vo::DescriptionVO::new("AES304".to_string()),
+        enabled: shared::BooleanVO::new(false),
         ..Default::default()
     });
-    let layer_map = shared_common::LayerMapVO::new(std::collections::HashMap::new());
+    let layer_map = shared::LayerMapVO::new(std::collections::HashMap::new());
     let container = CodeAnalysisContainer::new_with_config(config, layer_map);
     let linter = container.code_analysis_linter();
 
     let entries = vec![FileEntry {
         path: PathBuf::from("src/example.rs"),
         extension: "rs".to_string(),
-        language: shared_common::taxonomy_language_vo::Language::Rust,
+        language: shared::taxonomy_language_vo::Language::Rust,
         size: 100,
         content: "let x = foo.unwrap();\n".to_string(),
         parse_ok: true,
@@ -85,18 +85,18 @@ fn enabled_aes304_rule_fires() {
 
     let mut config = ArchitectureConfig::default();
     config.rules.push(shared_config_system::ArchitectureRule {
-        name: shared_common::taxonomy_message_vo::DescriptionVO::new("AES304".to_string()),
-        enabled: shared_common::BooleanVO::new(true),
+        name: shared::taxonomy_message_vo::DescriptionVO::new("AES304".to_string()),
+        enabled: shared::BooleanVO::new(true),
         ..Default::default()
     });
-    let layer_map = shared_common::LayerMapVO::new(std::collections::HashMap::new());
+    let layer_map = shared::LayerMapVO::new(std::collections::HashMap::new());
     let container = CodeAnalysisContainer::new_with_config(config, layer_map);
     let linter = container.code_analysis_linter();
 
     let entries = vec![FileEntry {
         path: PathBuf::from("src/example.rs"),
         extension: "rs".to_string(),
-        language: shared_common::taxonomy_language_vo::Language::Rust,
+        language: shared::taxonomy_language_vo::Language::Rust,
         size: 100,
         content: "let x = foo.unwrap();\n".to_string(),
         parse_ok: true,
@@ -118,13 +118,13 @@ fn skipped_rule_codes_names_disabled_rules() {
 
     let mut config = ArchitectureConfig::default();
     config.rules.push(shared_config_system::ArchitectureRule {
-        name: shared_common::taxonomy_message_vo::DescriptionVO::new("AES301".to_string()),
-        enabled: shared_common::BooleanVO::new(false),
+        name: shared::taxonomy_message_vo::DescriptionVO::new("AES301".to_string()),
+        enabled: shared::BooleanVO::new(false),
         ..Default::default()
     });
     config.rules.push(shared_config_system::ArchitectureRule {
-        name: shared_common::taxonomy_message_vo::DescriptionVO::new("AES304".to_string()),
-        enabled: shared_common::BooleanVO::new(false),
+        name: shared::taxonomy_message_vo::DescriptionVO::new("AES304".to_string()),
+        enabled: shared::BooleanVO::new(false),
         ..Default::default()
     });
     let skipped = RuleEnabled::from_config(&config).skipped_names();
@@ -151,7 +151,7 @@ fn run_analysis_empty_content_produces_no_finding_without_layer_config() {
     let entries = vec![FileEntry {
         path: PathBuf::from("src/lib.rs"),
         extension: "rs".to_string(),
-        language: shared_common::taxonomy_language_vo::Language::Rust,
+        language: shared::taxonomy_language_vo::Language::Rust,
         size: 100,
         content: String::new(),
         parse_ok: true,
@@ -165,7 +165,7 @@ fn run_analysis_empty_content_produces_no_finding_without_layer_config() {
 
 #[test]
 fn run_analysis_unparseable_file_with_layer_def_produces_aes302() {
-    use shared_common::taxonomy_layer_vo::LayerNameVO;
+    use shared::taxonomy_layer_vo::LayerNameVO;
     use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
     use std::path::PathBuf;
 
@@ -175,23 +175,23 @@ fn run_analysis_unparseable_file_with_layer_def_produces_aes302() {
     let mut layers = std::collections::HashMap::new();
     layers.insert(
         LayerNameVO::new("capabilities"),
-        shared_common::LayerDefinition {
+        shared::LayerDefinition {
             code_analysis: shared_quality_rules::CodeAnalysisRuleVO {
-                min_lines: shared_common::Count::new(10),
+                min_lines: shared::Count::new(10),
                 ..Default::default()
             },
             ..Default::default()
         },
     );
     config.layers = layers.clone();
-    let layer_map = shared_common::LayerMapVO::new(layers);
+    let layer_map = shared::LayerMapVO::new(layers);
 
     let container = CodeAnalysisContainer::new_with_config(config, layer_map);
     let linter = container.code_analysis_linter();
     let entries = vec![FileEntry {
         path: PathBuf::from("capabilities_empty.rs"),
         extension: "rs".to_string(),
-        language: shared_common::taxonomy_language_vo::Language::Rust,
+        language: shared::taxonomy_language_vo::Language::Rust,
         size: 0,
         content: String::new(),
         parse_ok: false,
@@ -218,7 +218,7 @@ fn run_analysis_detects_bypass_in_code() {
     let entries = vec![FileEntry {
         path: PathBuf::from("src/example.rs"),
         extension: "rs".to_string(),
-        language: shared_common::taxonomy_language_vo::Language::Rust,
+        language: shared::taxonomy_language_vo::Language::Rust,
         size: 100,
         content: "let x = foo.unwrap();\n".to_string(),
         parse_ok: true,
@@ -238,7 +238,7 @@ fn run_analysis_detects_bypass_in_code() {
 #[test]
 fn score_perfect_when_no_violations() {
     use shared_quality_rules::utility_compliance_score::compute_score;
-    let score = shared_common::Score::new(compute_score(&[]));
+    let score = shared::Score::new(compute_score(&[]));
     assert!(score.value() >= 100.0);
 }
 

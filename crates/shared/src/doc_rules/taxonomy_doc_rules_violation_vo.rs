@@ -152,10 +152,8 @@ pub const DOC_VIOLATION_NAMES: DocViolationNames = DocViolationNames;
 ///   HIGH (breaks the document chain).
 /// - everything else (spec purity, ID format, crosslinks, table shape) —
 ///   HIGH, the ARCHITECTURE.md §19 default.
-pub fn severity_for_violation(
-    violation_type: &str,
-) -> shared_common::taxonomy_severity_vo::Severity {
-    use shared_common::taxonomy_severity_vo::Severity;
+pub fn severity_for_violation(violation_type: &str) -> shared::taxonomy_severity_vo::Severity {
+    use shared::taxonomy_severity_vo::Severity;
     match violation_type {
         crate::taxonomy_doc_rules_constant::DOC_STRUCTURE_VIOLATION_LINE_DRIFT
         | crate::taxonomy_doc_rules_constant::DOC_STRUCTURE_VIOLATION_H1_COUNT

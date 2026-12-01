@@ -9,7 +9,7 @@ license = "MIT"
 workspace = true
 
 [dependencies]
-shared-common.workspace = true
+shared.workspace = true
 shared-filesystem.workspace = true
 shared-project-setup.workspace = true
 dirs = { workspace = true }

@@ -1,6 +1,6 @@
+use shared::taxonomy_layer_vo::LayerDefinition;
+use shared::taxonomy_severity_vo::Severity;
 use shared_cli_commands::LintResult;
-use shared_common::taxonomy_layer_vo::LayerDefinition;
-use shared_common::taxonomy_severity_vo::Severity;
 use shared_quality_rules::contract_quality_protocol::{ILineCheckerProtocol, WHOLE_FILE};
 
 // PURPOSE: ArchLineChecker — ILineCheckerProtocol for AES301 (file too large) and AES302 (file too short)
@@ -44,8 +44,8 @@ impl ILineCheckerProtocol for ArchLineChecker {
             None => return,
         };
 
-        // Skip barrel files (single source: shared_common::DEFAULT_RULE_EXCEPTIONS)
-        if shared_common::DEFAULT_RULE_EXCEPTIONS.contains(&basename.as_str()) {
+        // Skip barrel files (single source: shared::DEFAULT_RULE_EXCEPTIONS)
+        if shared::DEFAULT_RULE_EXCEPTIONS.contains(&basename.as_str()) {
             return;
         }
 

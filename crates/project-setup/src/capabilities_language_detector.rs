@@ -47,7 +47,7 @@ impl SetupLanguageDetector {
                     Some(n) => n,
                     None => continue,
                 };
-                if name.starts_with('.') || shared_common::DEFAULT_IGNORED_PATHS.contains(&name) {
+                if name.starts_with('.') || shared::DEFAULT_IGNORED_PATHS.contains(&name) {
                     continue;
                 }
                 self.scan_source_extensions(

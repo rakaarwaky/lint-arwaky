@@ -107,5 +107,5 @@ pub use utility_architecture_layer_detector::filter_violations_by_layer;
 
 // The release version lives in `utility_release_version` so a `utility_` file
 // carries no type definition (AES404). Re-exported here because every crate
-// that prints a version reaches it as `shared_common::RELEASE_VERSION`.
+// that prints a version reaches it as `shared::RELEASE_VERSION`.
 pub use utility_release_version::RELEASE_VERSION;

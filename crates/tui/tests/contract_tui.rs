@@ -12,9 +12,9 @@ fn tui_utility_modules_importable() {
     use shared_tui::utility_file_system;
 
     // Verify key functions are accessible
-    let _ = utility_file_system::is_valid_directory as fn(&shared_common::FilePath) -> bool;
-    let _ = utility_file_system::parent_directory
-        as fn(&shared_common::FilePath) -> Option<shared_common::FilePath>;
+    let _ = utility_file_system::is_valid_directory as fn(&shared::FilePath) -> bool;
+    let _ =
+        utility_file_system::parent_directory as fn(&shared::FilePath) -> Option<shared::FilePath>;
 }
 
 #[test]

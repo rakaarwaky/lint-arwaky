@@ -1,5 +1,5 @@
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_severity_vo::Severity;
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_severity_vo::Severity;
 use shared_orphan_rules::contract_orphan_protocol::IAgentOrphanProtocol;
 use shared_orphan_rules::taxonomy_orphan_rules_vo::FileParseResultVO;
 use shared_orphan_rules::utility_orphan_filename::{content_contains_whole_word, file_stem};

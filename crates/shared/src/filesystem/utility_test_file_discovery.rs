@@ -111,7 +111,7 @@ fn collect_test_directories(
             continue;
         }
         // Build artifacts and VCS metadata are never a route to a test folder.
-        if shared_common::DEFAULT_IGNORED_PATHS.contains(&name) {
+        if shared::DEFAULT_IGNORED_PATHS.contains(&name) {
             continue;
         }
         collect_test_directories(&path, directories, depth + 1, ignored, found);
@@ -130,7 +130,7 @@ fn collect_test_directories(
 /// matches the walk root's own name, so leaving them in would discard every file
 /// the caller just went looking for.
 pub fn ignore_patterns_keeping(kept: &[&str], extra: &[String]) -> Vec<String> {
-    let mut merged: Vec<String> = shared_common::DEFAULT_IGNORED_PATHS
+    let mut merged: Vec<String> = shared::DEFAULT_IGNORED_PATHS
         .iter()
         .filter(|name| !kept.contains(name))
         .map(|s| s.to_string())

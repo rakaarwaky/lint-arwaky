@@ -17,7 +17,7 @@ use shared_quality_rules::utility_bypass_detector::{
 };
 use shared_quality_rules::{Language, ViolationKind, WORD_PATTERN_TOKENS};
 
-use shared_common::{PatternList, Severity};
+use shared::{PatternList, Severity};
 use shared_quality_rules::utility_language_mapper::code_analysis_language_from_file;
 
 // ─── Block 1: Module Declaration ───────────────────────────

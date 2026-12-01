@@ -2,9 +2,9 @@
 // Implements IWorkspaceProtocol by delegating to utility_workspace_detection stateless functions.
 // 3-block structure per the AES capability role (AES403).
 
-use shared_common::taxonomy_common_vo::PatternList;
-use shared_common::taxonomy_language_vo::ConfigLanguage;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_common_vo::PatternList;
+use shared::taxonomy_language_vo::ConfigLanguage;
+use shared::taxonomy_path_vo::FilePath;
 use shared_filesystem::contract_filesystem_protocol::IWorkspaceProtocol;
 use shared_filesystem::taxonomy_filesystem_vo::ProjectLanguagesVO;
 use shared_filesystem::utility_workspace_detection;

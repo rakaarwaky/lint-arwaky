@@ -24,7 +24,7 @@ fn make_file(path: &str, lang: Language, content: &str) -> FileEntry {
     }
 }
 
-fn run_audit(files: Vec<FileEntry>) -> Vec<shared_common::LintResult> {
+fn run_audit(files: Vec<FileEntry>) -> Vec<shared::LintResult> {
     let config = ArchitectureConfig::default();
     let container = RoleContainer::new_with_config(config);
     let orch = container.orchestrator();
@@ -69,7 +69,7 @@ fn aes405_too_many_types_detected() {
         !aes405.is_empty(),
         "agent with 4 types should trigger AES405"
     );
-    assert_eq!(aes405[0].severity, shared_common::Severity::HIGH);
+    assert_eq!(aes405[0].severity, shared::Severity::HIGH);
 }
 
 // ── Valid agent with implementor → no violation ──

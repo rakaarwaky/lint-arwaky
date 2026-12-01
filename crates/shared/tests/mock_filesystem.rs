@@ -9,11 +9,11 @@
 // #[allow(dead_code, unused_imports)] to its `mod mock_filesystem;` line
 // because not every target uses every symbol in this file.
 
-use shared_common::taxonomy_adapter_name_vo::ToolName as CommonToolName;
-use shared_common::taxonomy_common_vo::PatternList;
-use shared_common::taxonomy_language_vo::ConfigLanguage;
-use shared_common::taxonomy_lint_vo::ContentString;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_adapter_name_vo::ToolName as CommonToolName;
+use shared::taxonomy_common_vo::PatternList;
+use shared::taxonomy_language_vo::ConfigLanguage;
+use shared::taxonomy_lint_vo::ContentString;
+use shared::taxonomy_path_vo::FilePath;
 use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use shared_filesystem::contract_filesystem_protocol::IGraphProtocol;
@@ -145,7 +145,7 @@ impl IParserProtocol for MockFilesystem {
         &self,
         _path: &std::path::Path,
         _content: &str,
-        _language: shared_common::taxonomy_language_vo::Language,
+        _language: shared::taxonomy_language_vo::Language,
     ) -> Vec<ImportEntry> {
         vec![]
     }

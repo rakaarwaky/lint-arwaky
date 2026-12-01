@@ -9,8 +9,8 @@ use crate::taxonomy_role_rules_entity::{
     block_markers, is_comment, is_protocol_base, is_protocol_decorator, is_protocol_trait,
     scan_protocol_impl, scan_protocol_names, scan_type_declarations,
 };
-use shared_common::taxonomy_lint_vo::LintResult;
-use shared_common::taxonomy_severity_vo::Severity;
+use shared::taxonomy_lint_vo::LintResult;
+use shared::taxonomy_severity_vo::Severity;
 use shared_filesystem::taxonomy_filesystem_vo::{FileEntry, ParseMetadata, PythonClassItem};
 
 /// True when `layer` names the capabilities layer, as a bare name or a

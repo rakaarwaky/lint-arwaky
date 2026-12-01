@@ -1,7 +1,7 @@
 // PURPOSE: utility_dummy_helper — pure utility functions for dummy function, block, and trait detection
-use shared_common::taxonomy_common_vo::LineNumber;
-use shared_common::taxonomy_language_vo::Language;
-use shared_common::taxonomy_name_vo::SymbolName;
+use shared::taxonomy_common_vo::LineNumber;
+use shared::taxonomy_language_vo::Language;
+use shared::taxonomy_name_vo::SymbolName;
 use shared_filesystem::taxonomy_filesystem_vo::ImportEntry;
 
 pub fn dummy_function_ranges(lines: &[&str], lang: Language) -> Vec<(LineNumber, LineNumber)> {

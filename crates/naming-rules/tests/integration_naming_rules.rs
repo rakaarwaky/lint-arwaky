@@ -1,13 +1,13 @@
 // Integration tests — NamingContainer DI wiring + orchestrator round-trip.
 use naming_rules_lint_arwaky::root_naming_rules_container::NamingContainer;
-use shared_common::PatternList;
-use shared_common::SuffixPolicyVO;
-use shared_common::taxonomy_layer_vo::LayerDefinition;
-use shared_common::taxonomy_layer_vo::LayerMapVO;
-use shared_common::taxonomy_layer_vo::LayerNameVO;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_path_vo::FilePathList;
-use shared_common::taxonomy_violation_item_vo::ViolationItem;
+use shared::PatternList;
+use shared::SuffixPolicyVO;
+use shared::taxonomy_layer_vo::LayerDefinition;
+use shared::taxonomy_layer_vo::LayerMapVO;
+use shared::taxonomy_layer_vo::LayerNameVO;
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePathList;
+use shared::taxonomy_violation_item_vo::ViolationItem;
 use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
 use shared_naming_rules::SUFFIX_POLICY_STRICT;
 use shared_naming_rules::taxonomy_naming_rules_request::NamingRequest;

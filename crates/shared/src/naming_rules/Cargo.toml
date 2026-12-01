@@ -15,7 +15,7 @@ path = "mod.rs"
 workspace = true
 
 [dependencies]
-shared-common.workspace = true
+shared.workspace = true
 shared-config-system.workspace = true
 shared-filesystem.workspace = true
 # none — pure leaf

@@ -9,7 +9,7 @@
 
 use doc_rules_lint_arwaky::capabilities_doc_agents::AgentsCapability;
 use doc_rules_lint_arwaky::root_doc_rules_container::RootDocRulesContainer;
-use shared_common::taxonomy_severity_vo::Severity;
+use shared::taxonomy_severity_vo::Severity;
 use shared_doc_rules::contract_doc_protocol::IAgentsDocProtocol;
 use shared_doc_rules::taxonomy_doc_audit_context_vo::{DocAuditContext, StrictModeOverride};
 use shared_doc_rules::taxonomy_doc_rules_constant as consts;

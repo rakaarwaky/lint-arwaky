@@ -1,6 +1,6 @@
 // E2E tests — full project setup flow: container → generate configs → write → verify.
 use project_setup_lint_arwaky::root_project_setup_container::SetupContainer;
-use shared_common::taxonomy_path_vo::DirectoryPath;
+use shared::taxonomy_path_vo::DirectoryPath;
 use shared_project_setup::SetupRequest;
 use tempfile::TempDir;
 

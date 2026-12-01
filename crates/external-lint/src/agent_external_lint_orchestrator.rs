@@ -17,10 +17,10 @@ use std::sync::Arc;
 use std::thread;
 use std::time::Instant;
 
+use shared::AdapterNameList;
+use shared::taxonomy_adapter_name_vo::AdapterName;
+use shared::taxonomy_path_vo::FilePath;
 use shared_cli_commands::taxonomy_result_vo::LintResultList;
-use shared_common::AdapterNameList;
-use shared_common::taxonomy_adapter_name_vo::AdapterName;
-use shared_common::taxonomy_path_vo::FilePath;
 use shared_external_lint::IExternalLintAggregate;
 use shared_external_lint::IExternalLintSelectorProtocol;
 use shared_external_lint::INormalizeProtocol;
@@ -211,7 +211,7 @@ impl ExternalLintOrchestrator {
             // `node_modules`, `tests` and the rest. An empty list would skip
             // the post-scan filter entirely, since the filter only runs when
             // there is something to filter against.
-            ignored_paths: shared_common::DEFAULT_IGNORED_PATHS
+            ignored_paths: shared::DEFAULT_IGNORED_PATHS
                 .iter()
                 .map(|s| s.to_string())
                 .collect(),

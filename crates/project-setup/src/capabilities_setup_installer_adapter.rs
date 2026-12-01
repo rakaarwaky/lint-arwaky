@@ -8,8 +8,8 @@
 // The npm installer supports `sudo` prefix for global installations that need
 // elevated permissions.
 
-use shared_common::taxonomy_common_vo::PatternList;
-use shared_common::taxonomy_job_vo::SuccessStatus;
+use shared::taxonomy_common_vo::PatternList;
+use shared::taxonomy_job_vo::SuccessStatus;
 use shared_project_setup::contract_setup_protocol::IAdapterInstallationProtocol;
 use shared_project_setup::contract_setup_protocol::InstallPackagesResult;
 use shared_project_setup::taxonomy_project_setup_vo::SetupError;

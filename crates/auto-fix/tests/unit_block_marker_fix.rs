@@ -1,10 +1,10 @@
 // Unit tests — verify BlockMarkerFix rewrites banner lines to canonical form.
 use auto_fix_lint_arwaky::IBlockMarkerFixProtocol;
 use auto_fix_lint_arwaky::capabilities_block_marker_fix::BlockMarkerFix;
+use shared::LineNumber;
+use shared::taxonomy_lint_vo::ContentString;
+use shared::taxonomy_path_vo::FilePath;
 use shared_auto_fix::FixOutcome;
-use shared_common::LineNumber;
-use shared_common::taxonomy_lint_vo::ContentString;
-use shared_common::taxonomy_path_vo::FilePath;
 use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use std::collections::HashMap;
 use std::io;
@@ -94,14 +94,14 @@ impl IFileSystemIOProtocol for MockIO {
     fn scan_directory_with_ignored(
         &self,
         _dir: &Path,
-        _ignored: &shared_common::taxonomy_common_vo::PatternList,
+        _ignored: &shared::taxonomy_common_vo::PatternList,
     ) -> Vec<PathBuf> {
         Vec::new()
     }
     fn is_ignored_dir(
         &self,
         _dir: &Path,
-        _ignored: &shared_common::taxonomy_common_vo::PatternList,
+        _ignored: &shared::taxonomy_common_vo::PatternList,
     ) -> bool {
         false
     }
@@ -150,7 +150,7 @@ impl IFileSystemIOProtocol for MockIO {
     }
     fn run_external_command_in(
         &self,
-        _name: &shared_common::ToolName,
+        _name: &shared::ToolName,
         _args: &[&str],
         _current_dir: &str,
     ) -> (String, String, bool) {

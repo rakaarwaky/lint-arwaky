@@ -1,5 +1,5 @@
 // Smoke tests — container creation, key types accessible within 5s.
-use shared_common::{DisplayContent, FilePath};
+use shared::{DisplayContent, FilePath};
 use shared_tui::utility_file_system;
 
 #[test]
