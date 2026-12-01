@@ -1,5 +1,7 @@
 // PURPOSE: Acceptance tests — AES205 circular dependency detection.
 use import_rules_lint_arwaky::capabilities_cycle_import_analyzer::DependencyCycleAnalyzer;
+use import_rules_lint_arwaky::contract_import_protocol::ICycleImportProtocol;
+use import_rules_lint_arwaky::taxonomy_import_rules_vo::DependencyEdge;
 use shared::NamingConfig;
 use shared::taxonomy_common_vo::{BooleanVO, Count};
 use shared::taxonomy_layer_vo::LayerNameVO;
@@ -7,8 +9,6 @@ use shared::taxonomy_layer_vo::{LayerDefinition, LayerMapVO};
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_path_vo::FilePathList;
 use shared_config_system::ArchitectureConfig;
-use shared_import_rules::contract_import_protocol::ICycleImportProtocol;
-use shared_import_rules::taxonomy_import_rules_vo::DependencyEdge;
 use std::collections::HashMap;
 
 fn analyzer() -> DependencyCycleAnalyzer {

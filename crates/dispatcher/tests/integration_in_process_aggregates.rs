@@ -16,9 +16,9 @@ use std::sync::Arc;
 use dispatcher_lint_arwaky::surface_check_action::{
     FilesystemSeam, ScanAggregates, ScanOptions, collect_scan, collect_scan_json,
 };
+use doc_rules::taxonomy_doc_rules_constant::{MEMBER_DOC_VIOLATION, MISSING_DOC_VIOLATION};
 use shared::ViolationItem;
 use shared::taxonomy_path_vo::FilePath;
-use shared_doc_rules::taxonomy_doc_rules_constant::{MEMBER_DOC_VIOLATION, MISSING_DOC_VIOLATION};
 
 // ── Container wiring — mirrors crates/root_cli_main_entry.rs ──────────────
 

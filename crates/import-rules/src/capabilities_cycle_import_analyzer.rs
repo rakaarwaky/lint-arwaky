@@ -9,13 +9,13 @@ use shared::{FilePath, FilePathList, Severity};
 use shared_cli_commands::LintResult;
 use shared_filesystem::taxonomy_filesystem_vo::ImportEntry;
 
+use crate::contract_import_protocol::ICycleImportProtocol;
+use crate::taxonomy_import_rules_constant::AES205_RULE_CODE;
+use crate::taxonomy_import_rules_error::ImportError;
+use crate::taxonomy_import_rules_vo::DependencyEdge;
+use crate::utility_cycle_detector;
+use crate::utility_import_module_parser;
 use shared_config_system::ArchitectureConfig;
-use shared_import_rules::contract_import_protocol::ICycleImportProtocol;
-use shared_import_rules::taxonomy_import_rules_constant::AES205_RULE_CODE;
-use shared_import_rules::taxonomy_import_rules_error::ImportError;
-use shared_import_rules::taxonomy_import_rules_vo::DependencyEdge;
-use shared_import_rules::utility_cycle_detector;
-use shared_import_rules::utility_import_module_parser;
 
 use std::collections::HashMap;
 

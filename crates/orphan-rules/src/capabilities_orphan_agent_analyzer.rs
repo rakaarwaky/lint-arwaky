@@ -1,10 +1,10 @@
+use crate::contract_orphan_protocol::IAgentOrphanProtocol;
+use crate::taxonomy_orphan_rules_vo::FileParseResultVO;
+use crate::utility_orphan_filename::{content_contains_whole_word, file_stem};
+use crate::utility_orphan_paths::paths_equivalent;
+use quality_rules::taxonomy_quality_rules_vo::{OrphanIndicatorResult, ReachabilityResult};
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_severity_vo::Severity;
-use shared_orphan_rules::contract_orphan_protocol::IAgentOrphanProtocol;
-use shared_orphan_rules::taxonomy_orphan_rules_vo::FileParseResultVO;
-use shared_orphan_rules::utility_orphan_filename::{content_contains_whole_word, file_stem};
-use shared_orphan_rules::utility_orphan_paths::paths_equivalent;
-use shared_quality_rules::taxonomy_quality_rules_vo::{OrphanIndicatorResult, ReachabilityResult};
 use std::collections::HashMap;
 
 // ─── Block 1: Module Declaration ────────────────────────────
@@ -120,7 +120,7 @@ impl IAgentOrphanProtocol for AgentOrphanAnalyzer {
 
 impl AgentOrphanAnalyzer {
     fn extract_aggregate_traits(&self, file_path: &str, content: &str) -> Vec<String> {
-        match shared_orphan_rules::parse_file_content(file_path, content) {
+        match crate::parse_file_content(file_path, content) {
             FileParseResultVO::Rust(result) => result.aggregate_trait_names(),
             FileParseResultVO::Python(result) => result.aggregate_names(),
             FileParseResultVO::TypeScript(result) => result.aggregate_names(),

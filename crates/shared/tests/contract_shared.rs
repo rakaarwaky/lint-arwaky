@@ -2,17 +2,35 @@
 // is usable as a bound, object-safe where declared, and Send + Sync.
 // shared is the foundation crate: it declares contracts but implements none.
 
+use external_lint::{
+    ICargoDirProtocol, ICommandExecutorProtocol, IExternalLintAggregate,
+    IExternalLintSelectorProtocol, IJsToolResolutionProtocol, ILinterAdapterProtocol,
+    INormalizeProtocol,
+};
+use import_rules::{
+    ICycleImportProtocol, IDummyImportCheckerProtocol, IImportForbiddenProtocol,
+    IImportMandatoryProtocol, IImportRunnerAggregate, IUnusedImportProtocol,
+};
+use naming_rules::{INamingConventionProtocol, INamingRunnerAggregate, ISuffixPolicyProtocol};
+use orphan_rules::{
+    IAgentOrphanProtocol, ICapabilitiesOrphanProtocol, IContractOrphanProtocol, IOrphanAggregate,
+    IOrphanParserProtocol, ISurfacesOrphanProtocol, ITaxonomyOrphanProtocol,
+    IUtilityOrphanProtocol,
+};
+use quality_rules::{
+    IBypassCheckerProtocol, ICodeAnalysisAggregate, ICodeMetricAnalyzerProtocol,
+    IDeadInheritanceProtocol, ILineCheckerProtocol, IMandatoryClassProtocol,
+};
+use role_rules::{
+    IAgentRoleProtocol, ICapabilitiesRoleProtocol, IClassificationProtocol, IContractRoleProtocol,
+    IRoleRunnerAggregate, ISurfaceRoleProtocol, ITaxonomyRoleProtocol, IUtilityRoleProtocol,
+};
 use shared_auto_fix::{
     IBypassFixProtocol, IFixAggregate, ISymbolRenameProtocol, IUnusedImportFixProtocol,
 };
 use shared_config_system::{
     IConfigMergeProtocol, IConfigOrchestratorAggregate, IConfigReadProtocol,
     IWorkspaceMembersProtocol,
-};
-use shared_external_lint::{
-    ICargoDirProtocol, ICommandExecutorProtocol, IExternalLintAggregate,
-    IExternalLintSelectorProtocol, IJsToolResolutionProtocol, ILinterAdapterProtocol,
-    INormalizeProtocol,
 };
 use shared_file_watch::{
     IChangeFilterProtocol, IChangeLintProtocol, IWatchAggregate, IWatchLifecycleProtocol,
@@ -25,39 +43,19 @@ use shared_git_hooks::{
     IConfigInitProtocol, IDiffDetectionProtocol, IGitHooksAggregate, IHookInstallProtocol,
     IHookUninstallProtocol,
 };
-use shared_import_rules::{
-    ICycleImportProtocol, IDummyImportCheckerProtocol, IImportForbiddenProtocol,
-    IImportMandatoryProtocol, IImportRunnerAggregate, IUnusedImportProtocol,
-};
 use shared_maintenance::{
     IAdapterHealthProtocol, ICacheCleanupProtocol, IDependencyReportProtocol, IDoctorProtocol,
     IMaintenanceAggregate, IProjectStatsProtocol, ISecurityScanProtocol, ISelfUpdateProtocol,
     IToolUpdateProtocol,
-};
-use shared_naming_rules::{
-    INamingConventionProtocol, INamingRunnerAggregate, ISuffixPolicyProtocol,
-};
-use shared_orphan_rules::{
-    IAgentOrphanProtocol, ICapabilitiesOrphanProtocol, IContractOrphanProtocol, IOrphanAggregate,
-    IOrphanParserProtocol, ISurfacesOrphanProtocol, ITaxonomyOrphanProtocol,
-    IUtilityOrphanProtocol,
 };
 use shared_project_setup::{
     IAdapterInstallationProtocol, IConfigTemplateProtocol, IConfigWritingProtocol,
     IEnvGenerationProtocol, IFilePathExistenceProtocol, ILanguageDetectionProtocol,
     IMcpConfigGenerationProtocol, IPreFlightProtocol, ISetupAggregate,
 };
-use shared_quality_rules::{
-    IBypassCheckerProtocol, ICodeAnalysisAggregate, ICodeMetricAnalyzerProtocol,
-    IDeadInheritanceProtocol, ILineCheckerProtocol, IMandatoryClassProtocol,
-};
 use shared_report_formatter::{
     IJUnitFormatProtocol, IJsonFormatProtocol, IReportFormatterAggregate, ISarifFormatProtocol,
     ITextFormatProtocol,
-};
-use shared_role_rules::{
-    IAgentRoleProtocol, ICapabilitiesRoleProtocol, IClassificationProtocol, IContractRoleProtocol,
-    IRoleRunnerAggregate, ISurfaceRoleProtocol, ITaxonomyRoleProtocol, IUtilityRoleProtocol,
 };
 
 fn assert_trait<T: ?Sized>() {}

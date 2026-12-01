@@ -1,13 +1,13 @@
 // Unit tests — DiffChecker: lintable filter, get_diff, run_git_diff_check.
 
 use git_hooks_lint_arwaky::capabilities_diff_checker::{DiffChecker, is_lintable_file};
+use quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
+use quality_rules::taxonomy_quality_rules_request::CodeAnalysisRequest;
+use quality_rules::taxonomy_quality_rules_response::CodeAnalysisResponse;
 use shared::FilePath;
 use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use shared_filesystem::taxonomy_filesystem_vo::{GitCommandResult, ParsedLines, ScanTiming};
 use shared_git_hooks::contract_git_hooks_protocol::IDiffDetectionProtocol;
-use shared_quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
-use shared_quality_rules::taxonomy_quality_rules_request::CodeAnalysisRequest;
-use shared_quality_rules::taxonomy_quality_rules_response::CodeAnalysisResponse;
 use std::sync::Arc;
 
 // ─── Mock IO that returns rename-status output ─────────────

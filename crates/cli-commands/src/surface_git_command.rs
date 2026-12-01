@@ -1,7 +1,7 @@
 // PURPOSE: Git diff — CLI thin wrapper
 // Calls dispatcher for git-diff business logic, only adds CLI output.
+use quality_rules::ICodeAnalysisAggregate;
 use shared::{ExitCode, GitBranchName};
-use shared_quality_rules::ICodeAnalysisAggregate;
 use std::sync::Arc;
 use tracing::error;
 

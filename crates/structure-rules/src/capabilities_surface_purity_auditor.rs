@@ -1,15 +1,13 @@
 // PURPOSE: SurfacePurityAuditor — AES703: surface folder purity and docs
 
-use shared_structure_rules::utility_structure_parsers;
+use crate::utility_structure_parsers;
 
-use shared_structure_rules::utility_structure_parsers::{find_workspace_root, rel_posix, sorted};
+use crate::utility_structure_parsers::{find_workspace_root, rel_posix, sorted};
 
-use shared_structure_rules::contract_structure_protocol::IStructureSurfacePurityProtocol;
-use shared_structure_rules::taxonomy_structure_rules_constant as consts;
-use shared_structure_rules::taxonomy_structure_rules_request::{
-    StructureFinding, StructureRequest,
-};
-use shared_structure_rules::taxonomy_structure_rules_response::StructureResponse;
+use crate::contract_structure_protocol::IStructureSurfacePurityProtocol;
+use crate::taxonomy_structure_rules_constant as consts;
+use crate::taxonomy_structure_rules_request::{StructureFinding, StructureRequest};
+use crate::taxonomy_structure_rules_response::StructureResponse;
 
 // ─── Block 1: Module Declaration ────────────────────────────
 
@@ -95,7 +93,7 @@ fn check_surface_folder(
     folder: &std::path::Path,
     folder_rel: &str,
     ws_root: &std::path::Path,
-    inventory: &shared_structure_rules::taxonomy_structure_rules_vo::FolderInventory,
+    inventory: &crate::taxonomy_structure_rules_vo::FolderInventory,
     findings: &mut Vec<StructureFinding>,
 ) {
     // Purity: no foreign-layer files. Barrels, entry wiring, packaging, and

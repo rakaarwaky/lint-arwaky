@@ -9,12 +9,12 @@
 // utility_capabilities_role_checker.rs (type budget, implementor, single
 // protocol, block markers, banner hygiene).
 
+use crate::contract_role_protocol::ICapabilitiesRoleProtocol;
 use shared::taxonomy_lint_vo::LintResult;
 use shared::taxonomy_severity_vo::Severity;
 use shared_filesystem::taxonomy_filesystem_vo::{ExternalReferenceMap, FileEntry};
-use shared_role_rules::contract_role_protocol::ICapabilitiesRoleProtocol;
 
-use shared_role_rules::utility_capabilities_role_checker;
+use crate::utility_capabilities_role_checker;
 
 // ─── Block 1: Module Declaration ───
 

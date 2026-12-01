@@ -11,11 +11,11 @@ publish = true
 workspace = true
 
 [dependencies]
+serde.workspace = true
 shared-cli-commands.workspace = true
 shared.workspace = true
 shared-config-system.workspace = true
 shared-filesystem.workspace = true
-shared-quality-rules.workspace = true
 rayon.workspace = true
 
 [dev-dependencies]

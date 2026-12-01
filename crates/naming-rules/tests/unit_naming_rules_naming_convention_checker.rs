@@ -1,7 +1,7 @@
 // Unit tests for NamingConventionChecker — AES101 file naming validation.
+use naming_rules_lint_arwaky::INamingConventionProtocol;
 use naming_rules_lint_arwaky::capabilities_naming_convention_checker::NamingConventionChecker;
 use shared::{LayerMapVO, LayerNameVO};
-use shared_naming_rules::INamingConventionProtocol;
 
 fn checker() -> NamingConventionChecker {
     NamingConventionChecker::new()

@@ -2,9 +2,9 @@
 // Create two files with >50% overlap, verify violation
 use std::path::PathBuf;
 
+use quality_rules_lint_arwaky::ICodeMetricAnalyzerProtocol;
 use quality_rules_lint_arwaky::capabilities_code_duplication_analyzer::CodeDuplicationAnalyzer;
 use shared_config_system::ArchitectureConfig;
-use shared_quality_rules::ICodeMetricAnalyzerProtocol;
 
 use std::sync::Arc;
 
@@ -14,7 +14,7 @@ fn analyzer() -> CodeDuplicationAnalyzer {
 
 /// Build an AES305 analyzer with custom `CodeAnalysisRuleVO` fields.
 fn analyzer_with_rulevo(
-    rulevo: shared_quality_rules::CodeAnalysisRuleVO,
+    rulevo: quality_rules_lint_arwaky::CodeAnalysisRuleVO,
 ) -> CodeDuplicationAnalyzer {
     let mut config = ArchitectureConfig::default();
     config.rules.push(shared_config_system::ArchitectureRule {
@@ -49,7 +49,9 @@ fn two_identical_files_produces_violation() {
     let msg = match &violations.first() {
         Some((
             _,
-            shared_quality_rules::AesCodeAnalysisViolation::CodeDuplication { reason: Some(msg) },
+            quality_rules_lint_arwaky::AesCodeAnalysisViolation::CodeDuplication {
+                reason: Some(msg),
+            },
         )) => msg.to_string(),
         _ => String::new(),
     };
@@ -84,9 +86,9 @@ fn clone_pair_produces_exactly_one_finding() {
     assert_eq!(violations[0].0, "src/a.rs");
     // The other participant is named in the message.
     let msg = match &violations[0].1 {
-        shared_quality_rules::AesCodeAnalysisViolation::CodeDuplication { reason: Some(msg) } => {
-            msg.to_string()
-        }
+        quality_rules_lint_arwaky::AesCodeAnalysisViolation::CodeDuplication {
+            reason: Some(msg),
+        } => msg.to_string(),
         _ => String::new(),
     };
     assert!(
@@ -156,7 +158,7 @@ fn files_below_min_lines_no_violation() {
 
 #[test]
 fn repeated_block_counts_each_occurrence_not_one() {
-    let ana = analyzer_with_rulevo(shared_quality_rules::CodeAnalysisRuleVO {
+    let ana = analyzer_with_rulevo(quality_rules_lint_arwaky::CodeAnalysisRuleVO {
         duplication_threshold: Some(0.0),
         ..Default::default()
     });
@@ -177,7 +179,9 @@ fn repeated_block_counts_each_occurrence_not_one() {
     let msg = match &violations.first() {
         Some((
             _,
-            shared_quality_rules::AesCodeAnalysisViolation::CodeDuplication { reason: Some(msg) },
+            quality_rules_lint_arwaky::AesCodeAnalysisViolation::CodeDuplication {
+                reason: Some(msg),
+            },
         )) => msg.to_string(),
         _ => String::new(),
     };
@@ -189,7 +193,7 @@ fn repeated_block_counts_each_occurrence_not_one() {
 
 #[test]
 fn violation_message_contains_percentage() {
-    let ana = analyzer_with_rulevo(shared_quality_rules::CodeAnalysisRuleVO {
+    let ana = analyzer_with_rulevo(quality_rules_lint_arwaky::CodeAnalysisRuleVO {
         duplication_threshold: Some(10.0),
         ..Default::default()
     });
@@ -207,7 +211,9 @@ fn violation_message_contains_percentage() {
     let msg = match &violations.first() {
         Some((
             _,
-            shared_quality_rules::AesCodeAnalysisViolation::CodeDuplication { reason: Some(msg) },
+            quality_rules_lint_arwaky::AesCodeAnalysisViolation::CodeDuplication {
+                reason: Some(msg),
+            },
         )) => msg.to_string(),
         _ => String::new(),
     };
@@ -259,7 +265,7 @@ fn similar_default_threshold_is_75_not_50() {
 
     // Explicit 50% (the old default) on the same fixture must still fire,
     // proving the threshold is what gates this finding, not the content.
-    let ana_old = analyzer_with_rulevo(shared_quality_rules::CodeAnalysisRuleVO {
+    let ana_old = analyzer_with_rulevo(quality_rules_lint_arwaky::CodeAnalysisRuleVO {
         similar_threshold: Some(50.0),
         ..Default::default()
     });
@@ -284,7 +290,7 @@ fn byte_identical_files_fall_to_similar_when_identical_threshold_equals_pct() {
         (PathBuf::from("src/sim_b.rs"), content),
     ];
 
-    let ana = analyzer_with_rulevo(shared_quality_rules::CodeAnalysisRuleVO {
+    let ana = analyzer_with_rulevo(quality_rules_lint_arwaky::CodeAnalysisRuleVO {
         identical_threshold: Some(100.0),
         similar_threshold: Some(50.0),
         ..Default::default()
@@ -293,7 +299,9 @@ fn byte_identical_files_fall_to_similar_when_identical_threshold_equals_pct() {
     let msg = match &violations.first() {
         Some((
             _,
-            shared_quality_rules::AesCodeAnalysisViolation::CodeDuplication { reason: Some(msg) },
+            quality_rules_lint_arwaky::AesCodeAnalysisViolation::CodeDuplication {
+                reason: Some(msg),
+            },
         )) => msg.to_string(),
         _ => String::new(),
     };
@@ -336,7 +344,7 @@ fn similar_fires_when_raw_windows_differ_but_normalized_match() {
 
     // identical_threshold high (90%) → identical_pct (low) does not exceed it.
     // similar_threshold low (10%) → similar_pct (high) exceeds it.
-    let ana = analyzer_with_rulevo(shared_quality_rules::CodeAnalysisRuleVO {
+    let ana = analyzer_with_rulevo(quality_rules_lint_arwaky::CodeAnalysisRuleVO {
         identical_threshold: Some(90.0),
         similar_threshold: Some(10.0),
         ..Default::default()
@@ -345,7 +353,9 @@ fn similar_fires_when_raw_windows_differ_but_normalized_match() {
     let msg = match &violations.first() {
         Some((
             _,
-            shared_quality_rules::AesCodeAnalysisViolation::CodeDuplication { reason: Some(msg) },
+            quality_rules_lint_arwaky::AesCodeAnalysisViolation::CodeDuplication {
+                reason: Some(msg),
+            },
         )) => msg.to_string(),
         _ => String::new(),
     };
@@ -371,7 +381,7 @@ fn identical_fires_when_raw_windows_match() {
         (PathBuf::from("src/copy_b.rs"), content),
     ];
 
-    let ana = analyzer_with_rulevo(shared_quality_rules::CodeAnalysisRuleVO {
+    let ana = analyzer_with_rulevo(quality_rules_lint_arwaky::CodeAnalysisRuleVO {
         identical_threshold: Some(1.0),
         similar_threshold: Some(90.0),
         ..Default::default()
@@ -380,7 +390,9 @@ fn identical_fires_when_raw_windows_match() {
     let msg = match &violations.first() {
         Some((
             _,
-            shared_quality_rules::AesCodeAnalysisViolation::CodeDuplication { reason: Some(msg) },
+            quality_rules_lint_arwaky::AesCodeAnalysisViolation::CodeDuplication {
+                reason: Some(msg),
+            },
         )) => msg.to_string(),
         _ => String::new(),
     };
@@ -409,7 +421,7 @@ fn neither_classification_fires_when_below_both_thresholds() {
         (PathBuf::from("src/partial_b.rs"), file_b),
     ];
 
-    let ana = analyzer_with_rulevo(shared_quality_rules::CodeAnalysisRuleVO {
+    let ana = analyzer_with_rulevo(quality_rules_lint_arwaky::CodeAnalysisRuleVO {
         identical_threshold: Some(100.0),
         similar_threshold: Some(100.0),
         ..Default::default()
@@ -436,7 +448,7 @@ fn dup_threshold_fallback_used_when_new_fields_unset() {
     ];
 
     // duplication_threshold = 99.0 → both thresholds fall back to 99.0.
-    let ana = analyzer_with_rulevo(shared_quality_rules::CodeAnalysisRuleVO {
+    let ana = analyzer_with_rulevo(quality_rules_lint_arwaky::CodeAnalysisRuleVO {
         duplication_threshold: Some(99.0),
         ..Default::default()
     });
@@ -444,7 +456,9 @@ fn dup_threshold_fallback_used_when_new_fields_unset() {
     let msg = match &violations.first() {
         Some((
             _,
-            shared_quality_rules::AesCodeAnalysisViolation::CodeDuplication { reason: Some(msg) },
+            quality_rules_lint_arwaky::AesCodeAnalysisViolation::CodeDuplication {
+                reason: Some(msg),
+            },
         )) => msg.to_string(),
         _ => String::new(),
     };
@@ -492,7 +506,7 @@ fn k5_truncation_shows_more_suffix() {
         (PathBuf::from("src/many_b.rs"), file_b),
     ];
 
-    let ana = analyzer_with_rulevo(shared_quality_rules::CodeAnalysisRuleVO {
+    let ana = analyzer_with_rulevo(quality_rules_lint_arwaky::CodeAnalysisRuleVO {
         identical_threshold: Some(1.0),
         similar_threshold: Some(1.0),
         ..Default::default()
@@ -501,7 +515,9 @@ fn k5_truncation_shows_more_suffix() {
     let msg = match &violations.first() {
         Some((
             _,
-            shared_quality_rules::AesCodeAnalysisViolation::CodeDuplication { reason: Some(msg) },
+            quality_rules_lint_arwaky::AesCodeAnalysisViolation::CodeDuplication {
+                reason: Some(msg),
+            },
         )) => msg.to_string(),
         _ => String::new(),
     };
@@ -586,7 +602,7 @@ fn exactly_k5_ranges_no_truncation_suffix() {
         (PathBuf::from("src/exact_b.rs"), file_b),
     ];
 
-    let ana = analyzer_with_rulevo(shared_quality_rules::CodeAnalysisRuleVO {
+    let ana = analyzer_with_rulevo(quality_rules_lint_arwaky::CodeAnalysisRuleVO {
         identical_threshold: Some(1.0),
         similar_threshold: Some(1.0),
         ..Default::default()
@@ -595,7 +611,9 @@ fn exactly_k5_ranges_no_truncation_suffix() {
     let msg = match &violations.first() {
         Some((
             _,
-            shared_quality_rules::AesCodeAnalysisViolation::CodeDuplication { reason: Some(msg) },
+            quality_rules_lint_arwaky::AesCodeAnalysisViolation::CodeDuplication {
+                reason: Some(msg),
+            },
         )) => msg.to_string(),
         _ => String::new(),
     };
@@ -654,7 +672,7 @@ fn import_windows_excluded_from_shared_count() {
         (PathBuf::from("src/imp_b.rs"), content_b),
     ];
 
-    let ana = analyzer_with_rulevo(shared_quality_rules::CodeAnalysisRuleVO {
+    let ana = analyzer_with_rulevo(quality_rules_lint_arwaky::CodeAnalysisRuleVO {
         identical_threshold: Some(0.0),
         similar_threshold: Some(0.0),
         ..Default::default()
@@ -663,7 +681,9 @@ fn import_windows_excluded_from_shared_count() {
     let msg = match &violations.first() {
         Some((
             _,
-            shared_quality_rules::AesCodeAnalysisViolation::CodeDuplication { reason: Some(msg) },
+            quality_rules_lint_arwaky::AesCodeAnalysisViolation::CodeDuplication {
+                reason: Some(msg),
+            },
         )) => msg.to_string(),
         _ => String::new(),
     };

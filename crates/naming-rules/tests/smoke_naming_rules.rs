@@ -1,6 +1,10 @@
 // Smoke tests — quick boot + respond within 5s.
+use naming_rules_lint_arwaky::SUFFIX_POLICY_STRICT;
 use naming_rules_lint_arwaky::capabilities_naming_convention_checker::NamingConventionChecker;
 use naming_rules_lint_arwaky::root_naming_rules_container::NamingContainer;
+use naming_rules_lint_arwaky::taxonomy_naming_rules_request::NamingRequest;
+use naming_rules_lint_arwaky::taxonomy_naming_rules_response::NamingResponse;
+use naming_rules_lint_arwaky::utility_naming_checker::{get_stem, get_suffix};
 use shared::PatternList;
 use shared::SuffixPolicyVO;
 use shared::taxonomy_layer_vo::LayerDefinition;
@@ -10,10 +14,6 @@ use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_path_vo::FilePathList;
 use shared::taxonomy_violation_item_vo::ViolationItem;
 use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
-use shared_naming_rules::SUFFIX_POLICY_STRICT;
-use shared_naming_rules::taxonomy_naming_rules_request::NamingRequest;
-use shared_naming_rules::taxonomy_naming_rules_response::NamingResponse;
-use shared_naming_rules::utility_naming_checker::{get_stem, get_suffix};
 use std::collections::HashMap;
 use std::sync::Arc;
 

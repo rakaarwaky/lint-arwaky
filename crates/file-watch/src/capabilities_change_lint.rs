@@ -1,12 +1,12 @@
 // PURPOSE: ChangeLintHandler — IChangeLintProtocol (FR-FileWatch-003)
 
+use quality_rules::CodeAnalysisRequest;
+use quality_rules::ICodeAnalysisAggregate;
 use shared::taxonomy_path_vo::FilePath;
 use shared_file_watch::contract_watch_protocol::IChangeLintProtocol;
 use shared_file_watch::taxonomy_file_watch_error::WatchServiceError;
 use shared_file_watch::taxonomy_file_watch_vo::ChangeLintSummary;
 use shared_file_watch::taxonomy_file_watch_vo::WatchEvent;
-use shared_quality_rules::CodeAnalysisRequest;
-use shared_quality_rules::ICodeAnalysisAggregate;
 use tracing::info;
 
 use std::sync::Arc;
@@ -35,9 +35,9 @@ impl IChangeLintProtocol for ChangeLintHandler {
             .linter
             .execute(CodeAnalysisRequest::RunAnalysis { files: vec![] })
             .into_violations();
-        let score = shared::Score::new(
-            shared_quality_rules::utility_compliance_score::compute_score(&results),
-        );
+        let score = shared::Score::new(quality_rules::utility_compliance_score::compute_score(
+            &results,
+        ));
         let critical = results
             .iter()
             .filter(|r| r.severity == shared::Severity::CRITICAL)

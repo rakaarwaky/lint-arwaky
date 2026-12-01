@@ -12,12 +12,12 @@ workspace = true
 
 [dependencies]
 shared-cli-commands.workspace = true
+syn.workspace = true
+role-rules.workspace = true
 shared.workspace = true
 shared-config-system.workspace = true
 shared-filesystem.workspace = true
-shared-orphan-rules.workspace = true
-shared-quality-rules.workspace = true
-shared-role-rules.workspace = true
+quality-rules.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 rayon.workspace = true

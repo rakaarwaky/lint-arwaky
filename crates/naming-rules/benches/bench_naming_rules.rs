@@ -1,11 +1,16 @@
 // Benchmark tests for naming-rules — convention checker, suffix checker, orchestrator.
 use criterion::{BenchmarkId, Criterion, criterion_group, criterion_main};
+use naming_rules_lint_arwaky::INamingConventionProtocol;
+use naming_rules_lint_arwaky::INamingRunnerAggregate;
+use naming_rules_lint_arwaky::ISuffixPolicyProtocol;
+use naming_rules_lint_arwaky::SUFFIX_POLICY_STRICT;
 use naming_rules_lint_arwaky::agent_naming_orchestrator::{
     NamingOrchestrator, NamingOrchestratorDeps,
 };
 use naming_rules_lint_arwaky::capabilities_naming_convention_checker::NamingConventionChecker;
 use naming_rules_lint_arwaky::capabilities_suffix_policy_checker::SuffixPolicyChecker;
 use naming_rules_lint_arwaky::capabilities_test_file_prefix_checker::TestFilePrefixChecker;
+use naming_rules_lint_arwaky::taxonomy_naming_rules_request::NamingRequest;
 use shared::PatternList;
 use shared::SuffixPolicyVO;
 use shared::taxonomy_layer_vo::LayerNameVO;
@@ -15,11 +20,6 @@ use shared::taxonomy_path_vo::FilePathList;
 use shared::taxonomy_violation_item_vo::ViolationItem;
 use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
 use shared_filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
-use shared_naming_rules::INamingConventionProtocol;
-use shared_naming_rules::INamingRunnerAggregate;
-use shared_naming_rules::ISuffixPolicyProtocol;
-use shared_naming_rules::SUFFIX_POLICY_STRICT;
-use shared_naming_rules::taxonomy_naming_rules_request::NamingRequest;
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;

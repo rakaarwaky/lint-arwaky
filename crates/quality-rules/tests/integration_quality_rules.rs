@@ -1,9 +1,9 @@
 // PURPOSE: Integration tests — CodeAnalysisContainer wiring and full check pipeline
 use quality_rules_lint_arwaky::CodeAnalysisContainer;
 
+use quality_rules_lint_arwaky::CodeAnalysisRequest;
 use shared::FilePath;
 use shared_config_system::ArchitectureConfig;
-use shared_quality_rules::CodeAnalysisRequest;
 
 // ── Container construction ──────────────────────────────────
 
@@ -176,7 +176,7 @@ fn run_analysis_unparseable_file_with_layer_def_produces_aes302() {
     layers.insert(
         LayerNameVO::new("capabilities"),
         shared::LayerDefinition {
-            code_analysis: shared_quality_rules::CodeAnalysisRuleVO {
+            code_analysis: quality_rules_lint_arwaky::CodeAnalysisRuleVO {
                 min_lines: shared::Count::new(10),
                 ..Default::default()
             },
@@ -237,7 +237,7 @@ fn run_analysis_detects_bypass_in_code() {
 
 #[test]
 fn score_perfect_when_no_violations() {
-    use shared_quality_rules::utility_compliance_score::compute_score;
+    use quality_rules_lint_arwaky::utility_compliance_score::compute_score;
     let score = shared::Score::new(compute_score(&[]));
     assert!(score.value() >= 100.0);
 }

@@ -12,9 +12,9 @@ use std::path::Path;
 use std::sync::Arc;
 use tracing::error;
 
+use quality_rules::ICodeAnalysisAggregate;
 use shared_config_system::IConfigOrchestratorAggregate;
-use shared_quality_rules::ICodeAnalysisAggregate;
-use shared_structure_rules::IStructureAggregate;
+use structure_rules::IStructureAggregate;
 
 /// Parameters for the `report` command.
 pub struct ReportCommandParams {

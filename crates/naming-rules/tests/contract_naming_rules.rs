@@ -1,17 +1,17 @@
 // Contract tests — verify all capabilities implement their declared protocol traits.
+use naming_rules_lint_arwaky::INamingConventionProtocol;
+use naming_rules_lint_arwaky::INamingRunnerAggregate;
+use naming_rules_lint_arwaky::ISuffixPolicyProtocol;
 use naming_rules_lint_arwaky::agent_naming_orchestrator::{
     NamingOrchestrator, NamingOrchestratorDeps,
 };
 use naming_rules_lint_arwaky::capabilities_naming_convention_checker::NamingConventionChecker;
 use naming_rules_lint_arwaky::capabilities_suffix_policy_checker::SuffixPolicyChecker;
 use naming_rules_lint_arwaky::capabilities_test_file_prefix_checker::TestFilePrefixChecker;
+use naming_rules_lint_arwaky::taxonomy_naming_rules_request::NamingRequest;
+use naming_rules_lint_arwaky::taxonomy_naming_rules_response::NamingResponse;
 use shared::taxonomy_layer_vo::LayerMapVO;
 use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
-use shared_naming_rules::INamingConventionProtocol;
-use shared_naming_rules::INamingRunnerAggregate;
-use shared_naming_rules::ISuffixPolicyProtocol;
-use shared_naming_rules::taxonomy_naming_rules_request::NamingRequest;
-use shared_naming_rules::taxonomy_naming_rules_response::NamingResponse;
 use std::sync::Arc;
 
 /// Compile-time trait bound assertion.

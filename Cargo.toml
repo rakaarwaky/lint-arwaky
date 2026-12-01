@@ -4,21 +4,13 @@ members = [
     "crates/shared/src/auto_fix",
     "crates/shared/src/cli_commands",
     "crates/shared/src/config_system",
-    "crates/shared/src/doc_rules",
-    "crates/shared/src/external_lint",
     "crates/shared/src/file_watch",
     "crates/shared/src/filesystem",
     "crates/shared/src/git_hooks",
-    "crates/shared/src/import_rules",
     "crates/shared/src/logging",
     "crates/shared/src/maintenance",
-    "crates/shared/src/naming_rules",
-    "crates/shared/src/orphan_rules",
     "crates/shared/src/project_setup",
-    "crates/shared/src/quality_rules",
     "crates/shared/src/report_formatter",
-    "crates/shared/src/role_rules",
-    "crates/shared/src/structure_rules",
     "crates/shared/src/tui",
     "crates/shared",
     "crates/filesystem",
@@ -71,21 +63,13 @@ shared-auto-fix = { package = "shared-auto-fix-lint-arwaky", path = "crates/shar
 shared-cli-commands = { package = "shared-cli-commands-lint-arwaky", path = "crates/shared/src/cli_commands" }
 shared = { package = "shared-lint-arwaky", path = "crates/shared" }
 shared-config-system = { package = "shared-config-system-lint-arwaky", path = "crates/shared/src/config_system" }
-shared-doc-rules = { package = "shared-doc-rules-lint-arwaky", path = "crates/shared/src/doc_rules" }
-shared-external-lint = { package = "shared-external-lint-lint-arwaky", path = "crates/shared/src/external_lint" }
 shared-file-watch = { package = "shared-file-watch-lint-arwaky", path = "crates/shared/src/file_watch" }
 shared-filesystem = { package = "shared-filesystem-lint-arwaky", path = "crates/shared/src/filesystem" }
 shared-git-hooks = { package = "shared-git-hooks-lint-arwaky", path = "crates/shared/src/git_hooks" }
-shared-import-rules = { package = "shared-import-rules-lint-arwaky", path = "crates/shared/src/import_rules" }
 shared-logging = { package = "shared-logging-lint-arwaky", path = "crates/shared/src/logging" }
 shared-maintenance = { package = "shared-maintenance-lint-arwaky", path = "crates/shared/src/maintenance" }
-shared-naming-rules = { package = "shared-naming-rules-lint-arwaky", path = "crates/shared/src/naming_rules" }
-shared-orphan-rules = { package = "shared-orphan-rules-lint-arwaky", path = "crates/shared/src/orphan_rules" }
 shared-project-setup = { package = "shared-project-setup-lint-arwaky", path = "crates/shared/src/project_setup" }
-shared-quality-rules = { package = "shared-quality-rules-lint-arwaky", path = "crates/shared/src/quality_rules" }
 shared-report-formatter = { package = "shared-report-formatter-lint-arwaky", path = "crates/shared/src/report_formatter" }
-shared-role-rules = { package = "shared-role-rules-lint-arwaky", path = "crates/shared/src/role_rules" }
-shared-structure-rules = { package = "shared-structure-rules-lint-arwaky", path = "crates/shared/src/structure_rules" }
 shared-tui = { package = "shared-tui-lint-arwaky", path = "crates/shared/src/tui" }
 filesystem = { package = "filesystem-lint-arwaky", path = "crates/filesystem" }
 config-system = { package = "config-system-lint-arwaky", path = "crates/config-system" }
@@ -178,20 +162,12 @@ shared-auto-fix.workspace = true
 shared-cli-commands.workspace = true
 shared.workspace = true
 shared-config-system.workspace = true
-shared-doc-rules.workspace = true
-shared-external-lint.workspace = true
 shared-file-watch.workspace = true
 shared-filesystem.workspace = true
 shared-git-hooks.workspace = true
-shared-import-rules.workspace = true
 shared-maintenance.workspace = true
-shared-naming-rules.workspace = true
-shared-orphan-rules.workspace = true
 shared-project-setup.workspace = true
-shared-quality-rules.workspace = true
 shared-report-formatter.workspace = true
-shared-role-rules.workspace = true
-shared-structure-rules.workspace = true
 shared-logging.workspace = true
 filesystem.workspace = true
 config-system.workspace = true

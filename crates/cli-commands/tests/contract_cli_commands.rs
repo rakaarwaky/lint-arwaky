@@ -31,7 +31,7 @@ fn contract_fix_command_handle_fix_exists() {
         fn(
             Option<shared::FilePath>,
             bool,
-            std::sync::Arc<dyn shared_quality_rules::ICodeAnalysisAggregate>,
+            std::sync::Arc<dyn quality_rules::ICodeAnalysisAggregate>,
             // The fixer must honour the configured ignored paths, so the
             // filesystem aggregate travels with it.
             std::sync::Arc<

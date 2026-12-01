@@ -1,12 +1,12 @@
+use crate::SURFACE_SEVERITY;
+use crate::contract_orphan_protocol::ISurfacesOrphanProtocol;
+use crate::utility_orphan_filename::{file_basename, file_stem};
+use quality_rules::taxonomy_quality_rules_vo::{
+    InboundLinkMap, OrphanIndicatorResult, ReachabilityResult,
+};
 use shared::taxonomy_layer_vo::LayerDefinition;
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_severity_vo::Severity;
-use shared_orphan_rules::SURFACE_SEVERITY;
-use shared_orphan_rules::contract_orphan_protocol::ISurfacesOrphanProtocol;
-use shared_orphan_rules::utility_orphan_filename::{file_basename, file_stem};
-use shared_quality_rules::taxonomy_quality_rules_vo::{
-    InboundLinkMap, OrphanIndicatorResult, ReachabilityResult,
-};
 
 // ─── Block 1: Module Declaration ────────────────────────────
 

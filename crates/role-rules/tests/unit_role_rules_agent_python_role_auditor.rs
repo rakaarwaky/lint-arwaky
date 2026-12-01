@@ -1,8 +1,8 @@
 // Unit tests for the Python agent role auditor — AES405 sub-checks.
+use role_rules_lint_arwaky::IAgentRoleProtocol;
 use role_rules_lint_arwaky::capabilities_agent_python_role_auditor::AgentPythonRoleAuditor;
 use shared::Severity;
 use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
-use shared_role_rules::IAgentRoleProtocol;
 
 use shared_filesystem::taxonomy_filesystem_vo::Language;
 use std::path::PathBuf;

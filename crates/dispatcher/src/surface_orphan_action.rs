@@ -13,8 +13,8 @@ use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use shared_filesystem::taxonomy_filesystem_request::FilesystemRequest;
 
 use crate::surface_check_action::FilesystemSeam;
-use shared_orphan_rules::IOrphanAggregate;
-use shared_orphan_rules::OrphanRequest;
+use orphan_rules::IOrphanAggregate;
+use orphan_rules::OrphanRequest;
 
 use shared::ViolationItem;
 
@@ -186,7 +186,7 @@ pub fn collect_orphan(
         })
         .collect();
     let unified_orphan_files =
-        shared_orphan_rules::taxonomy_orphan_rules_vo::OrphanFileListVO::new(all_file_paths);
+        orphan_rules::taxonomy_orphan_rules_vo::OrphanFileListVO::new(all_file_paths);
 
     // Build ONE graph context from ALL files — this sees cross-member imports.
     // Use top_root (absolute workspace root) as root_dir so that path resolution
@@ -319,8 +319,7 @@ fn scan_single_root(
             }
         })
         .collect();
-    let orphan_files =
-        shared_orphan_rules::taxonomy_orphan_rules_vo::OrphanFileListVO::new(file_paths);
+    let orphan_files = orphan_rules::taxonomy_orphan_rules_vo::OrphanFileListVO::new(file_paths);
 
     // Build graph context from filesystem's pre-built data
     let context = ws_orchestrator

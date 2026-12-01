@@ -9,6 +9,11 @@
 // set of well-known files, so the capability walks the workspace itself.
 use std::sync::Arc;
 
+use doc_rules::DocRulesConfig;
+use doc_rules::IDocRunnerAggregate;
+use doc_rules::StrictModeOverride;
+use doc_rules::taxonomy_doc_rules_request::DocRequest;
+use doc_rules::taxonomy_doc_rules_response::DocResponse;
 use shared::ColumnNumber;
 use shared::ErrorCode;
 use shared::FilePath;
@@ -16,11 +21,6 @@ use shared::LineNumber;
 use shared::LintMessage;
 use shared::Severity;
 use shared::ViolationItem;
-use shared_doc_rules::DocRulesConfig;
-use shared_doc_rules::IDocRunnerAggregate;
-use shared_doc_rules::StrictModeOverride;
-use shared_doc_rules::taxonomy_doc_rules_request::DocRequest;
-use shared_doc_rules::taxonomy_doc_rules_response::DocResponse;
 
 /// Result of one scaffold file write attempt (or preview).
 /// `path` is the target location relative to the audit root; `created`
@@ -225,7 +225,7 @@ pub fn collect_scaffold(
     dry_run: bool,
     fs_seam: &crate::surface_check_action::FilesystemSeam,
 ) -> Result<Vec<ScaffoldWriteItem>, String> {
-    use shared_doc_rules::MemberRole;
+    use doc_rules::MemberRole;
 
     if !std::path::Path::new(root).is_dir() {
         return Err(format!("Error: path '{root}' does not exist"));
@@ -252,12 +252,12 @@ pub fn collect_scaffold(
     // TEMPLATE_PROFILES entries that belong at the workspace root.
     // Root docs are always considered when a member filter is absent.
     let root_docs: &[&str] = &[
-        shared_doc_rules::PRD_DOC,
-        shared_doc_rules::ROADMAP_DOC,
-        shared_doc_rules::README_DOC,
-        shared_doc_rules::AGENTS_DOC,
-        shared_doc_rules::ARCHITECTURE_DOC,
-        shared_doc_rules::CONTRIBUTING_DOC,
+        doc_rules::PRD_DOC,
+        doc_rules::ROADMAP_DOC,
+        doc_rules::README_DOC,
+        doc_rules::AGENTS_DOC,
+        doc_rules::ARCHITECTURE_DOC,
+        doc_rules::CONTRIBUTING_DOC,
     ];
     for doc_name in root_docs {
         let target = base_dir.join(doc_name);
@@ -314,7 +314,7 @@ pub fn collect_scaffold(
     }
 
     // ── Per-member docs ──────────────────────────────────────────────────
-    let members = shared_doc_rules::utility_doc_collector::collect_members(&base_dir);
+    let members = doc_rules::utility_doc_collector::collect_members(&base_dir);
     // strictness gates the audit, not the scaffold — scaffold always writes missing docs.
 
     for member in &members {
@@ -333,9 +333,9 @@ pub fn collect_scaffold(
         let member_dir = base_dir.join(&member.path);
         let role = &member.role;
         let required: &[&str] = match role {
-            MemberRole::Feature => &[shared_doc_rules::FRD_DOC, shared_doc_rules::BACKLOG_DOC],
-            MemberRole::Kernel => &[shared_doc_rules::DATA_DOC, shared_doc_rules::BACKLOG_DOC],
-            MemberRole::Surface => &[shared_doc_rules::DESIGN_DOC, shared_doc_rules::BACKLOG_DOC],
+            MemberRole::Feature => &[doc_rules::FRD_DOC, doc_rules::BACKLOG_DOC],
+            MemberRole::Kernel => &[doc_rules::DATA_DOC, doc_rules::BACKLOG_DOC],
+            MemberRole::Surface => &[doc_rules::DESIGN_DOC, doc_rules::BACKLOG_DOC],
             MemberRole::None => {
                 continue;
             }
@@ -477,7 +477,7 @@ pub fn scaffold_items_to_report_lines(items: &[ScaffoldWriteItem]) -> Vec<String
 #[cfg(test)]
 mod tests {
     use super::*;
-    use shared_doc_rules::taxonomy_doc_rules_request::DocFinding;
+    use doc_rules::taxonomy_doc_rules_request::DocFinding;
 
     #[test]
     fn scaffold_items_to_report_lines_tags_outcome_classes() {

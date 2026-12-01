@@ -10,12 +10,12 @@ use quality_rules_lint_arwaky::capabilities_dead_inheritance_checker::DeadInheri
 use quality_rules_lint_arwaky::capabilities_line_checker::ArchLineChecker;
 use quality_rules_lint_arwaky::capabilities_mandatory_definition_checker::MandatoryDefinitionChecker;
 
-use shared_quality_rules::IBypassCheckerProtocol;
-use shared_quality_rules::ICodeAnalysisAggregate;
-use shared_quality_rules::ICodeMetricAnalyzerProtocol;
-use shared_quality_rules::IDeadInheritanceProtocol;
-use shared_quality_rules::ILineCheckerProtocol;
-use shared_quality_rules::IMandatoryClassProtocol;
+use quality_rules_lint_arwaky::IBypassCheckerProtocol;
+use quality_rules_lint_arwaky::ICodeAnalysisAggregate;
+use quality_rules_lint_arwaky::ICodeMetricAnalyzerProtocol;
+use quality_rules_lint_arwaky::IDeadInheritanceProtocol;
+use quality_rules_lint_arwaky::ILineCheckerProtocol;
+use quality_rules_lint_arwaky::IMandatoryClassProtocol;
 
 use shared::LayerMapVO;
 use shared_config_system::ArchitectureConfig;

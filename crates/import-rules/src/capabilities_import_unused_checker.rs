@@ -3,14 +3,14 @@
 // When a trait import appears unused, checks if any type used in the file
 // implements that trait anywhere in the project (needed for method dispatch).
 
+use crate::contract_import_protocol::IUnusedImportProtocol;
+use crate::taxonomy_import_rules_constant::AES203_RULE_CODE;
+use crate::taxonomy_import_rules_error::ImportError;
+use crate::utility_import_resolver;
+use crate::utility_import_symbol_extractor;
 use shared::{FilePath, LintMessage, Severity, SymbolName};
 use shared_cli_commands::LintResult;
 use shared_filesystem::taxonomy_filesystem_vo::ImportEntry;
-use shared_import_rules::contract_import_protocol::IUnusedImportProtocol;
-use shared_import_rules::taxonomy_import_rules_constant::AES203_RULE_CODE;
-use shared_import_rules::taxonomy_import_rules_error::ImportError;
-use shared_import_rules::utility_import_resolver;
-use shared_import_rules::utility_import_symbol_extractor;
 use std::collections::HashMap;
 
 // ─── Block 1: Module Declaration ────────────────────────────
@@ -97,7 +97,7 @@ impl UnusedImportRuleChecker {
         let mut unused: Vec<String> = Vec::new();
         for alias in imported_aliases.keys() {
             let alias_str = alias.value();
-            if shared_import_rules::utility_import_resolver::is_future_import(content, alias_str) {
+            if crate::utility_import_resolver::is_future_import(content, alias_str) {
                 continue;
             }
             if !used_symbols.contains(alias) && !exported_symbols.contains(alias) {
@@ -131,7 +131,7 @@ impl UnusedImportRuleChecker {
         let mut violations = Vec::new();
         for alias in imported_aliases.keys() {
             let alias_str = alias.value();
-            if shared_import_rules::utility_import_resolver::is_future_import(content, alias_str) {
+            if crate::utility_import_resolver::is_future_import(content, alias_str) {
                 continue;
             }
             if used_symbols.contains(alias) || exported_symbols.contains(alias) {

@@ -4,10 +4,10 @@
 // alias extraction, used-symbol extraction from content, and the
 // unused/exported/dispatch classification.
 use criterion::{BenchmarkId, Criterion, Throughput, criterion_group, criterion_main};
+use import_rules_lint_arwaky::IUnusedImportProtocol;
 use import_rules_lint_arwaky::capabilities_import_unused_checker::UnusedImportRuleChecker;
 use shared::{FilePath, SymbolName};
 use shared_filesystem::taxonomy_filesystem_vo::{ImportEntry, ImportType, Language};
-use shared_import_rules::IUnusedImportProtocol;
 use std::path::PathBuf;
 
 /// Generate `n` Rust `use` imports for a single file.
@@ -15,7 +15,7 @@ fn generate_imports(n: usize) -> Vec<ImportEntry> {
     (0..n)
         .map(|i| ImportEntry {
             source_file: PathBuf::from("src/module.rs"),
-            raw_path: format!("crate::symbols::symbol_{i}"),
+            raw_path: format!("import_rules_lint_arwaky::symbols::symbol_{i}"),
             resolved_path: Some(PathBuf::from(format!("src/symbols/symbol_{i}.rs"))),
             import_type: ImportType::Use,
             language: Language::Rust,

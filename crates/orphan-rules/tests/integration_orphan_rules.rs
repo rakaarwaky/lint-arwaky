@@ -5,10 +5,10 @@ mod mock_filesystem;
 
 use mock_filesystem::{mock_filesystem, mock_workspace};
 use orphan_rules_lint_arwaky::root_orphan_detector_container::OrphanContainer;
+use orphan_rules_lint_arwaky::{OrphanFileListVO, OrphanRequest};
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_severity_vo::Severity;
 use shared_config_system::ArchitectureConfig;
-use shared_orphan_rules::{OrphanFileListVO, OrphanRequest};
 
 #[test]
 fn container_creates_with_default_config() {

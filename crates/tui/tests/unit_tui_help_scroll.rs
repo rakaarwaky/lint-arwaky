@@ -204,14 +204,14 @@ fn no_op_executor() -> Arc<SurfaceLintExecutor> {
         }
     }
 
-    use shared_quality_rules::ICodeAnalysisAggregate;
+    use quality_rules::ICodeAnalysisAggregate;
     #[derive(Debug)]
     struct CA;
     impl ICodeAnalysisAggregate for CA {
         fn execute(
             &self,
-            _request: shared_quality_rules::CodeAnalysisRequest,
-        ) -> shared_quality_rules::CodeAnalysisResponse {
+            _request: quality_rules::CodeAnalysisRequest,
+        ) -> quality_rules::CodeAnalysisResponse {
             unimplemented!("MoveBottom tests never invoke code analysis")
         }
     }

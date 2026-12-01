@@ -1,8 +1,8 @@
 // Unit tests for UnusedImportRuleChecker — AES203 unused import detection.
+use import_rules_lint_arwaky::IUnusedImportProtocol;
 use import_rules_lint_arwaky::capabilities_import_unused_checker::UnusedImportRuleChecker;
 use shared::SymbolName;
 use shared_filesystem::taxonomy_filesystem_vo::{ImportEntry, ImportType, Language};
-use shared_import_rules::IUnusedImportProtocol;
 use std::collections::HashMap;
 use std::path::PathBuf;
 

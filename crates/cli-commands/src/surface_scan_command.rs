@@ -2,15 +2,15 @@
 // Calls dispatcher for business logic, only adds CLI output.
 use dispatcher::surface_check_action::FilesystemSeam;
 use dispatcher::surface_orphan_action::OrphanFactory;
+use quality_rules::ICodeAnalysisAggregate;
 use shared::ExitCode;
 use shared::FilePath;
 use shared::ViolationItem;
 use shared::format_as_str;
 use shared_config_system::IConfigOrchestratorAggregate;
 use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_quality_rules::ICodeAnalysisAggregate;
-use shared_structure_rules::IStructureAggregate;
 use std::sync::Arc;
+use structure_rules::IStructureAggregate;
 use tracing::error;
 
 use shared_cli_commands::Format;
@@ -46,7 +46,7 @@ pub struct QualityCommandParams {
 pub struct ImportCommandParams {
     pub path: Option<FilePath>,
     pub format: Format,
-    pub import_orchestrator: Arc<dyn shared_import_rules::IImportRunnerAggregate>,
+    pub import_orchestrator: Arc<dyn import_rules::IImportRunnerAggregate>,
     pub report_formatter: Arc<dyn shared_report_formatter::IReportFormatterAggregate>,
     pub filesystem: Arc<dyn IFilesystemAggregate>,
     pub filesystem_seam: FilesystemSeam,
@@ -59,7 +59,7 @@ pub struct ImportCommandParams {
 pub struct NamingCommandParams {
     pub path: Option<FilePath>,
     pub format: Format,
-    pub naming_orchestrator: Arc<dyn shared_naming_rules::INamingRunnerAggregate>,
+    pub naming_orchestrator: Arc<dyn naming_rules::INamingRunnerAggregate>,
     pub report_formatter: Arc<dyn shared_report_formatter::IReportFormatterAggregate>,
     pub filesystem: Arc<dyn IFilesystemAggregate>,
     pub filesystem_seam: FilesystemSeam,
@@ -72,7 +72,7 @@ pub struct NamingCommandParams {
 pub struct RoleCommandParams {
     pub path: Option<FilePath>,
     pub format: Format,
-    pub role_orchestrator: Arc<dyn shared_role_rules::IRoleRunnerAggregate>,
+    pub role_orchestrator: Arc<dyn role_rules::IRoleRunnerAggregate>,
     pub report_formatter: Arc<dyn shared_report_formatter::IReportFormatterAggregate>,
     pub filesystem: Arc<dyn IFilesystemAggregate>,
     pub filesystem_seam: FilesystemSeam,
@@ -86,7 +86,7 @@ pub struct OrphanCommandParams {
     pub path: Option<FilePath>,
     pub member: Option<String>,
     pub format: Format,
-    pub orphan_orchestrator: Arc<dyn shared_orphan_rules::IOrphanAggregate>,
+    pub orphan_orchestrator: Arc<dyn orphan_rules::IOrphanAggregate>,
     pub config_orchestrator: Arc<dyn IConfigOrchestratorAggregate>,
     pub report_formatter: Arc<dyn shared_report_formatter::IReportFormatterAggregate>,
     pub filesystem: Arc<dyn IFilesystemAggregate>,
@@ -101,7 +101,7 @@ pub struct OrphanCommandParams {
 pub struct ExternalCommandParams {
     pub path: Option<FilePath>,
     pub format: Format,
-    pub external_lint: Arc<dyn shared_external_lint::IExternalLintAggregate>,
+    pub external_lint: Arc<dyn external_lint::IExternalLintAggregate>,
     pub report_formatter: Arc<dyn shared_report_formatter::IReportFormatterAggregate>,
     pub filesystem: Arc<dyn IFilesystemAggregate>,
     pub filesystem_seam: FilesystemSeam,
@@ -115,7 +115,7 @@ pub struct ExternalCommandParams {
 pub struct DocsCommandParams {
     pub path: Option<FilePath>,
     pub format: Format,
-    pub doc_orchestrator: Arc<dyn shared_doc_rules::IDocRunnerAggregate>,
+    pub doc_orchestrator: Arc<dyn doc_rules::IDocRunnerAggregate>,
     pub fs_seam: FilesystemSeam,
     pub config_file_reader: Arc<dyn shared_config_system::IConfigFileReaderAggregate>,
     pub strict: bool,
@@ -285,7 +285,7 @@ pub fn handle_naming(params: NamingCommandParams) -> ExitCode {
             if format == "text" {
                 print!(
                     "{}",
-                    shared_naming_rules::render_naming_summary(&outcome.stats, &violations)
+                    naming_rules::render_naming_summary(&outcome.stats, &violations)
                 );
             }
             exit_for(violations.len())
@@ -301,9 +301,9 @@ pub fn handle_naming(params: NamingCommandParams) -> ExitCode {
 pub fn handle_docs(params: DocsCommandParams) -> ExitCode {
     let root = resolve_root(&params.path);
     let strict_override = if params.strict {
-        shared_doc_rules::StrictModeOverride::ForceStrict
+        doc_rules::StrictModeOverride::ForceStrict
     } else {
-        shared_doc_rules::StrictModeOverride::UseConfigFile
+        doc_rules::StrictModeOverride::UseConfigFile
     };
     match dispatcher::surface_docs_action::collect_docs(
         &root,

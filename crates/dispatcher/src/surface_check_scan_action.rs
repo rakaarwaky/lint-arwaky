@@ -11,16 +11,16 @@ use crate::surface_check_scope_action::{
     violation_in_scan_scope,
 };
 use crate::surface_ci_action::run_isolated;
+use external_lint::taxonomy_external_lint_vo::ExternalLintContext;
+use import_rules::taxonomy_import_rules_request::ImportRequest;
+use naming_rules::taxonomy_naming_rules_request::NamingRequest;
+use orphan_rules::OrphanRequest;
+use quality_rules::CodeAnalysisRequest;
+use role_rules::taxonomy_role_rules_request::RoleRequest;
 use shared::taxonomy_common_vo::PatternList;
 use shared::{FilePath, ViolationItem};
 use shared_config_system::ConfigRequest;
-use shared_external_lint::taxonomy_external_lint_vo::ExternalLintContext;
 use shared_filesystem::FilesystemRequest;
-use shared_import_rules::taxonomy_import_rules_request::ImportRequest;
-use shared_naming_rules::taxonomy_naming_rules_request::NamingRequest;
-use shared_orphan_rules::OrphanRequest;
-use shared_quality_rules::CodeAnalysisRequest;
-use shared_role_rules::taxonomy_role_rules_request::RoleRequest;
 use std::path::{Path, PathBuf};
 use std::time::Instant;
 

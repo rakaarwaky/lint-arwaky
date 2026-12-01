@@ -14,14 +14,14 @@ use mock_filesystem::MockFilesystem;
 use std::collections::HashMap;
 use std::sync::Arc;
 
+use external_lint_lint_arwaky::ICommandExecutorProtocol;
+use external_lint_lint_arwaky::IJsToolResolutionProtocol;
+use external_lint_lint_arwaky::contract_external_lint_protocol::IExternalLintSelectorProtocol;
+use external_lint_lint_arwaky::contract_external_lint_protocol::ILinterAdapterProtocol;
 use shared::taxonomy_adapter_error::LinterOperationError;
 use shared::taxonomy_adapter_name_vo::AdapterName;
 use shared::taxonomy_job_vo::ResponseData;
 use shared::taxonomy_path_vo::FilePath;
-use shared_external_lint::ICommandExecutorProtocol;
-use shared_external_lint::IJsToolResolutionProtocol;
-use shared_external_lint::contract_external_lint_protocol::IExternalLintSelectorProtocol;
-use shared_external_lint::contract_external_lint_protocol::ILinterAdapterProtocol;
 
 use external_lint_lint_arwaky::OutputNormalizer;
 use external_lint_lint_arwaky::agent_external_lint_orchestrator::{
@@ -37,7 +37,7 @@ impl ICommandExecutorProtocol for MockCmdExecutor {
         &self,
         _: shared::taxonomy_common_vo::PatternList,
         _: FilePath,
-        _: Option<shared_external_lint::taxonomy_duration_vo::Timeout>,
+        _: Option<external_lint_lint_arwaky::taxonomy_duration_vo::Timeout>,
     ) -> anyhow::Result<ResponseData> {
         Ok(ResponseData::default())
     }

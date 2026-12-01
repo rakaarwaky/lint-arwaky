@@ -1,8 +1,8 @@
 // PURPOSE: Acceptance tests — AES203 unused import detection.
+use import_rules_lint_arwaky::IUnusedImportProtocol;
 use import_rules_lint_arwaky::capabilities_import_unused_checker::UnusedImportRuleChecker;
 use shared::{SymbolName, taxonomy_path_vo::FilePath};
 use shared_filesystem::taxonomy_filesystem_vo::{ImportEntry, ImportType, Language};
-use shared_import_rules::IUnusedImportProtocol;
 use std::collections::HashMap;
 use std::path::PathBuf;
 
@@ -632,9 +632,10 @@ fn aes203_trait_map_no_match_still_flags() {
 
 #[test]
 fn aes203_trait_map_last_segment_match() {
-    // Import full path "crate::traits::MyTrait" — the map has "MyTrait"
-    let content = "use crate::traits::MyTrait;\n\nfn main() {\n    let _ = Foo;\n}\n";
-    let imports = vec![rust_use("crate::traits::MyTrait")];
+    // Import full path "import_rules_lint_arwaky::traits::MyTrait" — the map has "MyTrait"
+    let content =
+        "use import_rules_lint_arwaky::traits::MyTrait;\n\nfn main() {\n    let _ = Foo;\n}\n";
+    let imports = vec![rust_use("import_rules_lint_arwaky::traits::MyTrait")];
     let used_ids = vec![SymbolName::new("Foo")];
 
     let mut traits = HashMap::new();

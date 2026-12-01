@@ -1,9 +1,9 @@
 // Acceptance tests — AES505: Agent orphan detection.
+use orphan_rules_lint_arwaky::IAgentOrphanProtocol;
 use orphan_rules_lint_arwaky::capabilities_orphan_agent_analyzer::AgentOrphanAnalyzer;
+use quality_rules::taxonomy_quality_rules_vo::ReachabilityResult;
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_severity_vo::Severity;
-use shared_orphan_rules::IAgentOrphanProtocol;
-use shared_quality_rules::taxonomy_quality_rules_vo::ReachabilityResult;
 use std::collections::HashMap;
 
 fn agent_analyzer() -> AgentOrphanAnalyzer {

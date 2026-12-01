@@ -3,13 +3,13 @@
 
 use std::sync::Arc;
 
+use crate::ICommandExecutorProtocol;
+use crate::IJsToolResolutionProtocol;
 use shared::taxonomy_adapter_error::LinterOperationError;
 use shared::taxonomy_adapter_name_vo::AdapterName;
 use shared::taxonomy_adapter_name_vo::ToolName;
 use shared::taxonomy_message_vo::ComplianceStatus;
 use shared::taxonomy_path_vo::FilePath;
-use shared_external_lint::ICommandExecutorProtocol;
-use shared_external_lint::IJsToolResolutionProtocol;
 use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use shared_filesystem::contract_filesystem_protocol::IToolResolutionProtocol;
 

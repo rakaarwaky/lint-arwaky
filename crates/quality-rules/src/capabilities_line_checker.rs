@@ -1,7 +1,7 @@
+use crate::contract_quality_protocol::{ILineCheckerProtocol, WHOLE_FILE};
 use shared::taxonomy_layer_vo::LayerDefinition;
 use shared::taxonomy_severity_vo::Severity;
 use shared_cli_commands::LintResult;
-use shared_quality_rules::contract_quality_protocol::{ILineCheckerProtocol, WHOLE_FILE};
 
 // PURPOSE: ArchLineChecker — ILineCheckerProtocol for AES301 (file too large) and AES302 (file too short)
 // ALGORITHM:

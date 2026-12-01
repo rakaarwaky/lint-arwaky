@@ -10,13 +10,13 @@ use crate::capabilities_bypass_fix::BypassFix;
 use crate::capabilities_symbol_rename::SymbolRename;
 use crate::capabilities_unused_import_fix::UnusedImportFix;
 use crate::capabilities_violation_report::ViolationReport;
+use quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
 use shared_auto_fix::IFixAggregate;
 use shared_auto_fix::{
     IBlockMarkerFixProtocol, IBypassFixProtocol, ISymbolRenameProtocol, IUnusedImportFixProtocol,
     IViolationReportProtocol,
 };
 use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
 use std::sync::Arc;
 
 #[derive(Clone)]

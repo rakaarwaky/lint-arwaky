@@ -1,11 +1,11 @@
+use crate::contract_orphan_protocol::ICapabilitiesOrphanProtocol;
+use crate::taxonomy_orphan_rules_vo::FileParseResultVO;
+use crate::utility_orphan_filename::file_stem;
+use quality_rules::taxonomy_quality_rules_vo::{OrphanIndicatorResult, ReachabilityResult};
 use shared::taxonomy_common_vo::PatternList;
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_severity_vo::Severity;
 use shared_filesystem::contract_filesystem_protocol::IWorkspaceProtocol;
-use shared_orphan_rules::contract_orphan_protocol::ICapabilitiesOrphanProtocol;
-use shared_orphan_rules::taxonomy_orphan_rules_vo::FileParseResultVO;
-use shared_orphan_rules::utility_orphan_filename::file_stem;
-use shared_quality_rules::taxonomy_quality_rules_vo::{OrphanIndicatorResult, ReachabilityResult};
 use std::collections::HashMap;
 use std::sync::Arc;
 
@@ -22,7 +22,7 @@ impl CapabilitiesOrphanAnalyzer {
 
     fn extract_identifiers(&self, file_path: &str, content: &str, stem: &str) -> Vec<String> {
         let mut identifiers: Vec<String> = Vec::new();
-        match shared_orphan_rules::parse_file_content(file_path, content) {
+        match crate::parse_file_content(file_path, content) {
             FileParseResultVO::Rust(result) => {
                 identifiers.extend(result.struct_names());
                 identifiers.extend(result.trait_names());

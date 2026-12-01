@@ -12,7 +12,7 @@ workspace = true
 shared-auto-fix.workspace = true
 shared.workspace = true
 shared-filesystem.workspace = true
-shared-quality-rules.workspace = true
+quality-rules.workspace = true
 tracing.workspace = true
 serde = { workspace = true }
 serde_json = { workspace = true }

@@ -1,8 +1,8 @@
 use criterion::{Criterion, criterion_group, criterion_main};
 use doc_rules_lint_arwaky::capabilities_doc_agents::AgentsCapability;
-use shared_doc_rules::contract_doc_protocol::IAgentsDocProtocol;
-use shared_doc_rules::taxonomy_doc_audit_context_vo::DocAuditContext;
-use shared_doc_rules::taxonomy_doc_rules_request::DocSource;
+use doc_rules_lint_arwaky::contract_doc_protocol::IAgentsDocProtocol;
+use doc_rules_lint_arwaky::taxonomy_doc_audit_context_vo::DocAuditContext;
+use doc_rules_lint_arwaky::taxonomy_doc_rules_request::DocSource;
 use std::path::PathBuf;
 
 /// The per-document cost of the AES605 heading audit.
@@ -44,7 +44,7 @@ fn heading_context(sections: usize) -> DocAuditContext {
         Some(master),
         members,
         None,
-        shared_doc_rules::taxonomy_doc_audit_context_vo::StrictModeOverride::UseConfigFile,
+        doc_rules_lint_arwaky::taxonomy_doc_audit_context_vo::StrictModeOverride::UseConfigFile,
     )
 }
 

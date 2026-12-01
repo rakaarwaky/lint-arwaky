@@ -1,8 +1,8 @@
 // PURPOSE: E2E tests — full pipeline: temp dir with quality violations → container → analysis → verify all types found
 use quality_rules_lint_arwaky::CodeAnalysisContainer;
 
+use quality_rules_lint_arwaky::CodeAnalysisRequest;
 use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
-use shared_quality_rules::CodeAnalysisRequest;
 use std::path::PathBuf;
 
 #[test]
@@ -49,8 +49,9 @@ fn e2e_detects_all_violation_types() {
     assert!(has_aes304, "Expected AES304 bypass violations");
 
     // Score should be less than 100 with violations present
-    let score =
-        shared::Score::new(shared_quality_rules::utility_compliance_score::compute_score(&results));
+    let score = shared::Score::new(
+        quality_rules_lint_arwaky::utility_compliance_score::compute_score(&results),
+    );
     assert!(
         score.value() < 100.0,
         "Score should be < 100 when violations exist, got {}",

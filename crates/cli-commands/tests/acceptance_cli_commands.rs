@@ -25,7 +25,7 @@ fn acceptance_quality_command_compiles() {
         fn(
             Option<FilePath>,
             Format,
-            Arc<dyn shared_quality_rules::ICodeAnalysisAggregate>,
+            Arc<dyn quality_rules::ICodeAnalysisAggregate>,
             Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
             Option<String>,
             Vec<String>,
@@ -39,7 +39,7 @@ fn acceptance_role_command_compiles() {
         fn(
             Option<FilePath>,
             Format,
-            Arc<dyn shared_role_rules::IRoleRunnerAggregate>,
+            Arc<dyn role_rules::IRoleRunnerAggregate>,
             Arc<dyn shared_report_formatter::IReportFormatterAggregate>,
             Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
             Option<String>,
@@ -54,7 +54,7 @@ fn acceptance_import_command_compiles() {
         fn(
             Option<FilePath>,
             Format,
-            Arc<dyn shared_import_rules::IImportRunnerAggregate>,
+            Arc<dyn import_rules::IImportRunnerAggregate>,
             Arc<dyn shared_report_formatter::IReportFormatterAggregate>,
             Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
             Option<String>,
@@ -69,7 +69,7 @@ fn acceptance_naming_command_compiles() {
         fn(
             Option<FilePath>,
             Format,
-            Arc<dyn shared_naming_rules::INamingRunnerAggregate>,
+            Arc<dyn naming_rules::INamingRunnerAggregate>,
             Arc<dyn shared_report_formatter::IReportFormatterAggregate>,
             Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
             Option<String>,

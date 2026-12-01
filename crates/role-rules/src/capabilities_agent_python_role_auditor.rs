@@ -5,14 +5,14 @@
 // The language-specific checks (block order, I/O, constant placement,
 // stateless, free functions, abstract methods, computation) stay here.
 
+use crate::contract_role_protocol::IAgentRoleProtocol;
+use crate::taxonomy_role_rules_constant::AGENT_FORBIDDEN_IO_PYTHON;
 use shared::taxonomy_lint_vo::LintResult;
 use shared::taxonomy_severity_vo::Severity;
 use shared_filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
-use shared_role_rules::contract_role_protocol::IAgentRoleProtocol;
-use shared_role_rules::taxonomy_role_rules_constant::AGENT_FORBIDDEN_IO_PYTHON;
 
-use shared_role_rules::utility_agent_role_checker;
-use shared_role_rules::utility_agent_role_io_checker;
+use crate::utility_agent_role_checker;
+use crate::utility_agent_role_io_checker;
 
 // ─── Block 1: Module Declaration ────────────────────────────
 

@@ -10,6 +10,11 @@ mod mock_filesystem;
 
 use std::sync::Arc;
 
+use external_lint_lint_arwaky::ICommandExecutorProtocol;
+use external_lint_lint_arwaky::IJsToolResolutionProtocol;
+use external_lint_lint_arwaky::contract_external_lint_aggregate::IExternalLintAggregate;
+use external_lint_lint_arwaky::contract_external_lint_protocol::IExternalLintSelectorProtocol;
+use external_lint_lint_arwaky::contract_external_lint_protocol::ILinterAdapterProtocol;
 use shared::taxonomy_adapter_error::LinterOperationError;
 use shared::taxonomy_adapter_name_vo::AdapterName;
 use shared::taxonomy_job_vo::ResponseData;
@@ -17,11 +22,6 @@ use shared::taxonomy_lint_vo::{LintResult, LintResultList};
 use shared::taxonomy_message_vo::ComplianceStatus;
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_severity_vo::Severity;
-use shared_external_lint::ICommandExecutorProtocol;
-use shared_external_lint::IJsToolResolutionProtocol;
-use shared_external_lint::contract_external_lint_aggregate::IExternalLintAggregate;
-use shared_external_lint::contract_external_lint_protocol::IExternalLintSelectorProtocol;
-use shared_external_lint::contract_external_lint_protocol::ILinterAdapterProtocol;
 use std::collections::HashMap;
 
 use mock_filesystem::MockFilesystem;
@@ -34,7 +34,7 @@ impl ICommandExecutorProtocol for MockCmdExecutor {
         &self,
         _: shared::taxonomy_common_vo::PatternList,
         _: FilePath,
-        _: Option<shared_external_lint::taxonomy_duration_vo::Timeout>,
+        _: Option<external_lint_lint_arwaky::taxonomy_duration_vo::Timeout>,
     ) -> anyhow::Result<ResponseData> {
         Ok(ResponseData::default())
     }
@@ -264,7 +264,7 @@ fn all_adapters_coerce_to_dyn_protocol() {
 #[test]
 fn stdio_client_implements_command_executor_protocol() {
     let client = external_lint_lint_arwaky::StdioClient::new(
-        shared_external_lint::taxonomy_duration_vo::Timeout::new(5.0),
+        external_lint_lint_arwaky::taxonomy_duration_vo::Timeout::new(5.0),
     );
     let _dyn_client: &dyn ICommandExecutorProtocol = &client;
     // health_check must not panic
@@ -324,11 +324,13 @@ fn orchestrator_implements_aggregate_protocol() {
 
     let path = FilePath::new("/tmp".to_string()).unwrap();
     let result = _dyn_agg
-        .execute(shared_external_lint::ExternalLintRequest::scan_all(&path))
+        .execute(external_lint_lint_arwaky::ExternalLintRequest::scan_all(
+            &path,
+        ))
         .into_violations();
     assert!(result.values.is_empty()); // no adapters registered, so no results
     let names = _dyn_agg
-        .execute(shared_external_lint::ExternalLintRequest::adapter_names())
+        .execute(external_lint_lint_arwaky::ExternalLintRequest::adapter_names())
         .into_adapter_names();
     assert!(names.is_empty());
 }
@@ -337,7 +339,7 @@ fn orchestrator_implements_aggregate_protocol() {
 
 #[test]
 fn external_lint_executor_implements_cargo_dir_protocol() {
-    use shared_external_lint::ICargoDirProtocol;
+    use external_lint_lint_arwaky::ICargoDirProtocol;
     let executor =
         external_lint_lint_arwaky::capabilities_cargo_dir_resolver::ExternalLintExecutor::new(
             Arc::new(MockFilesystem::new()),
@@ -406,11 +408,12 @@ fn orchestrator_with(
     // the stub has to be the name it selects for a Rust project — otherwise the
     // test would pass or fail on the selector's defaults rather than on the
     // delegation under test.
-    let selector = external_lint_lint_arwaky::capabilities_external_lint_selector::CapabilitiesExternalLintSelector::new(
-        vec![AdapterName::raw("stub".to_string())],
-        Vec::new(),
-        Vec::new(),
-    );
+    let selector =
+        external_lint_lint_arwaky::capabilities_external_lint_selector::CapabilitiesExternalLintSelector::new(
+            vec![AdapterName::raw("stub".to_string())],
+            Vec::new(),
+            Vec::new(),
+        );
     let deps = ExternalLintDeps {
         adapters,
         filesystem: Arc::new(MockFilesystem::with_languages(languages)),
@@ -464,7 +467,7 @@ fn orchestrator_skips_adapter_when_filesystem_reports_no_language() {
 
 #[test]
 fn output_normalizer_implements_protocol() {
-    use shared_external_lint::INormalizeProtocol;
+    use external_lint_lint_arwaky::INormalizeProtocol;
     let normalizer = external_lint_lint_arwaky::OutputNormalizer;
     let _dyn: &dyn INormalizeProtocol = &normalizer;
     let root = FilePath::new("/tmp".to_string()).unwrap();
@@ -499,7 +502,7 @@ fn output_normalizer_implements_protocol() {
 fn output_normalizer_has_production_call_sites() {
     // 1. The capability struct is exported from the crate root.
     let normalizer = external_lint_lint_arwaky::OutputNormalizer;
-    let _dyn: &dyn shared_external_lint::INormalizeProtocol = &normalizer;
+    let _dyn: &dyn external_lint_lint_arwaky::INormalizeProtocol = &normalizer;
 
     // 2. The deps struct carries a live normalizer field.
     use external_lint_lint_arwaky::agent_external_lint_orchestrator::ExternalLintDeps;
@@ -536,7 +539,7 @@ fn output_normalizer_has_production_call_sites() {
 
 #[test]
 fn external_lint_executor_implements_js_resolution_protocol() {
-    use shared_external_lint::IJsToolResolutionProtocol;
+    use external_lint_lint_arwaky::IJsToolResolutionProtocol;
     let executor =
         external_lint_lint_arwaky::capabilities_js_tool_resolver::ExternalLintExecutor::new(
             Arc::new(MockCmdExecutor),

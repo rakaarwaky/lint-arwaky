@@ -1,31 +1,31 @@
-use shared_cli_commands::taxonomy_result_vo::LintResult;
-use shared_quality_rules::taxonomy_quality_rules_vo::{
+use quality_rules::taxonomy_quality_rules_vo::{
     GraphAnalysisContext, OrphanIndicatorResult, ReachabilityResult,
 };
+use shared_cli_commands::taxonomy_result_vo::LintResult;
 
 use shared::taxonomy_path_vo::FilePath;
 
+use crate::IOrphanAggregate;
+use crate::{OrphanRequest, OrphanResponse, PROGRESS_INTERVAL, ctrl_c_flag};
 use shared::taxonomy_severity_vo::Severity;
 use shared_config_system::ArchitectureConfig;
-use shared_orphan_rules::IOrphanAggregate;
-use shared_orphan_rules::{OrphanRequest, OrphanResponse, PROGRESS_INTERVAL, ctrl_c_flag};
 
-use shared_filesystem::FilesystemRequest;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_orphan_rules::OrphanFileListVO;
-use shared_orphan_rules::{
+use crate::OrphanFileListVO;
+use crate::{
     IAgentOrphanProtocol, ICapabilitiesOrphanProtocol, IContractOrphanProtocol,
     ISurfacesOrphanProtocol, ITaxonomyOrphanProtocol, IUtilityOrphanProtocol,
 };
+use shared_filesystem::FilesystemRequest;
+use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 
+use role_rules::taxonomy_role_rules_constant::{
+    LAYER_AGENT, LAYER_CAPABILITIES, LAYER_CONTRACT, LAYER_SURFACES, LAYER_TAXONOMY, LAYER_UTILITY,
+};
 use shared::taxonomy_common_vo::BooleanVO;
 use shared::taxonomy_layer_vo::LayerDefinition;
 use shared::taxonomy_layer_vo::OrphanRuleVO;
 use shared::{
     AdapterName, ColumnNumber, ErrorCode, LayerNameVO, LineNumber, LintMessage, LocationList,
-};
-use shared_role_rules::taxonomy_role_rules_constant::{
-    LAYER_AGENT, LAYER_CAPABILITIES, LAYER_CONTRACT, LAYER_SURFACES, LAYER_TAXONOMY, LAYER_UTILITY,
 };
 
 use std::collections::HashMap;
@@ -282,9 +282,7 @@ impl ArchOrphanAnalyzer {
             .iter()
             .any(|p| !DEFAULT_ENTRY_PATTERNS.contains(&p.as_str()));
         let configured_vo =
-            shared_orphan_rules::taxonomy_orphan_rules_vo::OrphanEntryPatternListVO::new(
-                configured,
-            );
+            crate::taxonomy_orphan_rules_vo::OrphanEntryPatternListVO::new(configured);
 
         // FR-001: Orphan detection must always identify entry points from ALL workspace files
         // (not just the scanned module). This ensures cross-module imports are resolved correctly.
@@ -311,7 +309,7 @@ impl ArchOrphanAnalyzer {
             .collect();
 
         let entry_points_vo = OrphanFileListVO::new(all_files_rel);
-        let entry_points = shared_orphan_rules::utility_orphan_filename::identify_entry_points(
+        let entry_points = crate::utility_orphan_filename::identify_entry_points(
             std::slice::from_ref(&entry_points_vo),
             &[configured_vo],
         );
@@ -361,7 +359,7 @@ impl ArchOrphanAnalyzer {
         // BFS reachability through the import graph. The graph already carries
         // synthetic DI edges (contract→capabilities bridge and container→wired
         // services), so a single linear BFS follows both import and DI paths.
-        let alive_set = shared_orphan_rules::utility_orphan_graph::trace_reachability(
+        let alive_set = crate::utility_orphan_graph::trace_reachability(
             &entry_points.values,
             &context.import_graph,
         );

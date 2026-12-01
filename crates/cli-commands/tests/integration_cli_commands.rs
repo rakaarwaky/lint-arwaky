@@ -25,7 +25,7 @@ fn integration_orphan_command_accepts_config_aggregate() {
             Option<FilePath>,
             Option<String>,
             Format,
-            Arc<dyn shared_orphan_rules::IOrphanAggregate>,
+            Arc<dyn orphan_rules::IOrphanAggregate>,
             Arc<dyn shared_config_system::IConfigOrchestratorAggregate>,
             Arc<dyn shared_report_formatter::IReportFormatterAggregate>,
             Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,

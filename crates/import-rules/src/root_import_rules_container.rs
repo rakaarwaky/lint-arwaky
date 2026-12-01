@@ -3,11 +3,11 @@ use crate::agent_import_orchestrator::{ImportOrchestrator, ImportOrchestratorDep
 use shared::FilePath;
 use shared_config_system::{ArchitectureConfig, IConfigOrchestratorAggregate};
 
+use crate::IImportRunnerAggregate;
 use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use shared_filesystem::contract_filesystem_protocol::IParserProtocol;
 use shared_filesystem::contract_filesystem_protocol::IWorkspaceProtocol;
-use shared_import_rules::IImportRunnerAggregate;
 use std::sync::Arc;
 
 pub struct ImportContainer {

@@ -1,5 +1,5 @@
 // Unit tests for code duplication normalization utilities.
-use shared_quality_rules::utility_code_duplication_detector::{
+use quality_rules_lint_arwaky::utility_code_duplication_detector::{
     is_import_line, normalize_line, normalize_window,
 };
 

@@ -1,8 +1,8 @@
 // PURPOSE: Acceptance test AES304 — bypass detection
 // Verify unwrap(), #[allow(...)], FIXME, HACK, XXX are flagged; unwrap_or_default() is NOT flagged.
+use quality_rules_lint_arwaky::IBypassCheckerProtocol;
 use shared::PatternList;
 use shared_cli_commands::LintResult;
-use shared_quality_rules::IBypassCheckerProtocol;
 
 use quality_rules_lint_arwaky::capabilities_check_bypass_checker::BypassChecker;
 

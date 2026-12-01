@@ -17,19 +17,19 @@ use dispatcher::surface_setup_action::{collect_init, collect_install, collect_mc
 use dispatcher::surface_version_action::collect_version;
 
 use crate::{ActionFlags, LintExecutionResult, LintOutcome};
+use external_lint::IExternalLintAggregate;
+use import_rules::IImportRunnerAggregate;
+use naming_rules::INamingRunnerAggregate;
+use orphan_rules::IOrphanAggregate;
+use quality_rules::ICodeAnalysisAggregate;
+use role_rules::IRoleRunnerAggregate;
 use shared::FilePath;
 use shared_auto_fix::IFixAggregate;
 use shared_config_system::{IConfigFileReaderAggregate, IConfigOrchestratorAggregate};
-use shared_external_lint::IExternalLintAggregate;
 use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use shared_git_hooks::IGitHooksAggregate;
-use shared_import_rules::IImportRunnerAggregate;
 use shared_maintenance::IMaintenanceAggregate;
-use shared_naming_rules::INamingRunnerAggregate;
-use shared_orphan_rules::IOrphanAggregate;
 use shared_project_setup::ISetupAggregate;
-use shared_quality_rules::ICodeAnalysisAggregate;
-use shared_role_rules::IRoleRunnerAggregate;
 
 use std::sync::Arc;
 
@@ -48,8 +48,8 @@ pub struct SurfaceLintExecutor {
     import_orchestrator: Option<Arc<dyn IImportRunnerAggregate>>,
     naming_orchestrator: Option<Arc<dyn INamingRunnerAggregate>>,
     role_orchestrator: Option<Arc<dyn IRoleRunnerAggregate>>,
-    structure_orchestrator: Option<Arc<dyn shared_structure_rules::IStructureAggregate>>,
-    doc_orchestrator: Option<Arc<dyn shared_doc_rules::IDocRunnerAggregate>>,
+    structure_orchestrator: Option<Arc<dyn structure_rules::IStructureAggregate>>,
+    doc_orchestrator: Option<Arc<dyn doc_rules::IDocRunnerAggregate>>,
     filesystem: Arc<dyn IFilesystemAggregate>,
     fs_seam: Arc<dispatcher::surface_check_action::FilesystemSeam>,
     fs_factory: Arc<dyn Fn() -> dispatcher::surface_check_action::FilesystemSeam + Send + Sync>,
@@ -160,7 +160,7 @@ impl SurfaceLintExecutor {
 
     pub fn with_structure_orchestrator(
         mut self,
-        structure_orchestrator: Arc<dyn shared_structure_rules::IStructureAggregate>,
+        structure_orchestrator: Arc<dyn structure_rules::IStructureAggregate>,
     ) -> Self {
         self.structure_orchestrator = Some(structure_orchestrator);
         self
@@ -168,7 +168,7 @@ impl SurfaceLintExecutor {
 
     pub fn with_doc_orchestrator(
         mut self,
-        doc_orchestrator: Arc<dyn shared_doc_rules::IDocRunnerAggregate>,
+        doc_orchestrator: Arc<dyn doc_rules::IDocRunnerAggregate>,
     ) -> Self {
         self.doc_orchestrator = Some(doc_orchestrator);
         self

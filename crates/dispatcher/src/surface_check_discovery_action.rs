@@ -4,11 +4,11 @@ use crate::surface_check_action::{
     FilesystemSeam, ScanAggregates, canonicalize_via, detect_language_from_path,
     run_all_linters_in_process,
 };
+use naming_rules::TESTS_DIR;
 use shared::ViolationItem;
 use shared_filesystem::FilesystemRequest;
 use shared_filesystem::utility_filesystem_io::is_source_file;
 use shared_filesystem::utility_path_filter;
-use shared_naming_rules::TESTS_DIR;
 use std::path::Path;
 
 const BENCHES_DIR: &str = "benches";

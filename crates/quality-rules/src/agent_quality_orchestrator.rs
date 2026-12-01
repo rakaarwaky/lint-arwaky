@@ -24,15 +24,15 @@
 use rayon::prelude::*;
 use shared_cli_commands::LintResult;
 
-use shared_quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
-use shared_quality_rules::contract_quality_protocol::ICodeMetricAnalyzerProtocol;
-use shared_quality_rules::contract_quality_protocol::IDeadInheritanceProtocol;
-use shared_quality_rules::contract_quality_protocol::ILineCheckerProtocol;
-use shared_quality_rules::contract_quality_protocol::IMandatoryClassProtocol;
-use shared_quality_rules::contract_quality_protocol::{IBypassCheckerProtocol, WHOLE_FILE};
-use shared_quality_rules::taxonomy_quality_rules_request::CodeAnalysisRequest;
-use shared_quality_rules::taxonomy_quality_rules_response::CodeAnalysisResponse;
-use shared_quality_rules::taxonomy_quality_rules_vo::AesCodeAnalysisViolation;
+use crate::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
+use crate::contract_quality_protocol::ICodeMetricAnalyzerProtocol;
+use crate::contract_quality_protocol::IDeadInheritanceProtocol;
+use crate::contract_quality_protocol::ILineCheckerProtocol;
+use crate::contract_quality_protocol::IMandatoryClassProtocol;
+use crate::contract_quality_protocol::{IBypassCheckerProtocol, WHOLE_FILE};
+use crate::taxonomy_quality_rules_request::CodeAnalysisRequest;
+use crate::taxonomy_quality_rules_response::CodeAnalysisResponse;
+use crate::taxonomy_quality_rules_vo::AesCodeAnalysisViolation;
 
 use shared::taxonomy_severity_vo::Severity;
 use shared::utility_architecture_layer_detector::{
@@ -42,7 +42,7 @@ use shared::utility_architecture_layer_detector::{
 use shared::{LayerMapVO, LayerNameVO};
 use shared_config_system::ArchitectureConfig;
 
-use shared_quality_rules::utility_violation_formatter::format_code_analysis_violation;
+use crate::utility_violation_formatter::format_code_analysis_violation;
 use std::sync::Arc;
 
 // ─── Block 1: Module Declaration ───────────────────────────

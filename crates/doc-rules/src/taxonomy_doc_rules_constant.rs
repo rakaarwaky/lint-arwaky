@@ -406,7 +406,7 @@ pub const RULE_CODES: &[&str] = &[
 ];
 
 // Re-export template conformance types from the template module so that
-// `shared_doc_rules::taxonomy_doc_rules_constant` remains the canonical import.
+// `crate::taxonomy_doc_rules_constant` remains the canonical import.
 pub use crate::taxonomy_doc_rules_template_vo::{TEMPLATE_PROFILES, TemplateProfile};
 
 #[cfg(test)]
@@ -416,7 +416,7 @@ mod tests {
     /// Load a reference template from crates/shared/template/<doc>/template.md.
     fn load_reference_template(doc: &str) -> String {
         let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../../template")
+            .join("../shared/template")
             .join(doc)
             .join("template.md");
         match std::fs::read_to_string(&path) {

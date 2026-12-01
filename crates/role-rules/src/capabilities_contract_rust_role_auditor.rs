@@ -10,15 +10,15 @@
 // the LintResult shape, the I/O exemption) live in
 // utility_contract_role_checker.rs so the three auditors share one copy.
 
+use crate::contract_role_protocol::IContractRoleProtocol;
+use crate::utility_signature_parser::{
+    extract_trait_method_signatures, signature_uses_forbidden_primitive,
+};
 use shared::taxonomy_lint_vo::LintResult;
 use shared::taxonomy_severity_vo::Severity;
 use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
-use shared_role_rules::contract_role_protocol::IContractRoleProtocol;
-use shared_role_rules::utility_signature_parser::{
-    extract_trait_method_signatures, signature_uses_forbidden_primitive,
-};
 
-use shared_role_rules::utility_contract_role_checker as utility;
+use crate::utility_contract_role_checker as utility;
 
 // ─── Block 1: Module Declaration ───
 

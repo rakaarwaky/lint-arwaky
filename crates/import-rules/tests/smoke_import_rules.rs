@@ -4,7 +4,12 @@ use import_rules_lint_arwaky::capabilities_dummy_import_checker::DummyImportChec
 use import_rules_lint_arwaky::capabilities_import_forbidden_checker::ArchImportForbiddenChecker;
 use import_rules_lint_arwaky::capabilities_import_mandatory_checker::ArchImportMandatoryChecker;
 use import_rules_lint_arwaky::capabilities_import_unused_checker::UnusedImportRuleChecker;
+use import_rules_lint_arwaky::contract_import_protocol::ICycleImportProtocol;
+use import_rules_lint_arwaky::contract_import_protocol::IDummyImportCheckerProtocol;
+use import_rules_lint_arwaky::contract_import_protocol::IImportMandatoryProtocol;
+use import_rules_lint_arwaky::contract_import_protocol::IUnusedImportProtocol;
 use import_rules_lint_arwaky::root_import_rules_container::ImportContainer;
+use import_rules_lint_arwaky::taxonomy_import_rules_request::ImportRequest;
 use shared::NamingConfig;
 use shared::taxonomy_common_vo::{BooleanVO, Count, PatternList};
 use shared::taxonomy_layer_vo::LayerDefinition;
@@ -16,11 +21,6 @@ use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use shared_filesystem::contract_filesystem_protocol::IParserProtocol;
 use shared_filesystem::contract_filesystem_protocol::IWorkspaceProtocol;
-use shared_import_rules::contract_import_protocol::ICycleImportProtocol;
-use shared_import_rules::contract_import_protocol::IDummyImportCheckerProtocol;
-use shared_import_rules::contract_import_protocol::IImportMandatoryProtocol;
-use shared_import_rules::contract_import_protocol::IUnusedImportProtocol;
-use shared_import_rules::taxonomy_import_rules_request::ImportRequest;
 use std::collections::HashMap;
 use std::sync::Arc;
 fn minimal_config() -> ArchitectureConfig {

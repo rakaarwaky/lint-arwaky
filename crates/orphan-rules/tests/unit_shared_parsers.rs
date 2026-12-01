@@ -5,9 +5,9 @@
 // coverage; this file pins their current (correct) behavior so subsequent
 // complexity refactors cannot silently change results.
 
-use shared_orphan_rules::utility_python_parser::parse_python;
-use shared_orphan_rules::utility_rust_parser::parse_rust;
-use shared_orphan_rules::utility_ts_parser::parse_ts;
+use orphan_rules_lint_arwaky::utility_python_parser::parse_python;
+use orphan_rules_lint_arwaky::utility_rust_parser::parse_rust;
+use orphan_rules_lint_arwaky::utility_ts_parser::parse_ts;
 
 // ── Python ───────────────────────────────────────────────────
 #[test]

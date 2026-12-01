@@ -13,11 +13,15 @@ mod mock_filesystem;
 use std::collections::HashMap;
 use std::sync::Arc;
 
+use external_lint_lint_arwaky::ExternalLintRequest;
 use external_lint_lint_arwaky::OutputNormalizer;
 use external_lint_lint_arwaky::agent_external_lint_orchestrator::{
     ExternalLintDeps, ExternalLintOrchestrator,
 };
 use external_lint_lint_arwaky::capabilities_external_lint_selector::CapabilitiesExternalLintSelector;
+use external_lint_lint_arwaky::contract_external_lint_aggregate::IExternalLintAggregate;
+use external_lint_lint_arwaky::contract_external_lint_protocol::ILinterAdapterProtocol;
+use external_lint_lint_arwaky::taxonomy_external_lint_vo::ExternalLintContext;
 use mock_filesystem::MockFilesystem;
 use shared::taxonomy_adapter_error::LinterOperationError;
 use shared::taxonomy_adapter_name_vo::AdapterName;
@@ -28,10 +32,6 @@ use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_severity_vo::Severity;
 use shared::{ComplianceStatus, LintMessage};
 use shared_cli_commands::taxonomy_result_vo::{LintResult, LintResultList};
-use shared_external_lint::ExternalLintRequest;
-use shared_external_lint::contract_external_lint_aggregate::IExternalLintAggregate;
-use shared_external_lint::contract_external_lint_protocol::ILinterAdapterProtocol;
-use shared_external_lint::taxonomy_external_lint_vo::ExternalLintContext;
 
 /// Adapter that always reports the same codes, so a test can assert exactly
 /// which ones survived suppression.

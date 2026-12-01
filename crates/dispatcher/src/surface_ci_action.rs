@@ -1,13 +1,13 @@
 // PURPOSE: CI entry point — CI threshold validation business logic, no formatting.
 use crate::surface_entries_store;
+use import_rules::taxonomy_import_rules_request::ImportRequest;
+use naming_rules::taxonomy_naming_rules_request::NamingRequest;
+use orphan_rules::OrphanRequest;
+use quality_rules::CodeAnalysisRequest;
+use role_rules::taxonomy_role_rules_request::RoleRequest;
 use shared::{BooleanVO, FilePath, Score, Severity, Threshold};
 use shared_config_system::ConfigRequest;
 use shared_filesystem::FilesystemRequest;
-use shared_import_rules::taxonomy_import_rules_request::ImportRequest;
-use shared_naming_rules::taxonomy_naming_rules_request::NamingRequest;
-use shared_orphan_rules::OrphanRequest;
-use shared_quality_rules::CodeAnalysisRequest;
-use shared_role_rules::taxonomy_role_rules_request::RoleRequest;
 
 /// CI evaluation result — formatted by CLI/MCP surfaces.
 #[derive(Debug, Clone, Default)]
@@ -216,9 +216,11 @@ pub fn collect_ci(
     results.extend(doc_res.into_iter().map(lint_result_from_violation));
     groups_run.push("doc".to_string());
 
-    let score = Score::new(shared_quality_rules::utility_compliance_score::compute_score(&results));
+    let score = Score::new(quality_rules::utility_compliance_score::compute_score(
+        &results,
+    ));
     let has_crit = BooleanVO::new(
-        shared_quality_rules::utility_compliance_checker::contains_critical_severity(&results),
+        quality_rules::utility_compliance_checker::contains_critical_severity(&results),
     );
     let below_threshold = score.value() < threshold.value() as f64;
 

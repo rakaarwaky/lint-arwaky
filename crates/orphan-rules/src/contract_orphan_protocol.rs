@@ -15,12 +15,12 @@
 // implementer — the agent — which is the shape the rule forbids.
 
 use crate::taxonomy_orphan_rules_vo::FileParseResultVO;
-use shared::taxonomy_layer_vo::LayerDefinition;
-use shared::taxonomy_path_vo::FilePath;
-use shared_quality_rules::taxonomy_quality_rules_vo::InheritanceMap;
-use shared_quality_rules::taxonomy_quality_rules_vo::{
+use quality_rules::taxonomy_quality_rules_vo::InheritanceMap;
+use quality_rules::taxonomy_quality_rules_vo::{
     InboundLinkMap, OrphanIndicatorResult, ReachabilityResult,
 };
+use shared::taxonomy_layer_vo::LayerDefinition;
+use shared::taxonomy_path_vo::FilePath;
 use std::collections::HashMap;
 
 /// FR-OrphanRules-002 (AES501): taxonomy files must have a higher-layer importer

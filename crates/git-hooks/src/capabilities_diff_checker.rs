@@ -7,6 +7,9 @@
 use std::collections::HashSet;
 use std::path::Path;
 
+use quality_rules::Language;
+use quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
+use quality_rules::taxonomy_quality_rules_request::CodeAnalysisRequest;
 use shared::taxonomy_adapter_name_vo::AdapterName;
 use shared::taxonomy_common_vo::{ColumnNumber, Count, LineNumber};
 use shared::taxonomy_error_vo::ErrorCode;
@@ -23,9 +26,6 @@ use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
 use shared_git_hooks::contract_git_hooks_protocol::IDiffDetectionProtocol;
 pub use shared_git_hooks::taxonomy_git_hooks_constant::ANALYSIS_FAILURE_CODE;
 use shared_git_hooks::taxonomy_git_hooks_constant::LINTABLE_EXTENSIONS;
-use shared_quality_rules::Language;
-use shared_quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
-use shared_quality_rules::taxonomy_quality_rules_request::CodeAnalysisRequest;
 
 use std::sync::Arc;
 

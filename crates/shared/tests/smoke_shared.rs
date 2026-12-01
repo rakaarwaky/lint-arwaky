@@ -30,7 +30,7 @@ fn shared_config_system_vos_construct() {
 #[test]
 fn shared_role_violation_vo_construct() {
     let start = std::time::Instant::now();
-    let _violation = shared_role_rules::AesRoleViolation::ConstantPurity {
+    let _violation = role_rules::AesRoleViolation::ConstantPurity {
         reason: Some(shared::LintMessage::new("test".to_string())),
     };
     let elapsed = start.elapsed();

@@ -1,8 +1,8 @@
 // PURPOSE: structure-rules contract tests — AES702 forbidden files and
 // root-container checks plus AES705 member-root layout.
-use shared_structure_rules::taxonomy_structure_rules_request::StructureRequest;
-use shared_structure_rules::taxonomy_structure_rules_response::StructureResponse;
 use structure_rules_lint_arwaky::root_structure_rules_container::RootStructureRulesContainer;
+use structure_rules_lint_arwaky::taxonomy_structure_rules_request::StructureRequest;
+use structure_rules_lint_arwaky::taxonomy_structure_rules_response::StructureResponse;
 
 use std::fs;
 use std::path::Path;

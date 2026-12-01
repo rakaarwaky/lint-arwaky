@@ -7,6 +7,9 @@ use external_lint_lint_arwaky::capabilities_secrets_gitleaks_adapter::{
 #[path = "../../shared/tests/mock_filesystem.rs"]
 mod mock_filesystem;
 
+use external_lint_lint_arwaky::ICommandExecutorProtocol;
+use external_lint_lint_arwaky::contract_external_lint_protocol::ILinterAdapterProtocol;
+use external_lint_lint_arwaky::taxonomy_duration_vo::Timeout;
 use mock_filesystem::MockFilesystem;
 use shared::taxonomy_adapter_error::LinterOperationError;
 use shared::taxonomy_adapter_name_vo::AdapterName;
@@ -14,9 +17,6 @@ use shared::taxonomy_common_vo::PatternList;
 use shared::taxonomy_job_vo::ResponseData;
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_severity_vo::Severity;
-use shared_external_lint::ICommandExecutorProtocol;
-use shared_external_lint::contract_external_lint_protocol::ILinterAdapterProtocol;
-use shared_external_lint::taxonomy_duration_vo::Timeout;
 use std::sync::{Arc, Mutex};
 
 /// Capturing mock executor that records the command passed to `exec_cmd_adapter`

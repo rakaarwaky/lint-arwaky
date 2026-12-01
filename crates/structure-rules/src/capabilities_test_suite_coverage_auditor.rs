@@ -1,17 +1,15 @@
 // PURPOSE: TestSuiteCoverageAuditor — AES704: per-category test-suite coverage
 
-use shared_naming_rules::utility_test_prefix::{
+use crate::contract_structure_protocol::IStructureTestSuiteProtocol;
+use crate::taxonomy_structure_rules_constant as consts;
+use crate::taxonomy_structure_rules_request::{StructureFinding, StructureRequest};
+use crate::taxonomy_structure_rules_response::StructureResponse;
+use crate::utility_structure_parsers;
+use naming_rules::utility_test_prefix::{
     BENCH_PREFIX, BENCHES_DIR, TEST_TYPE_PREFIXES, TESTS_DIR, prefix_list,
 };
-use shared_structure_rules::contract_structure_protocol::IStructureTestSuiteProtocol;
-use shared_structure_rules::taxonomy_structure_rules_constant as consts;
-use shared_structure_rules::taxonomy_structure_rules_request::{
-    StructureFinding, StructureRequest,
-};
-use shared_structure_rules::taxonomy_structure_rules_response::StructureResponse;
-use shared_structure_rules::utility_structure_parsers;
 
-use shared_structure_rules::utility_structure_parsers::{find_workspace_root, rel_posix, sorted};
+use crate::utility_structure_parsers::{find_workspace_root, rel_posix, sorted};
 
 use std::path::Path;
 

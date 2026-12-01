@@ -6,20 +6,20 @@
 // 2. Config rules (YAML) can override/extend forbidden lists for specific scopes.
 // 3. Single check per file — no duplicate violations.
 
+use orphan_rules::parse_file_content;
+use orphan_rules::taxonomy_orphan_rules_vo::{AstImportVO, FileParseResultVO};
 use shared::taxonomy_layer_vo::LayerMapVO;
 use shared::taxonomy_layer_vo::LayerNameVO;
 use shared::utility_architecture_layer_detector;
 use shared::{FilePath, FilePathList, Identity, Severity};
 use shared_cli_commands::{LintResult, LintResultList};
 use shared_filesystem::taxonomy_filesystem_vo::{ImportEntry, ImportType, Language};
-use shared_orphan_rules::parse_file_content;
-use shared_orphan_rules::taxonomy_orphan_rules_vo::{AstImportVO, FileParseResultVO};
 
+use crate::contract_import_protocol::IImportForbiddenProtocol;
+use crate::taxonomy_import_rules_constant::AES201_RULE_CODE;
+use crate::taxonomy_import_rules_error::ImportError;
+use crate::utility_import_resolver;
 use shared_config_system::ArchitectureConfig;
-use shared_import_rules::contract_import_protocol::IImportForbiddenProtocol;
-use shared_import_rules::taxonomy_import_rules_constant::AES201_RULE_CODE;
-use shared_import_rules::taxonomy_import_rules_error::ImportError;
-use shared_import_rules::utility_import_resolver;
 use std::collections::{HashMap, HashSet};
 
 // ─── Block 1: Module Declaration ───────────────────────────
@@ -262,12 +262,10 @@ impl ArchImportForbiddenChecker {
             if rule.allowed.values.is_empty() {
                 continue;
             }
-            if let Some((rule_layer, _)) =
-                shared_import_rules::utility_scope_matcher::file_belongs_to_scope(
-                    basename,
-                    &Identity::new(&rule.scope.value),
-                )
-            {
+            if let Some((rule_layer, _)) = crate::utility_scope_matcher::file_belongs_to_scope(
+                basename,
+                &Identity::new(&rule.scope.value),
+            ) {
                 if rule_layer == source_layer {
                     return rule.allowed.values.clone();
                 }
@@ -309,12 +307,10 @@ impl ArchImportForbiddenChecker {
                 continue;
             }
             // Check if this rule's scope matches the file's layer
-            if let Some((rule_layer, _)) =
-                shared_import_rules::utility_scope_matcher::file_belongs_to_scope(
-                    basename,
-                    &Identity::new(&rule.scope.value),
-                )
-            {
+            if let Some((rule_layer, _)) = crate::utility_scope_matcher::file_belongs_to_scope(
+                basename,
+                &Identity::new(&rule.scope.value),
+            ) {
                 if rule_layer == layer_name {
                     return Some(rule.forbidden.values.clone());
                 }

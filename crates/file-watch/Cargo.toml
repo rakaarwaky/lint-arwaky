@@ -14,7 +14,7 @@ watch = []
 [dependencies]
 shared.workspace = true
 shared-file-watch.workspace = true
-shared-quality-rules.workspace = true
+quality-rules.workspace = true
 notify.workspace = true
 notify-debouncer-mini.workspace = true
 tokio.workspace = true

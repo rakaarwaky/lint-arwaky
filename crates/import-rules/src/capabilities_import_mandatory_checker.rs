@@ -8,11 +8,11 @@ use shared::{FilePath, FilePathList, Identity, Severity};
 use shared_cli_commands::{LintResult, LintResultList};
 use shared_filesystem::taxonomy_filesystem_vo::ImportEntry;
 
+use crate::contract_import_protocol::IImportMandatoryProtocol;
+use crate::taxonomy_import_rules_constant::AES202_RULE_CODE;
+use crate::taxonomy_import_rules_error::ImportError;
+use crate::utility_import_resolver;
 use shared_config_system::ArchitectureConfig;
-use shared_import_rules::contract_import_protocol::IImportMandatoryProtocol;
-use shared_import_rules::taxonomy_import_rules_constant::AES202_RULE_CODE;
-use shared_import_rules::taxonomy_import_rules_error::ImportError;
-use shared_import_rules::utility_import_resolver;
 use std::collections::{HashMap, HashSet};
 use std::sync::LazyLock;
 
@@ -204,10 +204,7 @@ impl ArchImportMandatoryChecker {
             }
             let scope_identity = Identity::new(&rule.scope.value);
             if let Some((rule_layer, _)) =
-                shared_import_rules::utility_scope_matcher::file_belongs_to_scope(
-                    basename,
-                    &scope_identity,
-                )
+                crate::utility_scope_matcher::file_belongs_to_scope(basename, &scope_identity)
             {
                 if rule_layer == layer_name {
                     return Some(rule.mandatory.values.clone());

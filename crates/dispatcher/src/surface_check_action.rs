@@ -3,21 +3,21 @@
 // In-process mode (W10): when `scan_aggregates` is provided, all 7 linters run
 // in-process through their aggregate entry points. Subprocess self-invocation
 // remains the fallback when aggregates are absent (`scan_aggregates: None`).
+use doc_rules::IDocRunnerAggregate;
+use external_lint::IExternalLintAggregate;
+use import_rules::IImportRunnerAggregate;
+use naming_rules::INamingRunnerAggregate;
+use orphan_rules::IOrphanAggregate;
+use quality_rules::ICodeAnalysisAggregate;
+use role_rules::IRoleRunnerAggregate;
 use shared::FilePath;
 use shared::ViolationItem;
 use shared_config_system::{ConfigRequest, IConfigOrchestratorAggregate};
-use shared_doc_rules::IDocRunnerAggregate;
-use shared_external_lint::IExternalLintAggregate;
 use shared_filesystem::FilesystemRequest;
 use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_import_rules::IImportRunnerAggregate;
-use shared_naming_rules::INamingRunnerAggregate;
-use shared_orphan_rules::IOrphanAggregate;
-use shared_quality_rules::ICodeAnalysisAggregate;
-use shared_role_rules::IRoleRunnerAggregate;
-use shared_structure_rules::IStructureAggregate;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
+use structure_rules::IStructureAggregate;
 
 // Re-exported so the cancel-aware scan path stays reachable at its historical
 // import site (`surface_check_action::collect_scan_with_cancel` /

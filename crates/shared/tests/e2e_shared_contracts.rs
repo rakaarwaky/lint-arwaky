@@ -6,16 +6,16 @@ fn e2e_all_aggregates_support_arc_dynamic_dispatch() {
     fn assert_arc<T: ?Sized>() {}
     assert_arc::<dyn shared_config_system::IConfigOrchestratorAggregate>();
     assert_arc::<dyn shared_filesystem::IFilesystemAggregate>();
-    assert_arc::<dyn shared_quality_rules::ICodeAnalysisAggregate>();
-    assert_arc::<dyn shared_import_rules::IImportRunnerAggregate>();
-    assert_arc::<dyn shared_naming_rules::INamingRunnerAggregate>();
-    assert_arc::<dyn shared_orphan_rules::IOrphanAggregate>();
-    assert_arc::<dyn shared_role_rules::IRoleRunnerAggregate>();
+    assert_arc::<dyn quality_rules::ICodeAnalysisAggregate>();
+    assert_arc::<dyn import_rules::IImportRunnerAggregate>();
+    assert_arc::<dyn naming_rules::INamingRunnerAggregate>();
+    assert_arc::<dyn orphan_rules::IOrphanAggregate>();
+    assert_arc::<dyn role_rules::IRoleRunnerAggregate>();
     assert_arc::<dyn shared_auto_fix::IFixAggregate>();
     assert_arc::<dyn shared_file_watch::IWatchAggregate>();
     assert_arc::<dyn shared_git_hooks::IGitHooksAggregate>();
     assert_arc::<dyn shared_maintenance::IMaintenanceAggregate>();
-    assert_arc::<dyn shared_external_lint::IExternalLintAggregate>();
+    assert_arc::<dyn external_lint::IExternalLintAggregate>();
     assert_arc::<dyn shared_report_formatter::IReportFormatterAggregate>();
     assert_arc::<dyn shared_project_setup::ISetupAggregate>();
 }
@@ -35,34 +35,34 @@ fn e2e_all_protocols_are_object_safe() {
     assert_trait::<dyn shared_filesystem::IToolResolutionProtocol>();
     assert_trait::<dyn shared_filesystem::IWorkspaceProtocol>();
     // Rules
-    assert_trait::<dyn shared_import_rules::IImportForbiddenProtocol>();
-    assert_trait::<dyn shared_import_rules::IImportMandatoryProtocol>();
-    assert_trait::<dyn shared_import_rules::IUnusedImportProtocol>();
-    assert_trait::<dyn shared_import_rules::IDummyImportCheckerProtocol>();
-    assert_trait::<dyn shared_import_rules::ICycleImportProtocol>();
-    assert_trait::<dyn shared_naming_rules::INamingConventionProtocol>();
-    assert_trait::<dyn shared_naming_rules::ISuffixPolicyProtocol>();
-    assert_trait::<dyn shared_quality_rules::IBypassCheckerProtocol>();
-    assert_trait::<dyn shared_quality_rules::ILineCheckerProtocol>();
-    assert_trait::<dyn shared_quality_rules::IMandatoryClassProtocol>();
-    assert_trait::<dyn shared_quality_rules::ICodeMetricAnalyzerProtocol>();
-    assert_trait::<dyn shared_quality_rules::IDeadInheritanceProtocol>();
+    assert_trait::<dyn import_rules::IImportForbiddenProtocol>();
+    assert_trait::<dyn import_rules::IImportMandatoryProtocol>();
+    assert_trait::<dyn import_rules::IUnusedImportProtocol>();
+    assert_trait::<dyn import_rules::IDummyImportCheckerProtocol>();
+    assert_trait::<dyn import_rules::ICycleImportProtocol>();
+    assert_trait::<dyn naming_rules::INamingConventionProtocol>();
+    assert_trait::<dyn naming_rules::ISuffixPolicyProtocol>();
+    assert_trait::<dyn quality_rules::IBypassCheckerProtocol>();
+    assert_trait::<dyn quality_rules::ILineCheckerProtocol>();
+    assert_trait::<dyn quality_rules::IMandatoryClassProtocol>();
+    assert_trait::<dyn quality_rules::ICodeMetricAnalyzerProtocol>();
+    assert_trait::<dyn quality_rules::IDeadInheritanceProtocol>();
     // Orphan
-    assert_trait::<dyn shared_orphan_rules::ITaxonomyOrphanProtocol>();
-    assert_trait::<dyn shared_orphan_rules::IContractOrphanProtocol>();
-    assert_trait::<dyn shared_orphan_rules::ICapabilitiesOrphanProtocol>();
-    assert_trait::<dyn shared_orphan_rules::IUtilityOrphanProtocol>();
-    assert_trait::<dyn shared_orphan_rules::IAgentOrphanProtocol>();
-    assert_trait::<dyn shared_orphan_rules::ISurfacesOrphanProtocol>();
-    assert_trait::<dyn shared_orphan_rules::IOrphanParserProtocol>();
+    assert_trait::<dyn orphan_rules::ITaxonomyOrphanProtocol>();
+    assert_trait::<dyn orphan_rules::IContractOrphanProtocol>();
+    assert_trait::<dyn orphan_rules::ICapabilitiesOrphanProtocol>();
+    assert_trait::<dyn orphan_rules::IUtilityOrphanProtocol>();
+    assert_trait::<dyn orphan_rules::IAgentOrphanProtocol>();
+    assert_trait::<dyn orphan_rules::ISurfacesOrphanProtocol>();
+    assert_trait::<dyn orphan_rules::IOrphanParserProtocol>();
     // Role
-    assert_trait::<dyn shared_role_rules::ITaxonomyRoleProtocol>();
-    assert_trait::<dyn shared_role_rules::IContractRoleProtocol>();
-    assert_trait::<dyn shared_role_rules::ICapabilitiesRoleProtocol>();
-    assert_trait::<dyn shared_role_rules::IUtilityRoleProtocol>();
-    assert_trait::<dyn shared_role_rules::IAgentRoleProtocol>();
-    assert_trait::<dyn shared_role_rules::IClassificationProtocol>();
-    assert_trait::<dyn shared_role_rules::ISurfaceRoleProtocol>();
+    assert_trait::<dyn role_rules::ITaxonomyRoleProtocol>();
+    assert_trait::<dyn role_rules::IContractRoleProtocol>();
+    assert_trait::<dyn role_rules::ICapabilitiesRoleProtocol>();
+    assert_trait::<dyn role_rules::IUtilityRoleProtocol>();
+    assert_trait::<dyn role_rules::IAgentRoleProtocol>();
+    assert_trait::<dyn role_rules::IClassificationProtocol>();
+    assert_trait::<dyn role_rules::ISurfaceRoleProtocol>();
     // Infrastructure
     assert_trait::<dyn shared_auto_fix::IUnusedImportFixProtocol>();
     assert_trait::<dyn shared_auto_fix::IBypassFixProtocol>();
@@ -83,12 +83,12 @@ fn e2e_all_protocols_are_object_safe() {
     assert_trait::<dyn shared_maintenance::IDependencyReportProtocol>();
     assert_trait::<dyn shared_maintenance::IAdapterHealthProtocol>();
     assert_trait::<dyn shared_maintenance::ISelfUpdateProtocol>();
-    assert_trait::<dyn shared_external_lint::ILinterAdapterProtocol>();
-    assert_trait::<dyn shared_external_lint::ICommandExecutorProtocol>();
-    assert_trait::<dyn shared_external_lint::IExternalLintSelectorProtocol>();
-    assert_trait::<dyn shared_external_lint::INormalizeProtocol>();
-    assert_trait::<dyn shared_external_lint::IJsToolResolutionProtocol>();
-    assert_trait::<dyn shared_external_lint::ICargoDirProtocol>();
+    assert_trait::<dyn external_lint::ILinterAdapterProtocol>();
+    assert_trait::<dyn external_lint::ICommandExecutorProtocol>();
+    assert_trait::<dyn external_lint::IExternalLintSelectorProtocol>();
+    assert_trait::<dyn external_lint::INormalizeProtocol>();
+    assert_trait::<dyn external_lint::IJsToolResolutionProtocol>();
+    assert_trait::<dyn external_lint::ICargoDirProtocol>();
     // Surface
     assert_trait::<dyn shared_report_formatter::ITextFormatProtocol>();
     assert_trait::<dyn shared_report_formatter::IJsonFormatProtocol>();

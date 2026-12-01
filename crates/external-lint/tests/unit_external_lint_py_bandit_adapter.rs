@@ -5,14 +5,14 @@ use external_lint_lint_arwaky::capabilities_py_bandit_adapter::BanditAdapter;
 #[path = "../../shared/tests/mock_filesystem.rs"]
 mod mock_filesystem;
 
+use external_lint_lint_arwaky::ICommandExecutorProtocol;
+use external_lint_lint_arwaky::taxonomy_duration_vo::Timeout;
 use shared::taxonomy_adapter_error::LinterOperationError;
 use shared::taxonomy_adapter_name_vo::AdapterName;
 use shared::taxonomy_common_vo::PatternList;
 use shared::taxonomy_job_vo::ResponseData;
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_severity_vo::Severity;
-use shared_external_lint::ICommandExecutorProtocol;
-use shared_external_lint::taxonomy_duration_vo::Timeout;
 use std::sync::Arc;
 
 use mock_filesystem::MockFilesystem;
@@ -102,13 +102,13 @@ fn unknown_severity_defaults_to_medium() {
 /// the tool-qualified `bandit::` code.
 #[test]
 fn scan_uses_column_default_and_qualified_code() {
+    use external_lint_lint_arwaky::ICommandExecutorProtocol;
+    use external_lint_lint_arwaky::contract_external_lint_protocol::ILinterAdapterProtocol;
+    use external_lint_lint_arwaky::taxonomy_duration_vo::Timeout;
     use shared::taxonomy_adapter_error::LinterOperationError;
     use shared::taxonomy_common_vo::PatternList;
     use shared::taxonomy_job_vo::ResponseData;
     use shared::taxonomy_path_vo::FilePath;
-    use shared_external_lint::ICommandExecutorProtocol;
-    use shared_external_lint::contract_external_lint_protocol::ILinterAdapterProtocol;
-    use shared_external_lint::taxonomy_duration_vo::Timeout;
     use std::sync::Mutex;
 
     #[derive(Default)]

@@ -1,7 +1,8 @@
 mod mock_common;
 
-// PURPOSE: Test compliance score utility from shared_quality_rules::utility_compliance_score
+// PURPOSE: Test compliance score utility from quality_rules_lint_arwaky::utility_compliance_score
 
+use quality_rules_lint_arwaky::utility_compliance_score::compute_score;
 use shared::taxonomy_adapter_name_vo::AdapterName;
 use shared::taxonomy_common_vo::LineNumber;
 use shared::taxonomy_error_vo::ErrorCode;
@@ -10,7 +11,6 @@ use shared::taxonomy_lint_vo::LocationList;
 use shared::taxonomy_message_vo::LintMessage;
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_severity_vo::Severity;
-use shared_quality_rules::utility_compliance_score::compute_score;
 
 /// Helper: build a minimal LintResult with the given severity.
 fn make_result(severity: Severity) -> LintResult {

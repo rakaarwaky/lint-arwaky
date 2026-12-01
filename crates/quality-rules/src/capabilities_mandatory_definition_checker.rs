@@ -1,9 +1,9 @@
+use crate::contract_quality_protocol::IMandatoryClassProtocol;
 use shared_cli_commands::LintResult;
-use shared_quality_rules::contract_quality_protocol::IMandatoryClassProtocol;
 
+use crate::utility_mandatory_checker::rust_declares_type;
 use shared::taxonomy_layer_vo::LayerDefinition;
 use shared::taxonomy_severity_vo::Severity;
-use shared_quality_rules::utility_mandatory_checker::rust_declares_type;
 
 // PURPOSE: MandatoryDefinitionChecker — AES303 sub-check 1: enforce struct/enum/trait/class/interface/type definitions exist.
 // ALGORITHM:

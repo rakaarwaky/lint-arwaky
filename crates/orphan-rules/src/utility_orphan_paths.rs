@@ -58,7 +58,7 @@ pub fn paths_equivalent(rel: &str, alive: &str) -> bool {
 /// `true` if a reachable path matches the supplied path, `false` otherwise.
 pub fn is_path_alive(
     rel: &str,
-    alive_files: &shared_quality_rules::taxonomy_quality_rules_vo::ReachabilityResult,
+    alive_files: &quality_rules::taxonomy_quality_rules_vo::ReachabilityResult,
 ) -> bool {
     alive_files
         .paths

@@ -63,9 +63,6 @@ path = "tests/unit_shared_filesystem_vo.rs"
 name = "unit_shared_maintenance"
 path = "tests/unit_shared_maintenance.rs"
 [[test]]
-name = "unit_shared_parsers"
-path = "tests/unit_shared_parsers.rs"
-[[test]]
 name = "unit_shared_taxonomy_vo_hotspots"
 path = "tests/unit_shared_taxonomy_vo_hotspots.rs"
 
@@ -88,17 +85,17 @@ proc-macro2 = { version = "1", features = ["span-locations"] }
 shared-auto-fix.workspace = true
 shared-cli-commands.workspace = true
 shared-config-system.workspace = true
-shared-external-lint.workspace = true
+external-lint.workspace = true
 shared-file-watch.workspace = true
 shared-filesystem.workspace = true
 shared-git-hooks.workspace = true
-shared-import-rules.workspace = true
+import-rules.workspace = true
 shared-maintenance.workspace = true
-shared-naming-rules.workspace = true
-shared-orphan-rules.workspace = true
+naming-rules.workspace = true
+orphan-rules.workspace = true
 shared-project-setup.workspace = true
-shared-quality-rules.workspace = true
+quality-rules.workspace = true
 shared-report-formatter.workspace = true
-shared-role-rules.workspace = true
+role-rules.workspace = true
 criterion = { version = "0.8.2", features = ["html_reports"] }
 tempfile = "3.27.0"

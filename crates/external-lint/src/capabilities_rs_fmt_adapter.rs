@@ -10,6 +10,10 @@
 //   - apply_fix runs `cargo fmt` (without --check) to auto-format
 //   - Only reports added lines (+ prefix) as violations, not context lines
 
+use crate::contract_external_lint_protocol::ILinterAdapterProtocol;
+use crate::taxonomy_duration_vo::Timeout;
+use crate::utility_path_normalization::resolve_or_fallback_with_context;
+use shared::LinterOperationError;
 use shared::taxonomy_adapter_name_vo::AdapterName;
 use shared::taxonomy_common_vo::{ColumnNumber, LineNumber, PatternList};
 use shared::taxonomy_error_vo::ErrorCode;
@@ -18,16 +22,12 @@ use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_severity_vo::Severity;
 use shared::{ComplianceStatus, LintMessage};
 use shared_cli_commands::taxonomy_result_vo::{LintResult, LintResultList};
-use shared_external_lint::contract_external_lint_protocol::ILinterAdapterProtocol;
-use shared_external_lint::taxonomy_duration_vo::Timeout;
-use shared_external_lint::utility_path_normalization::resolve_or_fallback_with_context;
 use shared_filesystem::contract_filesystem_protocol::IToolResolutionProtocol;
-use shared_quality_rules::LinterOperationError;
 use std::path::Path;
 use std::sync::Arc;
 use tracing::debug;
 
-use shared_external_lint::ICommandExecutorProtocol;
+use crate::ICommandExecutorProtocol;
 
 // ─── Block 1: Module Declaration ───────────────────────────
 

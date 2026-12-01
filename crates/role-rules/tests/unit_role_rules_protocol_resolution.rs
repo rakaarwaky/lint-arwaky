@@ -5,7 +5,7 @@
 // `crates/shared/src/<feature>/`. The resolver must recognize that layout so
 // a single-subsystem feature (count == 1, injected == 1) is not flagged.
 
-use shared_role_rules::utility_agent_role_checker::resolve_feature_protocol_count;
+use role_rules_lint_arwaky::utility_agent_role_checker::resolve_feature_protocol_count;
 use std::fs;
 use std::path::Path;
 

@@ -21,6 +21,7 @@
 // production call site exists so a future refactor cannot silently delete it.
 
 use crate::taxonomy_duration_vo::Timeout;
+use quality_rules::taxonomy_quality_rules_vo::LintResultList;
 use shared::taxonomy_adapter_error::LinterOperationError;
 use shared::taxonomy_adapter_name_vo::AdapterName;
 use shared::taxonomy_adapter_name_vo::AdapterNameList;
@@ -31,7 +32,6 @@ use shared::taxonomy_job_vo::ResponseData;
 use shared::taxonomy_message_vo::ComplianceStatus;
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_severity_vo::Severity;
-use shared_quality_rules::taxonomy_quality_rules_vo::LintResultList;
 
 /// FR-ExternalLint-001: select the set of adapters to run given the detected
 /// language booleans. Returns the ordered list of adapter names in

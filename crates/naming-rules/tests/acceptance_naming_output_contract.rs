@@ -4,19 +4,19 @@
 // gets: three texts that do not restate one another, one clause per line, a
 // line inside the width budget, ASCII only, and one named problem rather than
 // a list of guesses.
+use naming_rules_lint_arwaky::NAMING_LINE_WIDTH;
+use naming_rules_lint_arwaky::SUFFIX_POLICY_STRICT;
 use naming_rules_lint_arwaky::capabilities_naming_convention_checker::NamingConventionChecker;
 use naming_rules_lint_arwaky::capabilities_suffix_policy_checker::SuffixPolicyChecker;
 use naming_rules_lint_arwaky::capabilities_test_file_prefix_checker::TestFilePrefixChecker;
+use naming_rules_lint_arwaky::taxonomy_naming_audit_stats_vo::NamingAuditStats;
+use naming_rules_lint_arwaky::utility_naming_output::render_naming_summary;
 use shared::PatternList;
 use shared::SuffixPolicyVO;
 use shared::taxonomy_layer_vo::LayerNameVO;
 use shared::taxonomy_layer_vo::{LayerDefinition, LayerMapVO};
 use shared::taxonomy_severity_vo::Severity;
 use shared::taxonomy_violation_item_vo::ViolationItem;
-use shared_naming_rules::NAMING_LINE_WIDTH;
-use shared_naming_rules::SUFFIX_POLICY_STRICT;
-use shared_naming_rules::taxonomy_naming_audit_stats_vo::NamingAuditStats;
-use shared_naming_rules::utility_naming_output::render_naming_summary;
 use std::collections::HashMap;
 
 /// The layer map the AES102 checks run against.

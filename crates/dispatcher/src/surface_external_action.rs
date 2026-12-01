@@ -13,11 +13,11 @@
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
+use external_lint::ExternalLintRequest;
+use external_lint::IExternalLintAggregate;
+use external_lint::taxonomy_external_lint_vo::ExternalLintContext;
 use shared::FilePath;
 use shared_config_system::taxonomy_config_system_vo::AdapterEntry;
-use shared_external_lint::ExternalLintRequest;
-use shared_external_lint::IExternalLintAggregate;
-use shared_external_lint::taxonomy_external_lint_vo::ExternalLintContext;
 use shared_filesystem::FilesystemRequest;
 use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 
@@ -336,11 +336,9 @@ pub fn run_external_batches(
         // Single target (non-workspace-root): no parallelism to gain.
         for (target, context) in &pairs {
             let scan_results = external_lint
-                .execute(
-                    shared_external_lint::ExternalLintRequest::scan_all_with_context(
-                        target, context,
-                    ),
-                )
+                .execute(external_lint::ExternalLintRequest::scan_all_with_context(
+                    target, context,
+                ))
                 .into_violations();
             violations.extend(
                 scan_results
@@ -373,11 +371,9 @@ pub fn run_external_batches(
             let mut batch: Vec<ViolationItem> = Vec::new();
             for (target, context) in chunk {
                 let scan_results = external_lint
-                    .execute(
-                        shared_external_lint::ExternalLintRequest::scan_all_with_context(
-                            &target, &context,
-                        ),
-                    )
+                    .execute(external_lint::ExternalLintRequest::scan_all_with_context(
+                        &target, &context,
+                    ))
                     .into_violations();
                 batch.extend(
                     scan_results
@@ -453,12 +449,12 @@ pub fn run_member_external_batches(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use external_lint::ExternalLintResponse;
     use shared::taxonomy_adapter_name_vo::AdapterNameList;
     use shared::taxonomy_common_vo::{ColumnNumber, LineNumber};
     use shared::taxonomy_error_vo::ErrorCode;
     use shared::taxonomy_lint_vo::{LintResult, LintResultList};
     use shared::taxonomy_message_vo::LintMessage;
-    use shared_external_lint::ExternalLintResponse;
     use std::sync::{Arc, Mutex};
 
     /// A recording mock `IExternalLintAggregate` that appends each executed

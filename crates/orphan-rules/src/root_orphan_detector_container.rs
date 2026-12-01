@@ -4,7 +4,7 @@ use shared_config_system::{ArchitectureConfig, IConfigOrchestratorAggregate};
 use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use shared_filesystem::contract_filesystem_protocol::IWorkspaceProtocol;
 
-use shared_orphan_rules::IOrphanAggregate;
+use crate::IOrphanAggregate;
 
 use std::sync::Arc;
 

@@ -8,6 +8,8 @@
 // but delegates per-violation work to the three dedicated capabilities
 // (UnusedImportFix, BypassFix, SymbolRename).
 
+use quality_rules::CodeAnalysisRequest;
+use quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
 use shared::taxonomy_common_error::ErrorMessage;
 use shared::taxonomy_lint_vo::LintResult;
 use shared::taxonomy_message_vo::LintMessage;
@@ -20,8 +22,6 @@ use shared_auto_fix::contract_fix_protocol::{
 use shared_auto_fix::{FIXABLE_CODES, FixOutcome, FixResult, RUST_KEYWORDS, SkipReason};
 use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
-use shared_quality_rules::CodeAnalysisRequest;
-use shared_quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
 use std::path::Path;
 use std::sync::Arc;
 

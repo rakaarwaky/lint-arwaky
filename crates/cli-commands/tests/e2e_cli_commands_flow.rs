@@ -25,7 +25,7 @@ fn e2e_quality_command_full_flow() {
         fn(
             Option<FilePath>,
             Format,
-            Arc<dyn shared_quality_rules::ICodeAnalysisAggregate>,
+            Arc<dyn quality_rules::ICodeAnalysisAggregate>,
             Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
             Option<String>,
             Vec<String>,

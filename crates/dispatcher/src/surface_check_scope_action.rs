@@ -6,16 +6,16 @@ use crate::surface_check_action::{
     FilesystemSeam, ScanAggregates, canonicalize_via, detect_language_from_path,
 };
 use crate::surface_ci_action::run_isolated;
+use doc_rules::taxonomy_doc_rules_request::DocRequest;
+use doc_rules::taxonomy_doc_rules_response::DocResponse;
+use import_rules::taxonomy_import_rules_request::ImportRequest;
+use naming_rules::{BENCHES_DIR, TESTS_DIR, taxonomy_naming_rules_request::NamingRequest};
+use orphan_rules::OrphanRequest;
+use quality_rules::CodeAnalysisRequest;
+use role_rules::taxonomy_role_rules_request::RoleRequest;
 use shared::ViolationItem;
-use shared_doc_rules::taxonomy_doc_rules_request::DocRequest;
-use shared_doc_rules::taxonomy_doc_rules_response::DocResponse;
 use shared_filesystem::FilesystemRequest;
 use shared_filesystem::utility_test_file_discovery;
-use shared_import_rules::taxonomy_import_rules_request::ImportRequest;
-use shared_naming_rules::{BENCHES_DIR, TESTS_DIR, taxonomy_naming_rules_request::NamingRequest};
-use shared_orphan_rules::OrphanRequest;
-use shared_quality_rules::CodeAnalysisRequest;
-use shared_role_rules::taxonomy_role_rules_request::RoleRequest;
 pub(crate) fn structure_violations_in_scope(
     target: &str,
     agg: &ScanAggregates,
@@ -26,8 +26,7 @@ pub(crate) fn structure_violations_in_scope(
     // parent. The audit anchors findings relative to ws_root, so a member-dir
     // target resolves them via the parent path; any other target anchors at
     // itself.
-    let ws_root_buf =
-        shared_structure_rules::utility_structure_parsers::find_workspace_root(target_path);
+    let ws_root_buf = structure_rules::utility_structure_parsers::find_workspace_root(target_path);
     let ws_root = ws_root_buf.as_path();
     crate::surface_structure_action::collect_structure(
         target,
@@ -84,11 +83,11 @@ pub(crate) fn doc_violations_in_scope(target: &str, agg: &ScanAggregates) -> Vec
     // only, so the check surface hardcodes UseConfigFile and never forces
     // strictness on.
     let doc_cfg = crate::surface_docs_action::load_doc_rules_config_from_yaml(target, &agg.fs_seam)
-        .unwrap_or_else(shared_doc_rules::DocRulesConfig::staged);
+        .unwrap_or_else(doc_rules::DocRulesConfig::staged);
     let DocResponse::Findings { findings, .. } = agg.doc.execute(DocRequest::audit_all(
         &target_canon,
         Some(doc_cfg),
-        shared_doc_rules::StrictModeOverride::UseConfigFile,
+        doc_rules::StrictModeOverride::UseConfigFile,
     ));
     findings
         .into_iter()
@@ -106,9 +105,9 @@ pub(crate) fn doc_violations_in_scope(target: &str, agg: &ScanAggregates) -> Vec
             // guard must not drop them (Decision Q2). All other doc findings
             // still require the named file to exist.
             let is_missing_doc = finding.violation_type
-                == shared_doc_rules::taxonomy_doc_rules_constant::MISSING_DOC_VIOLATION
+                == doc_rules::taxonomy_doc_rules_constant::MISSING_DOC_VIOLATION
                 || finding.violation_type
-                    == shared_doc_rules::taxonomy_doc_rules_constant::MEMBER_DOC_VIOLATION;
+                    == doc_rules::taxonomy_doc_rules_constant::MEMBER_DOC_VIOLATION;
             let exists = doc_path.is_file()
                 || agg
                     .fs_seam
@@ -372,9 +371,9 @@ pub(crate) fn run_single_file_scan(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use shared_doc_rules::IDocRunnerAggregate;
-    use shared_doc_rules::taxonomy_doc_rules_request::DocFinding;
-    use shared_doc_rules::taxonomy_doc_rules_response::DocResponse;
+    use doc_rules::IDocRunnerAggregate;
+    use doc_rules::taxonomy_doc_rules_request::DocFinding;
+    use doc_rules::taxonomy_doc_rules_response::DocResponse;
     use std::sync::Arc;
 
     /// Stub doc aggregate: every `audit_all` request returns the injected
@@ -396,65 +395,56 @@ mod tests {
     /// Clean no-op aggregates: each returns empty responses, so
     /// `doc_violations_in_scope` only exercises the injected `StubDoc` slot.
     struct NoopQuality;
-    impl shared_quality_rules::ICodeAnalysisAggregate for NoopQuality {
+    impl quality_rules::ICodeAnalysisAggregate for NoopQuality {
         fn execute(
             &self,
-            _: shared_quality_rules::CodeAnalysisRequest,
-        ) -> shared_quality_rules::CodeAnalysisResponse {
-            shared_quality_rules::CodeAnalysisResponse::Analysis {
+            _: quality_rules::CodeAnalysisRequest,
+        ) -> quality_rules::CodeAnalysisResponse {
+            quality_rules::CodeAnalysisResponse::Analysis {
                 violations: Vec::new(),
             }
         }
     }
     struct NoopRole;
-    impl shared_role_rules::IRoleRunnerAggregate for NoopRole {
-        fn execute(&self, _: shared_role_rules::RoleRequest) -> shared_role_rules::RoleResponse {
-            shared_role_rules::RoleResponse::Audit {
+    impl role_rules::IRoleRunnerAggregate for NoopRole {
+        fn execute(&self, _: role_rules::RoleRequest) -> role_rules::RoleResponse {
+            role_rules::RoleResponse::Audit {
                 violations: Vec::new(),
             }
         }
     }
     struct NoopImport;
-    impl shared_import_rules::IImportRunnerAggregate for NoopImport {
-        fn execute(
-            &self,
-            _: shared_import_rules::ImportRequest,
-        ) -> shared_import_rules::ImportResponse {
-            shared_import_rules::ImportResponse::AuditEntries {
+    impl import_rules::IImportRunnerAggregate for NoopImport {
+        fn execute(&self, _: import_rules::ImportRequest) -> import_rules::ImportResponse {
+            import_rules::ImportResponse::AuditEntries {
                 violations: Vec::new(),
             }
         }
     }
     struct NoopNaming;
-    impl shared_naming_rules::INamingRunnerAggregate for NoopNaming {
-        fn execute(
-            &self,
-            _: shared_naming_rules::NamingRequest,
-        ) -> shared_naming_rules::NamingResponse {
-            shared_naming_rules::NamingResponse::Audit {
+    impl naming_rules::INamingRunnerAggregate for NoopNaming {
+        fn execute(&self, _: naming_rules::NamingRequest) -> naming_rules::NamingResponse {
+            naming_rules::NamingResponse::Audit {
                 violations: Vec::new(),
-                stats: shared_naming_rules::NamingAuditStats::default(),
+                stats: naming_rules::NamingAuditStats::default(),
             }
         }
     }
     struct NoopExternal;
-    impl shared_external_lint::IExternalLintAggregate for NoopExternal {
+    impl external_lint::IExternalLintAggregate for NoopExternal {
         fn execute(
             &self,
-            _: shared_external_lint::ExternalLintRequest,
-        ) -> shared_external_lint::ExternalLintResponse {
-            shared_external_lint::ExternalLintResponse::Scan {
+            _: external_lint::ExternalLintRequest,
+        ) -> external_lint::ExternalLintResponse {
+            external_lint::ExternalLintResponse::Scan {
                 violations: Default::default(),
             }
         }
     }
     struct NoopOrphan;
-    impl shared_orphan_rules::IOrphanAggregate for NoopOrphan {
-        fn execute(
-            &self,
-            _: shared_orphan_rules::OrphanRequest,
-        ) -> shared_orphan_rules::OrphanResponse {
-            shared_orphan_rules::OrphanResponse::ScanOutcome {
+    impl orphan_rules::IOrphanAggregate for NoopOrphan {
+        fn execute(&self, _: orphan_rules::OrphanRequest) -> orphan_rules::OrphanResponse {
+            orphan_rules::OrphanResponse::ScanOutcome {
                 context: Default::default(),
                 violations: Vec::new(),
                 partial: false,
@@ -474,12 +464,12 @@ mod tests {
         }
     }
     struct NoopStructure;
-    impl shared_structure_rules::IStructureAggregate for NoopStructure {
+    impl structure_rules::IStructureAggregate for NoopStructure {
         fn execute(
             &self,
-            _: shared_structure_rules::StructureRequest,
-        ) -> shared_structure_rules::StructureResponse {
-            shared_structure_rules::StructureResponse::Findings {
+            _: structure_rules::StructureRequest,
+        ) -> structure_rules::StructureResponse {
+            structure_rules::StructureResponse::Findings {
                 findings: Vec::new(),
             }
         }
@@ -519,7 +509,7 @@ mod tests {
         DocFinding::new_with_line(
             doc,
             0,
-            shared_doc_rules::RULE_CODE_TEMPLATE_CONFORMANCE,
+            doc_rules::RULE_CODE_TEMPLATE_CONFORMANCE,
             violation_type,
             message,
         )
@@ -547,12 +537,12 @@ mod tests {
 
         let missing_required = doc_finding(
             "PRD.md",
-            shared_doc_rules::MISSING_DOC_VIOLATION,
+            doc_rules::MISSING_DOC_VIOLATION,
             "PRD.md is missing",
         );
         let missing_member = doc_finding(
             "crates/foo/FRD.md",
-            shared_doc_rules::MEMBER_DOC_VIOLATION,
+            doc_rules::MEMBER_DOC_VIOLATION,
             "FRD.md is missing in member foo",
         );
         let agg = build_aggregates(
@@ -576,13 +566,13 @@ mod tests {
         assert!(
             names
                 .iter()
-                .any(|n| **n == *shared_doc_rules::MISSING_DOC_VIOLATION),
+                .any(|n| **n == *doc_rules::MISSING_DOC_VIOLATION),
             "missing_required_doc must surface: {names:?}"
         );
         assert!(
             names
                 .iter()
-                .any(|n| **n == *shared_doc_rules::MEMBER_DOC_VIOLATION),
+                .any(|n| **n == *doc_rules::MEMBER_DOC_VIOLATION),
             "missing_member_doc must surface: {names:?}"
         );
     }

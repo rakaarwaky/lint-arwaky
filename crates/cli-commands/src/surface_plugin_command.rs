@@ -1,7 +1,7 @@
 // PURPOSE: Plugin list — CLI thin wrapper
 // Calls dispatcher for plugin business logic, only adds CLI output.
+use external_lint::IExternalLintAggregate;
 use shared::ExitCode;
-use shared_external_lint::IExternalLintAggregate;
 use std::sync::Arc;
 
 pub fn handle_adapters(external_lint: Arc<dyn IExternalLintAggregate>) -> ExitCode {

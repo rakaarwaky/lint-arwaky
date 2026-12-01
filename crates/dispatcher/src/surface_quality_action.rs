@@ -1,15 +1,15 @@
 // PURPOSE: Quality rules scan business logic, no formatting.
 // Adapted: receives ICodeAnalysisAggregate via DI instead of creating it from config.
 // No direct code_analysis crate dependency — only through shared contracts.
-use shared_quality_rules::ICodeAnalysisAggregate;
+use quality_rules::ICodeAnalysisAggregate;
 use std::sync::Arc;
 
 use shared::FilePath;
 use shared_filesystem::FilesystemRequest;
 use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 
+use quality_rules::CodeAnalysisRequest;
 use shared::ViolationItem;
-use shared_quality_rules::CodeAnalysisRequest;
 
 pub fn collect_quality(
     path: Option<FilePath>,

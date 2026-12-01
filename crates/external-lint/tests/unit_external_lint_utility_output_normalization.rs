@@ -1,7 +1,7 @@
 // PURPOSE: Test ANSI normalization of captured external-tool output
-// (shared_external_lint::utility_output_normalization).
+// (external_lint_lint_arwaky::utility_output_normalization).
 
-use shared_external_lint::utility_output_normalization::strip_ansi_escapes;
+use external_lint_lint_arwaky::utility_output_normalization::strip_ansi_escapes;
 
 // ── Uncolored output ──────────────────────────────────────
 

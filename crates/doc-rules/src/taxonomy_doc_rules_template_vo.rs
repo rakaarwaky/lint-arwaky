@@ -254,7 +254,7 @@ mod tests {
     /// Load a reference template from crates/shared/template/<file>.
     fn load_reference_template(file: &str) -> String {
         let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../../template")
+            .join("../shared/template")
             .join(file);
         match std::fs::read_to_string(&path) {
             Ok(text) => text,

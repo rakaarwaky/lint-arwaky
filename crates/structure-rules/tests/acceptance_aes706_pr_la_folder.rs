@@ -6,9 +6,9 @@
 // PR-<segment> heading (the project picks the segment: `LA`, `PSD`, `CALC`,
 // …). A mismatch fires AES706 so the linter enforces the 1:1 presence
 // contract between spec ids and crate folders.
-use shared_structure_rules::taxonomy_structure_rules_request::StructureRequest;
-use shared_structure_rules::taxonomy_structure_rules_response::StructureResponse;
 use structure_rules_lint_arwaky::root_structure_rules_container::RootStructureRulesContainer;
+use structure_rules_lint_arwaky::taxonomy_structure_rules_request::StructureRequest;
+use structure_rules_lint_arwaky::taxonomy_structure_rules_response::StructureResponse;
 
 use std::collections::BTreeSet;
 use std::fs;

@@ -3,13 +3,13 @@
 
 use std::sync::Arc;
 
+use crate::contract_external_lint_protocol::ICommandExecutorProtocol;
+use crate::taxonomy_duration_vo::Timeout;
 use shared::taxonomy_adapter_error::LinterOperationError;
 use shared::taxonomy_adapter_name_vo::AdapterName;
 use shared::taxonomy_common_vo::PatternList;
 use shared::taxonomy_job_vo::ResponseData;
 use shared::taxonomy_path_vo::FilePath;
-use shared_external_lint::contract_external_lint_protocol::ICommandExecutorProtocol;
-use shared_external_lint::taxonomy_duration_vo::Timeout;
 
 // ─── Block 1: Module Declaration ───────────────────────────
 

@@ -1,4 +1,16 @@
 // PURPOSE: TestFilePrefixChecker — AES103 test/bench file-prefix discipline
+use crate::TestSuiteSlot;
+use crate::contract_test_file_prefix_protocol::ITestFilePrefixProtocol;
+use crate::taxonomy_naming_rules_constant::{
+    AES103_PREFIX_RULE, BENCHES_DIR, PYTEST_CONFTEST_FILENAME, RULE_CODE_TEST_FILE_PREFIX,
+};
+use crate::utility_naming_checker::{
+    basename_of, get_stem, rule_exception_set, string_filename_violation,
+};
+use crate::utility_naming_output::{exemption_clause, naming_finding};
+use crate::utility_test_prefix::{
+    has_legal_prefix, matched_prefix, nested_under, prefix_list, prefixes_for, slot_of,
+};
 use rayon::prelude::{IntoParallelRefIterator, ParallelIterator};
 use shared::taxonomy_layer_vo::LayerMapVO;
 use shared::taxonomy_path_vo::FilePath;
@@ -6,18 +18,6 @@ use shared::taxonomy_path_vo::FilePathList;
 use shared::taxonomy_severity_vo::Severity;
 use shared::taxonomy_violation_item_vo::ViolationItem;
 use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
-use shared_naming_rules::TestSuiteSlot;
-use shared_naming_rules::contract_test_file_prefix_protocol::ITestFilePrefixProtocol;
-use shared_naming_rules::taxonomy_naming_rules_constant::{
-    AES103_PREFIX_RULE, BENCHES_DIR, PYTEST_CONFTEST_FILENAME, RULE_CODE_TEST_FILE_PREFIX,
-};
-use shared_naming_rules::utility_naming_checker::{
-    basename_of, get_stem, rule_exception_set, string_filename_violation,
-};
-use shared_naming_rules::utility_naming_output::{exemption_clause, naming_finding};
-use shared_naming_rules::utility_test_prefix::{
-    has_legal_prefix, matched_prefix, nested_under, prefix_list, prefixes_for, slot_of,
-};
 
 // ─── Block 1: Module Declaration ──────────────────────────────
 

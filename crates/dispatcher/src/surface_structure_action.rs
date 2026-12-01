@@ -10,9 +10,9 @@
 use std::sync::Arc;
 
 use shared::ViolationItem;
-use shared_structure_rules::IStructureAggregate;
-use shared_structure_rules::taxonomy_structure_rules_request::StructureRequest;
-use shared_structure_rules::taxonomy_structure_rules_response::StructureResponse;
+use structure_rules::IStructureAggregate;
+use structure_rules::taxonomy_structure_rules_request::StructureRequest;
+use structure_rules::taxonomy_structure_rules_response::StructureResponse;
 
 /// Run the folder-layout audit over *root*, returning the violations.
 ///
@@ -47,9 +47,9 @@ pub fn collect_structure(
             // names a file inside a member arrives as `member/file.rs`,
             // which the report cannot place in its tree.
             let file = shared::FilePath::new(
-                shared_structure_rules::utility_structure_parsers::findings_base(
-                    std::path::Path::new(root),
-                )
+                structure_rules::utility_structure_parsers::findings_base(std::path::Path::new(
+                    root,
+                ))
                 .join(&f.file)
                 .to_string_lossy()
                 .into_owned(),

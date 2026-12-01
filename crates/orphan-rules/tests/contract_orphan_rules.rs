@@ -8,7 +8,7 @@ use orphan_rules_lint_arwaky::capabilities_orphan_contract_analyzer::ContractOrp
 use orphan_rules_lint_arwaky::capabilities_orphan_surfaces_analyzer::SurfacesOrphanAnalyzer;
 use orphan_rules_lint_arwaky::capabilities_orphan_taxonomy_analyzer::TaxonomyOrphanAnalyzer;
 use orphan_rules_lint_arwaky::capabilities_orphan_utility_analyzer::UtilityOrphanAnalyzer;
-use shared_orphan_rules::{
+use orphan_rules_lint_arwaky::{
     IAgentOrphanProtocol, ICapabilitiesOrphanProtocol, IContractOrphanProtocol, IOrphanAggregate,
     IOrphanParserProtocol, ISurfacesOrphanProtocol, ITaxonomyOrphanProtocol,
     IUtilityOrphanProtocol,
@@ -34,8 +34,7 @@ fn fr001_orchestration_steps_are_inherent_agent_methods() {
     let _graph_ctx: fn(
         &ArchOrphanAnalyzer,
         &shared::taxonomy_path_vo::FilePath,
-    )
-        -> shared_quality_rules::taxonomy_quality_rules_vo::GraphAnalysisContext =
+    ) -> quality_rules::taxonomy_quality_rules_vo::GraphAnalysisContext =
         ArchOrphanAnalyzer::build_orphan_graph_context;
 }
 
@@ -134,7 +133,7 @@ fn aggregate_is_object_safe() {
 
 #[test]
 fn aggregate_exposes_a_single_execute_entry_point() {
-    use shared_orphan_rules::OrphanRequest;
+    use orphan_rules_lint_arwaky::OrphanRequest;
     fn assert_method<T: IOrphanAggregate>() {
         let _ = |t: &T, request: OrphanRequest| t.execute(request);
     }

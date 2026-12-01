@@ -231,8 +231,8 @@ fn barrel_reexports_are_same_types() {
 
 #[test]
 fn unknown_rule_key_warnings_omit_code_analysis_rule_vo_fields() {
+    use quality_rules::CodeAnalysisRuleVO;
     use shared_config_system::utility_config_parser::parse_config_yaml_with_warnings;
-    use shared_quality_rules::CodeAnalysisRuleVO;
 
     let yaml = r#"
 architecture:

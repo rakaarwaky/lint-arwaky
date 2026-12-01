@@ -7,6 +7,8 @@ use std::time::Duration;
 
 use tracing::{error, info, warn};
 
+use quality_rules::CodeAnalysisRequest;
+use quality_rules::ICodeAnalysisAggregate;
 use shared::ExitCode;
 use shared_file_watch::contract_watch_aggregate::IWatchAggregate;
 use shared_file_watch::contract_watch_protocol::{
@@ -16,8 +18,6 @@ use shared_file_watch::taxonomy_file_watch_request::WatchRequest;
 use shared_file_watch::taxonomy_file_watch_response::WatchResponse;
 use shared_file_watch::taxonomy_file_watch_vo::ChangeLintSummary;
 use shared_file_watch::taxonomy_file_watch_vo::{WatchConfig, WatchOutputEvent};
-use shared_quality_rules::CodeAnalysisRequest;
-use shared_quality_rules::ICodeAnalysisAggregate;
 
 // ─── Block 1: Module Declaration ───────────────────────────
 
@@ -52,9 +52,9 @@ impl WatchOrchestrator {
             .linter
             .execute(CodeAnalysisRequest::RunAnalysis { files: vec![] })
             .into_violations();
-        let score = shared::Score::new(
-            shared_quality_rules::utility_compliance_score::compute_score(&results),
-        );
+        let score = shared::Score::new(quality_rules::utility_compliance_score::compute_score(
+            &results,
+        ));
         info!(
             violations = results.len(),
             score = score.value(),

@@ -13,8 +13,8 @@ use std::sync::Arc;
 
 use dispatcher::surface_check_action::FilesystemSeam;
 use dispatcher::surface_orphan_action::OrphanFactory;
+use quality_rules::{CodeAnalysisRequest, CodeAnalysisResponse, ICodeAnalysisAggregate};
 use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_quality_rules::{CodeAnalysisRequest, CodeAnalysisResponse, ICodeAnalysisAggregate};
 use tui_lint_arwaky::surface_event_action::SurfaceActionHandler;
 use tui_lint_arwaky::surface_lint_action::SurfaceLintExecutor;
 use tui_lint_arwaky::surface_tui_layout::compute_panel_layout;

@@ -5,9 +5,9 @@
 // `RootStructureRulesContainer` so the wiring from root container to
 // orchestrator to the four auditor seams is what is under test. A seam that was
 // never wired shows up here as silence rather than as an error.
-use shared_structure_rules::taxonomy_structure_rules_request::StructureRequest;
-use shared_structure_rules::taxonomy_structure_rules_response::StructureResponse;
 use structure_rules_lint_arwaky::root_structure_rules_container::RootStructureRulesContainer;
+use structure_rules_lint_arwaky::taxonomy_structure_rules_request::StructureRequest;
+use structure_rules_lint_arwaky::taxonomy_structure_rules_response::StructureResponse;
 
 use std::fs;
 use std::path::Path;

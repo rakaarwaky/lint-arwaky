@@ -10,7 +10,11 @@
 //   - Severity is directly mapped: HIGH→HIGH, MEDIUM→MEDIUM, LOW→LOW
 //   - apply_fix always returns false (Bandit is a scanner, not a fixer)
 
+use crate::ICommandExecutorProtocol;
+use crate::contract_external_lint_protocol::ILinterAdapterProtocol;
+use crate::utility_path_normalization::resolve_or_fallback_with_context;
 use serde_json::Value;
+use shared::LinterOperationError;
 use shared::taxonomy_adapter_name_vo::AdapterName;
 use shared::taxonomy_common_vo::{ColumnNumber, LineNumber};
 use shared::taxonomy_error_vo::ErrorCode;
@@ -19,12 +23,8 @@ use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_severity_vo::Severity;
 use shared::{ComplianceStatus, LintMessage};
 use shared_cli_commands::taxonomy_result_vo::{LintResult, LintResultList};
-use shared_external_lint::ICommandExecutorProtocol;
-use shared_external_lint::contract_external_lint_protocol::ILinterAdapterProtocol;
-use shared_external_lint::utility_path_normalization::resolve_or_fallback_with_context;
 use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use shared_filesystem::contract_filesystem_protocol::IToolResolutionProtocol;
-use shared_quality_rules::LinterOperationError;
 use std::sync::Arc;
 
 // ─── Block 1: Module Declaration ───────────────────────────

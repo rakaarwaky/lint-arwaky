@@ -1,13 +1,13 @@
+use crate::contract_orphan_protocol::IUtilityOrphanProtocol;
+use crate::taxonomy_orphan_rules_constant::CONSUMER_LAYERS;
+use crate::utility_orphan_paths::summarize_names;
+use quality_rules::taxonomy_quality_rules_vo::{
+    InboundLinkMap, OrphanIndicatorResult, ReachabilityResult,
+};
 use shared::DEFAULT_RULE_EXCEPTIONS;
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_severity_vo::Severity;
 use shared::utility_architecture_layer_detector;
-use shared_orphan_rules::contract_orphan_protocol::IUtilityOrphanProtocol;
-use shared_orphan_rules::taxonomy_orphan_rules_constant::CONSUMER_LAYERS;
-use shared_orphan_rules::utility_orphan_paths::summarize_names;
-use shared_quality_rules::taxonomy_quality_rules_vo::{
-    InboundLinkMap, OrphanIndicatorResult, ReachabilityResult,
-};
 use std::collections::HashMap;
 
 // ─── Block 1: Module Declaration ────────────────────────────

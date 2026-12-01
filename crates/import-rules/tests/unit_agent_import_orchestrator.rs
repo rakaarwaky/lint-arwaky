@@ -12,6 +12,19 @@ use import_rules_lint_arwaky::capabilities_import_forbidden_checker::{
 };
 use import_rules_lint_arwaky::capabilities_import_mandatory_checker::ArchImportMandatoryChecker;
 use import_rules_lint_arwaky::capabilities_import_unused_checker::UnusedImportRuleChecker;
+use import_rules_lint_arwaky::contract_import_protocol::{
+    ICycleImportProtocol, IDummyImportCheckerProtocol, IImportForbiddenProtocol,
+    IImportMandatoryProtocol, IUnusedImportProtocol,
+};
+use import_rules_lint_arwaky::contract_import_runner_aggregate::IImportRunnerAggregate;
+use import_rules_lint_arwaky::taxonomy_import_rules_constant::{
+    AES200_RULE_CODE, AES201_RULE_CODE, AES202_RULE_CODE, AES203_RULE_CODE, AES204_RULE_CODE,
+    AES205_RULE_CODE, VIOLATION_NAME_RULE_SKIP, VIOLATION_NAME_RULE_UNAVAILABLE,
+};
+use import_rules_lint_arwaky::taxonomy_import_rules_error::ImportError;
+use import_rules_lint_arwaky::taxonomy_import_rules_request::ImportRequest;
+use import_rules_lint_arwaky::taxonomy_import_rules_response::ImportResponse;
+use import_rules_lint_arwaky::taxonomy_import_rules_vo::DependencyEdge;
 use shared::taxonomy_adapter_name_vo::ToolName;
 use shared::taxonomy_language_vo::ConfigLanguage;
 use shared::taxonomy_layer_vo::Identity;
@@ -34,19 +47,6 @@ use shared_filesystem::taxonomy_filesystem_vo::{
     ByteCount, FileEntry, FileExtension, FileMode, GitCommandResult, ImportEntry, Language,
     ParseWarning, ParsedLines, ProjectLanguagesVO, ScanTiming,
 };
-use shared_import_rules::contract_import_protocol::{
-    ICycleImportProtocol, IDummyImportCheckerProtocol, IImportForbiddenProtocol,
-    IImportMandatoryProtocol, IUnusedImportProtocol,
-};
-use shared_import_rules::contract_import_runner_aggregate::IImportRunnerAggregate;
-use shared_import_rules::taxonomy_import_rules_constant::{
-    AES200_RULE_CODE, AES201_RULE_CODE, AES202_RULE_CODE, AES203_RULE_CODE, AES204_RULE_CODE,
-    AES205_RULE_CODE, VIOLATION_NAME_RULE_SKIP, VIOLATION_NAME_RULE_UNAVAILABLE,
-};
-use shared_import_rules::taxonomy_import_rules_error::ImportError;
-use shared_import_rules::taxonomy_import_rules_request::ImportRequest;
-use shared_import_rules::taxonomy_import_rules_response::ImportResponse;
-use shared_import_rules::taxonomy_import_rules_vo::DependencyEdge;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;

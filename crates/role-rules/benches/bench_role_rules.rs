@@ -5,9 +5,9 @@
 // actually pays for.
 use criterion::{BenchmarkId, Criterion, Throughput, criterion_group, criterion_main};
 use role_rules_lint_arwaky::root_role_rules_container::RoleContainer;
+use role_rules_lint_arwaky::taxonomy_role_rules_request::RoleRequest;
 use shared_config_system::ArchitectureConfig;
 use shared_filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
-use shared_role_rules::taxonomy_role_rules_request::RoleRequest;
 use std::path::PathBuf;
 
 /// Generate `n` pre-parsed Rust file entries with a `capabilities_` filename

@@ -7,28 +7,28 @@
 // protocol (AES405), so the classification lives in the `RoleClassifier`
 // capability and this agent holds it as a dependency and delegates to it.
 
+use crate::contract_role_protocol::IAgentRoleProtocol;
+use crate::contract_role_protocol::ICapabilitiesRoleProtocol;
+use crate::contract_role_protocol::IClassificationProtocol;
+use crate::contract_role_protocol::IContractRoleProtocol;
+use crate::contract_role_protocol::ISurfaceRoleProtocol;
+use crate::contract_role_protocol::ITaxonomyRoleProtocol;
+use crate::contract_role_protocol::IUtilityRoleProtocol;
+use crate::contract_role_runner_aggregate::IRoleRunnerAggregate;
+use crate::taxonomy_role_rules_request::RoleRequest;
+use crate::taxonomy_role_rules_response::RoleResponse;
 use rayon::prelude::*;
 use shared::taxonomy_lint_vo::LintResult;
 use shared::taxonomy_severity_vo::Severity;
 use shared_filesystem::taxonomy_filesystem_vo::{ExternalReferenceMap, FileEntry};
-use shared_role_rules::contract_role_protocol::IAgentRoleProtocol;
-use shared_role_rules::contract_role_protocol::ICapabilitiesRoleProtocol;
-use shared_role_rules::contract_role_protocol::IClassificationProtocol;
-use shared_role_rules::contract_role_protocol::IContractRoleProtocol;
-use shared_role_rules::contract_role_protocol::ISurfaceRoleProtocol;
-use shared_role_rules::contract_role_protocol::ITaxonomyRoleProtocol;
-use shared_role_rules::contract_role_protocol::IUtilityRoleProtocol;
-use shared_role_rules::contract_role_runner_aggregate::IRoleRunnerAggregate;
-use shared_role_rules::taxonomy_role_rules_request::RoleRequest;
-use shared_role_rules::taxonomy_role_rules_response::RoleResponse;
 use std::path::Path;
 use std::sync::Arc;
 
 use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
 use shared_filesystem::taxonomy_filesystem_vo::Language;
 
-use shared_role_rules::utility_agent_role_checker::resolve_feature_protocol_count;
-use shared_role_rules::utility_role_reference_scanner::build_external_reference_map;
+use crate::utility_agent_role_checker::resolve_feature_protocol_count;
+use crate::utility_role_reference_scanner::build_external_reference_map;
 
 // ─── Block 1: Module Declaration ───
 
@@ -216,16 +216,16 @@ impl RoleOrchestrator {
             "surface" | "surfaces"
                 if self.is_rule_enabled("AES406") && !self.is_exception("AES406", filename) =>
             {
-                match shared_role_rules::taxonomy_role_rules_vo::classify_surface_tier(basename) {
-                    shared_role_rules::taxonomy_role_rules_vo::SurfaceTier::Smart => {
+                match crate::taxonomy_role_rules_vo::classify_surface_tier(basename) {
+                    crate::taxonomy_role_rules_vo::SurfaceTier::Smart => {
                         // FRD: smart surfaces are subject to no checks.
                         self.deps.surface.check_smart_surface(file, violations);
                     }
-                    shared_role_rules::taxonomy_role_rules_vo::SurfaceTier::Utility => {
+                    crate::taxonomy_role_rules_vo::SurfaceTier::Utility => {
                         self.deps.surface.check_fn_count_limit(file, violations);
                         self.deps.surface.check_utility_surface(file, violations);
                     }
-                    shared_role_rules::taxonomy_role_rules_vo::SurfaceTier::Passive => {
+                    crate::taxonomy_role_rules_vo::SurfaceTier::Passive => {
                         self.deps.surface.check_fn_count_limit(file, violations);
                         self.deps.surface.check_passive_surface(file, violations);
                     }

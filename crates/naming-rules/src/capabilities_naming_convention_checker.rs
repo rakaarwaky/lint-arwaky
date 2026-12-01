@@ -1,4 +1,13 @@
 // PURPOSE: NamingConventionChecker — AES101 stem-shape naming validation capability
+use crate::contract_naming_checker_protocol::INamingConventionProtocol;
+use crate::taxonomy_naming_rules_constant::{
+    AES101_FOLDER_RULE, AES101_SHAPE_RULE, LAYER_PREFIXES, MIN_WORDS_DEFAULT,
+    RULE_CODE_NAMING_CONVENTION,
+};
+use crate::utility_naming_checker::{
+    basename_of, detect_layer, get_stem, parse_path, rule_exception_set, string_filename_violation,
+};
+use crate::utility_naming_output::{exemption_clause, naming_finding};
 use rayon::prelude::{IntoParallelRefIterator, ParallelIterator};
 use regex::Regex;
 use shared::taxonomy_layer_vo::LayerNameVO;
@@ -8,15 +17,6 @@ use shared::taxonomy_path_vo::FilePathList;
 use shared::taxonomy_severity_vo::Severity;
 use shared::taxonomy_violation_item_vo::ViolationItem;
 use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
-use shared_naming_rules::contract_naming_checker_protocol::INamingConventionProtocol;
-use shared_naming_rules::taxonomy_naming_rules_constant::{
-    AES101_FOLDER_RULE, AES101_SHAPE_RULE, LAYER_PREFIXES, MIN_WORDS_DEFAULT,
-    RULE_CODE_NAMING_CONVENTION,
-};
-use shared_naming_rules::utility_naming_checker::{
-    basename_of, detect_layer, get_stem, parse_path, rule_exception_set, string_filename_violation,
-};
-use shared_naming_rules::utility_naming_output::{exemption_clause, naming_finding};
 
 use std::sync::OnceLock;
 

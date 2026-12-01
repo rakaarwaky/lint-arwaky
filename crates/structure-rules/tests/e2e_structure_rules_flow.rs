@@ -5,9 +5,9 @@
 // complete journey per rule: build a workspace whose layout drifts, run the real
 // container over it, and read findings that name both the defect and the folder
 // it sits in.
-use shared_structure_rules::taxonomy_structure_rules_request::StructureRequest;
-use shared_structure_rules::taxonomy_structure_rules_response::StructureResponse;
 use structure_rules_lint_arwaky::root_structure_rules_container::RootStructureRulesContainer;
+use structure_rules_lint_arwaky::taxonomy_structure_rules_request::StructureRequest;
+use structure_rules_lint_arwaky::taxonomy_structure_rules_response::StructureResponse;
 
 use std::fs;
 use std::path::Path;

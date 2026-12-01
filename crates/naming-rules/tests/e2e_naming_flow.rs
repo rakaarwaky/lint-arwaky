@@ -1,4 +1,6 @@
 // E2E tests — full pipeline: temp dir → config → container → audit → violations.
+use naming_rules_lint_arwaky::INamingRunnerAggregate;
+use naming_rules_lint_arwaky::SUFFIX_POLICY_STRICT;
 use naming_rules_lint_arwaky::agent_naming_orchestrator::{
     NamingOrchestrator, NamingOrchestratorDeps,
 };
@@ -6,16 +8,14 @@ use naming_rules_lint_arwaky::capabilities_naming_convention_checker::NamingConv
 use naming_rules_lint_arwaky::capabilities_suffix_policy_checker::SuffixPolicyChecker;
 use naming_rules_lint_arwaky::capabilities_test_file_prefix_checker::TestFilePrefixChecker;
 use naming_rules_lint_arwaky::root_naming_rules_container::NamingContainer;
+use naming_rules_lint_arwaky::taxonomy_naming_rules_request::NamingRequest;
+use naming_rules_lint_arwaky::taxonomy_naming_rules_response::NamingResponse;
 use shared::PatternList;
 use shared::SuffixPolicyVO;
 use shared::taxonomy_layer_vo::LayerNameVO;
 use shared::taxonomy_layer_vo::{LayerDefinition, LayerMapVO};
 use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
 use shared_filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
-use shared_naming_rules::INamingRunnerAggregate;
-use shared_naming_rules::SUFFIX_POLICY_STRICT;
-use shared_naming_rules::taxonomy_naming_rules_request::NamingRequest;
-use shared_naming_rules::taxonomy_naming_rules_response::NamingResponse;
 use std::collections::HashMap;
 use std::sync::Arc;
 use tempfile::TempDir;

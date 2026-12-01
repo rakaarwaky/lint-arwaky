@@ -1,9 +1,9 @@
 // Acceptance tests — AES504: Utility orphan detection.
+use orphan_rules_lint_arwaky::IUtilityOrphanProtocol;
 use orphan_rules_lint_arwaky::capabilities_orphan_utility_analyzer::UtilityOrphanAnalyzer;
+use quality_rules::taxonomy_quality_rules_vo::{InboundLinkMap, ReachabilityResult};
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_severity_vo::Severity;
-use shared_orphan_rules::IUtilityOrphanProtocol;
-use shared_quality_rules::taxonomy_quality_rules_vo::{InboundLinkMap, ReachabilityResult};
 use std::collections::{HashMap, HashSet};
 
 fn empty_reachability() -> ReachabilityResult {

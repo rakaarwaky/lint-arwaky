@@ -5,6 +5,8 @@ use external_lint_lint_arwaky::capabilities_py_mypy_adapter::MyPyAdapter;
 #[path = "../../shared/tests/mock_filesystem.rs"]
 mod mock_filesystem;
 
+use external_lint_lint_arwaky::ICommandExecutorProtocol;
+use external_lint_lint_arwaky::taxonomy_duration_vo::Timeout;
 use mock_filesystem::MockFilesystem;
 use shared::taxonomy_adapter_error::LinterOperationError;
 use shared::taxonomy_adapter_name_vo::AdapterName;
@@ -12,8 +14,6 @@ use shared::taxonomy_common_vo::PatternList;
 use shared::taxonomy_job_vo::ResponseData;
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_severity_vo::Severity;
-use shared_external_lint::ICommandExecutorProtocol;
-use shared_external_lint::taxonomy_duration_vo::Timeout;
 use std::sync::Arc;
 
 /// Backs the FR-006 `ICommandExecutorProtocol` seam: raw execution plus the
@@ -101,10 +101,10 @@ fn errors_default_to_high() {
 /// `mypy::<code>` so tool-qualified `ignored_rules` entries match.
 #[test]
 fn scan_stores_tool_qualified_mypy_code() {
+    use external_lint_lint_arwaky::contract_external_lint_protocol::ILinterAdapterProtocol;
     use shared::taxonomy_adapter_error::LinterOperationError;
     use shared::taxonomy_job_vo::ResponseData;
     use shared::taxonomy_path_vo::FilePath;
-    use shared_external_lint::contract_external_lint_protocol::ILinterAdapterProtocol;
     use std::sync::Mutex;
 
     #[derive(Default)]
