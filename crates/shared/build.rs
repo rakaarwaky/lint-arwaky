@@ -14,7 +14,9 @@
 // isolated build of a published `.crate` tarball (crates.io extracts the
 // package to an isolated directory, so any path above the crate root is
 // missing there). `resolve_assets` walks up from the manifest dir to the
-// ancestor that carries `config/`; the three manifest
+// ancestor that carries `config/lint_arwaky.config.yaml`, bounded by the
+// workspace `Cargo.toml` root so user-level `config/` directories are never
+// matched. The three manifest
 // layouts (`crates/shared` and `crates/shared/src/{project_setup,doc_rules}`)
 // all land on `crates/shared/` in a workspace build.
 use std::fs;
@@ -49,18 +51,27 @@ fn main() {
     }
 }
 
-/// Locate the directory that carries `config/`.
+/// Locate the directory that carries `config/lint_arwaky.config.yaml`.
 ///
 /// The three manifest layouts this script is invoked from all sit under
 /// `crates/shared/src/<pkg>`; in a workspace build the assets live one level
 /// up at `crates/shared/`. In a published tarball the layout is flatter and
 /// the manifest dir itself carries the assets. Walk up from the manifest
-/// dir until the assets are found.
+/// dir until the assets are found, but stop at the workspace root so that
+/// unrelated `config/` directories in user home folders are never picked up.
 fn resolve_assets(manifest_dir: &Path) -> PathBuf {
+    let workspace_root = find_workspace_root(manifest_dir);
+
     let mut current = manifest_dir.to_path_buf();
     loop {
-        if current.join("config").is_dir() {
+        let candidate = current.join("config").join("lint_arwaky.config.yaml");
+        if candidate.is_file() {
             return current;
+        }
+        if let Some(root) = &workspace_root {
+            if current == *root {
+                break;
+            }
         }
         match current.parent() {
             Some(parent) => current = parent.to_path_buf(),
@@ -72,15 +83,35 @@ fn resolve_assets(manifest_dir: &Path) -> PathBuf {
     // `crates/shared/` — return `manifest_dir/../shared` which carries `config/`.
     if let Some(parent) = manifest_dir.parent() {
         let fallback = parent.join("shared");
-        if fallback.join("config").is_dir() {
+        if fallback
+            .join("config")
+            .join("lint_arwaky.config.yaml")
+            .is_file()
+        {
             return fallback;
         }
     }
     eprintln!(
-        "Assets not found: no ancestor of {} carries config/",
+        "Assets not found: no ancestor of {} (bounded by workspace root) carries \
+         config/lint_arwaky.config.yaml",
         manifest_dir.display()
     );
     std::process::exit(1);
+}
+
+/// Walk up from `start` to the directory containing the workspace
+/// `Cargo.toml`. Returns `None` when no `Cargo.toml` is found on the path
+/// (isolated published tarball, where the walk should reach the filesystem
+/// root before giving up).
+fn find_workspace_root(start: &Path) -> Option<PathBuf> {
+    let mut current = Some(start);
+    while let Some(dir) = current {
+        if dir.join("Cargo.toml").is_file() {
+            return Some(dir.to_path_buf());
+        }
+        current = dir.parent();
+    }
+    None
 }
 
 /// True when this script is being invoked for the doc-rules package. The
