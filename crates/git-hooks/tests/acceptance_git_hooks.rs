@@ -6,17 +6,17 @@
 //   FR-GitHooks-003: Pre-commit hook uninstallation
 //   FR-GitHooks-004: Project config initialization + ignore rule management
 
+use git_hooks_lint_arwaky::GitHooksRequest;
 use git_hooks_lint_arwaky::capabilities_config_init::ConfigInit;
 use git_hooks_lint_arwaky::capabilities_hook_installer::HookInstaller;
 use git_hooks_lint_arwaky::capabilities_hook_uninstaller::HookUninstaller;
+use git_hooks_lint_arwaky::contract_git_hooks_aggregate::IGitHooksAggregate;
 use git_hooks_lint_arwaky::root_git_hooks_container::GitContainer;
-use quality_rules::ICodeAnalysisAggregate;
-use shared::FilePath;
-use shared_git_hooks::GitHooksRequest;
-use shared_git_hooks::contract_git_hooks_aggregate::IGitHooksAggregate;
-use shared_git_hooks::{
+use git_hooks_lint_arwaky::{
     HookIgnoreUpdateVO, IConfigInitProtocol, IHookInstallProtocol, IHookUninstallProtocol,
 };
+use quality_rules::ICodeAnalysisAggregate;
+use shared::FilePath;
 use std::sync::Arc;
 use tempfile::TempDir;
 

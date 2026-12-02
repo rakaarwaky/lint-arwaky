@@ -5,11 +5,11 @@ use auto_fix_lint_arwaky::capabilities_bypass_fix::BypassFix;
 use auto_fix_lint_arwaky::capabilities_symbol_rename::SymbolRename;
 use auto_fix_lint_arwaky::capabilities_unused_import_fix::UnusedImportFix;
 use auto_fix_lint_arwaky::capabilities_violation_report::ViolationReport;
-use shared::{ContentString, FilePath, Severity, SymbolName};
-use shared_auto_fix::{
+use auto_fix_lint_arwaky::{
     FixOutcome, IBypassFixProtocol, ISymbolRenameProtocol, IUnusedImportFixProtocol,
     IViolationReportProtocol,
 };
+use shared::{ContentString, FilePath, Severity, SymbolName};
 use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use std::collections::HashMap;
 use std::io;
@@ -222,7 +222,7 @@ fn make_violation_report(files: HashMap<String, String>) -> ViolationReport {
 /// Test FR-PRD-003 exit-code aggregation: `Failed` outcomes must trigger error in FixResult.
 #[test]
 fn fix_result_exit_code_contract_failed_outcomes_trigger_error() {
-    use shared_auto_fix::{FailReason, FixOutcome};
+    use auto_fix_lint_arwaky::{FailReason, FixOutcome};
     let fp = "/tmp/nonexistent.rs";
     // Target file does not exist in MockIO → produces FailReason::FileNotFound
     let p = make_bypass_fix(HashMap::new());
@@ -235,7 +235,7 @@ fn fix_result_exit_code_contract_failed_outcomes_trigger_error() {
 
 #[test]
 fn fix_outcome_display_formatting() {
-    use shared_auto_fix::{FailReason, SkipReason};
+    use auto_fix_lint_arwaky::{FailReason, SkipReason};
     assert_eq!(
         format!("{}", FixOutcome::Applied { changes: 3 }),
         "Applied (3 change(s))"

@@ -6,9 +6,9 @@
 // `pre-commit.lint-arwaky.bak` before overwriting. These tests lock that
 // behavior in permanently (see TEST.md §2.0 Regression Test Convention).
 
+use git_hooks_lint_arwaky::IHookInstallProtocol;
 use git_hooks_lint_arwaky::capabilities_hook_installer::HookInstaller;
 use shared::FilePath;
-use shared_git_hooks::IHookInstallProtocol;
 use tempfile::TempDir;
 
 fn make_installer(tmp: &TempDir) -> HookInstaller {

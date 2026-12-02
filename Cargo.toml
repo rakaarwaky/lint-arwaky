@@ -1,16 +1,9 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/shared/src/auto_fix",
     "crates/shared/src/cli_commands",
     "crates/shared/src/config_system",
-    "crates/shared/src/file_watch",
     "crates/shared/src/filesystem",
-    "crates/shared/src/git_hooks",
-    "crates/shared/src/logging",
-    "crates/shared/src/maintenance",
-    "crates/shared/src/project_setup",
-    "crates/shared/src/report_formatter",
     "crates/shared/src/tui",
     "crates/shared",
     "crates/filesystem",
@@ -59,17 +52,10 @@ too_many_arguments = "allow"
 
 [workspace.dependencies]
 # Workspace member crates (path deps; each crate publishes at its own version)
-shared-auto-fix = { package = "shared-auto-fix-lint-arwaky", path = "crates/shared/src/auto_fix" }
 shared-cli-commands = { package = "shared-cli-commands-lint-arwaky", path = "crates/shared/src/cli_commands" }
 shared = { package = "shared-lint-arwaky", path = "crates/shared" }
 shared-config-system = { package = "shared-config-system-lint-arwaky", path = "crates/shared/src/config_system" }
-shared-file-watch = { package = "shared-file-watch-lint-arwaky", path = "crates/shared/src/file_watch" }
 shared-filesystem = { package = "shared-filesystem-lint-arwaky", path = "crates/shared/src/filesystem" }
-shared-git-hooks = { package = "shared-git-hooks-lint-arwaky", path = "crates/shared/src/git_hooks" }
-shared-logging = { package = "shared-logging-lint-arwaky", path = "crates/shared/src/logging" }
-shared-maintenance = { package = "shared-maintenance-lint-arwaky", path = "crates/shared/src/maintenance" }
-shared-project-setup = { package = "shared-project-setup-lint-arwaky", path = "crates/shared/src/project_setup" }
-shared-report-formatter = { package = "shared-report-formatter-lint-arwaky", path = "crates/shared/src/report_formatter" }
 shared-tui = { package = "shared-tui-lint-arwaky", path = "crates/shared/src/tui" }
 filesystem = { package = "filesystem-lint-arwaky", path = "crates/filesystem" }
 config-system = { package = "config-system-lint-arwaky", path = "crates/config-system" }
@@ -158,17 +144,10 @@ path = "crates/root_tui_main_entry.rs"
 
 [dependencies]
 # Workspace member crates
-shared-auto-fix.workspace = true
 shared-cli-commands.workspace = true
 shared.workspace = true
 shared-config-system.workspace = true
-shared-file-watch.workspace = true
 shared-filesystem.workspace = true
-shared-git-hooks.workspace = true
-shared-maintenance.workspace = true
-shared-project-setup.workspace = true
-shared-report-formatter.workspace = true
-shared-logging.workspace = true
 filesystem.workspace = true
 config-system.workspace = true
 naming-rules.workspace = true

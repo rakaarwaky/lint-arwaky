@@ -7,8 +7,8 @@ use std::path::PathBuf;
 use std::time::Duration;
 
 use file_watch_lint_arwaky::capabilities_notify_provider::NotifyWatchProvider;
-use shared_file_watch::contract_watch_protocol::IWatchLifecycleProtocol;
-use shared_file_watch::taxonomy_file_watch_vo::WatchConfig;
+use file_watch_lint_arwaky::contract_watch_protocol::IWatchLifecycleProtocol;
+use file_watch_lint_arwaky::taxonomy_file_watch_vo::WatchConfig;
 
 /// Regression for #901: the old code only forwarded events whose kind
 /// matched `DebouncedEventKind::Any` via a comparison that could never

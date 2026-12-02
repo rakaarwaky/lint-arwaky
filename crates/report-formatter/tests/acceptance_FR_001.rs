@@ -1,9 +1,9 @@
 // FR-001 — Text Format Output
+use report_formatter_lint_arwaky::ITextFormatProtocol;
 use report_formatter_lint_arwaky::capabilities_text_formatter::TextFormatter;
 use shared::{AdapterName, ErrorCode, FilePath, LineNumber, LintMessage, Severity};
 use shared_cli_commands::DiagnosticSeverity;
 use shared_cli_commands::{LintResult, PipelineDiagnostic, ScanReport};
-use shared_report_formatter::ITextFormatProtocol;
 
 fn result(code: &str, sev: Severity, tool: &str) -> LintResult {
     LintResult {

@@ -1,7 +1,7 @@
 // PURPOSE: JunitFormatter — implements IJUnitFormatProtocol for JUnit XML output (FR-004).
+use crate::contract_report_formatter_protocol::IJUnitFormatProtocol;
 use shared::taxonomy_message_vo::DisplayContent;
 use shared_cli_commands::{Format, LintResult, ScanReport};
-use shared_report_formatter::contract_report_formatter_protocol::IJUnitFormatProtocol;
 
 // ─── Block 1: Module Declaration ───────────────────────────
 /// JunitFormatter — produces JUnit XML output from ScanReport.

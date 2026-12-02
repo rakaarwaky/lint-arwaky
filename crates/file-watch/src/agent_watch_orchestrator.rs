@@ -7,17 +7,17 @@ use std::time::Duration;
 
 use tracing::{error, info, warn};
 
+use crate::contract_watch_aggregate::IWatchAggregate;
+use crate::contract_watch_protocol::{
+    IChangeFilterProtocol, IChangeLintProtocol, IWatchLifecycleProtocol,
+};
+use crate::taxonomy_file_watch_request::WatchRequest;
+use crate::taxonomy_file_watch_response::WatchResponse;
+use crate::taxonomy_file_watch_vo::ChangeLintSummary;
+use crate::taxonomy_file_watch_vo::{WatchConfig, WatchOutputEvent};
 use quality_rules::CodeAnalysisRequest;
 use quality_rules::ICodeAnalysisAggregate;
 use shared::ExitCode;
-use shared_file_watch::contract_watch_aggregate::IWatchAggregate;
-use shared_file_watch::contract_watch_protocol::{
-    IChangeFilterProtocol, IChangeLintProtocol, IWatchLifecycleProtocol,
-};
-use shared_file_watch::taxonomy_file_watch_request::WatchRequest;
-use shared_file_watch::taxonomy_file_watch_response::WatchResponse;
-use shared_file_watch::taxonomy_file_watch_vo::ChangeLintSummary;
-use shared_file_watch::taxonomy_file_watch_vo::{WatchConfig, WatchOutputEvent};
 
 // ─── Block 1: Module Declaration ───────────────────────────
 

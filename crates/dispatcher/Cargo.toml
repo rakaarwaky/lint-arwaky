@@ -6,20 +6,20 @@ description = "Utility Surface — centralizes business logic for Smart surfaces
 license = "MIT"
 
 [dependencies]
-shared-auto-fix.workspace = true
+auto-fix.workspace = true
 shared-cli-commands.workspace = true
 shared.workspace = true
 shared-config-system.workspace = true
 doc-rules.workspace = true
 external-lint.workspace = true
-shared-file-watch.workspace = true
+file-watch.workspace = true
 shared-filesystem.workspace = true
-shared-git-hooks.workspace = true
+git-hooks.workspace = true
 import-rules.workspace = true
-shared-maintenance.workspace = true
+maintenance.workspace = true
 naming-rules.workspace = true
 orphan-rules.workspace = true
-shared-project-setup.workspace = true
+project-setup.workspace = true
 quality-rules.workspace = true
 role-rules.workspace = true
 structure-rules.workspace = true

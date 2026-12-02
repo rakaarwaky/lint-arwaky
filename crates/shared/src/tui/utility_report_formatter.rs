@@ -4,7 +4,7 @@
 // Pure utility function — no trait impls.
 
 use crate::LintExecutionResult;
-use shared_maintenance::ToolchainDiagnostics;
+use maintenance::ToolchainDiagnostics;
 
 /// Format toolchain diagnostics into a LintExecutionResult.
 pub fn format_doctor_report(diagnostics: &ToolchainDiagnostics) -> LintExecutionResult {

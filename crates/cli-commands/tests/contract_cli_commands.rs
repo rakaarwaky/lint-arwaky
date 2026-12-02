@@ -38,7 +38,7 @@ fn contract_fix_command_handle_fix_exists() {
                 dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate,
             >,
             std::sync::Arc<
-                dyn Fn(bool) -> std::sync::Arc<dyn shared_auto_fix::IFixAggregate> + Send + Sync,
+                dyn Fn(bool) -> std::sync::Arc<dyn auto_fix::IFixAggregate> + Send + Sync,
             >,
             &[String],
         ) -> shared::ExitCode,

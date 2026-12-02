@@ -1,8 +1,8 @@
 // PURPOSE: Maintenance — CLI thin wrapper
 // Calls dispatcher for maintenance business logic, only adds CLI output.
+use maintenance::IMaintenanceAggregate;
 use shared::ExitCode;
 use shared::FilePath;
-use shared_maintenance::IMaintenanceAggregate;
 use std::sync::Arc;
 use tracing::error;
 

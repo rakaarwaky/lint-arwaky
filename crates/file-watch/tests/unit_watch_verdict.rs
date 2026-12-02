@@ -6,8 +6,10 @@
 // built. A `--watch` run in a pre-commit hook therefore could not fail a
 // commit, whatever the tree looked like.
 use file_watch_lint_arwaky::capabilities_change_lint::ChangeLintHandler;
-use shared_file_watch::contract_watch_protocol::IChangeLintProtocol;
-use shared_file_watch::taxonomy_file_watch_vo::{ChangeLintSummary, WatchEvent, WatchEventKind};
+use file_watch_lint_arwaky::contract_watch_protocol::IChangeLintProtocol;
+use file_watch_lint_arwaky::taxonomy_file_watch_vo::{
+    ChangeLintSummary, WatchEvent, WatchEventKind,
+};
 use std::sync::Arc;
 
 fn handler() -> ChangeLintHandler {
@@ -66,6 +68,6 @@ fn the_orchestrator_is_constructible_through_the_container() {
     // hands out, so a container-built aggregate must still be usable.
     let container = file_watch_lint_arwaky::root_file_watch_container::FileWatchContainer::new();
     let qa = quality_rules::CodeAnalysisContainer::new();
-    let _agg: Arc<dyn shared_file_watch::contract_watch_aggregate::IWatchAggregate> =
+    let _agg: Arc<dyn file_watch_lint_arwaky::contract_watch_aggregate::IWatchAggregate> =
         container.aggregate(qa.code_analysis_linter());
 }

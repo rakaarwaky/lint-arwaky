@@ -1,15 +1,15 @@
 // Benchmark — report-formatter: formatting N violations in each output format.
 use criterion::{BenchmarkId, Criterion, Throughput, criterion_group, criterion_main};
+use report_formatter_lint_arwaky::IJUnitFormatProtocol;
+use report_formatter_lint_arwaky::IJsonFormatProtocol;
+use report_formatter_lint_arwaky::ISarifFormatProtocol;
+use report_formatter_lint_arwaky::ITextFormatProtocol;
 use report_formatter_lint_arwaky::capabilities_json_formatter::JsonFormatter;
 use report_formatter_lint_arwaky::capabilities_junit_formatter::JunitFormatter;
 use report_formatter_lint_arwaky::capabilities_sarif_formatter::SarifFormatter;
 use report_formatter_lint_arwaky::capabilities_text_formatter::TextFormatter;
 use shared::{AdapterName, ErrorCode, FilePath, LineNumber, LintMessage, Severity};
 use shared_cli_commands::{LintResult, ScanReport};
-use shared_report_formatter::IJUnitFormatProtocol;
-use shared_report_formatter::IJsonFormatProtocol;
-use shared_report_formatter::ISarifFormatProtocol;
-use shared_report_formatter::ITextFormatProtocol;
 
 fn report_with_n_violations(n: usize) -> ScanReport {
     let results = (0..n)

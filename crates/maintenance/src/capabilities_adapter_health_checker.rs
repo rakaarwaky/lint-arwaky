@@ -1,9 +1,9 @@
+use crate::contract_maintenance_protocol::IAdapterHealthProtocol;
+use crate::taxonomy_maintenance_vo::{HealthCheckAdapterVO, HealthCheckResult};
 use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_maintenance::contract_maintenance_protocol::IAdapterHealthProtocol;
-use shared_maintenance::taxonomy_maintenance_vo::{HealthCheckAdapterVO, HealthCheckResult};
 use std::sync::Arc;
 
-use shared_maintenance::utility_maintenance_helpers;
+use crate::utility_maintenance_helpers;
 
 // ─── Block 1: Module Declaration ───────────────────────────
 pub struct AdapterHealthChecker {

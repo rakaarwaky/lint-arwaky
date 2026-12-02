@@ -11,10 +11,11 @@ workspace = true
 [dependencies]
 shared-cli-commands.workspace = true
 shared.workspace = true
-shared-file-watch.workspace = true
+file-watch.workspace = true
 shared-filesystem.workspace = true
-shared-git-hooks.workspace = true
 quality-rules.workspace = true
+serde.workspace = true
+serde_json.workspace = true
 serde_yaml_ng.workspace = true
 tracing.workspace = true
 

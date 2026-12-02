@@ -1,5 +1,6 @@
 // E2E tests — full lifecycle: orchestrator formats LintResult in each format,
 // outputs persisted to a temp dir and read back for validation.
+use report_formatter_lint_arwaky::IReportFormatterAggregate;
 use report_formatter_lint_arwaky::agent_report_formatter_orchestrator::{
     ReportFormatterDeps, ReportFormatterOrchestrator,
 };
@@ -10,7 +11,6 @@ use report_formatter_lint_arwaky::capabilities_text_formatter::TextFormatter;
 use shared::{AdapterName, ErrorCode, FilePath, LineNumber, LintMessage, Severity};
 use shared_cli_commands::DiagnosticSeverity;
 use shared_cli_commands::{Format, LintResult, PipelineDiagnostic, ScanReport};
-use shared_report_formatter::IReportFormatterAggregate;
 use std::fs;
 use std::sync::Arc;
 use tempfile::TempDir;

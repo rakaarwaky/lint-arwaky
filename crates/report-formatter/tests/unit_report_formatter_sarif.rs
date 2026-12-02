@@ -4,7 +4,7 @@ use shared::{AdapterName, ErrorCode, FilePath, LineNumber, LintMessage, Severity
 use shared_cli_commands::DiagnosticSeverity;
 use shared_cli_commands::{Format, LintResult, PipelineDiagnostic, ScanReport};
 
-use shared_report_formatter::ISarifFormatProtocol;
+use report_formatter_lint_arwaky::ISarifFormatProtocol;
 
 fn result(code: &str, sev: Severity, line: i64) -> LintResult {
     LintResult {

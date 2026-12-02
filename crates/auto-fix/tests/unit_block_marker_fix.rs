@@ -1,10 +1,10 @@
 // Unit tests — verify BlockMarkerFix rewrites banner lines to canonical form.
+use auto_fix_lint_arwaky::FixOutcome;
 use auto_fix_lint_arwaky::IBlockMarkerFixProtocol;
 use auto_fix_lint_arwaky::capabilities_block_marker_fix::BlockMarkerFix;
 use shared::LineNumber;
 use shared::taxonomy_lint_vo::ContentString;
 use shared::taxonomy_path_vo::FilePath;
-use shared_auto_fix::FixOutcome;
 use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use std::collections::HashMap;
 use std::io;

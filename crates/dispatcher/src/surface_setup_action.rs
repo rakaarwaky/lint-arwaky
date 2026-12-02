@@ -1,10 +1,10 @@
 // PURPOSE: SetupCommandsSurface — project setup business logic, no formatting.
 // handle_install delegates to ISetupAggregate.
 // No direct std::process::Command calls.
+use project_setup::ISetupAggregate;
+use project_setup::SetupRequest;
 use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use shared_filesystem::taxonomy_filesystem_request::FilesystemRequest;
-use shared_project_setup::ISetupAggregate;
-use shared_project_setup::SetupRequest;
 use std::sync::Arc;
 
 /// One setup step outcome — message + success flag for CLI rendering.

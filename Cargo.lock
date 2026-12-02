@@ -158,10 +158,11 @@ version = "3.18.7"
 dependencies = [
  "criterion",
  "filesystem-lint-arwaky",
+ "once_cell",
  "quality-rules-lint-arwaky",
  "serde",
  "serde_json",
- "shared-auto-fix-lint-arwaky",
+ "shared-cli-commands-lint-arwaky",
  "shared-filesystem-lint-arwaky",
  "shared-lint-arwaky",
  "tempfile",
@@ -467,6 +468,7 @@ checksum = "c8d4a3bb8b1e0c1050499d1815f5ab16d04f0959b233085fb31653fbfc9d98f9"
 name = "cli-commands"
 version = "3.18.7"
 dependencies = [
+ "auto-fix-lint-arwaky",
  "clap",
  "criterion",
  "ctrlc",
@@ -474,21 +476,20 @@ dependencies = [
  "dispatcher-lint-arwaky",
  "doc-rules-lint-arwaky",
  "external-lint-lint-arwaky",
+ "file-watch-lint-arwaky",
  "import-rules-lint-arwaky",
+ "maintenance-lint-arwaky",
  "naming-rules-lint-arwaky",
  "orphan-rules-lint-arwaky",
+ "project-setup-lint-arwaky",
  "quality-rules-lint-arwaky",
+ "report-formatter-lint-arwaky",
  "role-rules-lint-arwaky",
  "serde_json",
- "shared-auto-fix-lint-arwaky",
  "shared-cli-commands-lint-arwaky",
  "shared-config-system-lint-arwaky",
- "shared-file-watch-lint-arwaky",
  "shared-filesystem-lint-arwaky",
  "shared-lint-arwaky",
- "shared-maintenance-lint-arwaky",
- "shared-project-setup-lint-arwaky",
- "shared-report-formatter-lint-arwaky",
  "structure-rules-lint-arwaky",
  "tempfile",
  "tracing",
@@ -937,31 +938,31 @@ dependencies = [
 name = "dispatcher-lint-arwaky"
 version = "3.18.7"
 dependencies = [
+ "auto-fix-lint-arwaky",
  "config-system-lint-arwaky",
  "criterion",
  "ctrlc",
  "dirs",
  "doc-rules-lint-arwaky",
  "external-lint-lint-arwaky",
+ "file-watch-lint-arwaky",
  "filesystem-lint-arwaky",
+ "git-hooks-lint-arwaky",
  "import-rules-lint-arwaky",
+ "maintenance-lint-arwaky",
  "naming-rules-lint-arwaky",
  "orphan-rules-lint-arwaky",
+ "project-setup-lint-arwaky",
  "quality-rules-lint-arwaky",
  "regex",
  "role-rules-lint-arwaky",
  "serde",
  "serde_json",
  "serde_yaml_ng",
- "shared-auto-fix-lint-arwaky",
  "shared-cli-commands-lint-arwaky",
  "shared-config-system-lint-arwaky",
- "shared-file-watch-lint-arwaky",
  "shared-filesystem-lint-arwaky",
- "shared-git-hooks-lint-arwaky",
  "shared-lint-arwaky",
- "shared-maintenance-lint-arwaky",
- "shared-project-setup-lint-arwaky",
  "structure-rules-lint-arwaky",
  "tempfile",
  "tracing",
@@ -1143,7 +1144,7 @@ dependencies = [
  "notify",
  "notify-debouncer-mini",
  "quality-rules-lint-arwaky",
- "shared-file-watch-lint-arwaky",
+ "serde",
  "shared-lint-arwaky",
  "tempfile",
  "tokio",
@@ -1388,13 +1389,14 @@ name = "git-hooks-lint-arwaky"
 version = "3.18.7"
 dependencies = [
  "criterion",
+ "file-watch-lint-arwaky",
  "filesystem-lint-arwaky",
  "quality-rules-lint-arwaky",
+ "serde",
+ "serde_json",
  "serde_yaml_ng",
  "shared-cli-commands-lint-arwaky",
- "shared-file-watch-lint-arwaky",
  "shared-filesystem-lint-arwaky",
- "shared-git-hooks-lint-arwaky",
  "shared-lint-arwaky",
  "tempfile",
  "tracing",
@@ -1771,17 +1773,10 @@ dependencies = [
  "serde",
  "serde_json",
  "serde_yaml_ng",
- "shared-auto-fix-lint-arwaky",
  "shared-cli-commands-lint-arwaky",
  "shared-config-system-lint-arwaky",
- "shared-file-watch-lint-arwaky",
  "shared-filesystem-lint-arwaky",
- "shared-git-hooks-lint-arwaky",
  "shared-lint-arwaky",
- "shared-logging-lint-arwaky",
- "shared-maintenance-lint-arwaky",
- "shared-project-setup-lint-arwaky",
- "shared-report-formatter-lint-arwaky",
  "structure-rules-lint-arwaky",
  "thiserror 2.0.21",
  "tokio",
@@ -1824,8 +1819,6 @@ name = "logging-lint-arwaky"
 version = "3.18.7"
 dependencies = [
  "criterion",
- "shared-lint-arwaky",
- "shared-logging-lint-arwaky",
  "tempfile",
  "tracing",
  "tracing-subscriber",
@@ -1856,10 +1849,10 @@ version = "3.18.7"
 dependencies = [
  "criterion",
  "filesystem-lint-arwaky",
+ "serde",
  "serde_json",
  "shared-filesystem-lint-arwaky",
  "shared-lint-arwaky",
- "shared-maintenance-lint-arwaky",
  "tempfile",
  "tracing",
 ]
@@ -1877,6 +1870,7 @@ dependencies = [
 name = "mcp-server-lint-arwaky"
 version = "3.18.7"
 dependencies = [
+ "auto-fix-lint-arwaky",
  "config-system-lint-arwaky",
  "criterion",
  "dirs",
@@ -1884,23 +1878,22 @@ dependencies = [
  "doc-rules-lint-arwaky",
  "external-lint-lint-arwaky",
  "filesystem-lint-arwaky",
+ "git-hooks-lint-arwaky",
  "import-rules-lint-arwaky",
+ "maintenance-lint-arwaky",
  "naming-rules-lint-arwaky",
  "orphan-rules-lint-arwaky",
+ "project-setup-lint-arwaky",
  "quality-rules-lint-arwaky",
  "rmcp",
  "role-rules-lint-arwaky",
  "schemars",
  "serde",
  "serde_json",
- "shared-auto-fix-lint-arwaky",
  "shared-cli-commands-lint-arwaky",
  "shared-config-system-lint-arwaky",
  "shared-filesystem-lint-arwaky",
- "shared-git-hooks-lint-arwaky",
  "shared-lint-arwaky",
- "shared-maintenance-lint-arwaky",
- "shared-project-setup-lint-arwaky",
  "structure-rules-lint-arwaky",
  "tempfile",
  "tokio",
@@ -2606,10 +2599,11 @@ dependencies = [
  "criterion",
  "dirs",
  "filesystem-lint-arwaky",
+ "serde",
  "serde_json",
+ "shared-cli-commands-lint-arwaky",
  "shared-filesystem-lint-arwaky",
  "shared-lint-arwaky",
- "shared-project-setup-lint-arwaky",
  "tempfile",
  "tracing",
 ]
@@ -2881,10 +2875,10 @@ name = "report-formatter-lint-arwaky"
 version = "3.18.7"
 dependencies = [
  "criterion",
+ "serde",
  "serde_json",
  "shared-cli-commands-lint-arwaky",
  "shared-lint-arwaky",
- "shared-report-formatter-lint-arwaky",
  "tempfile",
  "tracing",
 ]
@@ -3145,15 +3139,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "shared-auto-fix-lint-arwaky"
-version = "3.18.7"
-dependencies = [
- "once_cell",
- "serde",
- "shared-lint-arwaky",
-]
-
-[[package]]
 name = "shared-cli-commands-lint-arwaky"
 version = "3.18.7"
 dependencies = [
@@ -3177,16 +3162,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "shared-file-watch-lint-arwaky"
-version = "3.18.7"
-dependencies = [
- "async-trait",
- "serde",
- "shared-lint-arwaky",
- "tokio",
-]
-
-[[package]]
 name = "shared-filesystem-lint-arwaky"
 version = "3.18.7"
 dependencies = [
@@ -3202,41 +3177,31 @@ dependencies = [
 ]
 
 [[package]]
-name = "shared-git-hooks-lint-arwaky"
-version = "3.18.7"
-dependencies = [
- "serde",
- "serde_json",
- "shared-file-watch-lint-arwaky",
- "shared-lint-arwaky",
-]
-
-[[package]]
 name = "shared-lint-arwaky"
 version = "3.18.7"
 dependencies = [
+ "auto-fix-lint-arwaky",
  "chrono",
  "clap",
  "comrak",
  "criterion",
  "external-lint-lint-arwaky",
+ "file-watch-lint-arwaky",
+ "git-hooks-lint-arwaky",
  "import-rules-lint-arwaky",
+ "maintenance-lint-arwaky",
  "naming-rules-lint-arwaky",
  "orphan-rules-lint-arwaky",
  "proc-macro2",
+ "project-setup-lint-arwaky",
  "quality-rules-lint-arwaky",
+ "report-formatter-lint-arwaky",
  "role-rules-lint-arwaky",
  "serde",
  "serde_json",
- "shared-auto-fix-lint-arwaky",
  "shared-cli-commands-lint-arwaky",
  "shared-config-system-lint-arwaky",
- "shared-file-watch-lint-arwaky",
  "shared-filesystem-lint-arwaky",
- "shared-git-hooks-lint-arwaky",
- "shared-maintenance-lint-arwaky",
- "shared-project-setup-lint-arwaky",
- "shared-report-formatter-lint-arwaky",
  "syn 3.0.10",
  "tempfile",
  "thiserror 2.0.21",
@@ -3244,50 +3209,13 @@ dependencies = [
 ]
 
 [[package]]
-name = "shared-logging-lint-arwaky"
-version = "3.18.7"
-dependencies = [
- "shared-lint-arwaky",
- "tracing",
- "tracing-subscriber",
-]
-
-[[package]]
-name = "shared-maintenance-lint-arwaky"
-version = "3.18.7"
-dependencies = [
- "serde",
- "shared-lint-arwaky",
-]
-
-[[package]]
-name = "shared-project-setup-lint-arwaky"
-version = "3.18.7"
-dependencies = [
- "comrak",
- "dirs",
- "serde",
- "shared-cli-commands-lint-arwaky",
- "shared-lint-arwaky",
-]
-
-[[package]]
-name = "shared-report-formatter-lint-arwaky"
-version = "3.18.7"
-dependencies = [
- "serde",
- "shared-cli-commands-lint-arwaky",
- "shared-lint-arwaky",
-]
-
-[[package]]
 name = "shared-tui-lint-arwaky"
 version = "3.18.7"
 dependencies = [
  "arboard",
+ "maintenance-lint-arwaky",
  "ratatui",
  "shared-lint-arwaky",
- "shared-maintenance-lint-arwaky",
 ]
 
 [[package]]
@@ -3926,6 +3854,7 @@ version = "3.18.7"
 dependencies = [
  "anyhow",
  "arboard",
+ "auto-fix-lint-arwaky",
  "criterion",
  "crossterm",
  "dirs",
@@ -3933,19 +3862,18 @@ dependencies = [
  "doc-rules-lint-arwaky",
  "external-lint-lint-arwaky",
  "filesystem-lint-arwaky",
+ "git-hooks-lint-arwaky",
  "import-rules-lint-arwaky",
+ "maintenance-lint-arwaky",
  "naming-rules-lint-arwaky",
  "orphan-rules-lint-arwaky",
+ "project-setup-lint-arwaky",
  "quality-rules-lint-arwaky",
  "ratatui",
  "role-rules-lint-arwaky",
- "shared-auto-fix-lint-arwaky",
  "shared-config-system-lint-arwaky",
  "shared-filesystem-lint-arwaky",
- "shared-git-hooks-lint-arwaky",
  "shared-lint-arwaky",
- "shared-maintenance-lint-arwaky",
- "shared-project-setup-lint-arwaky",
  "shared-tui-lint-arwaky",
  "structure-rules-lint-arwaky",
  "tempfile",

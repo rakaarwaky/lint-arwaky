@@ -3,15 +3,15 @@
 use std::sync::Mutex;
 use std::time::Duration;
 
+use crate::contract_watch_protocol::IWatchLifecycleProtocol;
+use crate::taxonomy_file_watch_error::WatchServiceError;
+use crate::taxonomy_file_watch_vo::WatchConfig;
+use crate::taxonomy_file_watch_vo::WatchEvent;
+use crate::taxonomy_file_watch_vo::WatchEventKind;
 use notify::{RecommendedWatcher, RecursiveMode};
 use notify_debouncer_mini::{DebouncedEventBatch, new_debouncer};
 use shared::taxonomy_common_vo::BooleanVO;
 use shared::taxonomy_message_vo::LintMessage;
-use shared_file_watch::contract_watch_protocol::IWatchLifecycleProtocol;
-use shared_file_watch::taxonomy_file_watch_error::WatchServiceError;
-use shared_file_watch::taxonomy_file_watch_vo::WatchConfig;
-use shared_file_watch::taxonomy_file_watch_vo::WatchEvent;
-use shared_file_watch::taxonomy_file_watch_vo::WatchEventKind;
 use tokio::sync::broadcast;
 
 // ─── Block 1: Module Declaration ───────────────────────────

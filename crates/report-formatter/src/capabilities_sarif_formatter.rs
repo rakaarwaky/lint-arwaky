@@ -1,15 +1,15 @@
 // PURPOSE: SarifFormatter — implements ISarifFormatProtocol for SARIF output (FR-003).
 use std::collections::{BTreeMap, BTreeSet};
 
-use shared::taxonomy_message_vo::DisplayContent;
-use shared_cli_commands::{Format, LintResult, ScanReport};
-use shared_report_formatter::contract_report_formatter_protocol::ISarifFormatProtocol;
-use shared_report_formatter::taxonomy_report_formatter_vo::{
+use crate::contract_report_formatter_protocol::ISarifFormatProtocol;
+use crate::taxonomy_report_formatter_vo::{
     SarifArtifactLocation, SarifLocation, SarifPhysicalLocation, SarifRegion,
 };
-use shared_report_formatter::taxonomy_report_formatter_vo::{SarifDriver, SarifRule};
-use shared_report_formatter::taxonomy_report_formatter_vo::{SarifLog, SarifRun, SarifTool};
-use shared_report_formatter::taxonomy_report_formatter_vo::{SarifMessage, SarifResult};
+use crate::taxonomy_report_formatter_vo::{SarifDriver, SarifRule};
+use crate::taxonomy_report_formatter_vo::{SarifLog, SarifRun, SarifTool};
+use crate::taxonomy_report_formatter_vo::{SarifMessage, SarifResult};
+use shared::taxonomy_message_vo::DisplayContent;
+use shared_cli_commands::{Format, LintResult, ScanReport};
 
 // ─── Block 1: Module Declaration ───────────────────────────
 /// SarifFormatter — produces SARIF 2.1.0 JSON output from ScanReport.

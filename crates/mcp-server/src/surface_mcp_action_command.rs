@@ -6,12 +6,16 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use auto_fix::IFixAggregate;
 use dispatcher::surface_orphan_action::OrphanFactory;
 use doc_rules::IDocRunnerAggregate;
 use external_lint::IExternalLintAggregate;
+use git_hooks::IGitHooksAggregate;
 use import_rules::IImportRunnerAggregate;
+use maintenance::IMaintenanceAggregate;
 use naming_rules::INamingRunnerAggregate;
 use orphan_rules::IOrphanAggregate;
+use project_setup::ISetupAggregate;
 use quality_rules::ICodeAnalysisAggregate;
 use role_rules::{
     IRoleRunnerAggregate, LAYER_AGENT, LAYER_CAPABILITIES, LAYER_CONTRACT, LAYER_SURFACES,
@@ -19,13 +23,9 @@ use role_rules::{
 };
 use shared::Threshold;
 use shared::taxonomy_path_vo::FilePath;
-use shared_auto_fix::IFixAggregate;
 use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
 use shared_config_system::{IConfigOrchestratorAggregate, IConfigReadProtocol};
 use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_git_hooks::IGitHooksAggregate;
-use shared_maintenance::IMaintenanceAggregate;
-use shared_project_setup::ISetupAggregate;
 
 use crate::surface_mcp_action_view::violations_response;
 pub use crate::surface_mcp_action_view::{

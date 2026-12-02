@@ -27,7 +27,7 @@ fn integration_orphan_command_accepts_config_aggregate() {
             Format,
             Arc<dyn orphan_rules::IOrphanAggregate>,
             Arc<dyn shared_config_system::IConfigOrchestratorAggregate>,
-            Arc<dyn shared_report_formatter::IReportFormatterAggregate>,
+            Arc<dyn report_formatter::IReportFormatterAggregate>,
             Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
             Option<String>,
         ) -> shared::ExitCode,

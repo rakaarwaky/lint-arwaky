@@ -1,5 +1,5 @@
 // Unit tests — TUI report formatter utility tests.
-use shared_maintenance::{ToolStatus, ToolchainDiagnostics};
+use maintenance::{ToolStatus, ToolchainDiagnostics};
 use shared_tui::utility_report_formatter;
 
 #[test]

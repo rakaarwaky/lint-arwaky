@@ -55,7 +55,7 @@ fn git_container_aggregate_trait_object() {
     let io = fc.io();
     let fp = FilePath::new("/tmp".to_string()).unwrap();
     let container = GitContainer::new(fp, filesystem, io, test_linter());
-    let _: Arc<dyn shared_git_hooks::contract_git_hooks_aggregate::IGitHooksAggregate> =
+    let _: Arc<dyn git_hooks_lint_arwaky::contract_git_hooks_aggregate::IGitHooksAggregate> =
         container.aggregate();
     let elapsed = start.elapsed();
     assert!(

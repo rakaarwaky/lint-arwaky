@@ -6,11 +6,9 @@
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
+use file_watch::{IWatchAggregate, WatchConfig, WatchOutputEvent, WatchRequest, WatchResponse};
 use shared::ExitCode;
 use shared::FilePath;
-use shared_file_watch::{
-    IWatchAggregate, WatchConfig, WatchOutputEvent, WatchRequest, WatchResponse,
-};
 
 pub fn handle_watch(
     watch_aggregate: Arc<dyn IWatchAggregate>,

@@ -1,8 +1,8 @@
 // Acceptance tests — verify AES201 (forbidden import) violations are fixable.
+use auto_fix_lint_arwaky::FixRequest;
+use auto_fix_lint_arwaky::IFixAggregate;
 use auto_fix_lint_arwaky::root_auto_fix_container::AutoFixContainer;
 use shared::FilePath;
-use shared_auto_fix::FixRequest;
-use shared_auto_fix::IFixAggregate;
 use tempfile::TempDir;
 
 fn make_dry_run_orch() -> std::sync::Arc<dyn IFixAggregate> {

@@ -2,20 +2,20 @@
 // Root layer — thin composition that constructs all container orchestrators.
 use std::sync::Arc;
 
+use auto_fix::contract_fix_aggregate::IFixAggregate;
 use dispatcher::surface_orphan_action::OrphanFactory;
 use doc_rules::IDocRunnerAggregate;
 use external_lint::contract_external_lint_aggregate::IExternalLintAggregate;
+use git_hooks::contract_git_hooks_aggregate::IGitHooksAggregate;
 use import_rules::contract_import_runner_aggregate::IImportRunnerAggregate;
+use maintenance::contract_maintenance_aggregate::IMaintenanceAggregate;
 use naming_rules::contract_naming_runner_aggregate::INamingRunnerAggregate;
 use orphan_rules::contract_orphan_aggregate::IOrphanAggregate;
+use project_setup::contract_setup_aggregate::ISetupAggregate;
 use quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
 use role_rules::contract_role_runner_aggregate::IRoleRunnerAggregate;
-use shared_auto_fix::contract_fix_aggregate::IFixAggregate;
 use shared_config_system::contract_config_orchestrator_aggregate::IConfigOrchestratorAggregate;
 use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_git_hooks::contract_git_hooks_aggregate::IGitHooksAggregate;
-use shared_maintenance::contract_maintenance_aggregate::IMaintenanceAggregate;
-use shared_project_setup::contract_setup_aggregate::ISetupAggregate;
 use structure_rules::contract_structure_aggregate::IStructureAggregate;
 
 /// All shared dependencies constructed once and consumed by entry points.

@@ -18,4 +18,4 @@ workspace = true
 ratatui.workspace = true
 arboard.workspace = true
 shared.workspace = true
-shared-maintenance.workspace = true
+maintenance.workspace = true

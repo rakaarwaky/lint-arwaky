@@ -1,10 +1,10 @@
 // PURPOSE: JsonFormatter — implements IJsonFormatProtocol for JSON output (FR-002).
-use shared::taxonomy_message_vo::DisplayContent;
-use shared_cli_commands::{Format, ScanReport};
-use shared_report_formatter::contract_report_formatter_protocol::IJsonFormatProtocol;
-use shared_report_formatter::taxonomy_report_formatter_vo::{
+use crate::contract_report_formatter_protocol::IJsonFormatProtocol;
+use crate::taxonomy_report_formatter_vo::{
     JsonDiagnostic, JsonReportDto, JsonSummary, JsonViolation,
 };
+use shared::taxonomy_message_vo::DisplayContent;
+use shared_cli_commands::{Format, ScanReport};
 
 // ─── Block 1: Module Declaration ────────────────────────────
 

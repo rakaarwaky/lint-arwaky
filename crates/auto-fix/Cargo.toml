@@ -9,13 +9,14 @@ license = "MIT"
 workspace = true
 
 [dependencies]
-shared-auto-fix.workspace = true
 shared.workspace = true
 shared-filesystem.workspace = true
+shared-cli-commands.workspace = true
 quality-rules.workspace = true
 tracing.workspace = true
 serde = { workspace = true }
 serde_json = { workspace = true }
+once_cell.workspace = true
 
 [dev-dependencies]
 quality-rules = { workspace = true }

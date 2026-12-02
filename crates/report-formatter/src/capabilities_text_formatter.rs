@@ -4,9 +4,9 @@
 // to other crates. Produces human-readable output with severity badges,
 // violation counts grouped by rule code (descending), severity breakdown,
 // external lint results section, diagnostics section, and compliance score.
+use crate::contract_report_formatter_protocol::ITextFormatProtocol;
 use shared::taxonomy_message_vo::DisplayContent;
 use shared_cli_commands::{Format, LintResult, ScanReport};
-use shared_report_formatter::contract_report_formatter_protocol::ITextFormatProtocol;
 use std::collections::BTreeMap;
 
 // ─── Block 1: Module Declaration ───────────────────────────

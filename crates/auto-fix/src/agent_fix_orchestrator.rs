@@ -22,14 +22,14 @@
 // - V3: Removed FixRequest::ManualReport variant — all work flows through
 //       FixRequest::Execute.
 
-use shared::taxonomy_name_vo::SymbolName;
-use shared_auto_fix::contract_fix_aggregate::IFixAggregate;
-use shared_auto_fix::taxonomy_auto_fix_request::FixRequest;
-use shared_auto_fix::taxonomy_auto_fix_response::FixResponse;
-use shared_auto_fix::{
+use crate::contract_fix_aggregate::IFixAggregate;
+use crate::taxonomy_auto_fix_request::FixRequest;
+use crate::taxonomy_auto_fix_response::FixResponse;
+use crate::{
     FixOutcome, IBlockMarkerFixProtocol, IBypassFixProtocol, ISymbolRenameProtocol,
     IUnusedImportFixProtocol, IViolationReportProtocol,
 };
+use shared::taxonomy_name_vo::SymbolName;
 use std::sync::Arc;
 
 // ─── Block 1: Module Declaration ───────────────────────────

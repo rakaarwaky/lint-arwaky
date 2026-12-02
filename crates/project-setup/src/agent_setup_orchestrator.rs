@@ -11,14 +11,14 @@
 //   - Adapter installation (pip for Python, npm for JS)
 //   - Language detection
 
-use shared::taxonomy_job_vo::SuccessStatus;
-use shared_project_setup::contract_setup_aggregate::ISetupAggregate;
-use shared_project_setup::taxonomy_project_setup_request::SetupRequest;
-use shared_project_setup::taxonomy_project_setup_response::SetupResponse;
-use shared_project_setup::{
+use crate::contract_setup_aggregate::ISetupAggregate;
+use crate::taxonomy_project_setup_request::SetupRequest;
+use crate::taxonomy_project_setup_response::SetupResponse;
+use crate::{
     IAdapterInstallationProtocol, IEnvGenerationProtocol, ILanguageDetectionProtocol,
     IMcpConfigGenerationProtocol,
 };
+use shared::taxonomy_job_vo::SuccessStatus;
 
 use std::sync::Arc;
 
@@ -97,28 +97,24 @@ impl ISetupAggregate for SetupManagementOrchestrator {
                 detected: self.protocols.language_detection.detect_languages(),
             },
             SetupRequest::GetConfigTemplate { language } => {
-                let result =
-                    shared_project_setup::utility_project_setup_helpers::get_config_template(
-                        &language,
-                    );
+                let result = crate::utility_project_setup_helpers::get_config_template(&language);
                 SetupResponse::Template {
                     content: result.map(|t| t.to_string()),
                 }
             }
             SetupRequest::PreFlightCheck => SetupResponse::PreFlight {
-                result: shared_project_setup::utility_project_setup_helpers::pre_flight_check(),
+                result: crate::utility_project_setup_helpers::pre_flight_check(),
             },
             SetupRequest::WriteConfigFile { filename, content } => SetupResponse::ConfigWritten {
-                result: shared_project_setup::utility_project_setup_helpers::write_config_file(
+                result: crate::utility_project_setup_helpers::write_config_file(
                     &filename, &content,
                 ),
             },
             SetupRequest::CreateGlobalConfigDir => SetupResponse::ConfigDir {
-                result:
-                    shared_project_setup::utility_project_setup_helpers::create_global_config_dir(),
+                result: crate::utility_project_setup_helpers::create_global_config_dir(),
             },
             SetupRequest::FileExists { ref path } => SetupResponse::Exists {
-                exists: shared_project_setup::utility_project_setup_helpers::file_exists(path),
+                exists: crate::utility_project_setup_helpers::file_exists(path),
             },
         }
     }

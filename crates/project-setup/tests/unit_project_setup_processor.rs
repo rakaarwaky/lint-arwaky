@@ -1,8 +1,8 @@
 // Unit tests — capability protocol methods for each capability separately.
-use shared::taxonomy_path_vo::DirectoryPath;
-use shared_project_setup::{
+use project_setup_lint_arwaky::{
     IEnvGenerationProtocol, ILanguageDetectionProtocol, IMcpConfigGenerationProtocol,
 };
+use shared::taxonomy_path_vo::DirectoryPath;
 
 fn make_mcp_generator() -> impl IMcpConfigGenerationProtocol {
     use project_setup_lint_arwaky::capabilities_mcp_config_generator::SetupMcpConfigGenerator;

@@ -1,8 +1,8 @@
 // Integration tests — full DI wiring via AutoFixContainer with real quality-rules.
+use auto_fix_lint_arwaky::FixRequest;
+use auto_fix_lint_arwaky::IFixAggregate;
 use auto_fix_lint_arwaky::root_auto_fix_container::AutoFixContainer;
 use shared::FilePath;
-use shared_auto_fix::FixRequest;
-use shared_auto_fix::IFixAggregate;
 use std::sync::Arc;
 use tempfile::TempDir;
 

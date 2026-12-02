@@ -2,10 +2,10 @@
 // Runs lint → apply auto-fixes → re-lint to measure improvement.
 // Supports dry-run mode (preview only) via the fix_orchestrator_factory closure.
 // Adapted: sync (no async_trait, no tokio).
+use auto_fix::{FixRequest, IFixAggregate};
 use quality_rules::ICodeAnalysisAggregate;
 use shared::ExitCode;
 use shared::FilePath;
-use shared_auto_fix::{FixRequest, IFixAggregate};
 use shared_cli_commands::FixDelta;
 use shared_cli_commands::LintResult;
 use shared_filesystem::FilesystemRequest;
@@ -21,9 +21,7 @@ use std::sync::Arc;
 /// carry a three-entry duplicate of `FIXABLE_CODES`, so AES403/AES405 were
 /// fixable in the fixer but invisible to the verdict.
 fn is_fixable(code: &str) -> bool {
-    shared_auto_fix::FIXABLE_CODES
-        .iter()
-        .any(|c| c.code() == code)
+    auto_fix::FIXABLE_CODES.iter().any(|c| c.code() == code)
 }
 
 /// Build `FileEntry`s for lintable files under *root*.

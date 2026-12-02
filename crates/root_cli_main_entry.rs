@@ -193,7 +193,7 @@ struct GroupScanDeps {
     external_lint: Arc<dyn external_lint::IExternalLintAggregate>,
     structure_orchestrator: Arc<dyn structure_rules::IStructureAggregate>,
     doc_orchestrator: Arc<dyn doc_rules::IDocRunnerAggregate>,
-    report_formatter: Arc<dyn shared_report_formatter::IReportFormatterAggregate>,
+    report_formatter: Arc<dyn report_formatter::IReportFormatterAggregate>,
     config_file_reader: Arc<dyn shared_config_system::IConfigFileReaderAggregate>,
     scan_aggregates: dispatcher::surface_check_action::ScanAggregates,
     ignored_paths: Vec<String>,
@@ -457,7 +457,7 @@ fn main() {
     // BF-1: dry_run is now per-request via execute(path, dry_run), not baked into orchestrator.
     // Factory ignores the bool parameter for backwards compatibility; callers pass dry_run to execute().
     let fix_orchestrator_factory: Arc<
-        dyn Fn(bool) -> Arc<dyn shared_auto_fix::IFixAggregate> + Send + Sync,
+        dyn Fn(bool) -> Arc<dyn auto_fix::IFixAggregate> + Send + Sync,
     > = {
         let container = auto_fix_container;
         let fs_for_factory = filesystem.clone();
@@ -502,7 +502,7 @@ fn main() {
 
     let report_formatter_container =
         report_formatter::root_report_formatter_container::ReportFormatterContainer::new();
-    let report_formatter: Arc<dyn shared_report_formatter::IReportFormatterAggregate> =
+    let report_formatter: Arc<dyn report_formatter::IReportFormatterAggregate> =
         report_formatter_container.orchestrator();
 
     // Extract ignored_paths from config for all sub-commands.

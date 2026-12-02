@@ -1,12 +1,28 @@
-pub use shared_maintenance::IAdapterHealthProtocol;
-pub use shared_maintenance::ICacheCleanupProtocol;
-pub use shared_maintenance::IDependencyReportProtocol;
-pub use shared_maintenance::IDoctorProtocol;
-pub use shared_maintenance::IMaintenanceAggregate;
-pub use shared_maintenance::IProjectStatsProtocol;
-pub use shared_maintenance::ISecurityScanProtocol;
-pub use shared_maintenance::ISelfUpdateProtocol;
-pub use shared_maintenance::IToolUpdateProtocol;
+pub use contract_maintenance_aggregate::IMaintenanceAggregate;
+pub use contract_maintenance_protocol::{
+    IAdapterHealthProtocol, ICacheCleanupProtocol, IDependencyReportProtocol, IDoctorProtocol,
+    IProjectStatsProtocol, ISecurityScanProtocol, ISelfUpdateProtocol, IToolUpdateProtocol,
+};
+pub use taxonomy_maintenance_constant::GITHUB_REPO;
+pub use taxonomy_maintenance_request::MaintenanceRequest;
+pub use taxonomy_maintenance_response::MaintenanceResponse;
+
+// ── Taxonomy types ──
+pub use taxonomy_maintenance_vo::{
+    DependencyInfo, DependencyReport, DoctorResultVO, HealthCheckAdapterVO, HealthCheckResult,
+    MaintenanceStatsVO, SecurityFinding, SecurityScanReport, SelfUpdateResultVO, ToolOutput,
+    ToolStatus, ToolchainDiagnostics,
+};
+
+// ── Kernel/folded re-exports ────────────────────────────────────────────────
+// maintenance — contract and taxonomy types (folded from shared mirror mod.rs)
+pub mod contract_maintenance_aggregate;
+pub mod contract_maintenance_protocol;
+pub mod taxonomy_maintenance_constant;
+pub mod taxonomy_maintenance_request;
+pub mod taxonomy_maintenance_response;
+pub mod taxonomy_maintenance_vo;
+pub mod utility_maintenance_helpers;
 
 pub mod agent_maintenance_orchestrator;
 pub use agent_maintenance_orchestrator::{MaintenanceCommandsOrchestrator, MaintenanceDeps};

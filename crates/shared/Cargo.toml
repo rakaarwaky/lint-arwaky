@@ -82,20 +82,20 @@ tracing-subscriber.workspace = true
 proc-macro2 = { version = "1", features = ["span-locations"] }
 
 [dev-dependencies]
-shared-auto-fix.workspace = true
+auto-fix.workspace = true
 shared-cli-commands.workspace = true
 shared-config-system.workspace = true
 external-lint.workspace = true
-shared-file-watch.workspace = true
+file-watch.workspace = true
 shared-filesystem.workspace = true
-shared-git-hooks.workspace = true
+git-hooks.workspace = true
 import-rules.workspace = true
-shared-maintenance.workspace = true
+maintenance.workspace = true
 naming-rules.workspace = true
 orphan-rules.workspace = true
-shared-project-setup.workspace = true
+project-setup.workspace = true
 quality-rules.workspace = true
-shared-report-formatter.workspace = true
+report-formatter.workspace = true
 role-rules.workspace = true
 criterion = { version = "0.8.2", features = ["html_reports"] }
 tempfile = "3.27.0"

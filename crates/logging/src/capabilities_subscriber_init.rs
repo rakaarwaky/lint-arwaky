@@ -5,8 +5,8 @@
 
 use std::sync::Once;
 
-use shared_logging::contract_logging_protocol::ISubscriberInstallProtocol;
-use shared_logging::taxonomy_logging_vo::LogVerbosity;
+use crate::contract_logging_protocol::ISubscriberInstallProtocol;
+use crate::taxonomy_logging_vo::LogVerbosity;
 use tracing_subscriber::EnvFilter;
 
 // ─── Block 1: Module Declaration ───────────────────────────

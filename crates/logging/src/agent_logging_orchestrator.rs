@@ -3,12 +3,12 @@
 
 use std::sync::Arc;
 
-use shared_logging::contract_logging_aggregate::ILoggingAggregate;
-use shared_logging::contract_logging_protocol::{
+use crate::contract_logging_aggregate::ILoggingAggregate;
+use crate::contract_logging_protocol::{
     IPhaseTimerProtocol, ISubscriberInstallProtocol, IWalkerReportProtocol,
 };
-use shared_logging::taxonomy_logging_request::{LoggingRequest, LoggingRequestKind};
-use shared_logging::taxonomy_logging_response::{LoggingResponse, LoggingResponseKind};
+use crate::taxonomy_logging_request::{LoggingRequest, LoggingRequestKind};
+use crate::taxonomy_logging_response::{LoggingResponse, LoggingResponseKind};
 
 // ─── Block 1: Module Declaration ───────────────────────────
 
@@ -53,10 +53,8 @@ impl ILoggingAggregate for LoggingOrchestrator {
                 }
             }
             LoggingRequestKind::PhaseFinished { timer, count } => {
-                self.timer.phase_finished(
-                    &timer,
-                    shared_logging::taxonomy_logging_vo::OptionalCount(count),
-                );
+                self.timer
+                    .phase_finished(&timer, crate::taxonomy_logging_vo::OptionalCount(count));
                 LoggingResponse {
                     kind: LoggingResponseKind::Done,
                 }

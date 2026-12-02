@@ -1,7 +1,7 @@
 // Integration tests — full DI wiring via MaintenanceContainer.
+use maintenance_lint_arwaky::IMaintenanceAggregate;
+use maintenance_lint_arwaky::MaintenanceRequest;
 use shared::FilePath;
-use shared_maintenance::IMaintenanceAggregate;
-use shared_maintenance::MaintenanceRequest;
 use std::sync::Arc;
 
 fn make_container() -> maintenance_lint_arwaky::root_maintenance_container::MaintenanceContainer {

@@ -2,14 +2,29 @@
 // is usable as a bound, object-safe where declared, and Send + Sync.
 // shared is the foundation crate: it declares contracts but implements none.
 
+use auto_fix::{
+    IBypassFixProtocol, IFixAggregate, ISymbolRenameProtocol, IUnusedImportFixProtocol,
+};
 use external_lint::{
     ICargoDirProtocol, ICommandExecutorProtocol, IExternalLintAggregate,
     IExternalLintSelectorProtocol, IJsToolResolutionProtocol, ILinterAdapterProtocol,
     INormalizeProtocol,
 };
+use file_watch::{
+    IChangeFilterProtocol, IChangeLintProtocol, IWatchAggregate, IWatchLifecycleProtocol,
+};
+use git_hooks::{
+    IConfigInitProtocol, IDiffDetectionProtocol, IGitHooksAggregate, IHookInstallProtocol,
+    IHookUninstallProtocol,
+};
 use import_rules::{
     ICycleImportProtocol, IDummyImportCheckerProtocol, IImportForbiddenProtocol,
     IImportMandatoryProtocol, IImportRunnerAggregate, IUnusedImportProtocol,
+};
+use maintenance::{
+    IAdapterHealthProtocol, ICacheCleanupProtocol, IDependencyReportProtocol, IDoctorProtocol,
+    IMaintenanceAggregate, IProjectStatsProtocol, ISecurityScanProtocol, ISelfUpdateProtocol,
+    IToolUpdateProtocol,
 };
 use naming_rules::{INamingConventionProtocol, INamingRunnerAggregate, ISuffixPolicyProtocol};
 use orphan_rules::{
@@ -17,45 +32,30 @@ use orphan_rules::{
     IOrphanParserProtocol, ISurfacesOrphanProtocol, ITaxonomyOrphanProtocol,
     IUtilityOrphanProtocol,
 };
+use project_setup::{
+    IAdapterInstallationProtocol, IConfigTemplateProtocol, IConfigWritingProtocol,
+    IEnvGenerationProtocol, IFilePathExistenceProtocol, ILanguageDetectionProtocol,
+    IMcpConfigGenerationProtocol, IPreFlightProtocol, ISetupAggregate,
+};
 use quality_rules::{
     IBypassCheckerProtocol, ICodeAnalysisAggregate, ICodeMetricAnalyzerProtocol,
     IDeadInheritanceProtocol, ILineCheckerProtocol, IMandatoryClassProtocol,
+};
+use report_formatter::{
+    IJUnitFormatProtocol, IJsonFormatProtocol, IReportFormatterAggregate, ISarifFormatProtocol,
+    ITextFormatProtocol,
 };
 use role_rules::{
     IAgentRoleProtocol, ICapabilitiesRoleProtocol, IClassificationProtocol, IContractRoleProtocol,
     IRoleRunnerAggregate, ISurfaceRoleProtocol, ITaxonomyRoleProtocol, IUtilityRoleProtocol,
 };
-use shared_auto_fix::{
-    IBypassFixProtocol, IFixAggregate, ISymbolRenameProtocol, IUnusedImportFixProtocol,
-};
 use shared_config_system::{
     IConfigMergeProtocol, IConfigOrchestratorAggregate, IConfigReadProtocol,
     IWorkspaceMembersProtocol,
 };
-use shared_file_watch::{
-    IChangeFilterProtocol, IChangeLintProtocol, IWatchAggregate, IWatchLifecycleProtocol,
-};
 use shared_filesystem::{
     IFileSystemIOProtocol, IFilesystemAggregate, IGraphProtocol, IParserProtocol,
     IToolResolutionProtocol, IWorkspaceProtocol,
-};
-use shared_git_hooks::{
-    IConfigInitProtocol, IDiffDetectionProtocol, IGitHooksAggregate, IHookInstallProtocol,
-    IHookUninstallProtocol,
-};
-use shared_maintenance::{
-    IAdapterHealthProtocol, ICacheCleanupProtocol, IDependencyReportProtocol, IDoctorProtocol,
-    IMaintenanceAggregate, IProjectStatsProtocol, ISecurityScanProtocol, ISelfUpdateProtocol,
-    IToolUpdateProtocol,
-};
-use shared_project_setup::{
-    IAdapterInstallationProtocol, IConfigTemplateProtocol, IConfigWritingProtocol,
-    IEnvGenerationProtocol, IFilePathExistenceProtocol, ILanguageDetectionProtocol,
-    IMcpConfigGenerationProtocol, IPreFlightProtocol, ISetupAggregate,
-};
-use shared_report_formatter::{
-    IJUnitFormatProtocol, IJsonFormatProtocol, IReportFormatterAggregate, ISarifFormatProtocol,
-    ITextFormatProtocol,
 };
 
 fn assert_trait<T: ?Sized>() {}

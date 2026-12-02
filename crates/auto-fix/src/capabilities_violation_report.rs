@@ -8,6 +8,11 @@
 // but delegates per-violation work to the three dedicated capabilities
 // (UnusedImportFix, BypassFix, SymbolRename).
 
+use crate::contract_fix_protocol::{
+    IBlockMarkerFixProtocol, IBypassFixProtocol, ISymbolRenameProtocol, IUnusedImportFixProtocol,
+    IViolationReportProtocol,
+};
+use crate::{FIXABLE_CODES, FixOutcome, FixResult, RUST_KEYWORDS, SkipReason};
 use quality_rules::CodeAnalysisRequest;
 use quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
 use shared::taxonomy_common_error::ErrorMessage;
@@ -15,11 +20,6 @@ use shared::taxonomy_lint_vo::LintResult;
 use shared::taxonomy_message_vo::LintMessage;
 use shared::taxonomy_path_vo::FilePath;
 use shared::{AdapterName, Count, DescriptionVO, ErrorCode};
-use shared_auto_fix::contract_fix_protocol::{
-    IBlockMarkerFixProtocol, IBypassFixProtocol, ISymbolRenameProtocol, IUnusedImportFixProtocol,
-    IViolationReportProtocol,
-};
-use shared_auto_fix::{FIXABLE_CODES, FixOutcome, FixResult, RUST_KEYWORDS, SkipReason};
 use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
 use std::path::Path;
@@ -128,8 +128,8 @@ impl ViolationReport {
         path: &FilePath,
         error_code: &str,
         changes: usize,
-    ) -> shared_auto_fix::FixApplied {
-        shared_auto_fix::FixApplied::new(
+    ) -> crate::FixApplied {
+        crate::FixApplied::new(
             path.clone(),
             AdapterName::raw("violation-report"),
             ErrorCode::raw(error_code.to_string()),
@@ -204,7 +204,7 @@ impl IViolationReportProtocol for ViolationReport {
             + block_marker_violations.len();
         let mut manual_skipped: Vec<LintMessage> = Vec::new();
         let mut failed_outcomes: Vec<LintMessage> = Vec::new();
-        let mut events: Vec<shared_auto_fix::FixApplied> = Vec::new();
+        let mut events: Vec<crate::FixApplied> = Vec::new();
 
         for violation in &naming_violations {
             // #937: extract the actually flagged symbol — the token after

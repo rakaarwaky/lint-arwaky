@@ -12,9 +12,9 @@ use shared::taxonomy_message_vo::DescriptionVO;
 /// Return the embedded config template for the given language.
 pub fn get_config_template(language: &str) -> Result<&'static str, SetupError> {
     match language {
-        "rust" | "python" | "javascript" | "typescript" | "all" => {
-            Ok(include_str!("../../config/lint_arwaky.config.yaml"))
-        }
+        "rust" | "python" | "javascript" | "typescript" | "all" => Ok(include_str!(
+            "../../../crates/shared/config/lint_arwaky.config.yaml"
+        )),
         _ => Err(SetupError::unknown_language(
             "rust, python, javascript, typescript, all",
         )),

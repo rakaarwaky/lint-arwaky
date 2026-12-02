@@ -1,4 +1,5 @@
 // Smoke test — report-formatter boots and all formats respond well under 5s.
+use report_formatter_lint_arwaky::IReportFormatterAggregate;
 use report_formatter_lint_arwaky::agent_report_formatter_orchestrator::{
     ReportFormatterDeps, ReportFormatterOrchestrator,
 };
@@ -7,7 +8,6 @@ use report_formatter_lint_arwaky::capabilities_junit_formatter::JunitFormatter;
 use report_formatter_lint_arwaky::capabilities_sarif_formatter::SarifFormatter;
 use report_formatter_lint_arwaky::capabilities_text_formatter::TextFormatter;
 use shared_cli_commands::{Format, ScanReport};
-use shared_report_formatter::IReportFormatterAggregate;
 use std::sync::Arc;
 
 #[test]

@@ -1,4 +1,5 @@
 // Acceptance tests — orchestrator routing and xml_escape utility.
+use report_formatter_lint_arwaky::IReportFormatterAggregate;
 use report_formatter_lint_arwaky::agent_report_formatter_orchestrator::{
     ReportFormatterDeps, ReportFormatterOrchestrator,
 };
@@ -9,7 +10,6 @@ use report_formatter_lint_arwaky::capabilities_sarif_formatter::SarifFormatter;
 use report_formatter_lint_arwaky::capabilities_text_formatter::TextFormatter;
 use shared::{AdapterName, ErrorCode, FilePath, LineNumber, LintMessage, Severity};
 use shared_cli_commands::{Format, LintResult, ScanReport};
-use shared_report_formatter::IReportFormatterAggregate;
 use std::sync::Arc;
 
 fn make_orchestrator() -> ReportFormatterOrchestrator {

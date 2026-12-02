@@ -3,11 +3,11 @@
 // non-empty result list (which blocks the commit), and an analysis failure is
 // reported distinctly from violations via its own code.
 
+use git_hooks_lint_arwaky::GitHooksRequest;
 use git_hooks_lint_arwaky::capabilities_diff_checker::ANALYSIS_FAILURE_CODE;
+use git_hooks_lint_arwaky::contract_git_hooks_aggregate::IGitHooksAggregate;
 use git_hooks_lint_arwaky::root_git_hooks_container::GitContainer;
 use shared::FilePath;
-use shared_git_hooks::GitHooksRequest;
-use shared_git_hooks::contract_git_hooks_aggregate::IGitHooksAggregate;
 use std::path::Path;
 use std::process::Command;
 use std::sync::Arc;

@@ -11,13 +11,13 @@ fn e2e_all_aggregates_support_arc_dynamic_dispatch() {
     assert_arc::<dyn naming_rules::INamingRunnerAggregate>();
     assert_arc::<dyn orphan_rules::IOrphanAggregate>();
     assert_arc::<dyn role_rules::IRoleRunnerAggregate>();
-    assert_arc::<dyn shared_auto_fix::IFixAggregate>();
-    assert_arc::<dyn shared_file_watch::IWatchAggregate>();
-    assert_arc::<dyn shared_git_hooks::IGitHooksAggregate>();
-    assert_arc::<dyn shared_maintenance::IMaintenanceAggregate>();
+    assert_arc::<dyn auto_fix::IFixAggregate>();
+    assert_arc::<dyn file_watch::IWatchAggregate>();
+    assert_arc::<dyn git_hooks::IGitHooksAggregate>();
+    assert_arc::<dyn maintenance::IMaintenanceAggregate>();
     assert_arc::<dyn external_lint::IExternalLintAggregate>();
-    assert_arc::<dyn shared_report_formatter::IReportFormatterAggregate>();
-    assert_arc::<dyn shared_project_setup::ISetupAggregate>();
+    assert_arc::<dyn report_formatter::IReportFormatterAggregate>();
+    assert_arc::<dyn project_setup::ISetupAggregate>();
 }
 
 // Verify all protocols are object-safe (used as dyn in DI)
@@ -64,25 +64,25 @@ fn e2e_all_protocols_are_object_safe() {
     assert_trait::<dyn role_rules::IClassificationProtocol>();
     assert_trait::<dyn role_rules::ISurfaceRoleProtocol>();
     // Infrastructure
-    assert_trait::<dyn shared_auto_fix::IUnusedImportFixProtocol>();
-    assert_trait::<dyn shared_auto_fix::IBypassFixProtocol>();
-    assert_trait::<dyn shared_auto_fix::ISymbolRenameProtocol>();
-    assert_trait::<dyn shared_file_watch::IWatchLifecycleProtocol>();
-    assert_trait::<dyn shared_file_watch::IChangeFilterProtocol>();
-    assert_trait::<dyn shared_file_watch::IChangeLintProtocol>();
-    assert_trait::<dyn shared_file_watch::IChangeLintProtocol>();
-    assert_trait::<dyn shared_git_hooks::IDiffDetectionProtocol>();
-    assert_trait::<dyn shared_git_hooks::IHookInstallProtocol>();
-    assert_trait::<dyn shared_git_hooks::IHookUninstallProtocol>();
-    assert_trait::<dyn shared_git_hooks::IConfigInitProtocol>();
-    assert_trait::<dyn shared_maintenance::IDoctorProtocol>();
-    assert_trait::<dyn shared_maintenance::IProjectStatsProtocol>();
-    assert_trait::<dyn shared_maintenance::ICacheCleanupProtocol>();
-    assert_trait::<dyn shared_maintenance::IToolUpdateProtocol>();
-    assert_trait::<dyn shared_maintenance::ISecurityScanProtocol>();
-    assert_trait::<dyn shared_maintenance::IDependencyReportProtocol>();
-    assert_trait::<dyn shared_maintenance::IAdapterHealthProtocol>();
-    assert_trait::<dyn shared_maintenance::ISelfUpdateProtocol>();
+    assert_trait::<dyn auto_fix::IUnusedImportFixProtocol>();
+    assert_trait::<dyn auto_fix::IBypassFixProtocol>();
+    assert_trait::<dyn auto_fix::ISymbolRenameProtocol>();
+    assert_trait::<dyn file_watch::IWatchLifecycleProtocol>();
+    assert_trait::<dyn file_watch::IChangeFilterProtocol>();
+    assert_trait::<dyn file_watch::IChangeLintProtocol>();
+    assert_trait::<dyn file_watch::IChangeLintProtocol>();
+    assert_trait::<dyn git_hooks::IDiffDetectionProtocol>();
+    assert_trait::<dyn git_hooks::IHookInstallProtocol>();
+    assert_trait::<dyn git_hooks::IHookUninstallProtocol>();
+    assert_trait::<dyn git_hooks::IConfigInitProtocol>();
+    assert_trait::<dyn maintenance::IDoctorProtocol>();
+    assert_trait::<dyn maintenance::IProjectStatsProtocol>();
+    assert_trait::<dyn maintenance::ICacheCleanupProtocol>();
+    assert_trait::<dyn maintenance::IToolUpdateProtocol>();
+    assert_trait::<dyn maintenance::ISecurityScanProtocol>();
+    assert_trait::<dyn maintenance::IDependencyReportProtocol>();
+    assert_trait::<dyn maintenance::IAdapterHealthProtocol>();
+    assert_trait::<dyn maintenance::ISelfUpdateProtocol>();
     assert_trait::<dyn external_lint::ILinterAdapterProtocol>();
     assert_trait::<dyn external_lint::ICommandExecutorProtocol>();
     assert_trait::<dyn external_lint::IExternalLintSelectorProtocol>();
@@ -90,17 +90,17 @@ fn e2e_all_protocols_are_object_safe() {
     assert_trait::<dyn external_lint::IJsToolResolutionProtocol>();
     assert_trait::<dyn external_lint::ICargoDirProtocol>();
     // Surface
-    assert_trait::<dyn shared_report_formatter::ITextFormatProtocol>();
-    assert_trait::<dyn shared_report_formatter::IJsonFormatProtocol>();
-    assert_trait::<dyn shared_report_formatter::ISarifFormatProtocol>();
-    assert_trait::<dyn shared_report_formatter::IJUnitFormatProtocol>();
+    assert_trait::<dyn report_formatter::ITextFormatProtocol>();
+    assert_trait::<dyn report_formatter::IJsonFormatProtocol>();
+    assert_trait::<dyn report_formatter::ISarifFormatProtocol>();
+    assert_trait::<dyn report_formatter::IJUnitFormatProtocol>();
     // removed — routing in agent layer
-    assert_trait::<dyn shared_project_setup::IAdapterInstallationProtocol>();
-    assert_trait::<dyn shared_project_setup::IConfigTemplateProtocol>();
-    assert_trait::<dyn shared_project_setup::IConfigWritingProtocol>();
-    assert_trait::<dyn shared_project_setup::IEnvGenerationProtocol>();
-    assert_trait::<dyn shared_project_setup::IFilePathExistenceProtocol>();
-    assert_trait::<dyn shared_project_setup::ILanguageDetectionProtocol>();
-    assert_trait::<dyn shared_project_setup::IMcpConfigGenerationProtocol>();
-    assert_trait::<dyn shared_project_setup::IPreFlightProtocol>();
+    assert_trait::<dyn project_setup::IAdapterInstallationProtocol>();
+    assert_trait::<dyn project_setup::IConfigTemplateProtocol>();
+    assert_trait::<dyn project_setup::IConfigWritingProtocol>();
+    assert_trait::<dyn project_setup::IEnvGenerationProtocol>();
+    assert_trait::<dyn project_setup::IFilePathExistenceProtocol>();
+    assert_trait::<dyn project_setup::ILanguageDetectionProtocol>();
+    assert_trait::<dyn project_setup::IMcpConfigGenerationProtocol>();
+    assert_trait::<dyn project_setup::IPreFlightProtocol>();
 }

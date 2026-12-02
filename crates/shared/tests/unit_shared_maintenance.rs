@@ -1,5 +1,5 @@
 // Unit tests — shared/maintenance taxonomy types.
-use shared_maintenance::{MaintenanceRequest, MaintenanceResponse, SelfUpdateResultVO};
+use maintenance::{MaintenanceRequest, MaintenanceResponse, SelfUpdateResultVO};
 
 // ── SelfUpdateResultVO ─────────────────────────────────────
 #[test]

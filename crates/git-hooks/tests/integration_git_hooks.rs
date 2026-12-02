@@ -1,16 +1,16 @@
 // Integration tests — full DI wiring via GitContainer.
+use git_hooks_lint_arwaky::GitHooksRequest;
+use git_hooks_lint_arwaky::IHookInstallProtocol;
+use git_hooks_lint_arwaky::IHookUninstallProtocol;
 use git_hooks_lint_arwaky::agent_git_hooks_orchestrator::GitHooksOrchestrator;
 use git_hooks_lint_arwaky::capabilities_config_init::ConfigInit;
 use git_hooks_lint_arwaky::capabilities_diff_checker::DiffChecker;
 use git_hooks_lint_arwaky::capabilities_hook_installer::HookInstaller;
 use git_hooks_lint_arwaky::capabilities_hook_uninstaller::HookUninstaller;
+use git_hooks_lint_arwaky::contract_git_hooks_aggregate::IGitHooksAggregate;
 use git_hooks_lint_arwaky::root_git_hooks_container::GitContainer;
 use quality_rules::ICodeAnalysisAggregate;
 use shared::FilePath;
-use shared_git_hooks::GitHooksRequest;
-use shared_git_hooks::IHookInstallProtocol;
-use shared_git_hooks::IHookUninstallProtocol;
-use shared_git_hooks::contract_git_hooks_aggregate::IGitHooksAggregate;
 use std::sync::Arc;
 use tempfile::TempDir;
 

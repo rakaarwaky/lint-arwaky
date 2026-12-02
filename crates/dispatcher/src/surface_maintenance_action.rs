@@ -1,12 +1,12 @@
 // PURPOSE: MaintenanceCommandsSurface — maintenance business logic, no formatting.
 // Delegates all operations through IMaintenanceAggregate.
 // No direct std::process::Command or filesystem I/O — aggregate handles subprocess execution.
-use shared::FilePath;
-use shared_maintenance::MaintenanceRequest;
-use shared_maintenance::{
+use maintenance::MaintenanceRequest;
+use maintenance::{
     DependencyReport, HealthCheckResult, IMaintenanceAggregate, SecurityScanReport,
     SelfUpdateResultVO, ToolchainDiagnostics,
 };
+use shared::FilePath;
 use std::sync::Arc;
 
 pub fn collect_doctor(maintenance: Arc<dyn IMaintenanceAggregate>) -> ToolchainDiagnostics {

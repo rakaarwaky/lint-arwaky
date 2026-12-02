@@ -7,17 +7,17 @@
 // The orchestrator composes four protocol seams (one per FR) and holds no
 // logic of its own — it is pure composition.
 
+use crate::contract_git_hooks_aggregate::IGitHooksAggregate;
+use crate::contract_git_hooks_protocol::IConfigInitProtocol;
+use crate::contract_git_hooks_protocol::IDiffDetectionProtocol;
+use crate::contract_git_hooks_protocol::IHookInstallProtocol;
+use crate::contract_git_hooks_protocol::IHookUninstallProtocol;
+use crate::taxonomy_git_hooks_error::GitHookError;
+use crate::taxonomy_git_hooks_request::GitHooksRequest;
+use crate::taxonomy_git_hooks_response::GitHooksResponse;
 use shared::taxonomy_job_vo::SuccessStatus;
 use shared::taxonomy_layer_vo::Identity;
 use shared::taxonomy_path_vo::FilePath;
-use shared_git_hooks::contract_git_hooks_aggregate::IGitHooksAggregate;
-use shared_git_hooks::contract_git_hooks_protocol::IConfigInitProtocol;
-use shared_git_hooks::contract_git_hooks_protocol::IDiffDetectionProtocol;
-use shared_git_hooks::contract_git_hooks_protocol::IHookInstallProtocol;
-use shared_git_hooks::contract_git_hooks_protocol::IHookUninstallProtocol;
-use shared_git_hooks::taxonomy_git_hooks_error::GitHookError;
-use shared_git_hooks::taxonomy_git_hooks_request::GitHooksRequest;
-use shared_git_hooks::taxonomy_git_hooks_response::GitHooksResponse;
 
 use std::sync::Arc;
 
@@ -96,7 +96,7 @@ impl GitHooksOrchestrator {
 
     pub fn update_ignore_rule(
         &self,
-        request: shared_git_hooks::HookIgnoreUpdateVO,
+        request: crate::HookIgnoreUpdateVO,
     ) -> shared::taxonomy_message_vo::DescriptionVO {
         self.config_init.update_ignore_rule(request)
     }

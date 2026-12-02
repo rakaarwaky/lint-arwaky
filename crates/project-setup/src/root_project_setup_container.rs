@@ -1,10 +1,10 @@
 // PURPOSE: SetupContainer — wiring for project-setup feature (root layer, wiring only)
 
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_project_setup::{
+use crate::{
     IAdapterInstallationProtocol, IEnvGenerationProtocol, ILanguageDetectionProtocol,
     IMcpConfigGenerationProtocol, ISetupAggregate,
 };
+use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 
 use std::sync::Arc;
 

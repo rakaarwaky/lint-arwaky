@@ -17,19 +17,19 @@ use dispatcher::surface_setup_action::{collect_init, collect_install, collect_mc
 use dispatcher::surface_version_action::collect_version;
 
 use crate::{ActionFlags, LintExecutionResult, LintOutcome};
+use auto_fix::IFixAggregate;
 use external_lint::IExternalLintAggregate;
+use git_hooks::IGitHooksAggregate;
 use import_rules::IImportRunnerAggregate;
+use maintenance::IMaintenanceAggregate;
 use naming_rules::INamingRunnerAggregate;
 use orphan_rules::IOrphanAggregate;
+use project_setup::ISetupAggregate;
 use quality_rules::ICodeAnalysisAggregate;
 use role_rules::IRoleRunnerAggregate;
 use shared::FilePath;
-use shared_auto_fix::IFixAggregate;
 use shared_config_system::{IConfigFileReaderAggregate, IConfigOrchestratorAggregate};
 use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_git_hooks::IGitHooksAggregate;
-use shared_maintenance::IMaintenanceAggregate;
-use shared_project_setup::ISetupAggregate;
 
 use std::sync::Arc;
 

@@ -1,8 +1,8 @@
+use crate::contract_maintenance_protocol::IProjectStatsProtocol;
+use crate::taxonomy_maintenance_vo::MaintenanceStatsVO;
 use shared::taxonomy_common_vo::{Count, Score};
 use shared::taxonomy_path_vo::FilePath;
 use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_maintenance::contract_maintenance_protocol::IProjectStatsProtocol;
-use shared_maintenance::taxonomy_maintenance_vo::MaintenanceStatsVO;
 use std::path::Path;
 use std::sync::Arc;
 

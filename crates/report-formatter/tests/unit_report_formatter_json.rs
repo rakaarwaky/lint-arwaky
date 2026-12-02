@@ -4,7 +4,7 @@ use shared::{AdapterName, ErrorCode, FilePath, LineNumber, LintMessage, Severity
 use shared_cli_commands::DiagnosticSeverity;
 use shared_cli_commands::{Format, LintResult, PipelineDiagnostic, ScanReport};
 
-use shared_report_formatter::IJsonFormatProtocol;
+use report_formatter_lint_arwaky::IJsonFormatProtocol;
 
 fn report_with_mixed_results() -> ScanReport {
     let aes = LintResult {

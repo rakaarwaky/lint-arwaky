@@ -1,12 +1,12 @@
 // PURPOSE: ChangeLintHandler — IChangeLintProtocol (FR-FileWatch-003)
 
+use crate::contract_watch_protocol::IChangeLintProtocol;
+use crate::taxonomy_file_watch_error::WatchServiceError;
+use crate::taxonomy_file_watch_vo::ChangeLintSummary;
+use crate::taxonomy_file_watch_vo::WatchEvent;
 use quality_rules::CodeAnalysisRequest;
 use quality_rules::ICodeAnalysisAggregate;
 use shared::taxonomy_path_vo::FilePath;
-use shared_file_watch::contract_watch_protocol::IChangeLintProtocol;
-use shared_file_watch::taxonomy_file_watch_error::WatchServiceError;
-use shared_file_watch::taxonomy_file_watch_vo::ChangeLintSummary;
-use shared_file_watch::taxonomy_file_watch_vo::WatchEvent;
 use tracing::info;
 
 use std::sync::Arc;

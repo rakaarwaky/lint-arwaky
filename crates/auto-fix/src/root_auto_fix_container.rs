@@ -3,6 +3,7 @@
 // BF-1: `dry_run` is passed per-request via `execute(path, dry_run)`
 // V3:  Wiring updated to compose 4 focused capabilities per FR.
 
+use crate::IFixAggregate;
 use crate::agent_fix_orchestrator::FixOrchestrator;
 use crate::agent_fix_orchestrator::FixOrchestratorDeps;
 use crate::capabilities_block_marker_fix::BlockMarkerFix;
@@ -10,12 +11,11 @@ use crate::capabilities_bypass_fix::BypassFix;
 use crate::capabilities_symbol_rename::SymbolRename;
 use crate::capabilities_unused_import_fix::UnusedImportFix;
 use crate::capabilities_violation_report::ViolationReport;
-use quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
-use shared_auto_fix::IFixAggregate;
-use shared_auto_fix::{
+use crate::{
     IBlockMarkerFixProtocol, IBypassFixProtocol, ISymbolRenameProtocol, IUnusedImportFixProtocol,
     IViolationReportProtocol,
 };
+use quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
 use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use std::sync::Arc;
 

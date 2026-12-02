@@ -1,16 +1,16 @@
 use shared::taxonomy_job_vo::JobId;
 use shared::taxonomy_path_vo::FilePath;
 
-use shared_maintenance::contract_maintenance_aggregate::IMaintenanceAggregate;
-use shared_maintenance::contract_maintenance_protocol::{
+use crate::contract_maintenance_aggregate::IMaintenanceAggregate;
+use crate::contract_maintenance_protocol::{
     IAdapterHealthProtocol, ICacheCleanupProtocol, IDependencyReportProtocol, IDoctorProtocol,
     IProjectStatsProtocol, ISecurityScanProtocol, ISelfUpdateProtocol, IToolUpdateProtocol,
 };
-use shared_maintenance::taxonomy_maintenance_request::MaintenanceRequest;
-use shared_maintenance::taxonomy_maintenance_response::MaintenanceResponse;
+use crate::taxonomy_maintenance_request::MaintenanceRequest;
+use crate::taxonomy_maintenance_response::MaintenanceResponse;
 
-use shared_maintenance::taxonomy_maintenance_vo::MaintenanceStatsVO;
-use shared_maintenance::taxonomy_maintenance_vo::{
+use crate::taxonomy_maintenance_vo::MaintenanceStatsVO;
+use crate::taxonomy_maintenance_vo::{
     DependencyReport, DoctorResultVO, HealthCheckResult, SecurityScanReport, SelfUpdateResultVO,
     ToolchainDiagnostics,
 };
