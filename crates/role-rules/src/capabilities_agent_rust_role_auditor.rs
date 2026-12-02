@@ -6,14 +6,14 @@
 // annotation) live in utility_agent_role_checker.rs so all three auditors
 // share one copy; the rest are Rust-specific and stay here.
 
-use shared_common::taxonomy_lint_vo::LintResult;
-use shared_common::taxonomy_severity_vo::Severity;
-use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
-use shared_role_rules::contract_role_protocol::IAgentRoleProtocol;
-use shared_role_rules::taxonomy_role_rules_constant::AGENT_FORBIDDEN_IO_RUST;
+use crate::contract_role_protocol::IAgentRoleProtocol;
+use crate::taxonomy_role_rules_constant::AGENT_FORBIDDEN_IO_RUST;
+use filesystem::taxonomy_filesystem_vo::FileEntry;
+use shared::taxonomy_lint_vo::LintResult;
+use shared::taxonomy_severity_vo::Severity;
 
-use shared_role_rules::utility_agent_role_checker;
-use shared_role_rules::utility_agent_role_io_checker;
+use crate::utility_agent_role_checker;
+use crate::utility_agent_role_io_checker;
 
 // ─── Block 1: Module Declaration ───
 
@@ -175,7 +175,7 @@ impl AgentRustRoleAuditor {
         // that sits at or below the `// Block 3:` banner is Block 3
         // (correct). An inherent impl *above* the Block 3 banner is
         // misplaced. Track banner positions so comparison is by block.
-        let markers = shared_role_rules::taxonomy_role_rules_vo::capability_block_markers(content);
+        let markers = crate::taxonomy_role_rules_vo::capability_block_markers(content);
         let banner1_idx: Option<usize> = markers.iter().find(|m| m.number == 1).map(|m| m.line - 1);
         let banner2_idx: Option<usize> = markers.iter().find(|m| m.number == 2).map(|m| m.line - 1);
         let banner3_idx: Option<usize> = markers.iter().find(|m| m.number == 3).map(|m| m.line - 1);
@@ -313,7 +313,7 @@ impl AgentRustRoleAuditor {
     ) {
         let (injected, _distinct) = utility_agent_role_checker::count_protocol_fields(
             content,
-            shared_filesystem::taxonomy_filesystem_vo::Language::Rust,
+            filesystem::taxonomy_filesystem_vo::Language::Rust,
         );
         // A feature whose shared module declares exactly one protocol is a
         // single-subsystem feature. Forcing a second seam adds one that does

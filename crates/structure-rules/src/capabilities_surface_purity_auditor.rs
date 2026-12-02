@@ -1,15 +1,13 @@
 // PURPOSE: SurfacePurityAuditor — AES703: surface folder purity and docs
 
-use shared_structure_rules::utility_structure_parsers;
+use crate::utility_structure_parsers;
 
-use shared_structure_rules::utility_structure_parsers::{find_workspace_root, rel_posix, sorted};
+use crate::utility_structure_parsers::{find_workspace_root, rel_posix, sorted};
 
-use shared_structure_rules::contract_structure_protocol::IStructureSurfacePurityProtocol;
-use shared_structure_rules::taxonomy_structure_rules_constant as consts;
-use shared_structure_rules::taxonomy_structure_rules_request::{
-    StructureFinding, StructureRequest,
-};
-use shared_structure_rules::taxonomy_structure_rules_response::StructureResponse;
+use crate::contract_structure_protocol::IStructureSurfacePurityProtocol;
+use crate::taxonomy_structure_rules_constant as consts;
+use crate::taxonomy_structure_rules_request::{StructureFinding, StructureRequest};
+use crate::taxonomy_structure_rules_response::StructureResponse;
 
 // ─── Block 1: Module Declaration ────────────────────────────
 
@@ -40,6 +38,7 @@ impl IStructureSurfacePurityProtocol for SurfacePurityAuditor {
             // Check subdirectories (feature/surface folders). The member dir
             // itself is a container, not a surface folder.
             for folder in utility_structure_parsers::feature_dirs(member) {
+                // Skip the shared crate (`<member>/shared/`, e.g. `crates/shared`).
                 if folder_name(&folder) == consts::KERNEL_DIR {
                     continue;
                 }
@@ -87,37 +86,34 @@ fn check_member_folder(
     check_surface_folder(folder, &folder_rel, ws_root, &inventory, findings);
 }
 
-/// AES703 — a surface-dominated folder carries surfaces plus permitted support
-/// files. Capabilities and agent files are misplaced; foreign taxonomy,
-/// contract, and logical files belong in shared/.
+/// AES703 — a surface-dominated folder carries surfaces plus its own co-located
+/// `utility_*`/`taxonomy_*` support files. Only `capabilities_*` and `agent_*`
+/// files are misplaced: they belong in a feature folder.
 fn check_surface_folder(
     folder: &std::path::Path,
     folder_rel: &str,
     ws_root: &std::path::Path,
-    inventory: &shared_structure_rules::taxonomy_structure_rules_vo::FolderInventory,
+    inventory: &crate::taxonomy_structure_rules_vo::FolderInventory,
     findings: &mut Vec<StructureFinding>,
 ) {
-    // Purity: no foreign-layer files. Barrels, entry wiring, packaging, and
-    // utility support files are permitted in a surface folder.
+    // Purity: a surface co-locates its own `utility_*` and `taxonomy_*` files
+    // (the flat-crate migration moved them in). Only `capabilities_*` and
+    // `agent_*` files are misplaced: they belong in a feature folder. Barrels,
+    // entry wiring, packaging, and the known-allowed support files are exempt.
     for file in &inventory.files {
         let stem = &file.stem;
-        let (kind, destination) = if stem.starts_with(consts::CAPABILITIES_PREFIX)
-            || stem.starts_with(consts::AGENT_PREFIX)
+        if !stem.starts_with(consts::CAPABILITIES_PREFIX) && !stem.starts_with(consts::AGENT_PREFIX)
         {
-            ("a capability/agent file", "move it to a feature folder")
-        } else if stem.starts_with(consts::UTILITY_PREFIX) {
-            ("a utility file", "move it to the shared folder")
-        } else if stem.starts_with("taxonomy_")
-            || stem.starts_with("contract_")
-            || stem.starts_with("logical_")
-        {
-            ("a foreign-layer file", "move it to shared/")
-        } else {
             continue;
-        };
+        }
         if consts::SURFACE_ALLOWED_FILENAMES.contains(&file.name.as_str()) {
             continue;
         }
+        let kind = if stem.starts_with(consts::CAPABILITIES_PREFIX) {
+            "a capability file"
+        } else {
+            "an agent file"
+        };
         findings.push(StructureFinding::new(
             consts::RULE_CODE_SURFACE_PURITY,
             consts::SURFACE_PURITY_VIOLATION_MISPLACED_FILES,
@@ -128,8 +124,8 @@ fn check_surface_folder(
             ),
         )
         .with_reason(
-            "A surface folder carries surface files only. A layer file there would make the folder's own layer unclear.",
-            destination.to_string(),
+            "A capability or agent file in a surface folder would make the folder's own layer unclear; they belong in a feature folder.",
+            "Move the file into the feature folder that owns the capability or orchestrator.",
         ));
     }
 

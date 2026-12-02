@@ -6,7 +6,7 @@
 #   - Cargo.toml      [workspace.package] version AND the root [package]
 #                     version (member crates inherit the workspace value
 #                     via `version.workspace = true`, so no per-crate edit)
-#   - VERSION         root file read by crates/shared/src/common/build.rs
+#   - VERSION         root file read by crates/shared/build.rs
 #                     to stamp RELEASE_VERSION into every binary
 #   - Cargo.lock      every path-dep workspace entry moves to the new
 #                     version; the rest of the locked dependency graph is
@@ -159,7 +159,7 @@ fi
 sed -i -E "s/^version = \"[^\"]+\"/version = \"${CALCULATED_VERSION}\"/" "$CARGO_TOML"
 pass "Updated $CARGO_TOML (workspace.package + package): $CALCULATED_VERSION"
 
-# 2. VERSION file — crates/shared/src/common/build.rs reads it to stamp
+# 2. VERSION file — crates/shared/build.rs reads it to stamp
 #    RELEASE_VERSION into every binary; it must stay in step with
 #    Cargo.toml or the shipped binary announces the previous release.
 if [[ -f "$VERSION_FILE" ]]; then

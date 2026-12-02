@@ -5,23 +5,21 @@
 // conformance, and H3 sweep are stamped with RULE_CODE_DESIGN_DOC
 // ("AES610"). The capability stamps the document path on every finding.
 
-use shared_doc_rules::contract_doc_protocol::IDesignDocProtocol;
-use shared_doc_rules::taxonomy_doc_audit_context_vo::DocAuditContext;
-use shared_doc_rules::taxonomy_doc_rules_constant as consts;
-use shared_doc_rules::taxonomy_doc_rules_request::{DocFinding, DocSource};
-use shared_doc_rules::taxonomy_doc_rules_violation_vo::DOC_VIOLATION_NAMES;
-use shared_doc_rules::utility_doc_aspect_entry_checks::{
-    AspectEntryDefect, detect_aspect_entry_tables,
-};
-use shared_doc_rules::utility_doc_common_checks::{
+use crate::contract_doc_protocol::IDesignDocProtocol;
+use crate::taxonomy_doc_audit_context_vo::DocAuditContext;
+use crate::taxonomy_doc_rules_constant as consts;
+use crate::taxonomy_doc_rules_request::{DocFinding, DocSource};
+use crate::taxonomy_doc_rules_violation_vo::DOC_VIOLATION_NAMES;
+use crate::utility_doc_aspect_entry_checks::{AspectEntryDefect, detect_aspect_entry_tables};
+use crate::utility_doc_common_checks::{
     BacklogQualifierDefect, detect_doc_heading, heading_defect_messages,
     missing_link_violation_type, required_links,
 };
-use shared_doc_rules::utility_doc_entry_regexes::ds_entry_re;
-use shared_doc_rules::utility_doc_fr_format_checks::collect_any_id_set;
-use shared_doc_rules::utility_doc_line_drift::detect_doc_line_drift;
-use shared_doc_rules::utility_markdown_scanner::{doc_h2_contract, sections};
-use shared_doc_rules::utility_protocol_counter::ds_id_heading_re;
+use crate::utility_doc_entry_regexes::ds_entry_re;
+use crate::utility_doc_fr_format_checks::collect_any_id_set;
+use crate::utility_doc_line_drift::detect_doc_line_drift;
+use crate::utility_markdown_scanner::{doc_h2_contract, sections};
+use crate::utility_protocol_counter::ds_id_heading_re;
 
 // ─── Block 1: Module Declaration ───────────────────────────
 
@@ -69,30 +67,26 @@ impl DesignCapability {
 
         // Template body conformance.
         let drift = detect_doc_line_drift(text, consts::DESIGN_TEMPLATE_LINES);
-        findings.extend(
-            shared_doc_rules::utility_doc_line_drift::line_drift_findings(
-                drift,
-                consts::DESIGN_DOC,
-                consts::RULE_CODE_DESIGN_DOC,
-            ),
-        );
+        findings.extend(crate::utility_doc_line_drift::line_drift_findings(
+            drift,
+            consts::DESIGN_DOC,
+            consts::RULE_CODE_DESIGN_DOC,
+        ));
 
         // DS-ID alignment with BACKLOG in the same folder.
         let doc_parent = document.path.parent();
         if let Some(backlog) = context.documents().iter().find(|d| {
             d.path.parent() == doc_parent && context.document_name(d) == consts::BACKLOG_DOC
         }) {
-            let union = shared_doc_rules::utility_doc_common_checks::collect_union_id_set(
+            let union = crate::utility_doc_common_checks::collect_union_id_set(
                 collect_any_id_set,
                 Some(document),
                 Some(backlog),
             );
-            for defect in
-                shared_doc_rules::utility_doc_common_checks::detect_backlog_qualifier_alignment(
-                    backlog,
-                    union.as_ref(),
-                )
-            {
+            for defect in crate::utility_doc_common_checks::detect_backlog_qualifier_alignment(
+                backlog,
+                union.as_ref(),
+            ) {
                 let (violation, message, reason, fix) = match &defect {
                     BacklogQualifierDefect::TokenNotDeclared {
                         line: _,
@@ -172,9 +166,7 @@ impl DesignCapability {
                 )
                 .with_reason(reason, fix);
                 f.severity =
-                    shared_doc_rules::taxonomy_doc_rules_violation_vo::severity_for_violation(
-                        violation,
-                    );
+                    crate::taxonomy_doc_rules_violation_vo::severity_for_violation(violation);
                 findings.push(f);
             }
         }

@@ -1,9 +1,9 @@
 // Acceptance test AES401 — Taxonomy purity.
 // Taxonomy files must not contain business logic or non-constant declarations.
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
+use filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
 use role_rules_lint_arwaky::root_role_rules_container::RoleContainer;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
-use shared_filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
-use shared_role_rules::taxonomy_role_rules_request::RoleRequest;
+use role_rules_lint_arwaky::taxonomy_role_rules_request::RoleRequest;
 use std::path::PathBuf;
 
 fn make_file(path: &str, lang: Language, content: &str) -> FileEntry {
@@ -24,7 +24,7 @@ fn make_file(path: &str, lang: Language, content: &str) -> FileEntry {
     }
 }
 
-fn run_audit(files: Vec<FileEntry>) -> Vec<shared_common::LintResult> {
+fn run_audit(files: Vec<FileEntry>) -> Vec<shared::LintResult> {
     let config = ArchitectureConfig::default();
     let container = RoleContainer::new_with_config(config);
     let orch = container.orchestrator();
@@ -185,14 +185,12 @@ fn aes401_constant_file_with_type_alias_detected() {
         Language::Rust,
         "pub type AppId = u64;\n",
     );
-    file.parse_metadata = Some(
-        shared_filesystem::taxonomy_filesystem_vo::ParseMetadata::Rust(
-            shared_filesystem::taxonomy_filesystem_vo::RustMetadata {
-                type_definitions: vec!["AppId".to_string()],
-                ..Default::default()
-            },
-        ),
-    );
+    file.parse_metadata = Some(filesystem::taxonomy_filesystem_vo::ParseMetadata::Rust(
+        filesystem::taxonomy_filesystem_vo::RustMetadata {
+            type_definitions: vec!["AppId".to_string()],
+            ..Default::default()
+        },
+    ));
     let results = run_audit(vec![file]);
     let aes401: Vec<_> = results
         .iter()
@@ -221,11 +219,9 @@ fn aes401_constant_file_without_type_alias_clean() {
         Language::Rust,
         "pub const MAX_RETRIES: u32 = 3;\n",
     );
-    file.parse_metadata = Some(
-        shared_filesystem::taxonomy_filesystem_vo::ParseMetadata::Rust(
-            shared_filesystem::taxonomy_filesystem_vo::RustMetadata::default(),
-        ),
-    );
+    file.parse_metadata = Some(filesystem::taxonomy_filesystem_vo::ParseMetadata::Rust(
+        filesystem::taxonomy_filesystem_vo::RustMetadata::default(),
+    ));
     let results = run_audit(vec![file]);
     let aes401: Vec<_> = results
         .iter()

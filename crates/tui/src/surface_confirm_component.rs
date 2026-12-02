@@ -9,13 +9,13 @@
 // Border and glyphs degrade to ASCII when NO_COLOR is set (#365), matching the
 // status component; colour comes from theme tokens, never a literal.
 use crate::AppState;
+use crate::utility_tui_theme as theme;
 use ratatui::Frame;
 use ratatui::layout::Rect;
 use ratatui::style::Style;
 use ratatui::symbols::border;
 use ratatui::text::{Line, Span};
 use ratatui::widgets::{Block, Borders, Clear, Paragraph};
-use shared_tui::utility_tui_theme as theme;
 
 /// Modal height in rows: three content lines plus the top and bottom border.
 const MODAL_HEIGHT: u16 = 5;

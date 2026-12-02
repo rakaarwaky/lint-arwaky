@@ -4,9 +4,9 @@
 // languages present in a project by scanning for marker files and source
 // extensions. No default language is returned when nothing is detected (FR-003).
 
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_project_setup::contract_setup_protocol::ILanguageDetectionProtocol;
-use shared_project_setup::taxonomy_project_setup_vo::{ProjectLanguageVO, ProjectLanguagesVO};
+use crate::contract_setup_protocol::ILanguageDetectionProtocol;
+use crate::taxonomy_project_setup_vo::{ProjectLanguageVO, ProjectLanguagesVO};
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 
 use std::sync::Arc;
 
@@ -47,7 +47,7 @@ impl SetupLanguageDetector {
                     Some(n) => n,
                     None => continue,
                 };
-                if name.starts_with('.') || shared_common::DEFAULT_IGNORED_PATHS.contains(&name) {
+                if name.starts_with('.') || shared::DEFAULT_IGNORED_PATHS.contains(&name) {
                     continue;
                 }
                 self.scan_source_extensions(

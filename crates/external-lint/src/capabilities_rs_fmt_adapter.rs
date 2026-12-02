@@ -10,24 +10,24 @@
 //   - apply_fix runs `cargo fmt` (without --check) to auto-format
 //   - Only reports added lines (+ prefix) as violations, not context lines
 
-use shared_cli_commands::taxonomy_result_vo::{LintResult, LintResultList};
-use shared_common::taxonomy_adapter_name_vo::AdapterName;
-use shared_common::taxonomy_common_vo::{ColumnNumber, LineNumber, PatternList};
-use shared_common::taxonomy_error_vo::ErrorCode;
-use shared_common::taxonomy_lint_vo::LocationList;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_severity_vo::Severity;
-use shared_common::{ComplianceStatus, LintMessage};
-use shared_external_lint::contract_external_lint_protocol::ILinterAdapterProtocol;
-use shared_external_lint::taxonomy_duration_vo::Timeout;
-use shared_external_lint::utility_path_normalization::resolve_or_fallback_with_context;
-use shared_filesystem::contract_filesystem_protocol::IToolResolutionProtocol;
-use shared_quality_rules::LinterOperationError;
+use crate::contract_external_lint_protocol::ILinterAdapterProtocol;
+use crate::taxonomy_duration_vo::Timeout;
+use crate::utility_path_normalization::resolve_or_fallback_with_context;
+use filesystem::contract_filesystem_protocol::IToolResolutionProtocol;
+use shared::LinterOperationError;
+use shared::taxonomy_adapter_name_vo::AdapterName;
+use shared::taxonomy_common_vo::{ColumnNumber, LineNumber, PatternList};
+use shared::taxonomy_error_vo::ErrorCode;
+use shared::taxonomy_lint_vo::LocationList;
+use shared::taxonomy_lint_vo::{LintResult, LintResultList};
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_severity_vo::Severity;
+use shared::{ComplianceStatus, LintMessage};
 use std::path::Path;
 use std::sync::Arc;
 use tracing::debug;
 
-use shared_external_lint::ICommandExecutorProtocol;
+use crate::ICommandExecutorProtocol;
 
 // ─── Block 1: Module Declaration ───────────────────────────
 

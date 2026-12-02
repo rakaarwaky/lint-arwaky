@@ -6,9 +6,9 @@
 // holding this capability as a dependency and delegating, never by implementing
 // the trait itself.
 
-use shared_common::taxonomy_layer_vo::LayerNameVO;
-use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
-use shared_role_rules::contract_role_protocol::IClassificationProtocol;
+use crate::contract_role_protocol::IClassificationProtocol;
+use filesystem::taxonomy_filesystem_vo::FileEntry;
+use shared::taxonomy_layer_vo::LayerNameVO;
 use std::path::Path;
 
 // ─── Block 1: Module Declaration ───────────────────────────

@@ -5,19 +5,17 @@
 // `ruff::<code>`, `eslint::<rule>`, `cargo-audit::<RUSTSEC-ID>`, …) and
 // severities follow the per-tool mapping in `crates/external-lint/FRD.md`.
 
-use shared_common::taxonomy_adapter_name_vo::AdapterName;
-use shared_common::taxonomy_adapter_name_vo::ToolName;
-use shared_common::taxonomy_common_vo::{ColumnNumber, LineNumber};
-use shared_common::taxonomy_error_vo::ErrorCode;
-use shared_common::taxonomy_lint_vo::LocationList;
-use shared_common::taxonomy_lint_vo::{LintResult, LintResultList};
-use shared_common::taxonomy_message_vo::LintMessage;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_severity_vo::Severity;
-use shared_external_lint::contract_external_lint_protocol::INormalizeProtocol;
-use shared_external_lint::utility_path_normalization::{
-    resolve_or_fallback, resolve_or_fallback_with_context,
-};
+use crate::contract_external_lint_protocol::INormalizeProtocol;
+use crate::utility_path_normalization::{resolve_or_fallback, resolve_or_fallback_with_context};
+use shared::taxonomy_adapter_name_vo::AdapterName;
+use shared::taxonomy_adapter_name_vo::ToolName;
+use shared::taxonomy_common_vo::{ColumnNumber, LineNumber};
+use shared::taxonomy_error_vo::ErrorCode;
+use shared::taxonomy_lint_vo::LocationList;
+use shared::taxonomy_lint_vo::{LintResult, LintResultList};
+use shared::taxonomy_message_vo::LintMessage;
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_severity_vo::Severity;
 
 // ─── Block 1: Module Declaration ────────────────────────────
 

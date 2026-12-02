@@ -1,6 +1,6 @@
 // Acceptance tests — cli commands produce valid output.
-use shared_cli_commands::Format;
-use shared_common::FilePath;
+use cli_commands::Format;
+use shared::FilePath;
 use std::sync::Arc;
 
 #[test]
@@ -11,11 +11,11 @@ fn acceptance_scan_command_returns_exit_code() {
         fn(
             Option<FilePath>,
             Format,
-            Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
-            Option<Arc<dyn shared_config_system::IConfigOrchestratorAggregate>>,
+            Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
+            Option<Arc<dyn config_system::IConfigOrchestratorAggregate>>,
             Option<String>,
             Option<String>,
-        ) -> shared_common::ExitCode,
+        ) -> shared::ExitCode,
     >();
 }
 
@@ -25,11 +25,11 @@ fn acceptance_quality_command_compiles() {
         fn(
             Option<FilePath>,
             Format,
-            Arc<dyn shared_quality_rules::ICodeAnalysisAggregate>,
-            Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
+            Arc<dyn quality_rules::ICodeAnalysisAggregate>,
+            Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
             Option<String>,
             Vec<String>,
-        ) -> shared_common::ExitCode,
+        ) -> shared::ExitCode,
     >();
 }
 
@@ -39,12 +39,12 @@ fn acceptance_role_command_compiles() {
         fn(
             Option<FilePath>,
             Format,
-            Arc<dyn shared_role_rules::IRoleRunnerAggregate>,
-            Arc<dyn shared_report_formatter::IReportFormatterAggregate>,
-            Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
+            Arc<dyn role_rules::IRoleRunnerAggregate>,
+            Arc<dyn report_formatter::IReportFormatterAggregate>,
+            Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
             Option<String>,
             Vec<String>,
-        ) -> shared_common::ExitCode,
+        ) -> shared::ExitCode,
     >();
 }
 
@@ -54,12 +54,12 @@ fn acceptance_import_command_compiles() {
         fn(
             Option<FilePath>,
             Format,
-            Arc<dyn shared_import_rules::IImportRunnerAggregate>,
-            Arc<dyn shared_report_formatter::IReportFormatterAggregate>,
-            Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
+            Arc<dyn import_rules::IImportRunnerAggregate>,
+            Arc<dyn report_formatter::IReportFormatterAggregate>,
+            Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
             Option<String>,
             Vec<String>,
-        ) -> shared_common::ExitCode,
+        ) -> shared::ExitCode,
     >();
 }
 
@@ -69,11 +69,11 @@ fn acceptance_naming_command_compiles() {
         fn(
             Option<FilePath>,
             Format,
-            Arc<dyn shared_naming_rules::INamingRunnerAggregate>,
-            Arc<dyn shared_report_formatter::IReportFormatterAggregate>,
-            Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
+            Arc<dyn naming_rules::INamingRunnerAggregate>,
+            Arc<dyn report_formatter::IReportFormatterAggregate>,
+            Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
             Option<String>,
             Vec<String>,
-        ) -> shared_common::ExitCode,
+        ) -> shared::ExitCode,
     >();
 }

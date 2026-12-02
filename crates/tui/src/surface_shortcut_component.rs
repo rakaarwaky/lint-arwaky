@@ -11,13 +11,13 @@
 // format_shortcuts() renders a row as colored spans (yellow keys, white labels)
 // bounded by the panel width, so a row that cannot fit ends with an explicit
 // `?:help` affordance instead of being clipped mid-word.
+use crate::utility_tui_theme as theme;
 use crate::{AppState, PreviewMode};
 use ratatui::Frame;
 use ratatui::layout::Rect;
 use ratatui::style::Style;
 use ratatui::text::{Line, Span};
 use ratatui::widgets::Paragraph;
-use shared_tui::utility_tui_theme as theme;
 
 /// The escape hatch appended to a truncated row. `?` is itself always kept.
 const HELP_HINT: (&str, &str) = ("?", "help");

@@ -24,8 +24,8 @@ use mock_filesystem::MockFilesystem;
 
 use dispatcher::surface_check_action::FilesystemSeam;
 use dispatcher::surface_orphan_action::OrphanFactory;
-use shared_orphan_rules::{IOrphanAggregate, OrphanRequest, OrphanResponse};
-use shared_quality_rules::{
+use orphan_rules::{IOrphanAggregate, OrphanRequest, OrphanResponse};
+use quality_rules::{
     ICodeAnalysisAggregate, taxonomy_quality_rules_request::CodeAnalysisRequest,
     taxonomy_quality_rules_response::CodeAnalysisResponse,
 };

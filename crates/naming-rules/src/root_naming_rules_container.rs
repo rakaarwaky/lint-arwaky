@@ -1,11 +1,11 @@
 // PURPOSE: NamingContainer — wiring for naming-rules feature (root layer, wiring only)
+use crate::INamingConventionProtocol;
+use crate::INamingRunnerAggregate;
+use crate::ISuffixPolicyProtocol;
+use crate::ITestFilePrefixProtocol;
 use crate::agent_naming_orchestrator::{NamingOrchestrator, NamingOrchestratorDeps};
-use shared_common::taxonomy_layer_vo::LayerMapVO;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
-use shared_naming_rules::INamingConventionProtocol;
-use shared_naming_rules::INamingRunnerAggregate;
-use shared_naming_rules::ISuffixPolicyProtocol;
-use shared_naming_rules::ITestFilePrefixProtocol;
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
+use shared::taxonomy_layer_vo::LayerMapVO;
 use std::sync::Arc;
 
 // ─── Block 1: Module Declaration ───────────────────────────

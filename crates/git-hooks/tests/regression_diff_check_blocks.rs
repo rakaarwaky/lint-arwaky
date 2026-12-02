@@ -3,11 +3,11 @@
 // non-empty result list (which blocks the commit), and an analysis failure is
 // reported distinctly from violations via its own code.
 
+use git_hooks_lint_arwaky::GitHooksRequest;
 use git_hooks_lint_arwaky::capabilities_diff_checker::ANALYSIS_FAILURE_CODE;
+use git_hooks_lint_arwaky::contract_git_hooks_aggregate::IGitHooksAggregate;
 use git_hooks_lint_arwaky::root_git_hooks_container::GitContainer;
-use shared_common::FilePath;
-use shared_git_hooks::GitHooksRequest;
-use shared_git_hooks::contract_git_hooks_aggregate::IGitHooksAggregate;
+use shared::FilePath;
 use std::path::Path;
 use std::process::Command;
 use std::sync::Arc;
@@ -51,7 +51,7 @@ fn make_repo() -> TempDir {
     tmp
 }
 
-fn run_check(tmp: &TempDir) -> shared_cli_commands::LintResultList {
+fn run_check(tmp: &TempDir) -> shared::LintResultList {
     let fc = filesystem::root_filesystem_container::FilesystemContainer::new();
     let linter = quality_rules::root_quality_rules_container::CodeAnalysisContainer::new()
         .code_analysis_linter();

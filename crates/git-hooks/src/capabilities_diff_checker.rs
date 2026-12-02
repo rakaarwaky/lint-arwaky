@@ -7,25 +7,25 @@
 use std::collections::HashSet;
 use std::path::Path;
 
-use shared_cli_commands::{LintResult, LintResultList};
-use shared_common::taxonomy_adapter_name_vo::AdapterName;
-use shared_common::taxonomy_common_vo::{ColumnNumber, Count, LineNumber};
-use shared_common::taxonomy_error_vo::ErrorCode;
-use shared_common::taxonomy_git_vo::GitBranchName;
-use shared_common::taxonomy_lint_vo::LocationList;
-use shared_common::taxonomy_message_vo::LintMessage;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_path_vo::{FilePathList, RenamedFile, RenamedFileList};
-use shared_common::taxonomy_severity_vo::Severity;
-use shared_file_watch::GitDiffResultVO;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
-use shared_git_hooks::contract_git_hooks_protocol::IDiffDetectionProtocol;
-pub use shared_git_hooks::taxonomy_git_hooks_constant::ANALYSIS_FAILURE_CODE;
-use shared_git_hooks::taxonomy_git_hooks_constant::LINTABLE_EXTENSIONS;
-use shared_quality_rules::Language;
-use shared_quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
-use shared_quality_rules::taxonomy_quality_rules_request::CodeAnalysisRequest;
+use crate::contract_git_hooks_protocol::IDiffDetectionProtocol;
+pub use crate::taxonomy_git_hooks_constant::ANALYSIS_FAILURE_CODE;
+use crate::taxonomy_git_hooks_constant::LINTABLE_EXTENSIONS;
+use file_watch::GitDiffResultVO;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem::taxonomy_filesystem_vo::FileEntry;
+use quality_rules::Language;
+use quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
+use quality_rules::taxonomy_quality_rules_request::CodeAnalysisRequest;
+use shared::taxonomy_adapter_name_vo::AdapterName;
+use shared::taxonomy_common_vo::{ColumnNumber, Count, LineNumber};
+use shared::taxonomy_error_vo::ErrorCode;
+use shared::taxonomy_git_vo::GitBranchName;
+use shared::taxonomy_lint_vo::LocationList;
+use shared::taxonomy_message_vo::LintMessage;
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::{FilePathList, RenamedFile, RenamedFileList};
+use shared::taxonomy_severity_vo::Severity;
+use shared::{LintResult, LintResultList};
 
 use std::sync::Arc;
 

@@ -10,7 +10,7 @@ use crate::capabilities_requirement_folder_parity::RequirementFolderParity;
 use crate::capabilities_shared_purity_auditor::SharedPurityAuditor;
 use crate::capabilities_surface_purity_auditor::SurfacePurityAuditor;
 use crate::capabilities_test_suite_coverage_auditor::TestSuiteCoverageAuditor;
-use shared_structure_rules::contract_structure_aggregate::IStructureAggregate;
+use crate::contract_structure_aggregate::IStructureAggregate;
 use std::sync::Arc;
 
 /// Composition root for the structure-rules feature.

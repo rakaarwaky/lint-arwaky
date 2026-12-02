@@ -2,15 +2,15 @@
 
 use std::sync::Arc;
 
+use crate::IWatchAggregate;
 use crate::agent_watch_orchestrator::WatchOrchestrator;
 use crate::capabilities_change_filter::ChangeFilter;
 use crate::capabilities_change_lint::ChangeLintHandler;
 use crate::capabilities_notify_provider::NotifyWatchProvider;
-use shared_file_watch::IWatchAggregate;
-use shared_file_watch::contract_watch_protocol::{
+use crate::contract_watch_protocol::{
     IChangeFilterProtocol, IChangeLintProtocol, IWatchLifecycleProtocol,
 };
-use shared_quality_rules::ICodeAnalysisAggregate;
+use quality_rules::ICodeAnalysisAggregate;
 
 // ─── Block 1: Module Declaration ───────────────────────────
 

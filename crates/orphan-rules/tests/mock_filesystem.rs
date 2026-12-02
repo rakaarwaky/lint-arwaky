@@ -1,21 +1,21 @@
 // Shared mock filesystem for orphan-rules integration tests.
 // Each test file includes this via: #[path = "mock_filesystem.rs"] mod mock_filesystem;
 
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem::contract_filesystem_protocol::IGraphProtocol;
+use filesystem::contract_filesystem_protocol::IParserProtocol;
+use filesystem::contract_filesystem_protocol::IToolResolutionProtocol;
+use filesystem::contract_filesystem_protocol::IWorkspaceProtocol;
+use filesystem::taxonomy_filesystem_request::FilesystemRequest;
+use filesystem::taxonomy_filesystem_response::FilesystemResponse;
+use filesystem::taxonomy_filesystem_vo::*;
 use once_cell::sync::Lazy;
-use shared_common::taxonomy_adapter_name_vo::ToolName as CommonToolName;
-use shared_common::taxonomy_common_vo::PatternList;
-use shared_common::taxonomy_language_vo::ConfigLanguage;
-use shared_common::taxonomy_lint_vo::ContentString;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_filesystem::contract_filesystem_protocol::IGraphProtocol;
-use shared_filesystem::contract_filesystem_protocol::IParserProtocol;
-use shared_filesystem::contract_filesystem_protocol::IToolResolutionProtocol;
-use shared_filesystem::contract_filesystem_protocol::IWorkspaceProtocol;
-use shared_filesystem::taxonomy_filesystem_request::FilesystemRequest;
-use shared_filesystem::taxonomy_filesystem_response::FilesystemResponse;
-use shared_filesystem::taxonomy_filesystem_vo::*;
+use shared::taxonomy_adapter_name_vo::ToolName as CommonToolName;
+use shared::taxonomy_common_vo::PatternList;
+use shared::taxonomy_language_vo::ConfigLanguage;
+use shared::taxonomy_lint_vo::ContentString;
+use shared::taxonomy_path_vo::FilePath;
 use std::collections::HashMap;
 use std::sync::Arc;
 
@@ -42,7 +42,7 @@ impl IParserProtocol for MockFilesystem {
         &self,
         _path: &std::path::Path,
         _content: &str,
-        _language: shared_common::taxonomy_language_vo::Language,
+        _language: shared::taxonomy_language_vo::Language,
     ) -> Vec<ImportEntry> {
         vec![]
     }

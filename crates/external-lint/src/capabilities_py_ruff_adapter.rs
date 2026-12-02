@@ -10,23 +10,23 @@
 //   - Maps Ruff severity levels (error/warning/info) to AES severity
 //   - Converts relative Ruff paths to absolute project paths
 
+use crate::ICommandExecutorProtocol;
+use crate::contract_external_lint_protocol::ILinterAdapterProtocol;
+use crate::utility_path_normalization::resolve_or_fallback_with_context;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem::contract_filesystem_protocol::IToolResolutionProtocol;
 use serde_json::Value;
-use shared_cli_commands::taxonomy_result_vo::{LintResult, LintResultList};
-use shared_common::ErrorMessage;
-use shared_common::taxonomy_adapter_error::AdapterError;
-use shared_common::taxonomy_adapter_name_vo::AdapterName;
-use shared_common::taxonomy_common_vo::{ColumnNumber, LineNumber};
-use shared_common::taxonomy_error_vo::ErrorCode;
-use shared_common::taxonomy_lint_vo::LocationList;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_severity_vo::Severity;
-use shared_common::{ComplianceStatus, LintMessage};
-use shared_external_lint::ICommandExecutorProtocol;
-use shared_external_lint::contract_external_lint_protocol::ILinterAdapterProtocol;
-use shared_external_lint::utility_path_normalization::resolve_or_fallback_with_context;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_filesystem::contract_filesystem_protocol::IToolResolutionProtocol;
-use shared_quality_rules::LinterOperationError;
+use shared::ErrorMessage;
+use shared::LinterOperationError;
+use shared::taxonomy_adapter_error::AdapterError;
+use shared::taxonomy_adapter_name_vo::AdapterName;
+use shared::taxonomy_common_vo::{ColumnNumber, LineNumber};
+use shared::taxonomy_error_vo::ErrorCode;
+use shared::taxonomy_lint_vo::LocationList;
+use shared::taxonomy_lint_vo::{LintResult, LintResultList};
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_severity_vo::Severity;
+use shared::{ComplianceStatus, LintMessage};
 use std::sync::Arc;
 
 // ─── Block 1: Module Declaration ───────────────────────────

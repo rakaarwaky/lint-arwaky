@@ -1,9 +1,11 @@
 mod mock_common;
 
-// PURPOSE: Test path normalization utility functions from shared_external_lint::utility_path_normalization
+// PURPOSE: Test path normalization utility functions from external_lint_lint_arwaky::utility_path_normalization
 
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_external_lint::utility_path_normalization::{normalize_path, resolve_capabilities_path};
+use external_lint_lint_arwaky::utility_path_normalization::{
+    normalize_path, resolve_capabilities_path,
+};
+use shared::taxonomy_path_vo::FilePath;
 
 // ── normalize_path ──────────────────────────────────────────
 

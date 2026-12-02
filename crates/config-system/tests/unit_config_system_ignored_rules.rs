@@ -5,7 +5,7 @@
 // This is the key that carries a project's clippy policy, so its parse
 // contract matters: a malformed entry must never silently widen suppression.
 
-use shared_config_system::utility_config_parser::parse_ignored_rules_from_yaml;
+use config_system_lint_arwaky::utility_config_parser::parse_ignored_rules_from_yaml;
 
 #[test]
 fn absent_key_yields_no_suppressions() {

@@ -1,5 +1,6 @@
 // E2E tests — full lifecycle: orchestrator formats LintResult in each format,
 // outputs persisted to a temp dir and read back for validation.
+use report_formatter_lint_arwaky::IReportFormatterAggregate;
 use report_formatter_lint_arwaky::agent_report_formatter_orchestrator::{
     ReportFormatterDeps, ReportFormatterOrchestrator,
 };
@@ -7,10 +8,9 @@ use report_formatter_lint_arwaky::capabilities_json_formatter::JsonFormatter;
 use report_formatter_lint_arwaky::capabilities_junit_formatter::JunitFormatter;
 use report_formatter_lint_arwaky::capabilities_sarif_formatter::SarifFormatter;
 use report_formatter_lint_arwaky::capabilities_text_formatter::TextFormatter;
-use shared_cli_commands::DiagnosticSeverity;
-use shared_cli_commands::{Format, LintResult, PipelineDiagnostic, ScanReport};
-use shared_common::{AdapterName, ErrorCode, FilePath, LineNumber, LintMessage, Severity};
-use shared_report_formatter::IReportFormatterAggregate;
+use shared::DiagnosticSeverity;
+use shared::{AdapterName, ErrorCode, FilePath, LineNumber, LintMessage, Severity};
+use shared::{Format, LintResult, PipelineDiagnostic, ScanReport};
 use std::fs;
 use std::sync::Arc;
 use tempfile::TempDir;
@@ -51,7 +51,7 @@ fn full_report() -> ScanReport {
             "File skipped: parse failure".to_string(),
             DiagnosticSeverity::Warning,
         )],
-        score: Some(shared_common::Score::new(61.5)),
+        score: Some(shared::Score::new(61.5)),
     }
 }
 

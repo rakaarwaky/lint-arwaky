@@ -8,8 +8,8 @@
 // US7: Non-UTF-8 files are handled gracefully.
 
 use filesystem_lint_arwaky::capabilities_filesystem_io::CapabilitiesFileSystemIO;
-use shared_common::PatternList;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem_lint_arwaky::contract_filesystem_protocol::IFileSystemIOProtocol;
+use shared::PatternList;
 use tempfile::TempDir;
 
 fn make_io() -> CapabilitiesFileSystemIO {
@@ -208,7 +208,7 @@ fn write_string_atomically_replaces_existing_content_without_temp_leaks() {
     let tmp = tempfile::tempdir().unwrap();
     let target = tmp.path().join("source.rs");
     std::fs::write(&target, "original").unwrap();
-    shared_filesystem::utility_filesystem_io::write_string(&target, "replacement").unwrap();
+    filesystem_lint_arwaky::utility_filesystem_io::write_string(&target, "replacement").unwrap();
     assert_eq!(std::fs::read_to_string(&target).unwrap(), "replacement");
     let leftovers: Vec<_> = std::fs::read_dir(tmp.path())
         .unwrap()

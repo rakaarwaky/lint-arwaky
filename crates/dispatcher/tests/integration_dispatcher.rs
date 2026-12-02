@@ -1,7 +1,7 @@
 // Integration tests — dispatcher actions with real filesystem.
 mod mock_common;
 
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePath;
 
 fn fixture_path(relative: &str) -> std::path::PathBuf {
     std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))

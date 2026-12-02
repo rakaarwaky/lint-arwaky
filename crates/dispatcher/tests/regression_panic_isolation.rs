@@ -9,8 +9,8 @@
 use dispatcher_lint_arwaky::surface_check_action::{
     FilesystemSeam, ScanAggregates, ScanOptions, collect_scan_with_progress,
 };
-use shared_common::ViolationItem;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::ViolationItem;
+use shared::taxonomy_path_vo::FilePath;
 use std::sync::Arc;
 
 /// A capability slot swapped for its panicking fake.
@@ -19,75 +19,66 @@ type PanicCase = (&'static str, fn(&mut ScanAggregates));
 // ─── Panicking aggregates ─────────────────────────────────────────────
 
 struct PanicQuality;
-impl shared_quality_rules::ICodeAnalysisAggregate for PanicQuality {
+impl quality_rules::ICodeAnalysisAggregate for PanicQuality {
     fn execute(
         &self,
-        _request: shared_quality_rules::CodeAnalysisRequest,
-    ) -> shared_quality_rules::CodeAnalysisResponse {
+        _request: quality_rules::CodeAnalysisRequest,
+    ) -> quality_rules::CodeAnalysisResponse {
         panic!("injected quality panic");
     }
 }
 
 struct PanicRole;
-impl shared_role_rules::IRoleRunnerAggregate for PanicRole {
-    fn execute(&self, _request: shared_role_rules::RoleRequest) -> shared_role_rules::RoleResponse {
+impl role_rules::IRoleRunnerAggregate for PanicRole {
+    fn execute(&self, _request: role_rules::RoleRequest) -> role_rules::RoleResponse {
         panic!("injected role panic");
     }
 }
 
 struct PanicImport;
-impl shared_import_rules::IImportRunnerAggregate for PanicImport {
-    fn execute(
-        &self,
-        _request: shared_import_rules::ImportRequest,
-    ) -> shared_import_rules::ImportResponse {
+impl import_rules::IImportRunnerAggregate for PanicImport {
+    fn execute(&self, _request: import_rules::ImportRequest) -> import_rules::ImportResponse {
         panic!("injected import panic");
     }
 }
 
 struct PanicNaming;
-impl shared_naming_rules::INamingRunnerAggregate for PanicNaming {
-    fn execute(
-        &self,
-        _request: shared_naming_rules::NamingRequest,
-    ) -> shared_naming_rules::NamingResponse {
+impl naming_rules::INamingRunnerAggregate for PanicNaming {
+    fn execute(&self, _request: naming_rules::NamingRequest) -> naming_rules::NamingResponse {
         panic!("injected naming panic");
     }
 }
 
 struct PanicOrphan;
-impl shared_orphan_rules::IOrphanAggregate for PanicOrphan {
-    fn execute(
-        &self,
-        _request: shared_orphan_rules::OrphanRequest,
-    ) -> shared_orphan_rules::OrphanResponse {
+impl orphan_rules::IOrphanAggregate for PanicOrphan {
+    fn execute(&self, _request: orphan_rules::OrphanRequest) -> orphan_rules::OrphanResponse {
         panic!("injected orphan panic");
     }
 }
 
 struct PanicExternal;
-impl shared_external_lint::IExternalLintAggregate for PanicExternal {
+impl external_lint::IExternalLintAggregate for PanicExternal {
     fn execute(
         &self,
-        _request: shared_external_lint::ExternalLintRequest,
-    ) -> shared_external_lint::ExternalLintResponse {
+        _request: external_lint::ExternalLintRequest,
+    ) -> external_lint::ExternalLintResponse {
         panic!("injected external panic");
     }
 }
 
 struct PanicStructure;
-impl shared_structure_rules::IStructureAggregate for PanicStructure {
+impl structure_rules::IStructureAggregate for PanicStructure {
     fn execute(
         &self,
-        _request: shared_structure_rules::StructureRequest,
-    ) -> shared_structure_rules::StructureResponse {
+        _request: structure_rules::StructureRequest,
+    ) -> structure_rules::StructureResponse {
         panic!("injected structure panic");
     }
 }
 
 struct PanicDoc;
-impl shared_doc_rules::IDocRunnerAggregate for PanicDoc {
-    fn execute(&self, _request: shared_doc_rules::DocRequest) -> shared_doc_rules::DocResponse {
+impl doc_rules::IDocRunnerAggregate for PanicDoc {
+    fn execute(&self, _request: doc_rules::DocRequest) -> doc_rules::DocResponse {
         panic!("injected doc panic");
     }
 }
@@ -95,58 +86,49 @@ impl shared_doc_rules::IDocRunnerAggregate for PanicDoc {
 // ─── Clean aggregates ─────────────────────────────────────────────────
 
 struct CleanQuality;
-impl shared_quality_rules::ICodeAnalysisAggregate for CleanQuality {
+impl quality_rules::ICodeAnalysisAggregate for CleanQuality {
     fn execute(
         &self,
-        _request: shared_quality_rules::CodeAnalysisRequest,
-    ) -> shared_quality_rules::CodeAnalysisResponse {
-        shared_quality_rules::CodeAnalysisResponse::Analysis {
+        _request: quality_rules::CodeAnalysisRequest,
+    ) -> quality_rules::CodeAnalysisResponse {
+        quality_rules::CodeAnalysisResponse::Analysis {
             violations: Vec::new(),
         }
     }
 }
 
 struct CleanRole;
-impl shared_role_rules::IRoleRunnerAggregate for CleanRole {
-    fn execute(&self, _request: shared_role_rules::RoleRequest) -> shared_role_rules::RoleResponse {
-        shared_role_rules::RoleResponse::Audit {
+impl role_rules::IRoleRunnerAggregate for CleanRole {
+    fn execute(&self, _request: role_rules::RoleRequest) -> role_rules::RoleResponse {
+        role_rules::RoleResponse::Audit {
             violations: Vec::new(),
         }
     }
 }
 
 struct CleanImport;
-impl shared_import_rules::IImportRunnerAggregate for CleanImport {
-    fn execute(
-        &self,
-        _request: shared_import_rules::ImportRequest,
-    ) -> shared_import_rules::ImportResponse {
-        shared_import_rules::ImportResponse::AuditEntries {
+impl import_rules::IImportRunnerAggregate for CleanImport {
+    fn execute(&self, _request: import_rules::ImportRequest) -> import_rules::ImportResponse {
+        import_rules::ImportResponse::AuditEntries {
             violations: Vec::new(),
         }
     }
 }
 
 struct CleanNaming;
-impl shared_naming_rules::INamingRunnerAggregate for CleanNaming {
-    fn execute(
-        &self,
-        _request: shared_naming_rules::NamingRequest,
-    ) -> shared_naming_rules::NamingResponse {
-        shared_naming_rules::NamingResponse::Audit {
+impl naming_rules::INamingRunnerAggregate for CleanNaming {
+    fn execute(&self, _request: naming_rules::NamingRequest) -> naming_rules::NamingResponse {
+        naming_rules::NamingResponse::Audit {
             violations: Vec::new(),
-            stats: shared_naming_rules::NamingAuditStats::default(),
+            stats: naming_rules::NamingAuditStats::default(),
         }
     }
 }
 
 struct CleanOrphan;
-impl shared_orphan_rules::IOrphanAggregate for CleanOrphan {
-    fn execute(
-        &self,
-        _request: shared_orphan_rules::OrphanRequest,
-    ) -> shared_orphan_rules::OrphanResponse {
-        shared_orphan_rules::OrphanResponse::ScanOutcome {
+impl orphan_rules::IOrphanAggregate for CleanOrphan {
+    fn execute(&self, _request: orphan_rules::OrphanRequest) -> orphan_rules::OrphanResponse {
+        orphan_rules::OrphanResponse::ScanOutcome {
             context: Default::default(),
             violations: Vec::new(),
             partial: false,
@@ -156,33 +138,33 @@ impl shared_orphan_rules::IOrphanAggregate for CleanOrphan {
 }
 
 struct CleanExternal;
-impl shared_external_lint::IExternalLintAggregate for CleanExternal {
+impl external_lint::IExternalLintAggregate for CleanExternal {
     fn execute(
         &self,
-        _request: shared_external_lint::ExternalLintRequest,
-    ) -> shared_external_lint::ExternalLintResponse {
-        shared_external_lint::ExternalLintResponse::Scan {
+        _request: external_lint::ExternalLintRequest,
+    ) -> external_lint::ExternalLintResponse {
+        external_lint::ExternalLintResponse::Scan {
             violations: Default::default(),
         }
     }
 }
 
 struct CleanStructure;
-impl shared_structure_rules::IStructureAggregate for CleanStructure {
+impl structure_rules::IStructureAggregate for CleanStructure {
     fn execute(
         &self,
-        _request: shared_structure_rules::StructureRequest,
-    ) -> shared_structure_rules::StructureResponse {
-        shared_structure_rules::StructureResponse::Findings {
+        _request: structure_rules::StructureRequest,
+    ) -> structure_rules::StructureResponse {
+        structure_rules::StructureResponse::Findings {
             findings: Vec::new(),
         }
     }
 }
 
 struct CleanDoc;
-impl shared_doc_rules::IDocRunnerAggregate for CleanDoc {
-    fn execute(&self, _request: shared_doc_rules::DocRequest) -> shared_doc_rules::DocResponse {
-        shared_doc_rules::DocResponse::Findings {
+impl doc_rules::IDocRunnerAggregate for CleanDoc {
+    fn execute(&self, _request: doc_rules::DocRequest) -> doc_rules::DocResponse {
+        doc_rules::DocResponse::Findings {
             findings: Vec::new(),
             audited: Vec::new(),
             absent: Vec::new(),
@@ -193,18 +175,15 @@ impl shared_doc_rules::IDocRunnerAggregate for CleanDoc {
 /// Config aggregate — reports no ignored paths and no workspaces.
 struct CleanConfig;
 
-impl shared_config_system::IConfigOrchestratorAggregate for CleanConfig {
-    fn execute(
-        &self,
-        request: shared_config_system::ConfigRequest,
-    ) -> shared_config_system::ConfigResponse {
+impl config_system::IConfigOrchestratorAggregate for CleanConfig {
+    fn execute(&self, request: config_system::ConfigRequest) -> config_system::ConfigResponse {
         match request {
-            shared_config_system::ConfigRequest::IgnoredPaths { .. } => {
-                shared_config_system::ConfigResponse::IgnoredPaths {
-                    patterns: shared_common::PatternList::new(Vec::<String>::new()),
+            config_system::ConfigRequest::IgnoredPaths { .. } => {
+                config_system::ConfigResponse::IgnoredPaths {
+                    patterns: shared::PatternList::new(Vec::<String>::new()),
                 }
             }
-            _ => shared_config_system::ConfigResponse::DiscoverWorkspaces {
+            _ => config_system::ConfigResponse::DiscoverWorkspaces {
                 workspaces: Vec::new(),
             },
         }

@@ -4,23 +4,23 @@
 // judge. The audit used to drop such a file before the rules ran, so a
 // zero-byte file with a broken name produced a clean report — a silent pass
 // on the state that most needs a finding.
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
+use filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
+use naming_rules_lint_arwaky::INamingRunnerAggregate;
+use naming_rules_lint_arwaky::SUFFIX_POLICY_STRICT;
 use naming_rules_lint_arwaky::agent_naming_orchestrator::{
     NamingOrchestrator, NamingOrchestratorDeps,
 };
 use naming_rules_lint_arwaky::capabilities_naming_convention_checker::NamingConventionChecker;
 use naming_rules_lint_arwaky::capabilities_suffix_policy_checker::SuffixPolicyChecker;
 use naming_rules_lint_arwaky::capabilities_test_file_prefix_checker::TestFilePrefixChecker;
-use shared_common::PatternList;
-use shared_common::SuffixPolicyVO;
-use shared_common::taxonomy_layer_vo::LayerNameVO;
-use shared_common::taxonomy_layer_vo::{LayerDefinition, LayerMapVO};
-use shared_common::taxonomy_violation_item_vo::ViolationItem;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
-use shared_filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
-use shared_naming_rules::INamingRunnerAggregate;
-use shared_naming_rules::SUFFIX_POLICY_STRICT;
-use shared_naming_rules::taxonomy_naming_rules_request::NamingRequest;
-use shared_naming_rules::taxonomy_naming_rules_response::NamingResponse;
+use naming_rules_lint_arwaky::taxonomy_naming_rules_request::NamingRequest;
+use naming_rules_lint_arwaky::taxonomy_naming_rules_response::NamingResponse;
+use shared::PatternList;
+use shared::SuffixPolicyVO;
+use shared::taxonomy_layer_vo::LayerNameVO;
+use shared::taxonomy_layer_vo::{LayerDefinition, LayerMapVO};
+use shared::taxonomy_violation_item_vo::ViolationItem;
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;

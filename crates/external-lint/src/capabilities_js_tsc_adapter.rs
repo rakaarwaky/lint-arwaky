@@ -11,23 +11,23 @@
 //   - Skips files that don't end in .ts or .tsx
 //   - All tsc errors are reported as HIGH severity
 
+use crate::ICommandExecutorProtocol;
+use crate::contract_external_lint_protocol::ILinterAdapterProtocol;
+use crate::utility_extension_guard::is_scannable_file;
+use crate::utility_path_normalization::resolve_or_fallback_with_context;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem::contract_filesystem_protocol::IToolResolutionProtocol;
 use regex::Regex;
-use shared_cli_commands::taxonomy_result_vo::{LintResult, LintResultList};
-use shared_common::taxonomy_adapter_name_vo::AdapterName;
-use shared_common::taxonomy_adapter_name_vo::ToolName;
-use shared_common::taxonomy_common_vo::{ColumnNumber, LineNumber};
-use shared_common::taxonomy_error_vo::ErrorCode;
-use shared_common::taxonomy_lint_vo::LocationList;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_severity_vo::Severity;
-use shared_common::{ComplianceStatus, LintMessage};
-use shared_external_lint::ICommandExecutorProtocol;
-use shared_external_lint::contract_external_lint_protocol::ILinterAdapterProtocol;
-use shared_external_lint::utility_extension_guard::is_scannable_file;
-use shared_external_lint::utility_path_normalization::resolve_or_fallback_with_context;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_filesystem::contract_filesystem_protocol::IToolResolutionProtocol;
-use shared_quality_rules::LinterOperationError;
+use shared::LinterOperationError;
+use shared::taxonomy_adapter_name_vo::AdapterName;
+use shared::taxonomy_adapter_name_vo::ToolName;
+use shared::taxonomy_common_vo::{ColumnNumber, LineNumber};
+use shared::taxonomy_error_vo::ErrorCode;
+use shared::taxonomy_lint_vo::LocationList;
+use shared::taxonomy_lint_vo::{LintResult, LintResultList};
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_severity_vo::Severity;
+use shared::{ComplianceStatus, LintMessage};
 use std::path::Path;
 use std::sync::Arc;
 use std::sync::OnceLock;

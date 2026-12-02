@@ -1,8 +1,8 @@
 // FR-003 — Config Fallback Safety
 mod mock_common;
 
-use shared_common::FilePath;
-use shared_config_system::ConfigRequest;
+use config_system_lint_arwaky::ConfigRequest;
+use shared::FilePath;
 use tempfile::TempDir;
 
 #[test]

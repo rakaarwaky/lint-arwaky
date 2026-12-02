@@ -11,7 +11,7 @@ use dispatcher_lint_arwaky::surface_check_action::{
     ScanOptions, collect_scan, collect_scan_with_progress,
 };
 use dispatcher_lint_arwaky::surface_external_action::single_file_external_context;
-use shared_common::FilePath;
+use shared::FilePath;
 use std::path::Path;
 use std::sync::Arc;
 

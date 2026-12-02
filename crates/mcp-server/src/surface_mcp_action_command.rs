@@ -6,26 +6,26 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use auto_fix::IFixAggregate;
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
+use config_system::{IConfigOrchestratorAggregate, IConfigReadProtocol};
 use dispatcher::surface_orphan_action::OrphanFactory;
-use shared_auto_fix::IFixAggregate;
-use shared_common::Threshold;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
-use shared_config_system::{IConfigOrchestratorAggregate, IConfigReadProtocol};
-use shared_doc_rules::IDocRunnerAggregate;
-use shared_external_lint::IExternalLintAggregate;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_git_hooks::IGitHooksAggregate;
-use shared_import_rules::IImportRunnerAggregate;
-use shared_maintenance::IMaintenanceAggregate;
-use shared_naming_rules::INamingRunnerAggregate;
-use shared_orphan_rules::IOrphanAggregate;
-use shared_project_setup::ISetupAggregate;
-use shared_quality_rules::ICodeAnalysisAggregate;
-use shared_role_rules::{
+use doc_rules::IDocRunnerAggregate;
+use external_lint::IExternalLintAggregate;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+use git_hooks::IGitHooksAggregate;
+use import_rules::IImportRunnerAggregate;
+use maintenance::IMaintenanceAggregate;
+use naming_rules::INamingRunnerAggregate;
+use orphan_rules::IOrphanAggregate;
+use project_setup::ISetupAggregate;
+use quality_rules::ICodeAnalysisAggregate;
+use role_rules::{
     IRoleRunnerAggregate, LAYER_AGENT, LAYER_CAPABILITIES, LAYER_CONTRACT, LAYER_SURFACES,
     LAYER_TAXONOMY, LAYER_UTILITY,
 };
+use shared::Threshold;
+use shared::taxonomy_path_vo::FilePath;
 
 use crate::surface_mcp_action_view::violations_response;
 pub use crate::surface_mcp_action_view::{
@@ -42,16 +42,16 @@ pub struct McpServerDependencies {
     pub git_hooks_aggregate: Arc<dyn IGitHooksAggregate>,
     pub setup_orchestrator: Arc<dyn ISetupAggregate>,
     pub config_orchestrator: Arc<dyn IConfigOrchestratorAggregate>,
-    pub config_file_reader: Arc<dyn shared_config_system::IConfigFileReaderAggregate>,
+    pub config_file_reader: Arc<dyn config_system::IConfigFileReaderAggregate>,
     pub config_reader: Arc<dyn IConfigReadProtocol>,
     pub external_lint: Arc<dyn IExternalLintAggregate>,
     pub import_orchestrator: Arc<dyn IImportRunnerAggregate>,
     pub naming_orchestrator: Arc<dyn INamingRunnerAggregate>,
     pub role_orchestrator: Arc<dyn IRoleRunnerAggregate>,
     pub doc_orchestrator: Arc<dyn IDocRunnerAggregate>,
-    pub structure_orchestrator: Arc<dyn shared_structure_rules::IStructureAggregate>,
+    pub structure_orchestrator: Arc<dyn structure_rules::IStructureAggregate>,
     pub filesystem: Arc<dyn IFilesystemAggregate>,
-    pub filesystem_parser: Arc<dyn shared_filesystem::IParserProtocol>,
+    pub filesystem_parser: Arc<dyn filesystem::IParserProtocol>,
     pub fs_seam: Arc<dispatcher::surface_check_action::FilesystemSeam>,
     pub fs_factory: Arc<dyn Fn() -> dispatcher::surface_check_action::FilesystemSeam + Send + Sync>,
     pub orphan_factory: Arc<OrphanFactory>,
@@ -288,7 +288,7 @@ impl McpActionSurface {
             Err(error) => return error,
         };
         let linter = self.deps.code_analysis_linter.clone();
-        let base = shared_common::GitBranchName::new(base.to_string());
+        let base = shared::GitBranchName::new(base.to_string());
         let path_owned = fp.value.clone();
         let git_result = match Self::run_blocking(move || {
             dispatcher::surface_git_action::collect_git_diff(
@@ -415,7 +415,7 @@ impl McpActionSurface {
         let ignored = self
             .deps
             .config_orchestrator
-            .execute(shared_config_system::ConfigRequest::ignored_paths(&fp))
+            .execute(config_system::ConfigRequest::ignored_paths(&fp))
             .into_patterns()
             .values
             .iter()
@@ -448,9 +448,9 @@ impl McpActionSurface {
                     "partial"
                 };
                 serde_json::json!({
-                    "status": if verdict == shared_common::ExitCode::OK {
+                    "status": if verdict == shared::ExitCode::OK {
                         "ok"
-                    } else if verdict == shared_common::ExitCode::POLICY_FAIL {
+                    } else if verdict == shared::ExitCode::POLICY_FAIL {
                         "warning"
                     } else {
                         "error"

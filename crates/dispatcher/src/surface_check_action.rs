@@ -3,21 +3,21 @@
 // In-process mode (W10): when `scan_aggregates` is provided, all 7 linters run
 // in-process through their aggregate entry points. Subprocess self-invocation
 // remains the fallback when aggregates are absent (`scan_aggregates: None`).
-use shared_common::FilePath;
-use shared_common::ViolationItem;
-use shared_config_system::{ConfigRequest, IConfigOrchestratorAggregate};
-use shared_doc_rules::IDocRunnerAggregate;
-use shared_external_lint::IExternalLintAggregate;
-use shared_filesystem::FilesystemRequest;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_import_rules::IImportRunnerAggregate;
-use shared_naming_rules::INamingRunnerAggregate;
-use shared_orphan_rules::IOrphanAggregate;
-use shared_quality_rules::ICodeAnalysisAggregate;
-use shared_role_rules::IRoleRunnerAggregate;
-use shared_structure_rules::IStructureAggregate;
+use config_system::{ConfigRequest, IConfigOrchestratorAggregate};
+use doc_rules::IDocRunnerAggregate;
+use external_lint::IExternalLintAggregate;
+use filesystem::FilesystemRequest;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+use import_rules::IImportRunnerAggregate;
+use naming_rules::INamingRunnerAggregate;
+use orphan_rules::IOrphanAggregate;
+use quality_rules::ICodeAnalysisAggregate;
+use role_rules::IRoleRunnerAggregate;
+use shared::FilePath;
+use shared::ViolationItem;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
+use structure_rules::IStructureAggregate;
 
 // Re-exported so the cancel-aware scan path stays reachable at its historical
 // import site (`surface_check_action::collect_scan_with_cancel` /
@@ -54,7 +54,7 @@ pub struct ScanAggregates {
     pub config: Arc<dyn IConfigOrchestratorAggregate>,
     pub structure: Arc<dyn IStructureAggregate>,
     pub doc: Arc<dyn IDocRunnerAggregate>,
-    pub config_file_reader: Arc<dyn shared_config_system::IConfigFileReaderAggregate>,
+    pub config_file_reader: Arc<dyn config_system::IConfigFileReaderAggregate>,
     /// Provides protocol seams + the aggregate per scan run.
     pub fs_seam: Arc<FilesystemSeam>,
 }
@@ -140,7 +140,7 @@ where
         None => root.clone(),
     };
     // Always scan the full workspace root; the scope only narrows the report.
-    let scope = shared_cli_commands::classify_scan_scope(&root, &target_path);
+    let scope = shared::classify_scan_scope(&root, &target_path);
     let scan_root = root.clone();
 
     let report_target = std::path::PathBuf::from(&target_path);
@@ -176,7 +176,7 @@ where
 /// reporting one extra line.
 pub(crate) fn retain_scope(
     violations: Vec<ViolationItem>,
-    scope: &shared_cli_commands::ScanScope,
+    scope: &shared::ScanScope,
 ) -> Vec<ViolationItem> {
     let Some(prefix) = scope.filter_prefix() else {
         return violations;
@@ -299,18 +299,16 @@ pub(crate) use crate::surface_check_scope_action::{
 /// surface-layer helper that avoids importing IWorkspaceProtocol (AES201).
 pub(crate) fn detect_language_from_path(
     path: &str,
-) -> shared_filesystem::taxonomy_filesystem_vo::Language {
+) -> filesystem::taxonomy_filesystem_vo::Language {
     let ext = std::path::Path::new(path)
         .extension()
         .map(|e| e.to_str().unwrap_or(""))
         .unwrap_or("");
     match ext {
-        "rs" => shared_filesystem::taxonomy_filesystem_vo::Language::Rust,
-        "py" => shared_filesystem::taxonomy_filesystem_vo::Language::Python,
-        "ts" | "tsx" | "js" | "jsx" => {
-            shared_filesystem::taxonomy_filesystem_vo::Language::TypeScript
-        }
-        _ => shared_filesystem::taxonomy_filesystem_vo::Language::Unknown,
+        "rs" => filesystem::taxonomy_filesystem_vo::Language::Rust,
+        "py" => filesystem::taxonomy_filesystem_vo::Language::Python,
+        "ts" | "tsx" | "js" | "jsx" => filesystem::taxonomy_filesystem_vo::Language::TypeScript,
+        _ => filesystem::taxonomy_filesystem_vo::Language::Unknown,
     }
 }
 
@@ -580,15 +578,15 @@ mod bfs_tests {
 #[cfg(test)]
 mod retain_scope_tests {
     use super::*;
-    use shared_cli_commands::ScanScope;
-    use shared_common::{ErrorCode, LineNumber, LintMessage, Severity};
+    use shared::ScanScope;
+    use shared::{ErrorCode, LineNumber, LintMessage, Severity};
 
     fn mk_violation(file: &str, code: &str) -> ViolationItem {
         ViolationItem {
             code: ErrorCode::raw(code.to_string()),
             file: FilePath::new(file.to_string()).unwrap(),
             line: LineNumber::new(0),
-            column: shared_common::ColumnNumber::new(0),
+            column: shared::ColumnNumber::new(0),
             message: LintMessage::new("test violation".to_string()),
             severity: Severity::INFO,
             violation_name: String::new(),

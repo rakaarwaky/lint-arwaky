@@ -14,14 +14,14 @@ use mock_filesystem::MockFilesystem;
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use shared_common::taxonomy_adapter_error::LinterOperationError;
-use shared_common::taxonomy_adapter_name_vo::AdapterName;
-use shared_common::taxonomy_job_vo::ResponseData;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_external_lint::ICommandExecutorProtocol;
-use shared_external_lint::IJsToolResolutionProtocol;
-use shared_external_lint::contract_external_lint_protocol::IExternalLintSelectorProtocol;
-use shared_external_lint::contract_external_lint_protocol::ILinterAdapterProtocol;
+use external_lint_lint_arwaky::ICommandExecutorProtocol;
+use external_lint_lint_arwaky::IJsToolResolutionProtocol;
+use external_lint_lint_arwaky::contract_external_lint_protocol::IExternalLintSelectorProtocol;
+use external_lint_lint_arwaky::contract_external_lint_protocol::ILinterAdapterProtocol;
+use shared::taxonomy_adapter_error::LinterOperationError;
+use shared::taxonomy_adapter_name_vo::AdapterName;
+use shared::taxonomy_job_vo::ResponseData;
+use shared::taxonomy_path_vo::FilePath;
 
 use external_lint_lint_arwaky::OutputNormalizer;
 use external_lint_lint_arwaky::agent_external_lint_orchestrator::{
@@ -35,9 +35,9 @@ struct MockCmdExecutor;
 impl ICommandExecutorProtocol for MockCmdExecutor {
     fn execute_command(
         &self,
-        _: shared_common::taxonomy_common_vo::PatternList,
+        _: shared::taxonomy_common_vo::PatternList,
         _: FilePath,
-        _: Option<shared_external_lint::taxonomy_duration_vo::Timeout>,
+        _: Option<external_lint_lint_arwaky::taxonomy_duration_vo::Timeout>,
     ) -> anyhow::Result<ResponseData> {
         Ok(ResponseData::default())
     }
@@ -71,7 +71,7 @@ struct MockJsResolution;
 impl IJsToolResolutionProtocol for MockJsResolution {
     fn resolve_js_cmd(
         &self,
-        _: &shared_common::taxonomy_adapter_name_vo::ToolName,
+        _: &shared::taxonomy_adapter_name_vo::ToolName,
         _: Vec<String>,
         _: &FilePath,
     ) -> Option<Vec<String>> {
@@ -83,12 +83,10 @@ impl IJsToolResolutionProtocol for MockJsResolution {
     fn js_apply_fix(
         &self,
         _: &FilePath,
-        _: &shared_common::taxonomy_adapter_name_vo::ToolName,
+        _: &shared::taxonomy_adapter_name_vo::ToolName,
         _: &str,
-    ) -> Result<shared_common::taxonomy_message_vo::ComplianceStatus, LinterOperationError> {
-        Ok(shared_common::taxonomy_message_vo::ComplianceStatus::new(
-            false,
-        ))
+    ) -> Result<shared::taxonomy_message_vo::ComplianceStatus, LinterOperationError> {
+        Ok(shared::taxonomy_message_vo::ComplianceStatus::new(false))
     }
 }
 
@@ -162,11 +160,11 @@ fn e2e_full_pipeline_rust_python() {
     // Step 2: Build orchestrator with matching adapters
     let lint_exec: Arc<dyn ICommandExecutorProtocol> = Arc::new(MockCmdExecutor);
     let files = vec!["main.rs".to_string(), "app.py".to_string()];
-    let _fs_arc: Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate> =
+    let _fs_arc: Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate> =
         Arc::new(MockFilesystem::with_files(files.clone()));
-    let tr_arc: Arc<dyn shared_filesystem::IToolResolutionProtocol> =
+    let tr_arc: Arc<dyn filesystem::IToolResolutionProtocol> =
         Arc::new(MockFilesystem::with_files(files.clone()));
-    let io_arc: Arc<dyn shared_filesystem::IFileSystemIOProtocol> =
+    let io_arc: Arc<dyn filesystem::IFileSystemIOProtocol> =
         Arc::new(MockFilesystem::with_files(files.clone()));
 
     let mut adapters: HashMap<String, Arc<dyn ILinterAdapterProtocol>> = HashMap::new();
@@ -244,11 +242,11 @@ fn e2e_full_pipeline_js_only() {
 
     let lint_exec: Arc<dyn ICommandExecutorProtocol> = Arc::new(MockCmdExecutor);
     let files = vec!["app.ts".to_string()];
-    let fs_arc: Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate> =
+    let fs_arc: Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate> =
         Arc::new(MockFilesystem::with_files(files.clone()));
-    let tr_arc: Arc<dyn shared_filesystem::IToolResolutionProtocol> =
+    let tr_arc: Arc<dyn filesystem::IToolResolutionProtocol> =
         Arc::new(MockFilesystem::with_files(files.clone()));
-    let io_arc: Arc<dyn shared_filesystem::IFileSystemIOProtocol> =
+    let io_arc: Arc<dyn filesystem::IFileSystemIOProtocol> =
         Arc::new(MockFilesystem::with_files(files.clone()));
 
     let mut adapters: HashMap<String, Arc<dyn ILinterAdapterProtocol>> = HashMap::new();

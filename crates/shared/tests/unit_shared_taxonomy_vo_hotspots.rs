@@ -5,26 +5,20 @@
 //   taxonomy_adapter_name_vo, taxonomy_suggestion_vo, and the filesystem VO
 //   surface exercised by `unit_shared_filesystem_vo.rs`.
 
-use shared_common::taxonomy_adapter_name_vo::AdapterName;
-use shared_common::taxonomy_layer_vo::{FileContentVO, Identity, LayerNameVO, LineContentVO};
-use shared_common::taxonomy_lint_vo::{LintResult, LintResultList};
-use shared_common::taxonomy_message_vo::{DescriptionVO, Suggestion};
-use shared_common::taxonomy_severity_vo::Severity;
-use shared_common::{ComplianceStatus, LintMessage};
+use shared::taxonomy_adapter_name_vo::AdapterName;
+use shared::taxonomy_layer_vo::{FileContentVO, Identity, LayerNameVO, LineContentVO};
+use shared::taxonomy_lint_vo::{LintResult, LintResultList};
+use shared::taxonomy_message_vo::{DescriptionVO, Suggestion};
+use shared::taxonomy_severity_vo::Severity;
+use shared::{ComplianceStatus, LintMessage};
 
 // ── LintResult ──────────────────────────────────────────────
 #[test]
 fn lint_result_new_arch_populates_identity_fields() {
     let r = LintResult::new_arch("src/foo.rs", 12, "AES101", Severity::default(), "bad name");
     assert_eq!(r.file.value(), "src/foo.rs");
-    assert_eq!(
-        r.line,
-        shared_common::taxonomy_common_vo::LineNumber::new(12)
-    );
-    assert_eq!(
-        r.code,
-        shared_common::taxonomy_error_vo::ErrorCode::raw("AES101")
-    );
+    assert_eq!(r.line, shared::taxonomy_common_vo::LineNumber::new(12));
+    assert_eq!(r.code, shared::taxonomy_error_vo::ErrorCode::raw("AES101"));
     assert_eq!(r.message.value(), "bad name");
     assert_eq!(r.source.as_deref(), Some("architecture"));
     assert!(r.enclosing_scope.is_some());

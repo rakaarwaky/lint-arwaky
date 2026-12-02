@@ -1,7 +1,7 @@
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_maintenance::contract_maintenance_protocol::IDependencyReportProtocol;
-use shared_maintenance::taxonomy_maintenance_vo::{DependencyInfo, DependencyReport};
+use crate::contract_maintenance_protocol::IDependencyReportProtocol;
+use crate::taxonomy_maintenance_vo::{DependencyInfo, DependencyReport};
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use shared::taxonomy_path_vo::FilePath;
 use std::path::Path;
 use std::sync::Arc;
 

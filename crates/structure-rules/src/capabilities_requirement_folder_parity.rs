@@ -12,15 +12,13 @@
 // project's segment. Caches, build output, and dependency trees are excluded
 // from the folder set so they never appear in it.
 
-use shared_doc_rules::taxonomy_doc_audit_context_vo::MemberRole;
-use shared_structure_rules::contract_structure_protocol::IStructurePrLaProtocol;
-use shared_structure_rules::taxonomy_structure_rules_constant as consts;
-use shared_structure_rules::taxonomy_structure_rules_request::{
-    StructureFinding, StructureRequest,
-};
-use shared_structure_rules::taxonomy_structure_rules_response::StructureResponse;
-use shared_structure_rules::utility_structure_parsers;
-use shared_structure_rules::utility_structure_parsers::{find_workspace_root, rel_posix, sorted};
+use crate::contract_structure_protocol::IStructurePrLaProtocol;
+use crate::taxonomy_structure_rules_constant as consts;
+use crate::taxonomy_structure_rules_request::{StructureFinding, StructureRequest};
+use crate::taxonomy_structure_rules_response::StructureResponse;
+use crate::utility_structure_parsers;
+use crate::utility_structure_parsers::{find_workspace_root, rel_posix, sorted};
+use doc_rules::taxonomy_doc_audit_context_vo::MemberRole;
 
 use std::path::{Path, PathBuf};
 

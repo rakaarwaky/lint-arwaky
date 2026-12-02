@@ -7,8 +7,8 @@
 // The dispatch arms live in a match on `&str`, so this test pins the two halves
 // that are visible from outside: every catalogued name must be accepted, and the
 // verbs that are served but deliberately not catalogued must stay served.
+use cli_commands::taxonomy_cli_commands_vo::COMMAND_CATALOG;
 use mcp_server_lint_arwaky::taxonomy_mcp_server_vo::ExecuteCommandArgs;
-use shared_cli_commands::taxonomy_cli_commands_vo::COMMAND_CATALOG;
 
 /// Names the router serves. Kept here rather than reaching into the private
 /// match so the list is explicit: adding a verb means updating this list and

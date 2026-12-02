@@ -167,7 +167,7 @@ async fn execute_command_read_only_refusal_precedes_path_validation() {
 // rejection for such paths — this test is the tripwire for that change.
 #[test]
 fn execute_command_path_traversal_documents_current_normalization_gap() {
-    use shared_common::taxonomy_path_vo::FilePath;
+    use shared::taxonomy_path_vo::FilePath;
 
     let normalized = FilePath::new("..\\..\\etc\\passwd".to_string())
         .expect("documented gap: traversal paths are accepted today, not rejected");

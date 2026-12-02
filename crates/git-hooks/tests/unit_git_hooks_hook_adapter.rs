@@ -1,11 +1,11 @@
 // Unit tests — HookInstaller (FR-002) and HookUninstaller (FR-003)
 // each capability implements exactly one protocol.
 
+use git_hooks_lint_arwaky::IHookInstallProtocol;
+use git_hooks_lint_arwaky::IHookUninstallProtocol;
 use git_hooks_lint_arwaky::capabilities_hook_installer::HookInstaller;
 use git_hooks_lint_arwaky::capabilities_hook_uninstaller::HookUninstaller;
-use shared_common::FilePath;
-use shared_git_hooks::IHookInstallProtocol;
-use shared_git_hooks::IHookUninstallProtocol;
+use shared::FilePath;
 use tempfile::TempDir;
 
 fn make_installer(tmp: &TempDir) -> HookInstaller {

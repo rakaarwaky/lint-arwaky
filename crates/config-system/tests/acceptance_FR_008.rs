@@ -2,8 +2,8 @@
 // Tests default ignored paths, config additions, deduplication, and empty string filtering.
 mod mock_common;
 
-use shared_common::FilePath;
-use shared_config_system::{ConfigRequest, IConfigOrchestratorAggregate};
+use config_system_lint_arwaky::{ConfigRequest, IConfigOrchestratorAggregate};
+use shared::FilePath;
 use std::fs;
 use tempfile::TempDir;
 

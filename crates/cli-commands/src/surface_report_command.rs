@@ -1,20 +1,20 @@
 // PURPOSE: report command — counts per member plus what changed since the last
 // run. Runs the same scan as `scan`, then prints a table instead of violations.
+use crate::ReportSnapshot;
+use crate::utility_report_delta::compare;
+use crate::utility_report_renderer::render_report;
+use crate::utility_report_snapshot::{read_store, target_key, write_store};
 use dispatcher::surface_check_action::{FilesystemSeam, ScanOptions};
-use shared_cli_commands::ReportSnapshot;
-use shared_cli_commands::utility_report_delta::compare;
-use shared_cli_commands::utility_report_renderer::render_report;
-use shared_cli_commands::utility_report_snapshot::{read_store, target_key, write_store};
-use shared_common::{ExitCode, FilePath};
-use shared_filesystem::FilesystemRequest;
+use filesystem::FilesystemRequest;
+use shared::{ExitCode, FilePath};
 use std::collections::BTreeMap;
 use std::path::Path;
 use std::sync::Arc;
 use tracing::error;
 
-use shared_config_system::IConfigOrchestratorAggregate;
-use shared_quality_rules::ICodeAnalysisAggregate;
-use shared_structure_rules::IStructureAggregate;
+use config_system::IConfigOrchestratorAggregate;
+use quality_rules::ICodeAnalysisAggregate;
+use structure_rules::IStructureAggregate;
 
 /// Parameters for the `report` command.
 pub struct ReportCommandParams {
@@ -31,7 +31,7 @@ pub struct ReportCommandParams {
 /// The key is the same `{top}/{member}` path the scan report groups by, so a
 /// member counts identically whether the scan covered one member or the whole
 /// workspace — otherwise a baseline would compare two different definitions.
-pub fn count_by_member(violations: &[shared_common::ViolationItem]) -> BTreeMap<String, usize> {
+pub fn count_by_member(violations: &[shared::ViolationItem]) -> BTreeMap<String, usize> {
     let mut counts: BTreeMap<String, usize> = BTreeMap::new();
     for v in violations {
         let member = member_key(&v.file.value);
@@ -44,7 +44,7 @@ pub fn count_by_member(violations: &[shared_common::ViolationItem]) -> BTreeMap<
 ///
 /// Only codes starting with `"AES"` count — PARSE_ and external results are
 /// excluded so the table is an AES-code summary, not every rule in the scan.
-pub fn count_by_code(violations: &[shared_common::ViolationItem]) -> BTreeMap<String, usize> {
+pub fn count_by_code(violations: &[shared::ViolationItem]) -> BTreeMap<String, usize> {
     let mut counts: BTreeMap<String, usize> = BTreeMap::new();
     for v in violations {
         let code = v.code.code();

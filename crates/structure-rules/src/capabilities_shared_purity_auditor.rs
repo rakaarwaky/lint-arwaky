@@ -1,20 +1,20 @@
-// PURPOSE: SharedPurityAuditor — AES701: shared/layer folder purity and docs
+// PURPOSE: SharedPurityAuditor — AES701: shared crate (`shared/`) purity and docs
 
-use shared_structure_rules::utility_structure_parsers;
+use crate::utility_structure_parsers;
 
-use shared_structure_rules::utility_structure_parsers::{find_workspace_root, rel_posix, sorted};
+use crate::utility_structure_parsers::{find_workspace_root, rel_posix, sorted};
 
-use shared_structure_rules::contract_structure_protocol::IStructureSharedPurityProtocol;
-use shared_structure_rules::taxonomy_structure_rules_constant as consts;
-use shared_structure_rules::taxonomy_structure_rules_request::{
-    StructureFinding, StructureRequest,
-};
-use shared_structure_rules::taxonomy_structure_rules_response::StructureResponse;
+use crate::contract_structure_protocol::IStructureSharedPurityProtocol;
+use crate::taxonomy_structure_rules_constant as consts;
+use crate::taxonomy_structure_rules_request::{StructureFinding, StructureRequest};
+use crate::taxonomy_structure_rules_response::StructureResponse;
 
 // ─── Block 1: Module Declaration ────────────────────────────
 
-/// AES701: checks that shared folders contain only taxonomy, utility, and contract
-/// files, and document themselves with DATA.md + BACKLOG.md.
+/// AES701: checks that the shared crate (`<member>/shared/`, e.g.
+/// `crates/shared/`) contains only taxonomy, utility, and contract files, and
+/// documents itself with DATA.md + BACKLOG.md. Feature crate dirs
+/// (`crates/<feature>/src/`) are never checked by AES701.
 #[derive(Default)]
 pub struct SharedPurityAuditor {}
 
@@ -34,7 +34,9 @@ impl IStructureSharedPurityProtocol for SharedPurityAuditor {
         let mut findings = Vec::new();
 
         for member in utility_structure_parsers::scoped_member_dirs(&root, &ws_root) {
-            let shared = member.join("shared");
+            // AES701 applies solely to the shared crate (`<member>/shared/`),
+            // never to feature crate dirs (`<member>/<feature>/`).
+            let shared = member.join(consts::KERNEL_DIR);
             if !shared.is_dir() {
                 continue;
             }
@@ -63,7 +65,7 @@ fn workspace_root(root: &std::path::Path) -> std::path::PathBuf {
 fn check_shared_purity(
     folder_rel: &str,
     ws_root: &std::path::Path,
-    inventory: &shared_structure_rules::taxonomy_structure_rules_vo::FolderInventory,
+    inventory: &crate::taxonomy_structure_rules_vo::FolderInventory,
     findings: &mut Vec<StructureFinding>,
 ) {
     for file in &inventory.files {

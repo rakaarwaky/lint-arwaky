@@ -4,12 +4,12 @@
 // Violation count is colored red when > 0, green when 0.
 // Uses ASCII box-drawing fallback when NO_COLOR is set (#365).
 use crate::AppState;
+use crate::utility_tui_theme as theme;
 use ratatui::Frame;
 use ratatui::layout::Rect;
 use ratatui::style::Style;
 use ratatui::text::{Line, Span};
 use ratatui::widgets::Paragraph;
-use shared_tui::utility_tui_theme as theme;
 use unicode_width::UnicodeWidthChar;
 
 // Glyph fallbacks are owned by `utility_tui_theme::glyph`, not re-implemented

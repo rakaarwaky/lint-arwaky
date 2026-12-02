@@ -1,13 +1,13 @@
 // Unit tests — DiffChecker: lintable filter, get_diff, run_git_diff_check.
 
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem::taxonomy_filesystem_vo::{GitCommandResult, ParsedLines, ScanTiming};
 use git_hooks_lint_arwaky::capabilities_diff_checker::{DiffChecker, is_lintable_file};
-use shared_common::FilePath;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_filesystem::taxonomy_filesystem_vo::{GitCommandResult, ParsedLines, ScanTiming};
-use shared_git_hooks::contract_git_hooks_protocol::IDiffDetectionProtocol;
-use shared_quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
-use shared_quality_rules::taxonomy_quality_rules_request::CodeAnalysisRequest;
-use shared_quality_rules::taxonomy_quality_rules_response::CodeAnalysisResponse;
+use git_hooks_lint_arwaky::contract_git_hooks_protocol::IDiffDetectionProtocol;
+use quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
+use quality_rules::taxonomy_quality_rules_request::CodeAnalysisRequest;
+use quality_rules::taxonomy_quality_rules_response::CodeAnalysisResponse;
+use shared::FilePath;
 use std::sync::Arc;
 
 // ─── Mock IO that returns rename-status output ─────────────
@@ -80,10 +80,7 @@ impl IFileSystemIOProtocol for RenameMockIo {
     fn is_source_file(&self, _path: &std::path::Path) -> bool {
         false
     }
-    fn is_source_ext(
-        &self,
-        _ext: &shared_filesystem::taxonomy_filesystem_vo::FileExtension,
-    ) -> bool {
+    fn is_source_ext(&self, _ext: &filesystem::taxonomy_filesystem_vo::FileExtension) -> bool {
         false
     }
     fn get_basename<'a>(&self, path: &'a str) -> &'a str {
@@ -98,15 +95,11 @@ impl IFileSystemIOProtocol for RenameMockIo {
     fn scan_directory_with_ignored(
         &self,
         _dir: &std::path::Path,
-        _ignored: &shared_common::PatternList,
+        _ignored: &shared::PatternList,
     ) -> Vec<std::path::PathBuf> {
         vec![]
     }
-    fn is_ignored_dir(
-        &self,
-        _dir: &std::path::Path,
-        _ignored: &shared_common::PatternList,
-    ) -> bool {
+    fn is_ignored_dir(&self, _dir: &std::path::Path, _ignored: &shared::PatternList) -> bool {
         false
     }
     fn read_dir_entries_as_pathbuf(
@@ -118,8 +111,8 @@ impl IFileSystemIOProtocol for RenameMockIo {
     fn read_to_string(
         &self,
         _path: &std::path::Path,
-    ) -> Result<shared_common::ContentString, std::io::Error> {
-        Ok(shared_common::ContentString::new(""))
+    ) -> Result<shared::ContentString, std::io::Error> {
+        Ok(shared::ContentString::new(""))
     }
     fn write_string(&self, _path: &std::path::Path, _content: &str) -> Result<(), std::io::Error> {
         Ok(())
@@ -128,8 +121,8 @@ impl IFileSystemIOProtocol for RenameMockIo {
         &self,
         _src: &std::path::Path,
         _dst: &std::path::Path,
-    ) -> Result<shared_filesystem::taxonomy_filesystem_vo::ByteCount, std::io::Error> {
-        Ok(shared_filesystem::taxonomy_filesystem_vo::ByteCount::new(0))
+    ) -> Result<filesystem::taxonomy_filesystem_vo::ByteCount, std::io::Error> {
+        Ok(filesystem::taxonomy_filesystem_vo::ByteCount::new(0))
     }
     fn create_dir_all(&self, _path: &std::path::Path) -> Result<(), std::io::Error> {
         Ok(())
@@ -140,7 +133,7 @@ impl IFileSystemIOProtocol for RenameMockIo {
     fn set_permissions(
         &self,
         _path: &std::path::Path,
-        _mode: shared_filesystem::taxonomy_filesystem_vo::FileMode,
+        _mode: filesystem::taxonomy_filesystem_vo::FileMode,
     ) -> std::io::Result<()> {
         Ok(())
     }
@@ -149,7 +142,7 @@ impl IFileSystemIOProtocol for RenameMockIo {
     }
     fn run_external_command_in(
         &self,
-        _name: &shared_common::ToolName,
+        _name: &shared::ToolName,
         _args: &[&str],
         _current_dir: &str,
     ) -> (String, String, bool) {

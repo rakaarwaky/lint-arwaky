@@ -1,15 +1,13 @@
 // PURPOSE: FeatureHealthAuditor — AES702: feature folder health and docs
 
-use shared_structure_rules::utility_structure_parsers;
+use crate::utility_structure_parsers;
 
-use shared_structure_rules::utility_structure_parsers::{find_workspace_root, rel_posix, sorted};
+use crate::utility_structure_parsers::{find_workspace_root, rel_posix, sorted};
 
-use shared_structure_rules::contract_structure_protocol::IStructureFeatureHealthProtocol;
-use shared_structure_rules::taxonomy_structure_rules_constant as consts;
-use shared_structure_rules::taxonomy_structure_rules_request::{
-    StructureFinding, StructureRequest,
-};
-use shared_structure_rules::taxonomy_structure_rules_response::StructureResponse;
+use crate::contract_structure_protocol::IStructureFeatureHealthProtocol;
+use crate::taxonomy_structure_rules_constant as consts;
+use crate::taxonomy_structure_rules_request::{StructureFinding, StructureRequest};
+use crate::taxonomy_structure_rules_response::StructureResponse;
 
 // ─── Block 1: Module Declaration ────────────────────────────
 
@@ -43,15 +41,7 @@ impl IStructureFeatureHealthProtocol for FeatureHealthAuditor {
                     continue;
                 }
                 let folder_rel = rel_posix(&folder, &ws_root);
-                check_feature_folder(
-                    &folder,
-                    &folder_rel,
-                    &member,
-                    &ws_root,
-                    &inventory,
-                    &mut findings,
-                );
-                check_feature_shared_mirror(&folder, &folder_rel, &member, &mut findings);
+                check_feature_folder(&folder, &folder_rel, &member, &inventory, &mut findings);
                 check_reverse_doc_orchestrator(&folder, &folder_rel, &mut findings);
             }
         }
@@ -79,15 +69,13 @@ fn folder_name(folder: &std::path::Path) -> String {
         .to_string()
 }
 
-/// AES702 — a feature folder carries capabilities and agents,
-/// has no foreign layer files (utility, surface, taxonomy, contract), and
+/// AES702 — a feature folder carries capabilities and agents and
 /// documents itself with FRD.md + BACKLOG.md.
 fn check_feature_folder(
     folder: &std::path::Path,
     rel: &str,
     member: &std::path::Path,
-    ws_root: &std::path::Path,
-    inventory: &shared_structure_rules::taxonomy_structure_rules_vo::FolderInventory,
+    inventory: &crate::taxonomy_structure_rules_vo::FolderInventory,
     findings: &mut Vec<StructureFinding>,
 ) {
     // Health: both sides required.
@@ -140,26 +128,6 @@ fn check_feature_folder(
                 "Add a root_<concept>_container file to the feature folder, its 'src/' subfolder, or the member root that wires the folder's capabilities to their contracts. `<concept>` substitutes the feature's own concept name.",
             ),
         );
-    }
-
-    // Forbidden files: feature folders hold only capabilities and agents.
-    for file in &inventory.files {
-        let foreign = consts::FEATURE_FORBIDDEN_PREFIXES
-            .iter()
-            .any(|p| file.stem.starts_with(*p));
-        if !foreign {
-            continue;
-        }
-        findings.push(StructureFinding::new(
-            consts::RULE_CODE_FEATURE_HEALTH,
-            consts::FEATURE_HEALTH_VIOLATION_FORBIDDEN_FILES,
-            file.rel(ws_root),
-            format!("feature folder '{rel}' holds '{}'", file.name),
-        )
-        .with_reason(
-            "A feature folder carries only capabilities and agent files. Utility, taxonomy, contract, and surface files belong elsewhere.",
-            "Move the file to shared/, or to the surface folder that owns its layer.",
-        ));
     }
 
     // Docs: forward direction; the reverse doc check runs from the contract.
@@ -228,41 +196,6 @@ fn missing_docs<'a>(folder: &std::path::Path, names: &'a [&'a str]) -> Vec<&'a s
         .collect();
     missing.sort_unstable();
     missing
-}
-
-/// AES702 mirror check: a feature folder's module name must exist as a
-/// subfolder under its member's `shared/src/`. The shared layer holds the
-/// feature's contract and taxonomy modules, so a feature with no layer
-/// subfolder has no home for them. Surface folders never reach this check —
-/// their shared subfolders are optional.
-fn check_feature_shared_mirror(
-    folder: &std::path::Path,
-    rel: &str,
-    member: &std::path::Path,
-    findings: &mut Vec<StructureFinding>,
-) {
-    let module = folder_name(folder).replace('-', "_");
-    let kernel_src = member.join(consts::KERNEL_DIR).join("src");
-    // A missing layer (`shared/src/`) means no mirror can exist for the
-    // feature, so the finding fires rather than the check skipping.
-    if utility_structure_parsers::subdirectory_names(&kernel_src)
-        .into_iter()
-        .any(|name| name == module)
-    {
-        return;
-    }
-    findings.push(
-        StructureFinding::new(
-            consts::RULE_CODE_FEATURE_HEALTH,
-            consts::FEATURE_HEALTH_VIOLATION_MISSING_SHARED_SUBFOLDER,
-            rel.to_string(),
-            format!("feature folder '{rel}' has no mirror subfolder '{module}' in the shared layer"),
-        )
-        .with_reason(
-            "A feature folder's contract and taxonomy modules live in the shared layer under a subfolder named after the feature, so a feature without that subfolder has no home for its layer modules.",
-            format!("Create the '{module}/' subfolder under '{member_display}/shared/src/'.", member_display = member.display()),
-        ),
-    );
 }
 
 /// The member root holds a composition file that answers for the feature

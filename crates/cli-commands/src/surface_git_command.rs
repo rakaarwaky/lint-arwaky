@@ -1,11 +1,11 @@
 // PURPOSE: Git diff — CLI thin wrapper
 // Calls dispatcher for git-diff business logic, only adds CLI output.
-use shared_common::{ExitCode, GitBranchName};
-use shared_quality_rules::ICodeAnalysisAggregate;
+use quality_rules::ICodeAnalysisAggregate;
+use shared::{ExitCode, GitBranchName};
 use std::sync::Arc;
 use tracing::error;
 
-use shared_cli_commands::utility_output_text_formatter::format_location;
+use crate::utility_output_text_formatter::format_location;
 
 pub fn handle_git_diff(
     code_analysis_linter: Arc<dyn ICodeAnalysisAggregate>,
@@ -20,18 +20,13 @@ pub fn handle_git_diff(
         filter,
     ) {
         Ok(report) => {
-            println!(
-                "Lint Arwaky v{} (Git-Diff Mode)",
-                shared_common::RELEASE_VERSION
-            );
+            println!("Lint Arwaky v{} (Git-Diff Mode)", shared::RELEASE_VERSION);
             println!("Base: {} (changed files)", report.base);
             println!("Files changed: {}", report.files.len());
             println!();
 
-            let mut per_file: std::collections::BTreeMap<
-                String,
-                Vec<&shared_cli_commands::LintResult>,
-            > = std::collections::BTreeMap::new();
+            let mut per_file: std::collections::BTreeMap<String, Vec<&crate::LintResult>> =
+                std::collections::BTreeMap::new();
             for r in &report.results {
                 per_file.entry(r.file.value.clone()).or_default().push(r);
             }

@@ -7,13 +7,12 @@
 //
 // Prevents regressions in: tracing→stderr fix, workspace root detection,
 // path normalization, member filtering, single file scan.
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePath;
 use std::process::Command;
 
 mod mock_common;
 
-fn fs() -> std::sync::Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>
-{
+fn fs() -> std::sync::Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate> {
     filesystem::root_filesystem_container::FilesystemContainer::new().orchestrator()
 }
 
@@ -40,7 +39,7 @@ fn workspace_root() -> std::path::PathBuf {
 }
 
 /// In-process scan via collect_scan (works for workspaces-good where 0 violations expected).
-fn scan(path: &str) -> Vec<shared_common::ViolationItem> {
+fn scan(path: &str) -> Vec<shared::ViolationItem> {
     let full_path = workspace_root().join(path);
     let root_str = full_path.to_string_lossy().to_string();
     let opts = dispatcher_lint_arwaky::surface_check_action::ScanOptions {
@@ -324,14 +323,14 @@ fn regression_bad_typescript_workspace() {
 // External member-dirs filter (regression: setup.py at workspace root)
 // ═══════════════════════════════════════════════════════════════
 
-fn violation_for(path: &str) -> shared_common::ViolationItem {
-    shared_common::ViolationItem {
-        code: shared_common::taxonomy_error_vo::ErrorCode::raw("B307"),
+fn violation_for(path: &str) -> shared::ViolationItem {
+    shared::ViolationItem {
+        code: shared::taxonomy_error_vo::ErrorCode::raw("B307"),
         file: FilePath::new(path.to_string()).unwrap(),
-        line: shared_common::taxonomy_common_vo::LineNumber::new(1),
-        column: shared_common::taxonomy_common_vo::ColumnNumber::new(1),
-        message: shared_common::taxonomy_message_vo::LintMessage::new("test"),
-        severity: shared_common::taxonomy_severity_vo::Severity::MEDIUM,
+        line: shared::taxonomy_common_vo::LineNumber::new(1),
+        column: shared::taxonomy_common_vo::ColumnNumber::new(1),
+        message: shared::taxonomy_message_vo::LintMessage::new("test"),
+        severity: shared::taxonomy_severity_vo::Severity::MEDIUM,
         violation_name: String::new(),
         why: String::new(),
         fix: String::new(),

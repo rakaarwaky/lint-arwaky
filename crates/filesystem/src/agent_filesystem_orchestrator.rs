@@ -1,14 +1,7 @@
 // Agent layer — orchestrates FR-001 through FR-005
 // Only orchestration: delegates to capabilities & utility
-use shared_common::{
-    taxonomy_common_vo::{FileContentPair, PatternList},
-    taxonomy_default_constant::DEFAULT_IGNORED_PATHS,
-    taxonomy_language_vo::ConfigLanguage,
-    taxonomy_lint_vo::ContentString,
-    taxonomy_path_vo::FilePath,
-};
-use shared_filesystem::utility_agent_filesystem::{build_stem_index, read_guard, write_guard};
-use shared_filesystem::{
+use crate::utility_agent_filesystem::{build_stem_index, read_guard, write_guard};
+use crate::{
     contract_filesystem_aggregate::IFilesystemAggregate,
     contract_filesystem_protocol::IFileSystemIOProtocol,
     contract_filesystem_protocol::IGraphProtocol,
@@ -23,6 +16,13 @@ use shared_filesystem::{
         InboundLinkMap, InheritanceMap, Language, ParseMetadata, ParseWarning,
     },
     utility_path_filter, utility_test_file_discovery, utility_workspace_detection,
+};
+use shared::{
+    taxonomy_common_vo::{FileContentPair, PatternList},
+    taxonomy_default_constant::DEFAULT_IGNORED_PATHS,
+    taxonomy_language_vo::ConfigLanguage,
+    taxonomy_lint_vo::ContentString,
+    taxonomy_path_vo::FilePath,
 };
 use std::{
     collections::{HashMap, HashSet},
@@ -217,7 +217,7 @@ impl IFilesystemAggregate for FilesystemOrchestrator {
                     available: self
                         .deps
                         .tool_resolution
-                        .is_binary_available(&shared_common::ToolName::new(bin_name.clone())),
+                        .is_binary_available(&shared::ToolName::new(bin_name.clone())),
                 }
             }
             FilesystemRequest::IsMemberPath { path } => FilesystemResponse::IsMember {
@@ -403,7 +403,7 @@ impl FilesystemOrchestrator {
                 .file_name()
                 .and_then(|n| n.to_str())
                 .unwrap_or_default();
-            if shared_common::DEFAULT_IGNORED_PATHS.contains(&name) {
+            if shared::DEFAULT_IGNORED_PATHS.contains(&name) {
                 continue;
             }
             let rel_str = path
@@ -483,7 +483,7 @@ impl FilesystemOrchestrator {
                 .unwrap_or_default();
             // An ignored name prunes the whole subtree: that is what a config
             // pattern like `slow_tests` means.
-            if shared_common::DEFAULT_IGNORED_PATHS.contains(&name)
+            if shared::DEFAULT_IGNORED_PATHS.contains(&name)
                 || utility_path_filter::is_path_ignored(name, ignored)
             {
                 continue;
@@ -566,7 +566,7 @@ impl FilesystemOrchestrator {
         self.build_file_index_impl_capped(
             root,
             extra_ignored,
-            shared_common::FILE_INDEX_CONTENT_CAP_BYTES,
+            shared::FILE_INDEX_CONTENT_CAP_BYTES,
         );
     }
 
@@ -617,25 +617,23 @@ impl FilesystemOrchestrator {
             .copied()
             .collect();
         let scanned: Vec<PathBuf> =
-            shared_filesystem::utility_workspace_detection::discover_source_files(
-                &abs_root, &ignored,
-            )
-            .into_iter()
-            .map(PathBuf::from)
-            .filter(|p| {
-                if member_dirs.is_empty() {
-                    return true;
-                }
-                if let Ok(rel) = p.strip_prefix(&abs_root) {
-                    let rel_str = rel.to_string_lossy();
-                    member_dirs
-                        .iter()
-                        .any(|d| rel_str.starts_with(&format!("{}/", d)))
-                } else {
-                    true
-                }
-            })
-            .collect();
+            crate::utility_workspace_detection::discover_source_files(&abs_root, &ignored)
+                .into_iter()
+                .map(PathBuf::from)
+                .filter(|p| {
+                    if member_dirs.is_empty() {
+                        return true;
+                    }
+                    if let Ok(rel) = p.strip_prefix(&abs_root) {
+                        let rel_str = rel.to_string_lossy();
+                        member_dirs
+                            .iter()
+                            .any(|d| rel_str.starts_with(&format!("{}/", d)))
+                    } else {
+                        true
+                    }
+                })
+                .collect();
         let mut entries = Vec::new();
         let mut all_imports = Vec::new();
         let mut retained_bytes: usize = 0;
@@ -886,9 +884,7 @@ impl FilesystemOrchestrator {
                     entries
                         .iter()
                         .map(|e| {
-                            shared_filesystem::utility_container_wiring::path_to_relative(
-                                &e.path, &top_root,
-                            )
+                            crate::utility_container_wiring::path_to_relative(&e.path, &top_root)
                         })
                         .collect()
                 })
@@ -903,11 +899,9 @@ impl FilesystemOrchestrator {
         let mut forward: HashMap<String, Vec<String>> = HashMap::new();
         let mut resolved_import_entries: Vec<ImportEntry> = Vec::with_capacity(imports.len());
         for imp in &imports {
-            let src_rel = shared_filesystem::utility_container_wiring::path_to_relative(
-                &imp.source_file,
-                &top_root,
-            );
-            let target_file = shared_filesystem::utility_import_resolution::resolve_import_target(
+            let src_rel =
+                crate::utility_container_wiring::path_to_relative(&imp.source_file, &top_root);
+            let target_file = crate::utility_import_resolution::resolve_import_target(
                 imp,
                 &src_rel,
                 &top_root,
@@ -924,7 +918,7 @@ impl FilesystemOrchestrator {
                         .push(tgt_rel.clone());
                     if tgt_rel.ends_with(".rs") {
                         if let Some(lib_path) =
-                            shared_filesystem::utility_import_resolution::derive_crate_lib_rs(
+                            crate::utility_import_resolution::derive_crate_lib_rs(
                                 tgt_rel,
                                 &all_files_set,
                             )
@@ -948,11 +942,7 @@ impl FilesystemOrchestrator {
                 (
                     k.clone(),
                     v.iter()
-                        .map(|p| {
-                            shared_filesystem::utility_container_wiring::path_to_relative(
-                                p, &top_root,
-                            )
-                        })
+                        .map(|p| crate::utility_container_wiring::path_to_relative(p, &top_root))
                         .collect(),
                 )
             })
@@ -961,7 +951,7 @@ impl FilesystemOrchestrator {
         // P2: contract → capabilities bridge (reverse index, issue #193).
         // For every trait/interface/base, wire its defining (contract) file to each
         // implementor so BFS that reaches a contract also reaches its capabilities.
-        shared_filesystem::utility_container_wiring::add_impl_bridge_edges(
+        crate::utility_container_wiring::add_impl_bridge_edges(
             &top_root,
             self.deps.graph.symbol_definitions(),
             self.deps.graph.implementations(),
@@ -971,7 +961,7 @@ impl FilesystemOrchestrator {
         // P1: Container-aware wiring — resolve each *_container.* file's used identifiers
         // against the workspace symbol table and add synthetic edges container →
         // referenced file, so BFS that reaches the container reaches its DI services.
-        shared_filesystem::utility_container_wiring::add_container_wiring_edges(
+        crate::utility_container_wiring::add_container_wiring_edges(
             &all_files,
             &top_root,
             self.deps.graph.symbol_definitions(),
@@ -979,12 +969,12 @@ impl FilesystemOrchestrator {
             &mut forward,
         );
 
-        shared_filesystem::utility_container_wiring::add_lib_rs_edges(&all_files, &mut forward);
+        crate::utility_container_wiring::add_lib_rs_edges(&all_files, &mut forward);
 
         // Build the reverse (inbound) link map only after all synthetic edges
         // (impl bridges, container wiring, lib.rs) have been added, so taxonomy
         // and utility analyzers see the same inbound links the surfaces analyzer does.
-        let reverse = shared_filesystem::utility_container_wiring::build_reverse_index(&forward);
+        let reverse = crate::utility_container_wiring::build_reverse_index(&forward);
         GraphAnalysisContext::new(
             ImportGraph::new(forward),
             InboundLinkMap::new(reverse),

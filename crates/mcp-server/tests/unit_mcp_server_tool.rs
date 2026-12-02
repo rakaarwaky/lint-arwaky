@@ -136,7 +136,7 @@ fn handle_list_commands_returns_full_catalog_without_filter() {
     let commands = result["commands"].as_array().expect("commands array");
     assert_eq!(
         commands.len(),
-        shared_cli_commands::taxonomy_cli_commands_vo::COMMAND_CATALOG.len()
+        cli_commands::taxonomy_cli_commands_vo::COMMAND_CATALOG.len()
     );
     assert!(
         commands.iter().all(|c| {

@@ -6,7 +6,7 @@
 // represents decorated declarations as a `decorated_definition` node rather
 // than a bare `class_definition`.
 
-use shared_filesystem::utility_ast_python::extract_python_metadata;
+use filesystem_lint_arwaky::utility_ast_python::extract_python_metadata;
 
 fn parse(content: &str) -> tree_sitter::Tree {
     let mut parser = tree_sitter::Parser::new();
@@ -141,7 +141,7 @@ fn empty_decorated_class_records_zero_body_methods() {
 
 // ─── AES203 regression: identifiers inside f-string interpolations ──────
 
-use shared_filesystem::utility_ast_python::extract_python_identifiers;
+use filesystem_lint_arwaky::utility_ast_python::extract_python_identifiers;
 
 #[test]
 fn fstring_interpolation_identifiers_are_extracted() {

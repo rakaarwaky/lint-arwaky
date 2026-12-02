@@ -1,16 +1,14 @@
 // PURPOSE: StructureOrchestrator — routes audit requests to the three
 // structural-auditor capability seams (AES701, AES702, AES703) and folds
 // their findings into the aggregate response.
-use shared_structure_rules::contract_structure_aggregate::IStructureAggregate;
-use shared_structure_rules::contract_structure_protocol::{
+use crate::contract_structure_aggregate::IStructureAggregate;
+use crate::contract_structure_protocol::{
     IStructureFeatureHealthProtocol, IStructureMemberRootProtocol, IStructurePrLaProtocol,
     IStructureSharedPurityProtocol, IStructureSurfacePurityProtocol, IStructureTestSuiteProtocol,
 };
-use shared_structure_rules::taxonomy_structure_rules_request::{
-    StructureFinding, StructureRequest,
-};
-use shared_structure_rules::taxonomy_structure_rules_response::StructureResponse;
-use shared_structure_rules::utility_structure_parsers::sorted;
+use crate::taxonomy_structure_rules_request::{StructureFinding, StructureRequest};
+use crate::taxonomy_structure_rules_response::StructureResponse;
+use crate::utility_structure_parsers::sorted;
 use std::sync::Arc;
 
 /// Orchestrates the folder-layout audit over six capability seams.

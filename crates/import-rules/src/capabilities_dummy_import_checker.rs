@@ -1,15 +1,13 @@
 // PURPOSE: DummyImportChecker — AES204: detect dummy imports, dummy functions, dummy trait impls
 
-use shared_common::taxonomy_layer_vo::LayerMapVO;
-use shared_common::{
-    ContentString, FilePath, Identity, Language, LineNumber, LintResult, Severity,
-};
-use shared_filesystem::taxonomy_filesystem_vo::ImportEntry;
-use shared_import_rules::contract_import_protocol::IDummyImportCheckerProtocol;
-use shared_import_rules::taxonomy_import_rules_constant::AES204_RULE_CODE;
-use shared_import_rules::taxonomy_import_rules_error::ImportError;
-use shared_import_rules::utility_dummy_detector;
-use shared_import_rules::utility_import_resolver;
+use crate::contract_import_protocol::IDummyImportCheckerProtocol;
+use crate::taxonomy_import_rules_constant::AES204_RULE_CODE;
+use crate::taxonomy_import_rules_error::ImportError;
+use crate::utility_dummy_detector;
+use crate::utility_import_resolver;
+use filesystem::taxonomy_filesystem_vo::ImportEntry;
+use shared::taxonomy_layer_vo::LayerMapVO;
+use shared::{ContentString, FilePath, Identity, Language, LineNumber, LintResult, Severity};
 
 // ─── Block 1: Module Declaration ───────────────────────────
 
@@ -253,7 +251,7 @@ impl DummyImportChecker {
                     match ctx.lang {
                         Language::Rust => {
                             t.contains("use shared::taxonomy_")
-                                || t.contains("use shared_common::taxonomy_")
+                                || t.contains("use shared::taxonomy_")
                                 || t.contains("use crate::common::taxonomy_")
                                 || t.contains("use crate::taxonomy_")
                         }
@@ -283,7 +281,7 @@ impl DummyImportChecker {
                 match ctx.lang {
                     Language::Rust => {
                         t.contains("use shared::taxonomy_")
-                            || t.contains("use shared_common::taxonomy_")
+                            || t.contains("use shared::taxonomy_")
                             || t.contains("use crate::common::taxonomy_")
                             || t.contains("use crate::taxonomy_")
                     }

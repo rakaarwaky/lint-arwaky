@@ -1,7 +1,7 @@
 // Unit tests for TestFilePrefixChecker — AES103 test/bench prefix discipline.
+use naming_rules_lint_arwaky::TestSuiteSlot;
 use naming_rules_lint_arwaky::capabilities_test_file_prefix_checker::TestFilePrefixChecker;
-use shared_naming_rules::TestSuiteSlot;
-use shared_naming_rules::utility_test_prefix::{
+use naming_rules_lint_arwaky::utility_test_prefix::{
     leaf_directory_of, nested_under, prefix_list, prefixes_for, slot_of,
 };
 

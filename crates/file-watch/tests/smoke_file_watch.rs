@@ -1,8 +1,8 @@
 // Smoke tests — verify container creation and provider creation complete within 5s.
 use file_watch_lint_arwaky::capabilities_change_filter::ChangeFilter;
 use file_watch_lint_arwaky::capabilities_notify_provider::NotifyWatchProvider;
+use file_watch_lint_arwaky::contract_watch_protocol::IWatchLifecycleProtocol;
 use file_watch_lint_arwaky::root_file_watch_container::FileWatchContainer;
-use shared_file_watch::contract_watch_protocol::IWatchLifecycleProtocol;
 use std::sync::Arc;
 
 #[test]

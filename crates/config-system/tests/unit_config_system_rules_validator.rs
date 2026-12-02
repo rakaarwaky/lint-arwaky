@@ -1,9 +1,11 @@
 // Unit tests for config system validation utilities.
-use shared_common::AdapterName;
-use shared_common::{Count, Score};
-use shared_config_system::Thresholds;
-use shared_config_system::taxonomy_config_system_vo::{AdapterEntry, AdapterStatus, ProjectConfig};
-use shared_config_system::utility_config_parser::{is_adapter_enabled, validate_thresholds};
+use config_system_lint_arwaky::Thresholds;
+use config_system_lint_arwaky::taxonomy_config_system_vo::{
+    AdapterEntry, AdapterStatus, ProjectConfig,
+};
+use config_system_lint_arwaky::utility_config_parser::{is_adapter_enabled, validate_thresholds};
+use shared::AdapterName;
+use shared::{Count, Score};
 
 fn make_config_with_adapters(adapters: Vec<AdapterEntry>) -> ProjectConfig {
     ProjectConfig {

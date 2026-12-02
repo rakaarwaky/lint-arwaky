@@ -1,12 +1,12 @@
 // PURPOSE: Maintenance — CLI thin wrapper
 // Calls dispatcher for maintenance business logic, only adds CLI output.
-use shared_common::ExitCode;
-use shared_common::FilePath;
-use shared_maintenance::IMaintenanceAggregate;
+use maintenance::IMaintenanceAggregate;
+use shared::ExitCode;
+use shared::FilePath;
 use std::sync::Arc;
 use tracing::error;
 
-use shared_cli_commands::utility_output_text_formatter::status_icon;
+use crate::utility_output_text_formatter::status_icon;
 
 pub fn handle_doctor(maintenance: Arc<dyn IMaintenanceAggregate>) -> ExitCode {
     let diag = dispatcher::surface_maintenance_action::collect_doctor(maintenance);

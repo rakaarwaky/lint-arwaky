@@ -1,7 +1,7 @@
 // Acceptance tests — verify maintenance operations produce valid results.
-use shared_common::FilePath;
-use shared_maintenance::IMaintenanceAggregate;
-use shared_maintenance::MaintenanceRequest;
+use maintenance_lint_arwaky::IMaintenanceAggregate;
+use maintenance_lint_arwaky::MaintenanceRequest;
+use shared::FilePath;
 
 fn make_orch() -> std::sync::Arc<dyn IMaintenanceAggregate> {
     let fc = filesystem::root_filesystem_container::FilesystemContainer::new();

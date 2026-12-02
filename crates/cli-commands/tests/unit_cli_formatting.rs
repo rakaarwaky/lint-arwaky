@@ -1,12 +1,8 @@
 // Unit tests — Formatting utility tests: group_by_member, status_icon, output structure.
-use shared_cli_commands::utility_output_text_formatter::{
-    group_by_member, hierarchy_key, status_icon,
-};
-use shared_cli_commands::{ScanScope, classify_scan_scope};
-use shared_common::ViolationItem;
-use shared_common::{
-    ColumnNumber, ErrorCode, FilePath, LineNumber, LintMessage, LintResult, Severity,
-};
+use cli_commands::utility_output_text_formatter::{group_by_member, hierarchy_key, status_icon};
+use cli_commands::{ScanScope, classify_scan_scope};
+use shared::ViolationItem;
+use shared::{ColumnNumber, ErrorCode, FilePath, LineNumber, LintMessage, LintResult, Severity};
 
 fn violation(file: &str, code: &str, line: i64) -> ViolationItem {
     ViolationItem {
@@ -196,16 +192,16 @@ fn lowercase_prose_is_not_a_violation_name() {
 /// The normal shape: member dir, member, file path.
 #[test]
 fn a_member_file_nests_under_its_member() {
-    let (top, member, file) = hierarchy_key("crates/shared_common/src/agent_foo.rs");
+    let (top, member, file) = hierarchy_key("crates/shared/src/agent_foo.rs");
     assert_eq!(
         (top.as_str(), member.as_str(), file.as_str()),
-        ("crates", "shared_common", "src/agent_foo.rs")
+        ("crates", "shared", "src/agent_foo.rs")
     );
 }
 
 /// A file sitting directly in a member dir has no member level of its own.
 ///
-/// `crates/root_violation.rs` is a file; `crates/shared_common` is a folder.
+/// `crates/root_violation.rs` is a file; `crates/shared` is a folder.
 #[test]
 fn a_flat_member_file_gets_no_member_heading() {
     let (top, member, file) = hierarchy_key("crates/root_violation.rs");
@@ -217,10 +213,10 @@ fn a_flat_member_file_gets_no_member_heading() {
 /// A finding about a member folder itself keeps that folder as the member.
 #[test]
 fn a_member_folder_finding_keeps_the_member_heading() {
-    let (top, member, file) = hierarchy_key("crates/shared_common");
+    let (top, member, file) = hierarchy_key("crates/shared");
     assert_eq!(top, "crates");
-    assert_eq!(member, "shared_common");
-    assert_eq!(file, "shared_common");
+    assert_eq!(member, "shared");
+    assert_eq!(file, "shared");
 }
 
 /// A flat document at the target root reports under `root`, with no member.

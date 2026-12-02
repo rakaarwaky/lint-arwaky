@@ -1,7 +1,7 @@
 // Unit tests for BypassChecker — AES304 bypass comment/attribute detection.
+use quality_rules_lint_arwaky::IBypassCheckerProtocol;
 use quality_rules_lint_arwaky::capabilities_check_bypass_checker::BypassChecker;
-use shared_common::PatternList;
-use shared_quality_rules::IBypassCheckerProtocol;
+use shared::PatternList;
 
 fn checker() -> BypassChecker {
     BypassChecker::new()

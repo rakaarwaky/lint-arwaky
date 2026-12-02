@@ -8,20 +8,20 @@
 // but delegates per-violation work to the three dedicated capabilities
 // (UnusedImportFix, BypassFix, SymbolRename).
 
-use shared_auto_fix::contract_fix_protocol::{
+use crate::contract_fix_protocol::{
     IBlockMarkerFixProtocol, IBypassFixProtocol, ISymbolRenameProtocol, IUnusedImportFixProtocol,
     IViolationReportProtocol,
 };
-use shared_auto_fix::{FIXABLE_CODES, FixOutcome, FixResult, RUST_KEYWORDS, SkipReason};
-use shared_common::taxonomy_common_error::ErrorMessage;
-use shared_common::taxonomy_lint_vo::LintResult;
-use shared_common::taxonomy_message_vo::LintMessage;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::{AdapterName, Count, DescriptionVO, ErrorCode};
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
-use shared_quality_rules::CodeAnalysisRequest;
-use shared_quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
+use crate::{FIXABLE_CODES, FixOutcome, FixResult, RUST_KEYWORDS, SkipReason};
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem::taxonomy_filesystem_vo::FileEntry;
+use quality_rules::CodeAnalysisRequest;
+use quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
+use shared::taxonomy_common_error::ErrorMessage;
+use shared::taxonomy_lint_vo::LintResult;
+use shared::taxonomy_message_vo::LintMessage;
+use shared::taxonomy_path_vo::FilePath;
+use shared::{AdapterName, Count, DescriptionVO, ErrorCode};
 use std::path::Path;
 use std::sync::Arc;
 
@@ -74,7 +74,7 @@ impl ViolationReport {
     }
 
     fn walk_dir(&self, dir: &Path, entries: &mut Vec<FileEntry>) {
-        let empty = shared_common::PatternList::new(Vec::<String>::new());
+        let empty = shared::PatternList::new(Vec::<String>::new());
         for child in self.io.scan_directory_with_ignored(dir, &empty) {
             let ft = match child.symlink_metadata() {
                 Ok(ft) => ft,
@@ -85,7 +85,7 @@ impl ViolationReport {
             }
             if ft.is_dir() {
                 let name = child.file_name().and_then(|n| n.to_str()).unwrap_or("");
-                if shared_common::DEFAULT_IGNORED_PATHS.contains(&name) {
+                if shared::DEFAULT_IGNORED_PATHS.contains(&name) {
                     continue;
                 }
                 self.walk_dir(&child, entries);
@@ -107,8 +107,7 @@ impl ViolationReport {
             .and_then(|e| e.to_str())
             .unwrap_or("")
             .to_string();
-        let Some(language) =
-            shared_common::taxonomy_language_vo::Language::from_extension(&extension)
+        let Some(language) = shared::taxonomy_language_vo::Language::from_extension(&extension)
         else {
             return Vec::new();
         };
@@ -129,8 +128,8 @@ impl ViolationReport {
         path: &FilePath,
         error_code: &str,
         changes: usize,
-    ) -> shared_auto_fix::FixApplied {
-        shared_auto_fix::FixApplied::new(
+    ) -> crate::FixApplied {
+        crate::FixApplied::new(
             path.clone(),
             AdapterName::raw("violation-report"),
             ErrorCode::raw(error_code.to_string()),
@@ -205,7 +204,7 @@ impl IViolationReportProtocol for ViolationReport {
             + block_marker_violations.len();
         let mut manual_skipped: Vec<LintMessage> = Vec::new();
         let mut failed_outcomes: Vec<LintMessage> = Vec::new();
-        let mut events: Vec<shared_auto_fix::FixApplied> = Vec::new();
+        let mut events: Vec<crate::FixApplied> = Vec::new();
 
         for violation in &naming_violations {
             // #937: extract the actually flagged symbol — the token after

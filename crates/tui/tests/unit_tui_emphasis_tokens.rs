@@ -30,11 +30,15 @@ fn modifier_bold_literal_only_in_theme_module() {
     let manifest = Path::new(env!("CARGO_MANIFEST_DIR"));
     let tui_src = manifest.join("src");
     let theme_src = manifest
-        .join("../shared/src/tui/utility_tui_theme.rs")
+        .join("src/utility_tui_theme.rs")
         .canonicalize()
         .expect("locate utility_tui_theme.rs");
     let files = read_src_tree(&tui_src);
     for (name, content) in &files {
+        // The theme file is allowed to define Modifier::BOLD tokens
+        if name.ends_with("utility_tui_theme.rs") {
+            continue;
+        }
         if content.contains("Modifier::BOLD") {
             panic!(
                 "Modifier::BOLD literal found in {name}. It must be defined \

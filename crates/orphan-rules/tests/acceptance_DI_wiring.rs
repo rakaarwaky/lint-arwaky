@@ -11,6 +11,7 @@
 // (contract → capability) and the container-wiring edge (container → capability)
 // make the capability reachable, so it is NOT flagged.
 
+use filesystem::FilesystemRequest;
 use filesystem::agent_filesystem_orchestrator::{
     FilesystemOrchestrator, FilesystemOrchestratorDeps,
 };
@@ -19,9 +20,8 @@ use filesystem::capabilities_dependency_graph::DependencyGraph;
 use filesystem::capabilities_filesystem_io::CapabilitiesFileSystemIO;
 use filesystem::capabilities_tool_resolution::CapabilitiesToolResolution;
 use filesystem::capabilities_workspace_root_finder::CapabilitiesWorkspace;
-use shared_filesystem::FilesystemRequest;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_orphan_rules::utility_orphan_graph::trace_reachability;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+use orphan_rules_lint_arwaky::utility_orphan_graph::trace_reachability;
 use std::sync::Arc;
 
 /// Creates a filesystem orchestrator with default dependencies.

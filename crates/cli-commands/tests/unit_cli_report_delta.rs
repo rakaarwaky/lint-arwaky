@@ -5,9 +5,9 @@
 //! a snapshot directory, and would fail for reasons unrelated to the arithmetic
 //! it meant to check.
 
-use shared_cli_commands::ReportSnapshot;
-use shared_cli_commands::utility_report_delta::compare;
-use shared_cli_commands::utility_report_snapshot::target_key;
+use cli_commands::ReportSnapshot;
+use cli_commands::utility_report_delta::compare;
+use cli_commands::utility_report_snapshot::target_key;
 use std::collections::BTreeMap;
 
 fn snapshot(members: &[(&str, usize)]) -> ReportSnapshot {
@@ -162,10 +162,10 @@ fn a_snapshot_survives_a_write_and_read_round_trip() {
         members: BTreeMap::from([("crates/shared".to_string(), 12usize)]),
         codes: BTreeMap::new(),
     };
-    shared_cli_commands::utility_report_snapshot::write_store_at(&path, "crates", written.clone())
+    cli_commands::utility_report_snapshot::write_store_at(&path, "crates", written.clone())
         .expect("write_store");
 
-    let store = shared_cli_commands::utility_report_snapshot::read_store_at(&path);
+    let store = cli_commands::utility_report_snapshot::read_store_at(&path);
     let read = store
         .entries
         .get(&target_key("crates"))
@@ -185,12 +185,12 @@ fn writing_a_second_target_keeps_the_first() {
         codes: BTreeMap::new(),
     };
 
-    shared_cli_commands::utility_report_snapshot::write_store_at(&path, "crates", snap(12))
+    cli_commands::utility_report_snapshot::write_store_at(&path, "crates", snap(12))
         .expect("first write");
-    shared_cli_commands::utility_report_snapshot::write_store_at(&path, "packages", snap(3))
+    cli_commands::utility_report_snapshot::write_store_at(&path, "packages", snap(3))
         .expect("second write");
 
-    let store = shared_cli_commands::utility_report_snapshot::read_store_at(&path);
+    let store = cli_commands::utility_report_snapshot::read_store_at(&path);
     assert_eq!(
         store
             .entries
@@ -214,9 +214,8 @@ fn writing_a_second_target_keeps_the_first() {
 #[test]
 fn an_absent_file_reads_as_an_empty_store() {
     let dir = tempfile::tempdir().expect("temp dir");
-    let store = shared_cli_commands::utility_report_snapshot::read_store_at(
-        &dir.path().join("nothing-here.json"),
-    );
+    let store =
+        cli_commands::utility_report_snapshot::read_store_at(&dir.path().join("nothing-here.json"));
     assert!(store.entries.is_empty());
 }
 
@@ -256,7 +255,7 @@ fn a_corrupt_store_is_preserved_not_overwritten() {
     let path = dir.path().join("snapshots.json");
     std::fs::write(&path, "{\"entries\": {\"crates\": ").expect("write truncated json");
 
-    let store = shared_cli_commands::utility_report_snapshot::read_store_at(&path);
+    let store = cli_commands::utility_report_snapshot::read_store_at(&path);
     assert!(store.entries.is_empty(), "a corrupt store reads as empty");
 
     let quarantine = path.with_extension("corrupt.json");
@@ -283,10 +282,10 @@ fn a_write_after_a_corrupt_read_starts_a_fresh_store() {
         members: BTreeMap::from([("crates/shared".to_string(), 4usize)]),
         codes: BTreeMap::new(),
     };
-    shared_cli_commands::utility_report_snapshot::write_store_at(&path, "crates", snapshot)
+    cli_commands::utility_report_snapshot::write_store_at(&path, "crates", snapshot)
         .expect("write succeeds over a corrupt store");
 
-    let store = shared_cli_commands::utility_report_snapshot::read_store_at(&path);
+    let store = cli_commands::utility_report_snapshot::read_store_at(&path);
     assert!(store.entries.contains_key(&target_key("crates")));
 }
 
@@ -308,7 +307,7 @@ fn every_member_reaches_the_report_and_accounts_for_the_total() {
         members: members.clone(),
         codes: BTreeMap::new(),
     };
-    let delta = shared_cli_commands::utility_report_delta::compare(&snapshot, None);
+    let delta = cli_commands::utility_report_delta::compare(&snapshot, None);
 
     assert_eq!(delta.members.len(), member_count);
     assert_eq!(delta.total_now, total);

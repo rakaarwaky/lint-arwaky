@@ -4,16 +4,16 @@
 // surface layers (dispatcher, TUI) can read the nearest
 // `lint_arwaky.config.yaml` without importing `contract(protocol)` traits
 // (AES201).
-use shared_config_system::taxonomy_config_system_vo::AdapterEntry;
-use shared_config_system::{
+use crate::taxonomy_config_system_vo::AdapterEntry;
+use crate::{
     ConfigFileRead, IConfigFileReadFs, IConfigFileReaderAggregate, IConfigReadProtocol,
     utility_config_parser,
 };
 
 /// Parsed adapter entries from the nearest `adapters:` block (taxonomy VO).
 pub type AdapterEntries = Vec<AdapterEntry>;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use std::path::Path;
 use std::sync::Arc;
 
@@ -58,9 +58,7 @@ impl IConfigFileReaderAggregate for ConfigFileReader {
         // workspace from a member-only target.
         if let Some(ref aggregate) = self.fs_aggregate {
             let ws_root = aggregate
-                .execute(shared_filesystem::FilesystemRequest::find_workspace_root(
-                    start,
-                ))
+                .execute(filesystem::FilesystemRequest::find_workspace_root(start))
                 .into_root();
             if ws_root.is_none() {
                 return ConfigFileRead::default();

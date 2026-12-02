@@ -5,7 +5,7 @@
 //! no named/RGB/Indexed color can reach the terminal and the forced black
 //! background from #360 disappears.
 use ratatui::style::{Color, Modifier};
-use shared_tui::utility_tui_theme;
+use tui_lint_arwaky::utility_tui_theme;
 
 /// All design-token colors in the palette table.
 const PALETTE: &[Color] = &[

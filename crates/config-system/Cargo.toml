@@ -15,9 +15,9 @@ serde.workspace = true
 serde_json.workspace = true
 serde_yaml_ng.workspace = true
 toml.workspace = true
-shared-common.workspace = true
-shared-config-system.workspace = true
-shared-filesystem.workspace = true
+thiserror.workspace = true
+shared.workspace = true
+filesystem.workspace = true
 dirs.workspace = true
 dashmap = "6"
 tracing.workspace = true
@@ -26,6 +26,7 @@ tracing.workspace = true
 criterion = { version = "0.8.2", features = ["html_reports"] }
 tempfile = "3"
 filesystem.workspace = true
+quality-rules.workspace = true
 
 [[bench]]
 name = "bench_config_system"

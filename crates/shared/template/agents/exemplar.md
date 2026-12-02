@@ -24,7 +24,7 @@ AI agents working in this workspace must know the AES 7-layer naming convention,
 ```text
 ecommerce-app/
 ├── crates/
-│   ├── shared/                              # shared kernel: domain contracts + VOs
+│   ├── shared/                              # shared crate: domain contracts + VOs
 │   │   ├── product/                         # shared subdomain: product
 │   │   │   ├── contract_product_protocol.rs # IProductProtocol (Contract layer)
 │   │   │   ├── taxonomy_product_vo.rs       # product value objects (Taxonomy layer)

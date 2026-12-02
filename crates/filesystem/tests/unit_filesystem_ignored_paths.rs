@@ -8,6 +8,7 @@
 // (`FilesystemRequest::build_orphan_graph_context`) so a regression that
 // reintroduces the defaults-only call fails here.
 
+use filesystem_lint_arwaky::FilesystemRequest;
 use filesystem_lint_arwaky::agent_filesystem_orchestrator::{
     FilesystemOrchestrator, FilesystemOrchestratorDeps,
 };
@@ -16,12 +17,11 @@ use filesystem_lint_arwaky::capabilities_dependency_graph::DependencyGraph;
 use filesystem_lint_arwaky::capabilities_filesystem_io::CapabilitiesFileSystemIO;
 use filesystem_lint_arwaky::capabilities_tool_resolution::CapabilitiesToolResolution;
 use filesystem_lint_arwaky::capabilities_workspace_root_finder::CapabilitiesWorkspace;
-use shared_filesystem::FilesystemRequest;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_filesystem::contract_filesystem_protocol::IParserProtocol;
-use shared_filesystem::contract_filesystem_protocol::IToolResolutionProtocol;
-use shared_filesystem::contract_filesystem_protocol::IWorkspaceProtocol;
+use filesystem_lint_arwaky::contract_filesystem_aggregate::IFilesystemAggregate;
+use filesystem_lint_arwaky::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem_lint_arwaky::contract_filesystem_protocol::IParserProtocol;
+use filesystem_lint_arwaky::contract_filesystem_protocol::IToolResolutionProtocol;
+use filesystem_lint_arwaky::contract_filesystem_protocol::IWorkspaceProtocol;
 
 use std::sync::Arc;
 
@@ -32,7 +32,7 @@ fn make_orchestrator() -> FilesystemOrchestrator {
     let tool_resolution: Arc<dyn IToolResolutionProtocol> =
         Arc::new(CapabilitiesToolResolution::new());
     let parser: Arc<dyn IParserProtocol> = Arc::new(ASTParser::new());
-    let graph: Arc<dyn shared_filesystem::contract_filesystem_protocol::IGraphProtocol> =
+    let graph: Arc<dyn filesystem_lint_arwaky::contract_filesystem_protocol::IGraphProtocol> =
         Arc::new(DependencyGraph::new());
 
     FilesystemOrchestrator::new(FilesystemOrchestratorDeps {

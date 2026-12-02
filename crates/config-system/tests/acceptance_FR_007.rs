@@ -2,8 +2,8 @@
 // Tests DashMap-based config caching and concurrent access.
 mod mock_common;
 
-use shared_common::FilePath;
-use shared_config_system::{ConfigLanguage, ConfigRequest, IConfigOrchestratorAggregate};
+use config_system_lint_arwaky::{ConfigLanguage, ConfigRequest, IConfigOrchestratorAggregate};
+use shared::FilePath;
 
 use std::fs;
 use std::sync::Arc;

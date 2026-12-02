@@ -46,7 +46,7 @@ The Agentic Engineering System is a layered, AI-native architecture pattern. It 
 | AES608 | Doc       | DATA Document         | HIGH            |
 | AES609 | Doc       | FRD Document          | HIGH            |
 | AES610 | Doc       | DESIGN Document       | HIGH            |
-| AES701 | Structure | Shared Folder Purity  | MEDIUM          |
+| AES701 | Structure | Shared-Crate Purity   | MEDIUM          |
 | AES702 | Structure | Feature Folder Health | MEDIUM          |
 | AES703 | Structure | Surface Folder Purity | MEDIUM          |
 | AES704 | Structure | Test Suite Coverage   | MEDIUM          |
@@ -451,23 +451,23 @@ project-root/
 | ----------- | ------------------------- | ----------------------------------------- | -------------------------- |
 | Features    | `crates/<name-features>/` | `capabilities_*` + `agent_*_orchestrator` | `FRD.md` + `BACKLOG.md`    |
 | Surface     | `crates/<name-surfaces>/` | `surface_*`                               | `DESIGN.md` + `BACKLOG.md` |
-| Shared      | `crates/shared/<domain>/` | `contract_*` + `taxonomy_*` + `utility_*` | `DATA.md` + `BACKLOG.md`   |
+| Shared      | `crates/shared/` | `contract_*` + `taxonomy_*` + `utility_*` | `DATA.md` + `BACKLOG.md`   |
 
-### AES701 — Shared Folder Purity
+### AES701 — Shared-Crate Purity
 
 | Field      | Value                                                                                                                                                                           |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Fires when | A shared folder holds a `capabilities_*`, `agent_*`, or `surface_*` file (`shared_has_forbidden_files`), or lacks its DATA.md + BACKLOG.md doc pair (`shared_missing_doc_pair`) |
-| Scope      | `shared/` layer folders under member dirs                                                                                                                                       |
+| Fires when | The single flat `shared` crate (`<member>/shared/`) holds a `capabilities_*`, `agent_*`, or `surface_*` file (`shared_has_forbidden_files`), or lacks its DATA.md + BACKLOG.md doc pair (`shared_missing_doc_pair`) |
+| Scope      | The single `shared/` folder under each member dir                                                                                                                               |
 | Fix        | Move misplaced layer files to a feature or surface folder; add DATA.md and BACKLOG.md                                                                                           |
 
 ### AES702 — Feature Folder Health
 
 | Field      | Value                                                                                                                                                                                                                                                                                                                                                                                                   |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Fires when | `feature_missing_agent` (capabilities but no orchestrator), `feature_missing_capability` (orchestrator but no capabilities), `feature_has_forbidden_files` (foreign layer file), `feature_missing_doc_pair` (no FRD.md/BACKLOG.md), `feature_missing_root_container` (no `root_*` composition), `feature_missing_shared_subfolder` (no `shared/src/<feature>/` mirror), `doc_pair_without_orchestrator` |
+| Fires when | `feature_missing_agent` (capabilities but no orchestrator), `feature_missing_capability` (orchestrator but no capabilities), `feature_has_forbidden_files` (foreign layer file), `feature_missing_doc_pair` (no FRD.md/BACKLOG.md), `feature_missing_root_container` (no `root_*` composition), `doc_pair_without_orchestrator` |
 | Scope      | Member subdirectories (`crates/`, `modules/`, `packages/`)                                                                                                                                                                                                                                                                                                                                              |
-| Fix        | Add the missing orchestrator/capabilities file, remove foreign files, add the doc pair, add a `root_*` composition file, or mirror into `shared/src/<feature>/`                                                                                                                                                                                                                                         |
+| Fix        | Add the missing orchestrator/capabilities file, remove foreign files, add the doc pair, or add a `root_*` composition file                                                                                                                                                                                                                                         |
 
 ### AES703 — Surface Folder Purity
 

@@ -4,10 +4,10 @@
 // One test, one assertion about the aggregate responding at all. The other
 // structure-rules suites assert rule behaviour and can take their time; this one
 // is the "is it wired and alive" gate a PR runs on every build.
-use shared_structure_rules::taxonomy_structure_rules_request::StructureRequest;
-use shared_structure_rules::taxonomy_structure_rules_response::StructureResponse;
 use std::time::{Duration, Instant};
 use structure_rules_lint_arwaky::root_structure_rules_container::RootStructureRulesContainer;
+use structure_rules_lint_arwaky::taxonomy_structure_rules_request::StructureRequest;
+use structure_rules_lint_arwaky::taxonomy_structure_rules_response::StructureResponse;
 
 /// The budget this suite holds itself to: smoke stays under 5s.
 const SMOKE_BUDGET: Duration = Duration::from_secs(5);

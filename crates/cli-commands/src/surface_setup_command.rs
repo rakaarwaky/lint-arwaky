@@ -1,8 +1,8 @@
 // PURPOSE: Setup — CLI thin wrapper
 // Calls dispatcher for setup business logic, only adds CLI output.
-use shared_common::ExitCode;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_project_setup::ISetupAggregate;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+use project_setup::ISetupAggregate;
+use shared::ExitCode;
 use std::sync::Arc;
 
 pub fn handle_init(

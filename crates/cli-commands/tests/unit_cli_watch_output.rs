@@ -1,5 +1,5 @@
 use cli_commands::surface_watch_command::format_watch_output;
-use shared_file_watch::WatchOutputEvent;
+use file_watch::WatchOutputEvent;
 
 #[test]
 fn watch_output_formats_start_baseline_changes_and_stop_at_default_verbosity() {

@@ -1,6 +1,6 @@
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_maintenance::contract_maintenance_protocol::ICacheCleanupProtocol;
+use crate::contract_maintenance_protocol::ICacheCleanupProtocol;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use shared::taxonomy_path_vo::FilePath;
 use std::sync::Arc;
 
 // ─── Block 1: Module Declaration ───────────────────────────

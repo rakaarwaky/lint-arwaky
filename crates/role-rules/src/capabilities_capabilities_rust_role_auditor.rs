@@ -9,12 +9,12 @@
 // shared checks in utility_capabilities_role_checker.rs (type budget,
 // implementor, single protocol, block markers, banner hygiene).
 
-use shared_common::taxonomy_lint_vo::LintResult;
-use shared_common::taxonomy_severity_vo::Severity;
-use shared_filesystem::taxonomy_filesystem_vo::{ExternalReferenceMap, FileEntry};
-use shared_role_rules::contract_role_protocol::ICapabilitiesRoleProtocol;
+use crate::contract_role_protocol::ICapabilitiesRoleProtocol;
+use filesystem::taxonomy_filesystem_vo::{ExternalReferenceMap, FileEntry};
+use shared::taxonomy_lint_vo::LintResult;
+use shared::taxonomy_severity_vo::Severity;
 
-use shared_role_rules::utility_capabilities_role_checker;
+use crate::utility_capabilities_role_checker;
 
 // ─── Block 1: Module Declaration ───
 
@@ -179,7 +179,7 @@ impl CapabilitiesRustRoleAuditor {
         // misplacement. When the file has no banners, a bare inherent impl on
         // a raw line before the protocol impl is a violation. Track banner
         // positions so the comparison is by block, not by raw line number.
-        let markers = shared_role_rules::taxonomy_role_rules_vo::capability_block_markers(content);
+        let markers = crate::taxonomy_role_rules_vo::capability_block_markers(content);
         let banner1_idx: Option<usize> = markers.iter().find(|m| m.number == 1).map(|m| m.line - 1);
         let banner2_idx: Option<usize> = markers.iter().find(|m| m.number == 2).map(|m| m.line - 1);
         let banner3_idx: Option<usize> = markers.iter().find(|m| m.number == 3).map(|m| m.line - 1);
@@ -218,7 +218,7 @@ impl CapabilitiesRustRoleAuditor {
                     .trim()
                     .trim_start_matches('<')
                     .trim_end_matches('<');
-                if shared_role_rules::taxonomy_role_rules_entity::is_protocol_trait(trait_name) {
+                if crate::taxonomy_role_rules_entity::is_protocol_trait(trait_name) {
                     protocol_line = Some((i, t.trim_end_matches('{').trim().to_string()));
                 }
             }

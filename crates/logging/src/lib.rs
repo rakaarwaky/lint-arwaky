@@ -14,9 +14,23 @@ pub use agent_logging_orchestrator::LoggingOrchestrator;
 pub use capabilities_subscriber_init::SubscriberInit;
 pub use root_logging_container::LoggingContainer;
 
-// Re-exported so CLI and MCP entry points can import from this crate
-// without adding a second shared-common import.
-pub use shared_logging::AUDIT_TARGET;
-pub use shared_logging::ILoggingAggregate;
-pub use shared_logging::ISubscriberInitProtocol;
-pub use shared_logging::LogVerbosity;
+// ── Kernel/folded re-exports ────────────────────────────────────────────────
+// shared-logging — taxonomy and contract types for the logging feature
+pub mod contract_logging_aggregate;
+pub mod contract_logging_protocol;
+pub mod taxonomy_logging_request;
+pub mod taxonomy_logging_response;
+pub mod taxonomy_logging_vo;
+
+pub use contract_logging_aggregate::ILoggingAggregate;
+pub use contract_logging_protocol::{
+    IFilterBuildProtocol, IPhaseTimerProtocol, ISubscriberInstallProtocol, IWalkerReportProtocol,
+};
+
+// Backward-compat alias: the old single-trait seam kept as a type alias so
+// that existing code importing ISubscriberInitProtocol continues to resolve.
+pub use contract_logging_protocol::ISubscriberInstallProtocol as ISubscriberInitProtocol;
+
+pub use taxonomy_logging_request::{LoggingRequest, LoggingRequestKind};
+pub use taxonomy_logging_response::{LoggingResponse, LoggingResponseKind};
+pub use taxonomy_logging_vo::{AUDIT_TARGET, LogVerbosity, PhaseTimerVO, SkipReason};

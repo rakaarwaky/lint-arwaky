@@ -3,8 +3,8 @@
 // watching `scan -v` sees exactly what's being read and why dirs
 // are skipped.
 
-use shared_logging::contract_logging_protocol::IWalkerReportProtocol;
-use shared_logging::taxonomy_logging_vo::{Count, DurationMs, SkipReason};
+use crate::contract_logging_protocol::IWalkerReportProtocol;
+use crate::taxonomy_logging_vo::{Count, DurationMs, SkipReason};
 use tracing::info;
 
 // ─── Block 1: Module Declaration ───────────────────────────

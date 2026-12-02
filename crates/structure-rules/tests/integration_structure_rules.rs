@@ -5,9 +5,9 @@
 // `RootStructureRulesContainer` so the wiring from root container to
 // orchestrator to the four auditor seams is what is under test. A seam that was
 // never wired shows up here as silence rather than as an error.
-use shared_structure_rules::taxonomy_structure_rules_request::StructureRequest;
-use shared_structure_rules::taxonomy_structure_rules_response::StructureResponse;
 use structure_rules_lint_arwaky::root_structure_rules_container::RootStructureRulesContainer;
+use structure_rules_lint_arwaky::taxonomy_structure_rules_request::StructureRequest;
+use structure_rules_lint_arwaky::taxonomy_structure_rules_response::StructureResponse;
 
 use std::fs;
 use std::path::Path;
@@ -39,7 +39,7 @@ fn has(findings: &[(String, String)], code: &str, violation_type: &str) -> bool 
 }
 
 /// A complete feature folder: both layers plus its doc pair, and the shared
-/// layer subfolder that mirrors the feature.
+/// kernel layer the workspace owes.
 fn write_feature(root: &Path, layout: &str, name: &str) {
     let feature = root.join(layout).join(name);
     write(
@@ -56,14 +56,6 @@ fn write_feature(root: &Path, layout: &str, name: &str) {
     );
     write(&feature.join("FRD.md"), "# FRD\n");
     write(&feature.join("BACKLOG.md"), "# BACKLOG\n");
-    // The shared layer mirror every feature owes (AES702)
-    write(
-        &root
-            .join(layout)
-            .join("shared")
-            .join(format!("src/{name}/contract_{name}_protocol.rs")),
-        &format!("pub trait {}Protocol {{}}\n", name.to_ascii_uppercase()),
-    );
     // The root container every feature owes (AES702)
     write(
         &feature.join(format!("src/root_{name}_container.rs")),
@@ -101,8 +93,7 @@ fn container_orchestrator_answers_a_request_over_a_workspace() {
     let root = tmp.path();
     write_feature(root, "crates", "calc");
     write_complete_test_suite(root, "crates", "calc");
-    // write_feature creates the shared mirror subfolder, so the layer now owes
-    // its doc pair; a complete workspace supplies it.
+    // A complete workspace supplies the shared layer doc pair.
     write(&root.join("crates/shared/DATA.md"), "# DATA\n");
     write(&root.join("crates/shared/BACKLOG.md"), "# BACKLOG\n");
     write(&root.join("crates/shared/FRD.md"), "# Shared — FRD\n");
@@ -185,16 +176,26 @@ fn container_reaches_every_auditor_seam() {
 fn container_resolves_up_to_the_workspace_root_from_a_member_directory() {
     let tmp = tempfile::tempdir().expect("temp dir must be creatable");
     let root = tmp.path();
-    write_feature(root, "crates", "split");
+    // A feature that owes an orchestrator: capabilities + doc pair but no
+    // `agent_*_orchestrator` and no `root_*` container.
+    write(
+        &root.join("crates/split/src/capabilities_split_analyzer.rs"),
+        "pub struct Split;\n",
+    );
+    write(&root.join("crates/split/FRD.md"), "# FRD\n");
+    write(&root.join("crates/split/BACKLOG.md"), "# BACKLOG\n");
+
+    // Scan the member dir itself, the way `scan workspaces-bad/crates` does.
+    // A co-located `taxonomy_*` file is a legal flat-crate member, so it must
+    // NOT fire — but the missing orchestrator does, proving the member-dir scan
+    // still resolves up to the workspace root and sees the feature beneath it.
     write(
         &root.join("crates/split/src/taxonomy_domain_vo.rs"),
         "pub struct Domain;\n",
     );
-
-    // Scan the member dir itself, the way `scan workspaces-bad/crates` does.
     let findings = audit(&root.join("crates"));
     assert!(
-        has(&findings, "AES702", "feature_has_forbidden_files"),
+        has(&findings, "AES702", "feature_missing_agent"),
         "a member-dir scan must resolve up to the workspace root and still see the \
          feature folders beneath it; got {findings:?}"
     );

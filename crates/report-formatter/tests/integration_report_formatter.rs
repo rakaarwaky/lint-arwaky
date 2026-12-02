@@ -1,4 +1,5 @@
 // Integration tests — DI wiring of ReportFormatterDeps into the orchestrator.
+use report_formatter_lint_arwaky::IReportFormatterAggregate;
 use report_formatter_lint_arwaky::agent_report_formatter_orchestrator::{
     ReportFormatterDeps, ReportFormatterOrchestrator,
 };
@@ -6,9 +7,8 @@ use report_formatter_lint_arwaky::capabilities_json_formatter::JsonFormatter;
 use report_formatter_lint_arwaky::capabilities_junit_formatter::JunitFormatter;
 use report_formatter_lint_arwaky::capabilities_sarif_formatter::SarifFormatter;
 use report_formatter_lint_arwaky::capabilities_text_formatter::TextFormatter;
-use shared_cli_commands::{Format, LintResult, ScanReport};
-use shared_common::{AdapterName, ErrorCode, FilePath, LineNumber, LintMessage, Severity};
-use shared_report_formatter::IReportFormatterAggregate;
+use shared::{AdapterName, ErrorCode, FilePath, LineNumber, LintMessage, Severity};
+use shared::{Format, LintResult, ScanReport};
 use std::sync::Arc;
 
 fn make_orchestrator() -> ReportFormatterOrchestrator {
@@ -32,7 +32,7 @@ fn sample_report() -> ScanReport {
             ..Default::default()
         }],
         diagnostics: vec![],
-        score: Some(shared_common::Score::new(70.0)),
+        score: Some(shared::Score::new(70.0)),
     }
 }
 
