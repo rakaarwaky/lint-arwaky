@@ -108,10 +108,18 @@ complete until its regression guard lands (QA #639).
 
 ```bash
 cd <repo-root>
-cargo run --bin lint-arwaky-cli -- scan .
+cargo build --bin lint-arwaky-cli
+./target/debug/lint-arwaky-cli check .
+./target/debug/lint-arwaky-cli scan .
 ```
 
-> `scan .` runs ALL 7 code linters (naming, import, quality, role, orphan, structure, external) on the lint-arwaky codebase itself. Expected: **0 violations**. Document invariants (AES601–AES610) are audited separately with `docs .`.
+> `check .` is the canonical self-lint gate that CI runs (the `lint` job in
+> `.github/workflows/ci.yml`): it builds the in-repo binary and lints the
+> codebase with its own source — the GitHub Release binary is never used
+> because it lags behind `main`. `scan .` runs ALL 7 code linters
+> (naming, import, quality, role, orphan, structure, external) on the
+> lint-arwaky codebase itself. Expected: **0 violations**. Document
+> invariants (AES601–AES610) are audited separately with `docs .`.
 
 ### 2.2 Scan Test Projects
 
