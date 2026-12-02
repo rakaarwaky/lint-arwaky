@@ -632,10 +632,9 @@ fn aes203_trait_map_no_match_still_flags() {
 
 #[test]
 fn aes203_trait_map_last_segment_match() {
-    // Import full path "import_rules_lint_arwaky::traits::MyTrait" — the map has "MyTrait"
-    let content =
-        "use import_rules_lint_arwaky::traits::MyTrait;\n\nfn main() {\n    let _ = Foo;\n}\n";
-    let imports = vec![rust_use("import_rules_lint_arwaky::traits::MyTrait")];
+    // Import full path "crate::traits::MyTrait" — the map has "MyTrait"
+    let content = "use crate::traits::MyTrait;\n\nfn main() {\n    let _ = Foo;\n}\n";
+    let imports = vec![rust_use("crate::traits::MyTrait")];
     let used_ids = vec![SymbolName::new("Foo")];
 
     let mut traits = HashMap::new();
