@@ -121,7 +121,7 @@ Group 1 enforces file naming conventions to ensure clarity and consistency acros
 | support (`regression_`, `behavioral_`, `mock_`, `fixture_`) | `tests/`          | auxiliary fixtures / regression markers               |
 | any                                                         | outside both dirs | no test-type prefix required                          |
 
-**Skipped by default (no exception config needed):** `conftest.py` (pytest's auto-discovered shared fixture file), plus the barrels `mod.rs`, `lib.rs`, `__init__.py`, `index.ts`, `index.js` — none carries a test of its own.
+**Skipped by default (no exception config needed):** `conftest.py` , plus the barrels `mod.rs`, `lib.rs`, `__init__.py`, `index.ts`, `index.js` .
 
 ---
 
@@ -450,8 +450,6 @@ Group 6 enforces document structure, cross-reference integrity, and template con
 | Line drift        | A non-placeholder line of the document's own template was edited away from its scaffolded shape |
 | Heading structure | Zero or >1 H1; a required H2 is absent; an H2 outside required ∪ allowed                        |
 | Crosslinks        | Reference section is missing one of the document's required link targets                        |
-
-The table below lists only the **doc-specific** invariants. Every row also answers the three shared invariants above with the doc's own AES stamp. "Entry carries aspect H4s" means the entry section holds its per-aspect H4 subsections, in order, with at least the seed-minimum rows.
 
 ### Document × Invariant
 
