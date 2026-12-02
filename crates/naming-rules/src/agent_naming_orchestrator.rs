@@ -1,18 +1,16 @@
 // PURPOSE: NamingOrchestrator — agent that orchestrates naming rule checks
-use shared_common::taxonomy_layer_vo::LayerMapVO;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_path_vo::FilePathList;
-use shared_common::taxonomy_violation_item_vo::ViolationItem;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
-use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
-use shared_naming_rules::contract_naming_checker_protocol::{
-    INamingConventionProtocol, ISuffixPolicyProtocol,
-};
-use shared_naming_rules::contract_naming_runner_aggregate::INamingRunnerAggregate;
-use shared_naming_rules::contract_test_file_prefix_protocol::ITestFilePrefixProtocol;
-use shared_naming_rules::taxonomy_naming_audit_stats_vo::NamingAuditStats;
-use shared_naming_rules::taxonomy_naming_rules_request::NamingRequest;
-use shared_naming_rules::taxonomy_naming_rules_response::NamingResponse;
+use crate::contract_naming_checker_protocol::{INamingConventionProtocol, ISuffixPolicyProtocol};
+use crate::contract_naming_runner_aggregate::INamingRunnerAggregate;
+use crate::contract_test_file_prefix_protocol::ITestFilePrefixProtocol;
+use crate::taxonomy_naming_audit_stats_vo::NamingAuditStats;
+use crate::taxonomy_naming_rules_request::NamingRequest;
+use crate::taxonomy_naming_rules_response::NamingResponse;
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
+use filesystem::taxonomy_filesystem_vo::FileEntry;
+use shared::taxonomy_layer_vo::LayerMapVO;
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePathList;
+use shared::taxonomy_violation_item_vo::ViolationItem;
 use std::sync::Arc;
 
 // ─── Block 1: Module Declaration ──────────────────────────────

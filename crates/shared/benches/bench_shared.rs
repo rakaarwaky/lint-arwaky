@@ -1,9 +1,9 @@
 use criterion::{Criterion, criterion_group, criterion_main};
 
-fn bench_shared_common(c: &mut Criterion) {
+fn bench_shared(c: &mut Criterion) {
     c.bench_function("shared_path_normalize", |b| {
         b.iter(|| {
-            let path = shared_common::taxonomy_path_vo::FilePath::new(
+            let path = shared::taxonomy_path_vo::FilePath::new(
                 "/home/user/../../project/src/main.rs".to_string(),
             )
             .unwrap();
@@ -12,5 +12,5 @@ fn bench_shared_common(c: &mut Criterion) {
     });
 }
 
-criterion_group!(benches, bench_shared_common);
+criterion_group!(benches, bench_shared);
 criterion_main!(benches);

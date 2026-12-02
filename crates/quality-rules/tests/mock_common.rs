@@ -4,12 +4,12 @@
 //! linked into consuming crates' tests via `#[path]`; it is not part of this
 //! directory, which holds only the helpers declared below.
 
-use shared_common::taxonomy_common_vo::LineNumber;
-use shared_common::taxonomy_error_vo::ErrorCode;
-use shared_common::taxonomy_lint_vo::LintResult;
-use shared_common::taxonomy_message_vo::LintMessage;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_severity_vo::Severity;
+use shared::taxonomy_common_vo::LineNumber;
+use shared::taxonomy_error_vo::ErrorCode;
+use shared::taxonomy_lint_vo::LintResult;
+use shared::taxonomy_message_vo::LintMessage;
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_severity_vo::Severity;
 
 pub fn fp(path: &str) -> FilePath {
     FilePath::new(path.to_string()).expect("valid file path in test")

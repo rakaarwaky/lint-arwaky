@@ -1,5 +1,5 @@
 // Acceptance tests — file watch operations produce valid results.
-use shared_file_watch::IWatchAggregate;
+use file_watch_lint_arwaky::IWatchAggregate;
 use std::sync::Arc;
 
 fn make_orch() -> Arc<dyn IWatchAggregate> {

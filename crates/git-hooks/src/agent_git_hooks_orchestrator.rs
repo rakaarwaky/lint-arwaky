@@ -7,17 +7,17 @@
 // The orchestrator composes four protocol seams (one per FR) and holds no
 // logic of its own — it is pure composition.
 
-use shared_common::taxonomy_job_vo::SuccessStatus;
-use shared_common::taxonomy_layer_vo::Identity;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_git_hooks::contract_git_hooks_aggregate::IGitHooksAggregate;
-use shared_git_hooks::contract_git_hooks_protocol::IConfigInitProtocol;
-use shared_git_hooks::contract_git_hooks_protocol::IDiffDetectionProtocol;
-use shared_git_hooks::contract_git_hooks_protocol::IHookInstallProtocol;
-use shared_git_hooks::contract_git_hooks_protocol::IHookUninstallProtocol;
-use shared_git_hooks::taxonomy_git_hooks_error::GitHookError;
-use shared_git_hooks::taxonomy_git_hooks_request::GitHooksRequest;
-use shared_git_hooks::taxonomy_git_hooks_response::GitHooksResponse;
+use crate::contract_git_hooks_aggregate::IGitHooksAggregate;
+use crate::contract_git_hooks_protocol::IConfigInitProtocol;
+use crate::contract_git_hooks_protocol::IDiffDetectionProtocol;
+use crate::contract_git_hooks_protocol::IHookInstallProtocol;
+use crate::contract_git_hooks_protocol::IHookUninstallProtocol;
+use crate::taxonomy_git_hooks_error::GitHookError;
+use crate::taxonomy_git_hooks_request::GitHooksRequest;
+use crate::taxonomy_git_hooks_response::GitHooksResponse;
+use shared::taxonomy_job_vo::SuccessStatus;
+use shared::taxonomy_layer_vo::Identity;
+use shared::taxonomy_path_vo::FilePath;
 
 use std::sync::Arc;
 
@@ -78,7 +78,7 @@ impl GitHooksOrchestrator {
         self.hook_install.as_ref()
     }
 
-    pub fn run_git_hooks_check(&self, path: &FilePath) -> shared_cli_commands::LintResultList {
+    pub fn run_git_hooks_check(&self, path: &FilePath) -> shared::LintResultList {
         self.diff_detection.run_git_diff_check(path)
     }
 
@@ -90,17 +90,14 @@ impl GitHooksOrchestrator {
         self.hook_uninstall.uninstall_pre_commit()
     }
 
-    pub fn initialize_config(
-        &self,
-        path: &str,
-    ) -> shared_common::taxonomy_message_vo::DescriptionVO {
+    pub fn initialize_config(&self, path: &str) -> shared::taxonomy_message_vo::DescriptionVO {
         self.config_init.initialize_config(path)
     }
 
     pub fn update_ignore_rule(
         &self,
-        request: shared_git_hooks::HookIgnoreUpdateVO,
-    ) -> shared_common::taxonomy_message_vo::DescriptionVO {
+        request: crate::HookIgnoreUpdateVO,
+    ) -> shared::taxonomy_message_vo::DescriptionVO {
         self.config_init.update_ignore_rule(request)
     }
 

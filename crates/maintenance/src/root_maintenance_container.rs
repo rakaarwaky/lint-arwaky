@@ -1,11 +1,11 @@
 use crate::agent_maintenance_orchestrator::{MaintenanceCommandsOrchestrator, MaintenanceDeps};
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_maintenance::contract_maintenance_aggregate::IMaintenanceAggregate;
-use shared_maintenance::contract_maintenance_protocol::{
+use crate::contract_maintenance_aggregate::IMaintenanceAggregate;
+use crate::contract_maintenance_protocol::{
     IAdapterHealthProtocol, ICacheCleanupProtocol, IDependencyReportProtocol, IDoctorProtocol,
     IProjectStatsProtocol, ISecurityScanProtocol, ISelfUpdateProtocol, IToolUpdateProtocol,
 };
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use std::sync::Arc;
 
 pub struct MaintenanceContainer {

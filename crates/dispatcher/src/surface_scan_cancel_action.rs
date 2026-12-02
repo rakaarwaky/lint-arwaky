@@ -7,18 +7,18 @@
 //
 // `CancellableScanOutcome` and `collect_scan_with_cancel` are re-exported from
 // `surface_check_action` so existing import paths stay valid.
-use shared_common::FilePath;
-use shared_common::ViolationItem;
+use shared::FilePath;
+use shared::ViolationItem;
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use shared_config_system::ConfigRequest;
-use shared_filesystem::FilesystemRequest;
-use shared_import_rules::taxonomy_import_rules_request::ImportRequest;
-use shared_naming_rules::taxonomy_naming_rules_request::NamingRequest;
-use shared_orphan_rules::OrphanRequest;
-use shared_quality_rules::CodeAnalysisRequest;
-use shared_role_rules::taxonomy_role_rules_request::RoleRequest;
+use config_system::ConfigRequest;
+use filesystem::FilesystemRequest;
+use import_rules::taxonomy_import_rules_request::ImportRequest;
+use naming_rules::taxonomy_naming_rules_request::NamingRequest;
+use orphan_rules::OrphanRequest;
+use quality_rules::CodeAnalysisRequest;
+use role_rules::taxonomy_role_rules_request::RoleRequest;
 
 use crate::surface_check_action::{
     ScanAggregates, ScanOptions, apply_filter, build_entries, build_import_map,
@@ -77,7 +77,7 @@ where
         None => root.clone(),
     };
     // Always scan the full workspace root; the scope only narrows the report.
-    let scope = shared_cli_commands::classify_scan_scope(&root, &target_path);
+    let scope = shared::classify_scan_scope(&root, &target_path);
     let scan_root = root.clone();
     let report_target = Path::new(&target_path);
     let workspace_root = Path::new(&root);
@@ -248,7 +248,7 @@ fn run_all_linters_in_process_cancel(
         .orphan
         .execute(OrphanRequest::scan(
             &root_fp,
-            &shared_common::taxonomy_common_vo::PatternList::new(ignored.clone()),
+            &shared::taxonomy_common_vo::PatternList::new(ignored.clone()),
         ))
         .into_detailed_scan_outcome();
     if orphan_unread > 0 {
@@ -306,7 +306,7 @@ fn run_all_linters_in_process_cancel(
             seam.aggregate.as_ref(),
             agg.config_file_reader.as_ref(),
         );
-        let context = shared_external_lint::taxonomy_external_lint_vo::ExternalLintContext {
+        let context = external_lint::taxonomy_external_lint_vo::ExternalLintContext {
             has_rust,
             has_python,
             has_js,
@@ -320,12 +320,10 @@ fn run_all_linters_in_process_cancel(
         };
         let mut external: Vec<ViolationItem> = agg
             .external
-            .execute(
-                shared_external_lint::ExternalLintRequest::scan_all_with_context(
-                    &ext_target_fp,
-                    &context,
-                ),
-            )
+            .execute(external_lint::ExternalLintRequest::scan_all_with_context(
+                &ext_target_fp,
+                &context,
+            ))
             .into_violations()
             .values
             .iter()

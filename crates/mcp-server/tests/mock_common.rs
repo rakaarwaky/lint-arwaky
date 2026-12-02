@@ -13,42 +13,42 @@ use std::sync::Arc;
 
 use mcp_server_lint_arwaky::surface_mcp_action_command::{McpActionSurface, McpServerDependencies};
 
-use shared_auto_fix::IFixAggregate;
-use shared_auto_fix::taxonomy_auto_fix_request::FixRequest;
-use shared_auto_fix::taxonomy_auto_fix_response::FixResponse;
-use shared_doc_rules::IDocRunnerAggregate;
-use shared_doc_rules::taxonomy_doc_rules_request::DocRequest;
-use shared_doc_rules::taxonomy_doc_rules_response::DocResponse;
-use shared_external_lint::IExternalLintAggregate;
-use shared_external_lint::taxonomy_external_lint_request::ExternalLintRequest;
-use shared_external_lint::taxonomy_external_lint_response::ExternalLintResponse;
-use shared_git_hooks::IGitHooksAggregate;
-use shared_git_hooks::taxonomy_git_hooks_request::GitHooksRequest;
-use shared_git_hooks::taxonomy_git_hooks_response::GitHooksResponse;
-use shared_import_rules::contract_import_runner_aggregate::IImportRunnerAggregate;
-use shared_import_rules::taxonomy_import_rules_request::ImportRequest;
-use shared_import_rules::taxonomy_import_rules_response::ImportResponse;
-use shared_maintenance::IMaintenanceAggregate;
-use shared_maintenance::taxonomy_maintenance_request::MaintenanceRequest;
-use shared_maintenance::taxonomy_maintenance_response::MaintenanceResponse;
-use shared_naming_rules::contract_naming_runner_aggregate::INamingRunnerAggregate;
-use shared_naming_rules::taxonomy_naming_rules_request::NamingRequest;
-use shared_naming_rules::taxonomy_naming_rules_response::NamingResponse;
-use shared_orphan_rules::contract_orphan_aggregate::IOrphanAggregate;
-use shared_orphan_rules::taxonomy_orphan_rules_request::OrphanRequest;
-use shared_orphan_rules::taxonomy_orphan_rules_response::OrphanResponse;
-use shared_project_setup::ISetupAggregate;
-use shared_project_setup::taxonomy_project_setup_request::SetupRequest;
-use shared_project_setup::taxonomy_project_setup_response::SetupResponse;
-use shared_quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
-use shared_quality_rules::taxonomy_quality_rules_request::CodeAnalysisRequest;
-use shared_quality_rules::taxonomy_quality_rules_response::CodeAnalysisResponse;
-use shared_role_rules::contract_role_runner_aggregate::IRoleRunnerAggregate;
-use shared_role_rules::taxonomy_role_rules_request::RoleRequest;
-use shared_role_rules::taxonomy_role_rules_response::RoleResponse;
-use shared_structure_rules::contract_structure_aggregate::IStructureAggregate;
-use shared_structure_rules::taxonomy_structure_rules_request::StructureRequest;
-use shared_structure_rules::taxonomy_structure_rules_response::StructureResponse;
+use auto_fix::IFixAggregate;
+use auto_fix::taxonomy_auto_fix_request::FixRequest;
+use auto_fix::taxonomy_auto_fix_response::FixResponse;
+use doc_rules::IDocRunnerAggregate;
+use doc_rules::taxonomy_doc_rules_request::DocRequest;
+use doc_rules::taxonomy_doc_rules_response::DocResponse;
+use external_lint::IExternalLintAggregate;
+use external_lint::taxonomy_external_lint_request::ExternalLintRequest;
+use external_lint::taxonomy_external_lint_response::ExternalLintResponse;
+use git_hooks::IGitHooksAggregate;
+use git_hooks::taxonomy_git_hooks_request::GitHooksRequest;
+use git_hooks::taxonomy_git_hooks_response::GitHooksResponse;
+use import_rules::contract_import_runner_aggregate::IImportRunnerAggregate;
+use import_rules::taxonomy_import_rules_request::ImportRequest;
+use import_rules::taxonomy_import_rules_response::ImportResponse;
+use maintenance::IMaintenanceAggregate;
+use maintenance::taxonomy_maintenance_request::MaintenanceRequest;
+use maintenance::taxonomy_maintenance_response::MaintenanceResponse;
+use naming_rules::contract_naming_runner_aggregate::INamingRunnerAggregate;
+use naming_rules::taxonomy_naming_rules_request::NamingRequest;
+use naming_rules::taxonomy_naming_rules_response::NamingResponse;
+use orphan_rules::contract_orphan_aggregate::IOrphanAggregate;
+use orphan_rules::taxonomy_orphan_rules_request::OrphanRequest;
+use orphan_rules::taxonomy_orphan_rules_response::OrphanResponse;
+use project_setup::ISetupAggregate;
+use project_setup::taxonomy_project_setup_request::SetupRequest;
+use project_setup::taxonomy_project_setup_response::SetupResponse;
+use quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
+use quality_rules::taxonomy_quality_rules_request::CodeAnalysisRequest;
+use quality_rules::taxonomy_quality_rules_response::CodeAnalysisResponse;
+use role_rules::contract_role_runner_aggregate::IRoleRunnerAggregate;
+use role_rules::taxonomy_role_rules_request::RoleRequest;
+use role_rules::taxonomy_role_rules_response::RoleResponse;
+use structure_rules::contract_structure_aggregate::IStructureAggregate;
+use structure_rules::taxonomy_structure_rules_request::StructureRequest;
+use structure_rules::taxonomy_structure_rules_response::StructureResponse;
 
 // ─── Stub aggregates (never invoked by the tested code paths) ──────
 
@@ -174,10 +174,9 @@ fn make_action_surface_with(allow_mutations: bool) -> McpActionSurface {
         orphan_factory: Arc::new(|_config, _fs, _ws| -> Arc<dyn IOrphanAggregate> {
             unimplemented!("QA #641 test stub: orphan factory is not exercised")
         }),
-        parse_config_yaml: shared_config_system::utility_config_parser::parse_config_yaml,
-        parse_adapter_names:
-            shared_config_system::utility_config_parser::parse_adapter_names_from_yaml,
-        parse_score_threshold: shared_config_system::utility_config_parser::parse_score_threshold,
+        parse_config_yaml: config_system::utility_config_parser::parse_config_yaml,
+        parse_adapter_names: config_system::utility_config_parser::parse_adapter_names_from_yaml,
+        parse_score_threshold: config_system::utility_config_parser::parse_score_threshold,
         server_version: "0.0.0-qa-test".to_string(),
         // The config tests hand this surface their own `tempfile::TempDir`
         // paths, so the confinement root has to contain them. Confinement

@@ -3,6 +3,7 @@
 #[path = "../../shared/tests/mock_filesystem.rs"]
 mod mock_filesystem;
 
+use config_system::ArchitectureConfig;
 use mock_filesystem::{mock_filesystem, mock_workspace};
 use orphan_rules_lint_arwaky::agent_orphan_orchestrator::{ArchOrphanAnalyzer, ArchOrphanDeps};
 use orphan_rules_lint_arwaky::capabilities_orphan_agent_analyzer::AgentOrphanAnalyzer;
@@ -12,10 +13,9 @@ use orphan_rules_lint_arwaky::capabilities_orphan_surfaces_analyzer::SurfacesOrp
 use orphan_rules_lint_arwaky::capabilities_orphan_taxonomy_analyzer::TaxonomyOrphanAnalyzer;
 use orphan_rules_lint_arwaky::capabilities_orphan_utility_analyzer::UtilityOrphanAnalyzer;
 use orphan_rules_lint_arwaky::root_orphan_detector_container::OrphanContainer;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_severity_vo::Severity;
-use shared_config_system::ArchitectureConfig;
-use shared_orphan_rules::{IOrphanAggregate, OrphanFileListVO, OrphanRequest};
+use orphan_rules_lint_arwaky::{IOrphanAggregate, OrphanFileListVO, OrphanRequest};
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_severity_vo::Severity;
 use std::sync::Arc;
 
 #[test]

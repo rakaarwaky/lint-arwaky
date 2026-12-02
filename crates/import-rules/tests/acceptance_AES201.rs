@@ -1,14 +1,14 @@
 // PURPOSE: Acceptance tests — AES201 forbidden import detection.
 // Verifies: taxonomy→capabilities, surface→agent, capabilities→agent, etc.
+use config_system::ArchitectureConfig;
+use import_rules_lint_arwaky::IImportForbiddenProtocol;
 use import_rules_lint_arwaky::capabilities_import_forbidden_checker::ArchImportForbiddenChecker;
-use shared_common::NamingConfig;
-use shared_common::taxonomy_common_vo::{BooleanVO, Count, PatternList};
-use shared_common::taxonomy_layer_vo::LayerNameVO;
-use shared_common::taxonomy_layer_vo::{LayerDefinition, LayerMapVO};
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_path_vo::FilePathList;
-use shared_config_system::ArchitectureConfig;
-use shared_import_rules::IImportForbiddenProtocol;
+use shared::NamingConfig;
+use shared::taxonomy_common_vo::{BooleanVO, Count, PatternList};
+use shared::taxonomy_layer_vo::LayerNameVO;
+use shared::taxonomy_layer_vo::{LayerDefinition, LayerMapVO};
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePathList;
 use std::collections::HashMap;
 
 /// Full AES config with 3 layers and their forbidden/allowed rules.
@@ -67,7 +67,7 @@ fn detect(content: &str, file: &str) -> usize {
     check_file(content, file).len()
 }
 
-fn check_file(content: &str, file: &str) -> Vec<shared_cli_commands::LintResult> {
+fn check_file(content: &str, file: &str) -> Vec<shared::LintResult> {
     let checker = ArchImportForbiddenChecker::new();
     let (config, layer_map) = aes_config();
     let result = checker
@@ -171,7 +171,7 @@ fn surface_config() -> (ArchitectureConfig, LayerMapVO) {
     (config, layer_map)
 }
 
-fn detect_surface(content: &str) -> Vec<shared_cli_commands::LintResult> {
+fn detect_surface(content: &str) -> Vec<shared::LintResult> {
     let checker = ArchImportForbiddenChecker::new();
     let (config, layer_map) = surface_config();
     let result = checker
@@ -381,12 +381,12 @@ fn aes201_falls_back_to_index_when_entry_line_is_zero() {
     let mut imports_map = HashMap::new();
     imports_map.insert(
         file_path.to_string(),
-        vec![shared_filesystem::taxonomy_filesystem_vo::ImportEntry {
+        vec![filesystem::taxonomy_filesystem_vo::ImportEntry {
             source_file: std::path::PathBuf::from(file_path),
             raw_path: "agent::runner".to_string(),
             resolved_path: None,
-            import_type: shared_filesystem::taxonomy_filesystem_vo::ImportType::Use,
-            language: shared_filesystem::taxonomy_filesystem_vo::Language::Rust,
+            import_type: filesystem::taxonomy_filesystem_vo::ImportType::Use,
+            language: filesystem::taxonomy_filesystem_vo::Language::Rust,
             is_dynamic: false,
             is_resolved: false,
             symbols: Vec::new(),

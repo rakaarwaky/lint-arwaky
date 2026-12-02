@@ -7,12 +7,15 @@ license = "MIT"
 repository = "https://github.com/rakaarwaky/lint-arwaky"
 publish = true
 
+# The shared build script runs this crate's Comrak doc-rules codegen.
+build = "../shared/build.rs"
+
 [lints]
 workspace = true
 
 [dependencies]
-shared-common.workspace = true
-shared-doc-rules.workspace = true
+shared.workspace = true
+serde.workspace = true
 regex.workspace = true
 
 [dev-dependencies]
@@ -20,7 +23,10 @@ criterion = { version = "0.8.2", features = ["html_reports"] }
 tempfile = "3"
 serde_json.workspace = true
 dispatcher.workspace = true
-shared-config-system.workspace = true
+config-system.workspace = true
+
+[build-dependencies]
+comrak.workspace = true
 
 [[bench]]
 name = "bench_doc_rules"

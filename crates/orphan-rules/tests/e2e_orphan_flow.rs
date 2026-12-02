@@ -1,6 +1,8 @@
 // E2E tests — full pipeline: temp dir with orphaned files → scan → verify orphans detected.
-use shared_orphan_rules::taxonomy_orphan_rules_vo::{OrphanEntryPatternListVO, OrphanFileListVO};
-use shared_orphan_rules::utility_orphan_filename::{
+use orphan_rules_lint_arwaky::taxonomy_orphan_rules_vo::{
+    OrphanEntryPatternListVO, OrphanFileListVO,
+};
+use orphan_rules_lint_arwaky::utility_orphan_filename::{
     file_basename, file_stem, file_suffix, identify_entry_points,
 };
 
@@ -232,14 +234,14 @@ fn e2e_synthetic_workspace_orphan_scan() {
     // Create a capabilities file that imports taxonomy_used
     std::fs::write(
         root.join("src/capabilities_handler.rs"),
-        "use crate::taxonomy_used::UsedType;\npub fn handle() -> UsedType { UsedType }\n",
+        "use orphan_rules_lint_arwaky::taxonomy_used::UsedType;\npub fn handle() -> UsedType { UsedType }\n",
     )
     .unwrap();
 
     // Create an entry point file
     std::fs::write(
         root.join("src/root_main_entry.rs"),
-        "use crate::capabilities_handler;\npub fn main() { capabilities_handler::handle(); }\n",
+        "use orphan_rules_lint_arwaky::capabilities_handler;\npub fn main() { capabilities_handler::handle(); }\n",
     )
     .unwrap();
 

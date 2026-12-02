@@ -5,15 +5,15 @@ use external_lint_lint_arwaky::capabilities_py_ruff_adapter::RuffAdapter;
 #[path = "../../shared/tests/mock_filesystem.rs"]
 mod mock_filesystem;
 
+use external_lint_lint_arwaky::ICommandExecutorProtocol;
+use external_lint_lint_arwaky::taxonomy_duration_vo::Timeout;
 use mock_filesystem::MockFilesystem;
-use shared_common::taxonomy_adapter_error::LinterOperationError;
-use shared_common::taxonomy_adapter_name_vo::AdapterName;
-use shared_common::taxonomy_common_vo::PatternList;
-use shared_common::taxonomy_job_vo::ResponseData;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_severity_vo::Severity;
-use shared_external_lint::ICommandExecutorProtocol;
-use shared_external_lint::taxonomy_duration_vo::Timeout;
+use shared::taxonomy_adapter_error::LinterOperationError;
+use shared::taxonomy_adapter_name_vo::AdapterName;
+use shared::taxonomy_common_vo::PatternList;
+use shared::taxonomy_job_vo::ResponseData;
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_severity_vo::Severity;
 use std::sync::Arc;
 
 /// Backs the FR-006 `ICommandExecutorProtocol` seam: raw execution plus the
@@ -136,11 +136,11 @@ fn unknown_code_defaults_to_medium() {
 /// `ruff::<code>` so `ignored_rules` can match them.
 #[test]
 fn scan_stores_tool_qualified_ruff_code() {
-    use shared_common::taxonomy_adapter_error::LinterOperationError;
-    use shared_common::taxonomy_adapter_name_vo::AdapterName;
-    use shared_common::taxonomy_job_vo::ResponseData;
-    use shared_common::taxonomy_path_vo::FilePath;
-    use shared_external_lint::contract_external_lint_protocol::ILinterAdapterProtocol;
+    use external_lint_lint_arwaky::contract_external_lint_protocol::ILinterAdapterProtocol;
+    use shared::taxonomy_adapter_error::LinterOperationError;
+    use shared::taxonomy_adapter_name_vo::AdapterName;
+    use shared::taxonomy_job_vo::ResponseData;
+    use shared::taxonomy_path_vo::FilePath;
     use std::sync::Mutex;
 
     #[derive(Default)]
@@ -150,9 +150,9 @@ fn scan_stores_tool_qualified_ruff_code() {
     impl ICommandExecutorProtocol for RuffFindingExecutor {
         fn execute_command(
             &self,
-            _: shared_common::taxonomy_common_vo::PatternList,
+            _: shared::taxonomy_common_vo::PatternList,
             _: FilePath,
-            _: Option<shared_external_lint::taxonomy_duration_vo::Timeout>,
+            _: Option<external_lint_lint_arwaky::taxonomy_duration_vo::Timeout>,
         ) -> anyhow::Result<ResponseData> {
             Ok(ResponseData::default())
         }
@@ -215,11 +215,11 @@ fn scan_stores_tool_qualified_ruff_code() {
 /// as a command argument.
 #[test]
 fn relative_scan_target_is_canonicalized_to_absolute_in_cmd() {
-    use shared_common::taxonomy_adapter_error::LinterOperationError;
-    use shared_common::taxonomy_adapter_name_vo::AdapterName;
-    use shared_common::taxonomy_job_vo::ResponseData;
-    use shared_common::taxonomy_path_vo::FilePath;
-    use shared_external_lint::contract_external_lint_protocol::ILinterAdapterProtocol;
+    use external_lint_lint_arwaky::contract_external_lint_protocol::ILinterAdapterProtocol;
+    use shared::taxonomy_adapter_error::LinterOperationError;
+    use shared::taxonomy_adapter_name_vo::AdapterName;
+    use shared::taxonomy_job_vo::ResponseData;
+    use shared::taxonomy_path_vo::FilePath;
     use std::sync::Mutex;
 
     #[derive(Default)]
@@ -229,9 +229,9 @@ fn relative_scan_target_is_canonicalized_to_absolute_in_cmd() {
     impl ICommandExecutorProtocol for CapturingLintExecutor {
         fn execute_command(
             &self,
-            _: shared_common::taxonomy_common_vo::PatternList,
+            _: shared::taxonomy_common_vo::PatternList,
             _: FilePath,
-            _: Option<shared_external_lint::taxonomy_duration_vo::Timeout>,
+            _: Option<external_lint_lint_arwaky::taxonomy_duration_vo::Timeout>,
         ) -> anyhow::Result<ResponseData> {
             Ok(ResponseData::default())
         }

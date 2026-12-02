@@ -4,14 +4,14 @@
 // utility_agent_role_checker.rs so all three auditors share one copy.
 // The language-specific checks stay here.
 
-use shared_common::taxonomy_lint_vo::LintResult;
-use shared_common::taxonomy_severity_vo::Severity;
-use shared_filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
-use shared_role_rules::contract_role_protocol::IAgentRoleProtocol;
-use shared_role_rules::taxonomy_role_rules_constant::AGENT_FORBIDDEN_IO_TYPESCRIPT;
+use crate::contract_role_protocol::IAgentRoleProtocol;
+use crate::taxonomy_role_rules_constant::AGENT_FORBIDDEN_IO_TYPESCRIPT;
+use filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
+use shared::taxonomy_lint_vo::LintResult;
+use shared::taxonomy_severity_vo::Severity;
 
-use shared_role_rules::utility_agent_role_checker;
-use shared_role_rules::utility_agent_role_io_checker;
+use crate::utility_agent_role_checker;
+use crate::utility_agent_role_io_checker;
 
 // ─── Block 1: Module Declaration ────────────────────────────
 

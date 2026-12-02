@@ -22,8 +22,8 @@ mod mock_common;
 use std::collections::HashSet;
 
 use dispatcher_lint_arwaky::surface_check_action::{ScanAggregates, ScanOptions, collect_scan};
-use shared_common::ViolationItem;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::ViolationItem;
+use shared::taxonomy_path_vo::FilePath;
 
 // ── Test helpers ──────────────────────────────────────────────────────────
 

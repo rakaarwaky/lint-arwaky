@@ -10,18 +10,18 @@ mod mock_filesystem;
 
 use std::sync::Arc;
 
-use shared_common::taxonomy_adapter_error::LinterOperationError;
-use shared_common::taxonomy_adapter_name_vo::AdapterName;
-use shared_common::taxonomy_job_vo::ResponseData;
-use shared_common::taxonomy_lint_vo::{LintResult, LintResultList};
-use shared_common::taxonomy_message_vo::ComplianceStatus;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_severity_vo::Severity;
-use shared_external_lint::ICommandExecutorProtocol;
-use shared_external_lint::IJsToolResolutionProtocol;
-use shared_external_lint::contract_external_lint_aggregate::IExternalLintAggregate;
-use shared_external_lint::contract_external_lint_protocol::IExternalLintSelectorProtocol;
-use shared_external_lint::contract_external_lint_protocol::ILinterAdapterProtocol;
+use external_lint_lint_arwaky::ICommandExecutorProtocol;
+use external_lint_lint_arwaky::IJsToolResolutionProtocol;
+use external_lint_lint_arwaky::contract_external_lint_aggregate::IExternalLintAggregate;
+use external_lint_lint_arwaky::contract_external_lint_protocol::IExternalLintSelectorProtocol;
+use external_lint_lint_arwaky::contract_external_lint_protocol::ILinterAdapterProtocol;
+use shared::taxonomy_adapter_error::LinterOperationError;
+use shared::taxonomy_adapter_name_vo::AdapterName;
+use shared::taxonomy_job_vo::ResponseData;
+use shared::taxonomy_lint_vo::{LintResult, LintResultList};
+use shared::taxonomy_message_vo::ComplianceStatus;
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_severity_vo::Severity;
 use std::collections::HashMap;
 
 use mock_filesystem::MockFilesystem;
@@ -32,9 +32,9 @@ struct MockCmdExecutor;
 impl ICommandExecutorProtocol for MockCmdExecutor {
     fn execute_command(
         &self,
-        _: shared_common::taxonomy_common_vo::PatternList,
+        _: shared::taxonomy_common_vo::PatternList,
         _: FilePath,
-        _: Option<shared_external_lint::taxonomy_duration_vo::Timeout>,
+        _: Option<external_lint_lint_arwaky::taxonomy_duration_vo::Timeout>,
     ) -> anyhow::Result<ResponseData> {
         Ok(ResponseData::default())
     }
@@ -48,7 +48,7 @@ impl ICommandExecutorProtocol for MockCmdExecutor {
         _: f64,
         _: Option<AdapterName>,
         _: &FilePath,
-    ) -> Result<ResponseData, shared_common::taxonomy_adapter_error::LinterOperationError> {
+    ) -> Result<ResponseData, shared::taxonomy_adapter_error::LinterOperationError> {
         Ok(ResponseData::default())
     }
     fn exec_cmd_adapter(
@@ -57,7 +57,7 @@ impl ICommandExecutorProtocol for MockCmdExecutor {
         _: FilePath,
         _: f64,
         _: AdapterName,
-    ) -> Result<ResponseData, shared_common::taxonomy_adapter_error::LinterOperationError> {
+    ) -> Result<ResponseData, shared::taxonomy_adapter_error::LinterOperationError> {
         Ok(ResponseData::default())
     }
 }
@@ -67,7 +67,7 @@ struct MockJsResolution;
 impl IJsToolResolutionProtocol for MockJsResolution {
     fn resolve_js_cmd(
         &self,
-        _: &shared_common::taxonomy_adapter_name_vo::ToolName,
+        _: &shared::taxonomy_adapter_name_vo::ToolName,
         _: Vec<String>,
         _: &FilePath,
     ) -> Option<Vec<String>> {
@@ -79,15 +79,13 @@ impl IJsToolResolutionProtocol for MockJsResolution {
     fn js_apply_fix(
         &self,
         _: &FilePath,
-        _: &shared_common::taxonomy_adapter_name_vo::ToolName,
+        _: &shared::taxonomy_adapter_name_vo::ToolName,
         _: &str,
     ) -> Result<
-        shared_common::taxonomy_message_vo::ComplianceStatus,
-        shared_common::taxonomy_adapter_error::LinterOperationError,
+        shared::taxonomy_message_vo::ComplianceStatus,
+        shared::taxonomy_adapter_error::LinterOperationError,
     > {
-        Ok(shared_common::taxonomy_message_vo::ComplianceStatus::new(
-            false,
-        ))
+        Ok(shared::taxonomy_message_vo::ComplianceStatus::new(false))
     }
 }
 
@@ -266,7 +264,7 @@ fn all_adapters_coerce_to_dyn_protocol() {
 #[test]
 fn stdio_client_implements_command_executor_protocol() {
     let client = external_lint_lint_arwaky::StdioClient::new(
-        shared_external_lint::taxonomy_duration_vo::Timeout::new(5.0),
+        external_lint_lint_arwaky::taxonomy_duration_vo::Timeout::new(5.0),
     );
     let _dyn_client: &dyn ICommandExecutorProtocol = &client;
     // health_check must not panic
@@ -326,11 +324,13 @@ fn orchestrator_implements_aggregate_protocol() {
 
     let path = FilePath::new("/tmp".to_string()).unwrap();
     let result = _dyn_agg
-        .execute(shared_external_lint::ExternalLintRequest::scan_all(&path))
+        .execute(external_lint_lint_arwaky::ExternalLintRequest::scan_all(
+            &path,
+        ))
         .into_violations();
     assert!(result.values.is_empty()); // no adapters registered, so no results
     let names = _dyn_agg
-        .execute(shared_external_lint::ExternalLintRequest::adapter_names())
+        .execute(external_lint_lint_arwaky::ExternalLintRequest::adapter_names())
         .into_adapter_names();
     assert!(names.is_empty());
 }
@@ -339,7 +339,7 @@ fn orchestrator_implements_aggregate_protocol() {
 
 #[test]
 fn external_lint_executor_implements_cargo_dir_protocol() {
-    use shared_external_lint::ICargoDirProtocol;
+    use external_lint_lint_arwaky::ICargoDirProtocol;
     let executor =
         external_lint_lint_arwaky::capabilities_cargo_dir_resolver::ExternalLintExecutor::new(
             Arc::new(MockFilesystem::new()),
@@ -389,7 +389,7 @@ impl ILinterAdapterProtocol for StubAdapter {
 }
 
 fn orchestrator_with(
-    languages: shared_filesystem::taxonomy_filesystem_vo::ProjectLanguagesVO,
+    languages: filesystem::taxonomy_filesystem_vo::ProjectLanguagesVO,
 ) -> (
     external_lint_lint_arwaky::agent_external_lint_orchestrator::ExternalLintOrchestrator,
     Arc<StubAdapter>,
@@ -408,11 +408,12 @@ fn orchestrator_with(
     // the stub has to be the name it selects for a Rust project — otherwise the
     // test would pass or fail on the selector's defaults rather than on the
     // delegation under test.
-    let selector = external_lint_lint_arwaky::capabilities_external_lint_selector::CapabilitiesExternalLintSelector::new(
-        vec![AdapterName::raw("stub".to_string())],
-        Vec::new(),
-        Vec::new(),
-    );
+    let selector =
+        external_lint_lint_arwaky::capabilities_external_lint_selector::CapabilitiesExternalLintSelector::new(
+            vec![AdapterName::raw("stub".to_string())],
+            Vec::new(),
+            Vec::new(),
+        );
     let deps = ExternalLintDeps {
         adapters,
         filesystem: Arc::new(MockFilesystem::with_languages(languages)),
@@ -425,7 +426,7 @@ fn orchestrator_with(
 
 #[test]
 fn orchestrator_runs_adapter_when_filesystem_reports_a_language() {
-    use shared_filesystem::taxonomy_filesystem_vo::ProjectLanguagesVO;
+    use filesystem::taxonomy_filesystem_vo::ProjectLanguagesVO;
 
     let languages = ProjectLanguagesVO {
         has_rust: true,
@@ -466,12 +467,12 @@ fn orchestrator_skips_adapter_when_filesystem_reports_no_language() {
 
 #[test]
 fn output_normalizer_implements_protocol() {
-    use shared_external_lint::INormalizeProtocol;
+    use external_lint_lint_arwaky::INormalizeProtocol;
     let normalizer = external_lint_lint_arwaky::OutputNormalizer;
     let _dyn: &dyn INormalizeProtocol = &normalizer;
     let root = FilePath::new("/tmp".to_string()).unwrap();
     let (results, warnings) = _dyn.normalize(
-        &shared_common::taxonomy_adapter_name_vo::ToolName::new("clippy"),
+        &shared::taxonomy_adapter_name_vo::ToolName::new("clippy"),
         r#"[{"file":"main.rs","line":3,"column":1,"code":"dead_code","message":"unused","severity":"style"}]"#,
         &root,
     );
@@ -482,7 +483,7 @@ fn output_normalizer_implements_protocol() {
 
     // Malformed JSON yields no results plus a warning, never a panic.
     let (empty, warns) = _dyn.normalize(
-        &shared_common::taxonomy_adapter_name_vo::ToolName::new("clippy"),
+        &shared::taxonomy_adapter_name_vo::ToolName::new("clippy"),
         "not json",
         &root,
     );
@@ -501,7 +502,7 @@ fn output_normalizer_implements_protocol() {
 fn output_normalizer_has_production_call_sites() {
     // 1. The capability struct is exported from the crate root.
     let normalizer = external_lint_lint_arwaky::OutputNormalizer;
-    let _dyn: &dyn shared_external_lint::INormalizeProtocol = &normalizer;
+    let _dyn: &dyn external_lint_lint_arwaky::INormalizeProtocol = &normalizer;
 
     // 2. The deps struct carries a live normalizer field.
     use external_lint_lint_arwaky::agent_external_lint_orchestrator::ExternalLintDeps;
@@ -524,7 +525,7 @@ fn output_normalizer_has_production_call_sites() {
     // Prove the accessor returns a working normalizer, not a stub.
     let root = FilePath::new("/tmp".to_string()).unwrap();
     let (results, _warnings) = exposed.normalize(
-        &shared_common::taxonomy_adapter_name_vo::ToolName::new("clippy"),
+        &shared::taxonomy_adapter_name_vo::ToolName::new("clippy"),
         r#"[{"file":"main.rs","line":1,"column":1,"code":"x","message":"m","severity":"low"}]"#,
         &root,
     );
@@ -538,7 +539,7 @@ fn output_normalizer_has_production_call_sites() {
 
 #[test]
 fn external_lint_executor_implements_js_resolution_protocol() {
-    use shared_external_lint::IJsToolResolutionProtocol;
+    use external_lint_lint_arwaky::IJsToolResolutionProtocol;
     let executor =
         external_lint_lint_arwaky::capabilities_js_tool_resolver::ExternalLintExecutor::new(
             Arc::new(MockCmdExecutor),
@@ -547,7 +548,7 @@ fn external_lint_executor_implements_js_resolution_protocol() {
         );
     let _dyn: &dyn IJsToolResolutionProtocol = &executor;
     let path = FilePath::new("/tmp".to_string()).unwrap();
-    let tool = shared_common::taxonomy_adapter_name_vo::ToolName::new("eslint");
+    let tool = shared::taxonomy_adapter_name_vo::ToolName::new("eslint");
     // The mock filesystem holds no local `node_modules/.bin/eslint`.
     assert!(
         _dyn.resolve_js_cmd(&tool, vec!["file.js".into(), "--fix".into()], &path)

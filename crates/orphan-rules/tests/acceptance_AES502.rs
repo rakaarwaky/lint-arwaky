@@ -1,9 +1,9 @@
 // Acceptance tests — AES502: Contract orphan detection.
+use orphan_rules_lint_arwaky::IContractOrphanProtocol;
 use orphan_rules_lint_arwaky::capabilities_orphan_contract_analyzer::ContractOrphanAnalyzer;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_severity_vo::Severity;
-use shared_orphan_rules::IContractOrphanProtocol;
-use shared_quality_rules::taxonomy_quality_rules_vo::{InheritanceMap, ReachabilityResult};
+use quality_rules::taxonomy_quality_rules_vo::{InheritanceMap, ReachabilityResult};
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_severity_vo::Severity;
 use std::collections::{HashMap, HashSet};
 
 fn empty_reachability() -> ReachabilityResult {

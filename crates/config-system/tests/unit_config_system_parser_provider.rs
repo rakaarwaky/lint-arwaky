@@ -1,9 +1,9 @@
 // Unit tests for ConfigParserProvider — YAML and TOML config parsing.
 mod mock_common;
 
+use config_system_lint_arwaky::IConfigMergeProtocol;
 use config_system_lint_arwaky::capabilities_parser_provider::ConfigParserProvider;
-use shared_common::FilePath;
-use shared_config_system::IConfigMergeProtocol;
+use shared::FilePath;
 use std::fs;
 use tempfile::TempDir;
 
@@ -152,12 +152,12 @@ architecture:
 "#;
     let path = tmp.path().join("config.yaml");
     fs::write(&path, yaml).unwrap();
-    let parsed = shared_config_system::utility_config_parser::parse_config_yaml(
+    let parsed = config_system_lint_arwaky::utility_config_parser::parse_config_yaml(
         fs::read_to_string(&path).unwrap().as_str(),
     );
     let (merged, _warnings) = make_parser().merge_config_with_defaults(
         &parsed,
-        shared_common::taxonomy_language_vo::ConfigLanguage::Python,
+        shared::taxonomy_language_vo::ConfigLanguage::Python,
     );
     let aes305 = merged
         .rules

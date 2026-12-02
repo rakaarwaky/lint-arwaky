@@ -36,9 +36,9 @@ impl McpDocsScaffoldSurface {
                 &fs_seam,
                 config_file_reader.as_ref(),
                 if strict {
-                    shared_doc_rules::StrictModeOverride::ForceStrict
+                    doc_rules::StrictModeOverride::ForceStrict
                 } else {
-                    shared_doc_rules::StrictModeOverride::UseConfigFile
+                    doc_rules::StrictModeOverride::UseConfigFile
                 },
             )
         })

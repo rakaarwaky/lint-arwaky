@@ -1,17 +1,15 @@
 // PURPOSE: TestSuiteCoverageAuditor — AES704: per-category test-suite coverage
 
-use shared_naming_rules::utility_test_prefix::{
+use crate::contract_structure_protocol::IStructureTestSuiteProtocol;
+use crate::taxonomy_structure_rules_constant as consts;
+use crate::taxonomy_structure_rules_request::{StructureFinding, StructureRequest};
+use crate::taxonomy_structure_rules_response::StructureResponse;
+use crate::utility_structure_parsers;
+use naming_rules::utility_test_prefix::{
     BENCH_PREFIX, BENCHES_DIR, TEST_TYPE_PREFIXES, TESTS_DIR, prefix_list,
 };
-use shared_structure_rules::contract_structure_protocol::IStructureTestSuiteProtocol;
-use shared_structure_rules::taxonomy_structure_rules_constant as consts;
-use shared_structure_rules::taxonomy_structure_rules_request::{
-    StructureFinding, StructureRequest,
-};
-use shared_structure_rules::taxonomy_structure_rules_response::StructureResponse;
-use shared_structure_rules::utility_structure_parsers;
 
-use shared_structure_rules::utility_structure_parsers::{find_workspace_root, rel_posix, sorted};
+use crate::utility_structure_parsers::{find_workspace_root, rel_posix, sorted};
 
 use std::path::Path;
 
@@ -22,8 +20,8 @@ use std::path::Path;
 ///
 /// A folder with no `tests/` directory at all is still a feature that owes a
 /// suite, so the missing directory is reported rather than treated as an
-/// exemption. Folders that own no source — a pure `shared/` layer or a
-/// surface — are out of scope.
+/// exemption. Folders that own no source — the single `shared/` kernel crate
+/// (`crates/shared`) or a surface — are out of scope.
 pub struct TestSuiteCoverageAuditor {}
 
 impl TestSuiteCoverageAuditor {
@@ -48,6 +46,7 @@ impl IStructureTestSuiteProtocol for TestSuiteCoverageAuditor {
 
         for member in utility_structure_parsers::scoped_member_dirs(&root, &ws_root) {
             for folder in utility_structure_parsers::feature_dirs(&member) {
+                // Skip the single kernel crate (`<member>/shared/`, e.g. `crates/shared`).
                 if folder_name(&folder) == consts::KERNEL_DIR {
                     continue;
                 }

@@ -1,15 +1,15 @@
 // PURPOSE: SarifFormatter — implements ISarifFormatProtocol for SARIF output (FR-003).
 use std::collections::{BTreeMap, BTreeSet};
 
-use shared_cli_commands::{Format, LintResult, ScanReport};
-use shared_common::taxonomy_message_vo::DisplayContent;
-use shared_report_formatter::contract_report_formatter_protocol::ISarifFormatProtocol;
-use shared_report_formatter::taxonomy_report_formatter_vo::{
+use crate::contract_report_formatter_protocol::ISarifFormatProtocol;
+use crate::taxonomy_report_formatter_vo::{
     SarifArtifactLocation, SarifLocation, SarifPhysicalLocation, SarifRegion,
 };
-use shared_report_formatter::taxonomy_report_formatter_vo::{SarifDriver, SarifRule};
-use shared_report_formatter::taxonomy_report_formatter_vo::{SarifLog, SarifRun, SarifTool};
-use shared_report_formatter::taxonomy_report_formatter_vo::{SarifMessage, SarifResult};
+use crate::taxonomy_report_formatter_vo::{SarifDriver, SarifRule};
+use crate::taxonomy_report_formatter_vo::{SarifLog, SarifRun, SarifTool};
+use crate::taxonomy_report_formatter_vo::{SarifMessage, SarifResult};
+use shared::taxonomy_message_vo::DisplayContent;
+use shared::{Format, LintResult, ScanReport};
 
 // ─── Block 1: Module Declaration ───────────────────────────
 /// SarifFormatter — produces SARIF 2.1.0 JSON output from ScanReport.
@@ -56,11 +56,11 @@ impl Default for SarifFormatter {
 
 /// FR-003: render a full ScanReport as a SARIF 2.1.0 document.
 fn format_sarif_report(report: &ScanReport) -> DisplayContent {
-    fn severity_to_sarif_level(sev: &shared_common::Severity) -> &'static str {
+    fn severity_to_sarif_level(sev: &shared::Severity) -> &'static str {
         match sev {
-            shared_common::Severity::CRITICAL | shared_common::Severity::HIGH => "error",
-            shared_common::Severity::MEDIUM => "warning",
-            shared_common::Severity::LOW | shared_common::Severity::INFO => "note",
+            shared::Severity::CRITICAL | shared::Severity::HIGH => "error",
+            shared::Severity::MEDIUM => "warning",
+            shared::Severity::LOW | shared::Severity::INFO => "note",
         }
     }
 
@@ -157,7 +157,7 @@ fn format_sarif_report(report: &ScanReport) -> DisplayContent {
             tool: SarifTool {
                 driver: SarifDriver {
                     name: "lint-arwaky",
-                    version: shared_common::RELEASE_VERSION,
+                    version: shared::RELEASE_VERSION,
                     information_uri: "https://github.com/rakaarwaky/lint-arwaky",
                 },
             },

@@ -1,13 +1,13 @@
+use crate::outcome_label;
 use crate::surface_lint_action::SurfaceLintExecutor;
 use crate::{ConfirmState, LintExecutionResult, ScanUpdate};
-use shared_common::FilePath;
-use shared_tui::outcome_label;
+use shared::FilePath;
 
 use crate::surface_tui_layout::HitTarget;
 use crate::taxonomy_tui_event::TuiEvent;
 use crate::taxonomy_tui_vo::{AppState, BusySlot, PanelFocus, PreviewMode};
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_filesystem::taxonomy_filesystem_request::FilesystemRequest;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+use filesystem::taxonomy_filesystem_request::FilesystemRequest;
 use std::sync::Arc;
 
 // PURPOSE: Surface-layer action handler — the central state machine for TUI events.
@@ -15,7 +15,7 @@ use std::sync::Arc;
 // Calls the surface lint executor and filesystem aggregate directly (no abstraction).
 // This is the largest single file in the TUI crate; it owns all event→action mappings.
 
-use shared_tui::utility_file_system;
+use crate::utility_file_system;
 
 // ─── Block 1: Module Declaration ───────────────────────────
 

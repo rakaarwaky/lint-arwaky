@@ -6,7 +6,7 @@
 // A symlinked FILE inside the root is NOT reported as a file: `file_type()`
 // returns false for a symlink (links are not followed), so it is simply not
 // enumerated at all.
-use shared_filesystem::utility_workspace_detection::{discover_source_files, scan_directory};
+use filesystem_lint_arwaky::utility_workspace_detection::{discover_source_files, scan_directory};
 use std::fs;
 use std::os::unix::fs::symlink;
 use tempfile::TempDir;

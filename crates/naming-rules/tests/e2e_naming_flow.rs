@@ -1,4 +1,8 @@
 // E2E tests — full pipeline: temp dir → config → container → audit → violations.
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
+use filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
+use naming_rules_lint_arwaky::INamingRunnerAggregate;
+use naming_rules_lint_arwaky::SUFFIX_POLICY_STRICT;
 use naming_rules_lint_arwaky::agent_naming_orchestrator::{
     NamingOrchestrator, NamingOrchestratorDeps,
 };
@@ -6,16 +10,12 @@ use naming_rules_lint_arwaky::capabilities_naming_convention_checker::NamingConv
 use naming_rules_lint_arwaky::capabilities_suffix_policy_checker::SuffixPolicyChecker;
 use naming_rules_lint_arwaky::capabilities_test_file_prefix_checker::TestFilePrefixChecker;
 use naming_rules_lint_arwaky::root_naming_rules_container::NamingContainer;
-use shared_common::PatternList;
-use shared_common::SuffixPolicyVO;
-use shared_common::taxonomy_layer_vo::LayerNameVO;
-use shared_common::taxonomy_layer_vo::{LayerDefinition, LayerMapVO};
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
-use shared_filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
-use shared_naming_rules::INamingRunnerAggregate;
-use shared_naming_rules::SUFFIX_POLICY_STRICT;
-use shared_naming_rules::taxonomy_naming_rules_request::NamingRequest;
-use shared_naming_rules::taxonomy_naming_rules_response::NamingResponse;
+use naming_rules_lint_arwaky::taxonomy_naming_rules_request::NamingRequest;
+use naming_rules_lint_arwaky::taxonomy_naming_rules_response::NamingResponse;
+use shared::PatternList;
+use shared::SuffixPolicyVO;
+use shared::taxonomy_layer_vo::LayerNameVO;
+use shared::taxonomy_layer_vo::{LayerDefinition, LayerMapVO};
 use std::collections::HashMap;
 use std::sync::Arc;
 use tempfile::TempDir;
@@ -56,7 +56,7 @@ fn make_file_entries(dir: &std::path::Path, names: &[&str]) -> Vec<FileEntry> {
 fn run_audit(
     orch: &dyn INamingRunnerAggregate,
     entries: &[FileEntry],
-) -> Vec<shared_common::taxonomy_violation_item_vo::ViolationItem> {
+) -> Vec<shared::taxonomy_violation_item_vo::ViolationItem> {
     let request = NamingRequest::RunAuditWithEntries {
         files: entries.to_vec(),
     };
@@ -73,7 +73,7 @@ fn run_audit_with_tests(
     orch: &dyn INamingRunnerAggregate,
     source: &[FileEntry],
     tests: &[FileEntry],
-) -> Vec<shared_common::taxonomy_violation_item_vo::ViolationItem> {
+) -> Vec<shared::taxonomy_violation_item_vo::ViolationItem> {
     match orch.execute(NamingRequest::audit_with_tests(source, tests)) {
         NamingResponse::Audit { violations, .. } => violations,
         NamingResponse::Name { .. } => panic!("expected an audit response"),
@@ -250,16 +250,14 @@ fn e2e_container_wiring_produces_same_results() {
 // ── FR-Config: Rule disabled in config → no violations for that rule ──
 
 fn make_config_with_disabled_aes101() -> ArchitectureConfig {
-    use shared_common::taxonomy_common_vo::BooleanVO;
-    use shared_common::taxonomy_error_vo::ErrorCode;
-    use shared_config_system::taxonomy_config_system_vo::ArchitectureRule;
+    use config_system::taxonomy_config_system_vo::ArchitectureRule;
+    use shared::taxonomy_common_vo::BooleanVO;
+    use shared::taxonomy_error_vo::ErrorCode;
 
     ArchitectureConfig {
         rules: vec![ArchitectureRule {
-            name: shared_common::taxonomy_message_vo::DescriptionVO::new(
-                "disable AES101".to_string(),
-            ),
-            description: shared_common::taxonomy_message_vo::DescriptionVO::new("".to_string()),
+            name: shared::taxonomy_message_vo::DescriptionVO::new("disable AES101".to_string()),
+            description: shared::taxonomy_message_vo::DescriptionVO::new("".to_string()),
             rule_type: ErrorCode::raw("AES101"),
             enabled: BooleanVO::new(false),
             ..Default::default()
@@ -305,10 +303,7 @@ fn e2e_aes101_disabled_skips_convention_check() {
 // ── AES103: the test-file prefix seam, end to end ──
 
 /// Count the findings carrying *code*, so a case asserts on which rule spoke.
-fn count_of(
-    results: &[shared_common::taxonomy_violation_item_vo::ViolationItem],
-    code: &str,
-) -> usize {
+fn count_of(results: &[shared::taxonomy_violation_item_vo::ViolationItem], code: &str) -> usize {
     results.iter().filter(|r| r.code.code() == code).count()
 }
 
@@ -390,10 +385,10 @@ fn e2e_a_nested_test_file_fires_the_flatness_half_only() {
 
 #[test]
 fn e2e_aes103_disabled_in_config_skips_the_prefix_check() {
-    use shared_common::taxonomy_common_vo::BooleanVO;
-    use shared_common::taxonomy_error_vo::ErrorCode;
-    use shared_common::taxonomy_message_vo::DescriptionVO;
-    use shared_config_system::taxonomy_config_system_vo::ArchitectureRule;
+    use config_system::taxonomy_config_system_vo::ArchitectureRule;
+    use shared::taxonomy_common_vo::BooleanVO;
+    use shared::taxonomy_error_vo::ErrorCode;
+    use shared::taxonomy_message_vo::DescriptionVO;
 
     let tmp = TempDir::new().unwrap();
     let source = make_file_entries(tmp.path(), &["capabilities_user_checker.rs"]);

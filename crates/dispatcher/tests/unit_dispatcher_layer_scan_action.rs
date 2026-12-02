@@ -8,8 +8,8 @@
 // doc invariant) and the `root` layer, which has no subcommand.
 
 use dispatcher_lint_arwaky::surface_layer_scan_action::retain_violations_for_layer;
-use shared_common::taxonomy_violation_item_vo::ViolationItem;
-use shared_common::{ColumnNumber, ErrorCode, FilePath, LineNumber, LintMessage, Severity};
+use shared::taxonomy_violation_item_vo::ViolationItem;
+use shared::{ColumnNumber, ErrorCode, FilePath, LineNumber, LintMessage, Severity};
 
 fn violation(code: &str, file: &str) -> ViolationItem {
     ViolationItem {

@@ -19,7 +19,7 @@
 
 use dispatcher_lint_arwaky::surface_check_action::{FilesystemSeam, ScanOptions, collect_scan};
 use mock_common::build_scan_aggregates;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePath;
 
 mod mock_common;
 use std::collections::HashSet;
@@ -60,7 +60,7 @@ fn seam() -> Arc<FilesystemSeam> {
 }
 
 /// Run `collect_scan` for a fixture root, returning the reported violations.
-fn run_scan(root: &str, member: Option<&str>) -> Vec<shared_common::ViolationItem> {
+fn run_scan(root: &str, member: Option<&str>) -> Vec<shared::ViolationItem> {
     let full = fixture_path(root);
     let opts = ScanOptions {
         path: Some(FilePath::new(full.to_string_lossy().to_string()).expect("valid fixture path")),
@@ -76,7 +76,7 @@ fn run_scan(root: &str, member: Option<&str>) -> Vec<shared_common::ViolationIte
 /// Time a single scan call with `Instant`.
 fn time_scan<F>(f: F) -> u128
 where
-    F: Fn() -> Vec<shared_common::ViolationItem>,
+    F: Fn() -> Vec<shared::ViolationItem>,
 {
     let start = Instant::now();
     let _ = f();
@@ -86,7 +86,7 @@ where
 /// Median of `LATENCY_GUARD_REPS` timings of `f`.
 fn median_ns<F>(f: F) -> u128
 where
-    F: Fn() -> Vec<shared_common::ViolationItem>,
+    F: Fn() -> Vec<shared::ViolationItem>,
 {
     let mut samples: Vec<u128> = (0..LATENCY_GUARD_REPS).map(|_| time_scan(&f)).collect();
     samples.sort_unstable();

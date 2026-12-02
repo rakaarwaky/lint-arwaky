@@ -1,18 +1,18 @@
 // PURPOSE: ArchImportMandatoryChecker — AES202: enforce mandatory import rules
 // Uses ImportEntry fields directly — no text-based parsing, no bridge functions.
 
-use shared_cli_commands::{LintResult, LintResultList};
-use shared_common::taxonomy_layer_vo::LayerMapVO;
-use shared_common::taxonomy_layer_vo::LayerNameVO;
-use shared_common::utility_architecture_layer_detector;
-use shared_common::{FilePath, FilePathList, Identity, Severity};
-use shared_filesystem::taxonomy_filesystem_vo::ImportEntry;
+use filesystem::taxonomy_filesystem_vo::ImportEntry;
+use shared::taxonomy_layer_vo::LayerMapVO;
+use shared::taxonomy_layer_vo::LayerNameVO;
+use shared::utility_architecture_layer_detector;
+use shared::{FilePath, FilePathList, Identity, Severity};
+use shared::{LintResult, LintResultList};
 
-use shared_config_system::ArchitectureConfig;
-use shared_import_rules::contract_import_protocol::IImportMandatoryProtocol;
-use shared_import_rules::taxonomy_import_rules_constant::AES202_RULE_CODE;
-use shared_import_rules::taxonomy_import_rules_error::ImportError;
-use shared_import_rules::utility_import_resolver;
+use crate::contract_import_protocol::IImportMandatoryProtocol;
+use crate::taxonomy_import_rules_constant::AES202_RULE_CODE;
+use crate::taxonomy_import_rules_error::ImportError;
+use crate::utility_import_resolver;
+use config_system::ArchitectureConfig;
 use std::collections::{HashMap, HashSet};
 use std::sync::LazyLock;
 
@@ -204,10 +204,7 @@ impl ArchImportMandatoryChecker {
             }
             let scope_identity = Identity::new(&rule.scope.value);
             if let Some((rule_layer, _)) =
-                shared_import_rules::utility_scope_matcher::file_belongs_to_scope(
-                    basename,
-                    &scope_identity,
-                )
+                crate::utility_scope_matcher::file_belongs_to_scope(basename, &scope_identity)
             {
                 if rule_layer == layer_name {
                     return Some(rule.mandatory.values.clone());
@@ -277,7 +274,7 @@ impl ArchImportMandatoryChecker {
                     .map(|n| n.to_string_lossy().to_string())
                     .unwrap_or_default();
                 let resolved_layer =
-                    shared_common::utility_architecture_layer_detector::detect_layer_from_prefix(
+                    shared::utility_architecture_layer_detector::detect_layer_from_prefix(
                         &resolved_file,
                     );
                 let layer_matches = resolved_layer.as_deref() == Some(layer_str);

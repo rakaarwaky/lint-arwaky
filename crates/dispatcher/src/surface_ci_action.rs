@@ -1,13 +1,13 @@
 // PURPOSE: CI entry point — CI threshold validation business logic, no formatting.
 use crate::surface_entries_store;
-use shared_common::{BooleanVO, FilePath, Score, Severity, Threshold};
-use shared_config_system::ConfigRequest;
-use shared_filesystem::FilesystemRequest;
-use shared_import_rules::taxonomy_import_rules_request::ImportRequest;
-use shared_naming_rules::taxonomy_naming_rules_request::NamingRequest;
-use shared_orphan_rules::OrphanRequest;
-use shared_quality_rules::CodeAnalysisRequest;
-use shared_role_rules::taxonomy_role_rules_request::RoleRequest;
+use config_system::ConfigRequest;
+use filesystem::FilesystemRequest;
+use import_rules::taxonomy_import_rules_request::ImportRequest;
+use naming_rules::taxonomy_naming_rules_request::NamingRequest;
+use orphan_rules::OrphanRequest;
+use quality_rules::CodeAnalysisRequest;
+use role_rules::taxonomy_role_rules_request::RoleRequest;
+use shared::{BooleanVO, FilePath, Score, Severity, Threshold};
 
 /// CI evaluation result — formatted by CLI/MCP surfaces.
 #[derive(Debug, Clone, Default)]
@@ -176,7 +176,7 @@ pub fn collect_ci(
         deps.orphan
             .execute(OrphanRequest::scan(
                 &root,
-                &shared_common::taxonomy_common_vo::PatternList::new(ignored.values.clone()),
+                &shared::taxonomy_common_vo::PatternList::new(ignored.values.clone()),
             ))
             .into_scan_outcome()
             .1
@@ -216,9 +216,11 @@ pub fn collect_ci(
     results.extend(doc_res.into_iter().map(lint_result_from_violation));
     groups_run.push("doc".to_string());
 
-    let score = Score::new(shared_quality_rules::utility_compliance_score::compute_score(&results));
+    let score = Score::new(quality_rules::utility_compliance_score::compute_score(
+        &results,
+    ));
     let has_crit = BooleanVO::new(
-        shared_quality_rules::utility_compliance_checker::contains_critical_severity(&results),
+        quality_rules::utility_compliance_checker::contains_critical_severity(&results),
     );
     let below_threshold = score.value() < threshold.value() as f64;
 
@@ -252,7 +254,7 @@ pub fn collect_ci(
     }
 
     Ok(CiReport {
-        version: shared_common::RELEASE_VERSION.to_string(),
+        version: shared::RELEASE_VERSION.to_string(),
         score: score.value(),
         threshold: threshold.value(),
         pass: reasons.is_empty(),
@@ -272,11 +274,9 @@ pub fn collect_ci(
 /// code, severity, WHY and FIX are already resolved). The scoring helpers read
 /// only code/severity/message, but the report's counters and the JSON payload
 /// read everything, so the fields are carried across rather than defaulted.
-fn lint_result_from_violation(
-    v: shared_common::ViolationItem,
-) -> shared_common::taxonomy_lint_vo::LintResult {
-    use shared_common::taxonomy_adapter_name_vo::AdapterName;
-    use shared_common::taxonomy_lint_vo::{LintResult, LocationList};
+fn lint_result_from_violation(v: shared::ViolationItem) -> shared::taxonomy_lint_vo::LintResult {
+    use shared::taxonomy_adapter_name_vo::AdapterName;
+    use shared::taxonomy_lint_vo::{LintResult, LocationList};
     LintResult {
         file: v.file,
         line: v.line,

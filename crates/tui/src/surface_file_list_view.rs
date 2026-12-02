@@ -6,13 +6,13 @@
 //   - Selected item highlighted with dark gray background
 //   - Focus indicator on the panel border (cyan when focused, gray when not)
 use crate::AesLayer;
+use crate::utility_tui_theme as theme;
 use crate::{AppState, PanelFocus};
 use ratatui::Frame;
 use ratatui::layout::{Alignment, Rect};
 use ratatui::style::{Color, Style};
 use ratatui::text::{Line, Span};
 use ratatui::widgets::{Block, Borders, List, ListItem, ListState, Paragraph};
-use shared_tui::utility_tui_theme as theme;
 
 pub struct FileListView;
 
@@ -197,7 +197,7 @@ fn empty_state_hint(state: &AppState) -> String {
 /// Single source of truth for the `AesLayer` → color mapping in the TUI.
 ///
 /// Every layer badge reads this function, and every token comes from
-/// `shared_tui::utility_tui_theme`. Do not add a second per-layer color table
+/// `crate::utility_tui_theme`. Do not add a second per-layer color table
 /// elsewhere: a duplicate raw-palette table shipped as `AesLayer::color_index`
 /// drifted from these tokens for the lifetime of issue #558 because `pub` items
 /// in a `pub mod` are never flagged by the `dead_code` lint.
@@ -241,7 +241,7 @@ mod tests {
             assert_eq!(
                 layer_color(&layer),
                 theme::color(token),
-                "{layer:?} must map to exactly one shared_tui::utility_tui_theme token"
+                "{layer:?} must map to exactly one crate::utility_tui_theme token"
             );
         }
     }

@@ -4,11 +4,11 @@ use crate::surface_check_action::{
     FilesystemSeam, ScanAggregates, canonicalize_via, detect_language_from_path,
     run_all_linters_in_process,
 };
-use shared_common::ViolationItem;
-use shared_filesystem::FilesystemRequest;
-use shared_filesystem::utility_filesystem_io::is_source_file;
-use shared_filesystem::utility_path_filter;
-use shared_naming_rules::TESTS_DIR;
+use filesystem::FilesystemRequest;
+use filesystem::utility_filesystem_io::is_source_file;
+use filesystem::utility_path_filter;
+use naming_rules::TESTS_DIR;
+use shared::ViolationItem;
 use std::path::Path;
 
 const BENCHES_DIR: &str = "benches";
@@ -77,7 +77,7 @@ pub(crate) fn build_skip_dirs(
     scan_root: &std::path::Path,
 ) -> std::collections::HashSet<&'static str> {
     let mut skip_dirs: std::collections::HashSet<&str> =
-        shared_common::taxonomy_default_constant::DEFAULT_IGNORED_PATHS
+        shared::taxonomy_default_constant::DEFAULT_IGNORED_PATHS
             .iter()
             .copied()
             .collect();
@@ -263,13 +263,13 @@ pub(crate) fn build_index_ignored(ignored: &[String], scan_root: &std::path::Pat
 pub(crate) fn build_entries(
     seam: &FilesystemSeam,
     discovered: &[String],
-) -> Vec<shared_filesystem::taxonomy_filesystem_vo::FileEntry> {
+) -> Vec<filesystem::taxonomy_filesystem_vo::FileEntry> {
     // Reuse the cached entries (`Vec<FileEntry>` with content) left by the
     // index build (`FileListSnapshot`). The seam API is owned-only, so the full
     // snapshot is materialized via `into_file_list()`; then clone only entries
     // whose path is in `discovered`. Uncached files fall back to a single
     // `read_lintable_file`.
-    let snapshot: Vec<shared_filesystem::taxonomy_filesystem_vo::FileEntry> = seam
+    let snapshot: Vec<filesystem::taxonomy_filesystem_vo::FileEntry> = seam
         .aggregate
         .execute(FilesystemRequest::file_list_snapshot())
         .into_file_list();
@@ -277,13 +277,13 @@ pub(crate) fn build_entries(
         discovered.iter().map(std::path::Path::new).collect();
     let cached: std::collections::HashMap<
         &std::path::Path,
-        &shared_filesystem::taxonomy_filesystem_vo::FileEntry,
+        &filesystem::taxonomy_filesystem_vo::FileEntry,
     > = snapshot
         .iter()
         .filter(|e| discovered_set.contains(e.path.as_path()))
         .map(|e| (e.path.as_path(), e))
         .collect();
-    let mut entries: Vec<shared_filesystem::taxonomy_filesystem_vo::FileEntry> =
+    let mut entries: Vec<filesystem::taxonomy_filesystem_vo::FileEntry> =
         Vec::with_capacity(discovered.len());
     for file_path in discovered {
         if let Some(entry) = cached.get(std::path::Path::new(file_path)) {
@@ -301,7 +301,7 @@ pub(crate) fn build_entries(
             .unwrap_or("")
             .to_string();
         let parse_ok = !content.is_empty();
-        entries.push(shared_filesystem::taxonomy_filesystem_vo::FileEntry {
+        entries.push(filesystem::taxonomy_filesystem_vo::FileEntry {
             path: std::path::PathBuf::from(file_path),
             extension,
             language: detect_language_from_path(file_path),
@@ -324,9 +324,8 @@ pub(crate) fn build_entries(
 /// AES201/202/203/205 see cross-member imports.
 pub(crate) fn build_import_map(
     seam: &FilesystemSeam,
-    entries: &[shared_filesystem::taxonomy_filesystem_vo::FileEntry],
-) -> std::collections::HashMap<String, Vec<shared_filesystem::taxonomy_filesystem_vo::ImportEntry>>
-{
+    entries: &[filesystem::taxonomy_filesystem_vo::FileEntry],
+) -> std::collections::HashMap<String, Vec<filesystem::taxonomy_filesystem_vo::ImportEntry>> {
     // Snapshot the out-of-scope imports ONCE: the `ImportListSnapshot` is the
     // workspace-wide import cache taken at the last index build, so entries it
     // carries that belong to files outside this target's scope stay in the
@@ -340,26 +339,25 @@ pub(crate) fn build_import_map(
     // Reads the parser's scoped import cache ONCE (one read guard on the
     // `imports` RwLock) and groups it in-memory per source path, instead of
     // re-acquiring the read lock via `imports_for` for every entry.
-    let scoped_imports: Vec<shared_filesystem::taxonomy_filesystem_vo::ImportEntry> = seam
+    let scoped_imports: Vec<filesystem::taxonomy_filesystem_vo::ImportEntry> = seam
         .parser
         .execute(FilesystemRequest::import_list_snapshot())
         .into_imports();
     let mut import_map: std::collections::HashMap<
         String,
-        Vec<shared_filesystem::taxonomy_filesystem_vo::ImportEntry>,
+        Vec<filesystem::taxonomy_filesystem_vo::ImportEntry>,
     > = std::collections::HashMap::new();
-    let push_unique =
-        |map: &mut std::collections::HashMap<
-            String,
-            Vec<shared_filesystem::taxonomy_filesystem_vo::ImportEntry>,
-        >,
-         key: String,
-         imp: shared_filesystem::taxonomy_filesystem_vo::ImportEntry| {
-            let entry = map.entry(key).or_default();
-            if !entry.iter().any(|existing| existing == &imp) {
-                entry.push(imp);
-            }
-        };
+    let push_unique = |map: &mut std::collections::HashMap<
+        String,
+        Vec<filesystem::taxonomy_filesystem_vo::ImportEntry>,
+    >,
+                       key: String,
+                       imp: filesystem::taxonomy_filesystem_vo::ImportEntry| {
+        let entry = map.entry(key).or_default();
+        if !entry.iter().any(|existing| existing == &imp) {
+            entry.push(imp);
+        }
+    };
     for imp in scoped_imports
         .into_iter()
         .filter(|imp| scoped_keys.contains(imp.source_file.as_path()))
@@ -419,11 +417,11 @@ pub(crate) fn run_all_linters_json(
 #[cfg(test)]
 mod discovery_tests {
     use super::*;
-    use shared_common::taxonomy_language_vo::Language;
-    use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-    use shared_filesystem::taxonomy_filesystem_vo::{
+    use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+    use filesystem::taxonomy_filesystem_vo::{
         FileEntry, ImportEntry, ImportType, ParseMetadata, RustMetadata,
     };
+    use shared::taxonomy_language_vo::Language;
     use std::path::PathBuf;
     use std::sync::Arc;
 
@@ -440,25 +438,25 @@ mod discovery_tests {
     impl IFilesystemAggregate for SnapshotAggregate {
         fn execute(
             &self,
-            request: shared_filesystem::FilesystemRequest,
-        ) -> shared_filesystem::FilesystemResponse {
+            request: filesystem::FilesystemRequest,
+        ) -> filesystem::FilesystemResponse {
             match request {
-                shared_filesystem::FilesystemRequest::FileListSnapshot => {
-                    shared_filesystem::FilesystemResponse::Files {
+                filesystem::FilesystemRequest::FileListSnapshot => {
+                    filesystem::FilesystemResponse::Files {
                         entries: self.file_list.clone(),
                     }
                 }
-                shared_filesystem::FilesystemRequest::ImportListSnapshot => {
-                    shared_filesystem::FilesystemResponse::Imports {
+                filesystem::FilesystemRequest::ImportListSnapshot => {
+                    filesystem::FilesystemResponse::Imports {
                         entries: self.import_list.clone(),
                     }
                 }
-                shared_filesystem::FilesystemRequest::ReadLintableFile { path } => {
-                    shared_filesystem::FilesystemResponse::ContentOpt {
+                filesystem::FilesystemRequest::ReadLintableFile { path } => {
+                    filesystem::FilesystemResponse::ContentOpt {
                         value: self.read_content.get(&path).cloned(),
                     }
                 }
-                shared_filesystem::FilesystemRequest::ParseAll { mut entries } => {
+                filesystem::FilesystemRequest::ParseAll { mut entries } => {
                     // Re-parse entries that lack cached metadata (production
                     // behavior: `parse_all` skips entries whose
                     // `parse_metadata.is_some()`). Non-empty content parses OK
@@ -474,9 +472,9 @@ mod discovery_tests {
                             Some(ParseMetadata::Rust(RustMetadata::default()))
                         };
                     }
-                    shared_filesystem::FilesystemResponse::ParsedEntries { entries }
+                    filesystem::FilesystemResponse::ParsedEntries { entries }
                 }
-                _ => shared_filesystem::FilesystemResponse::Paths { paths: Vec::new() },
+                _ => filesystem::FilesystemResponse::Paths { paths: Vec::new() },
             }
         }
     }
@@ -779,7 +777,7 @@ mod discovery_tests {
             read_content: HashMap::new(),
         };
         let seam = seam_with(snap.file_list.clone(), snap.import_list.clone());
-        let entries: Vec<shared_filesystem::taxonomy_filesystem_vo::FileEntry> = Vec::new();
+        let entries: Vec<filesystem::taxonomy_filesystem_vo::FileEntry> = Vec::new();
 
         let map = build_import_map(&seam, &entries);
 

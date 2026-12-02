@@ -1,7 +1,7 @@
 // Unit tests for is_path_alive path reachability matching — helper on ContractOrphanAnalyzer
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_orphan_rules::utility_orphan_paths::is_path_alive;
-use shared_quality_rules::taxonomy_quality_rules_vo::ReachabilityResult;
+use orphan_rules_lint_arwaky::utility_orphan_paths::is_path_alive;
+use quality_rules::taxonomy_quality_rules_vo::ReachabilityResult;
+use shared::taxonomy_path_vo::FilePath;
 use std::collections::HashSet;
 
 fn alive(paths: &[&str]) -> ReachabilityResult {

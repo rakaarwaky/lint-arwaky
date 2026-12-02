@@ -1,10 +1,10 @@
 // PURPOSE: logging contract tests — the public API surface of the logging
 // feature crate: LogVerbosity, SubscriberInit, LoggingOrchestrator,
 // LoggingContainer, and the AUDIT_TARGET constant.
+use logging_lint_arwaky::ISubscriberInstallProtocol;
 use logging_lint_arwaky::LogVerbosity;
 use logging_lint_arwaky::capabilities_subscriber_init::SubscriberInit;
 use logging_lint_arwaky::root_logging_container::LoggingContainer;
-use shared_logging::ISubscriberInstallProtocol;
 
 // ─── LogVerbosity: filter_directive ────────────────────────────────────────
 

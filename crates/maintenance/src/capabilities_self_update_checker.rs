@@ -1,9 +1,9 @@
-use shared_common::taxonomy_adapter_name_vo::ToolName;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_maintenance::contract_maintenance_protocol::ISelfUpdateProtocol;
-use shared_maintenance::taxonomy_maintenance_constant::GITHUB_REPO;
-use shared_maintenance::taxonomy_maintenance_vo::SelfUpdateResultVO;
-use shared_maintenance::utility_maintenance_helpers;
+use crate::contract_maintenance_protocol::ISelfUpdateProtocol;
+use crate::taxonomy_maintenance_constant::GITHUB_REPO;
+use crate::taxonomy_maintenance_vo::SelfUpdateResultVO;
+use crate::utility_maintenance_helpers;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use shared::taxonomy_adapter_name_vo::ToolName;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
@@ -247,8 +247,7 @@ impl SelfUpdateChecker {
 // ─── Block 2: Module Contract ─────────────────────
 impl ISelfUpdateProtocol for SelfUpdateChecker {
     fn self_update(&self, check_only: bool) -> SelfUpdateResultVO {
-        let current =
-            utility_maintenance_helpers::normalize_version(shared_common::RELEASE_VERSION);
+        let current = utility_maintenance_helpers::normalize_version(shared::RELEASE_VERSION);
         let tag = match self.fetch_latest_tag() {
             Ok(t) => t,
             Err(e) => {

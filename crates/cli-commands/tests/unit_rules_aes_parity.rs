@@ -60,17 +60,31 @@ fn rule_index_has_41_rows() {
     assert_eq!(count, 41, "Rule Index must carry exactly 41 AES code rows");
 }
 
+/// Split a markdown table row into its trimmed cells, tolerant of column
+/// padding (e.g. `| Code   | Group     |` → `["Code", "Group"]`).
+fn table_cells(line: &str) -> Vec<&str> {
+    line.trim()
+        .trim_start_matches('|')
+        .trim_end_matches('|')
+        .split('|')
+        .map(str::trim)
+        .collect()
+}
+
 #[test]
 fn rule_index_header_matches_inventory_shape() {
     let doc = include_str!("../../../ARCHITECTURE.md");
     let header = doc
         .lines()
-        .find(|line| line.trim_start().starts_with("| Code |"))
+        .find(|line| {
+            let cells = table_cells(line);
+            cells.first() == Some(&"Code")
+        })
         .expect("Rule Index table must carry a header row");
     assert_eq!(
-        header.trim_start(),
-        "| Code | Group | Name | Severity |",
-        "inventory table header must match the pinned 4-column shape"
+        table_cells(header),
+        vec!["Code", "Group", "Name", "Severity"],
+        "inventory table header must match the pinned 4-column shape (padding tolerated)"
     );
 }
 

@@ -4,8 +4,8 @@
 // The walk is a raw recursion rather than a `WalkBuilder` walk, so it needs its
 // own guard tests: a directory symlink inside the project must not let files
 // from outside the root decide the answer, and a symlink cycle must terminate.
-use shared_filesystem::taxonomy_filesystem_vo::ProjectLanguagesVO;
-use shared_filesystem::utility_workspace_detection::detect_project_languages;
+use filesystem_lint_arwaky::taxonomy_filesystem_vo::ProjectLanguagesVO;
+use filesystem_lint_arwaky::utility_workspace_detection::detect_project_languages;
 use std::fs;
 use tempfile::TempDir;
 

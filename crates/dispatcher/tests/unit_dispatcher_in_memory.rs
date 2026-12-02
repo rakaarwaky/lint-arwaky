@@ -8,7 +8,7 @@
 mod mock_common;
 
 use dispatcher_lint_arwaky::surface_check_action::collect_scan;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePath;
 
 fn opts_without_aggregates() -> dispatcher_lint_arwaky::surface_check_action::ScanOptions {
     dispatcher_lint_arwaky::surface_check_action::ScanOptions {
@@ -71,7 +71,7 @@ fn collect_role_missing_path_errors() {
     let c = filesystem::root_filesystem_container::FilesystemContainer::new();
     let orch = c.orchestrator();
     let role = role_rules::root_role_rules_container::RoleContainer::new_with_config(
-        shared_config_system::taxonomy_config_system_vo::ArchitectureConfig::default(),
+        config_system::taxonomy_config_system_vo::ArchitectureConfig::default(),
     )
     .orchestrator();
     let result = dispatcher_lint_arwaky::surface_role_action::collect_role(

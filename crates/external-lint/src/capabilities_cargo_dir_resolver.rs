@@ -3,9 +3,9 @@
 
 use std::sync::Arc;
 
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_external_lint::ICargoDirProtocol;
-use shared_filesystem::contract_filesystem_protocol::IToolResolutionProtocol;
+use crate::ICargoDirProtocol;
+use filesystem::contract_filesystem_protocol::IToolResolutionProtocol;
+use shared::taxonomy_path_vo::FilePath;
 
 // ─── Block 1: Module Declaration ───────────────────────────
 

@@ -17,21 +17,21 @@ use std::sync::Arc;
 use std::thread;
 use std::time::Instant;
 
-use shared_cli_commands::taxonomy_result_vo::LintResultList;
-use shared_common::AdapterNameList;
-use shared_common::taxonomy_adapter_name_vo::AdapterName;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_external_lint::IExternalLintAggregate;
-use shared_external_lint::IExternalLintSelectorProtocol;
-use shared_external_lint::INormalizeProtocol;
-use shared_external_lint::contract_external_lint_protocol::ILinterAdapterProtocol;
-use shared_external_lint::taxonomy_external_lint_request::ExternalLintRequest;
-use shared_external_lint::taxonomy_external_lint_response::ExternalLintResponse;
-use shared_external_lint::taxonomy_external_lint_vo::ExternalLintContext;
-use shared_filesystem::FilesystemRequest;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_filesystem::taxonomy_filesystem_vo::ProjectLanguagesVO;
+use crate::IExternalLintAggregate;
+use crate::IExternalLintSelectorProtocol;
+use crate::INormalizeProtocol;
+use crate::contract_external_lint_protocol::ILinterAdapterProtocol;
+use crate::taxonomy_external_lint_request::ExternalLintRequest;
+use crate::taxonomy_external_lint_response::ExternalLintResponse;
+use crate::taxonomy_external_lint_vo::ExternalLintContext;
+use filesystem::FilesystemRequest;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem::taxonomy_filesystem_vo::ProjectLanguagesVO;
+use shared::AdapterNameList;
+use shared::taxonomy_adapter_name_vo::AdapterName;
+use shared::taxonomy_lint_vo::LintResultList;
+use shared::taxonomy_path_vo::FilePath;
 use tracing::warn;
 
 // ─── Block 1: Module Declaration ───────────────────────────
@@ -211,7 +211,7 @@ impl ExternalLintOrchestrator {
             // `node_modules`, `tests` and the rest. An empty list would skip
             // the post-scan filter entirely, since the filter only runs when
             // there is something to filter against.
-            ignored_paths: shared_common::DEFAULT_IGNORED_PATHS
+            ignored_paths: shared::DEFAULT_IGNORED_PATHS
                 .iter()
                 .map(|s| s.to_string())
                 .collect(),
@@ -250,7 +250,7 @@ impl IExternalLintAggregate for ExternalLintOrchestrator {
 /// it carries the per-adapter results back to the orchestrator and is only
 /// used inside `scan_all_with_context`'s parallel loop.
 enum AdapterOutcome {
-    Results(Vec<shared_cli_commands::taxonomy_result_vo::LintResult>),
+    Results(Vec<shared::taxonomy_lint_vo::LintResult>),
     Skipped,
 }
 
@@ -310,7 +310,7 @@ impl AdapterOutcome {
         }
     }
 
-    fn into_results(self) -> Vec<shared_cli_commands::taxonomy_result_vo::LintResult> {
+    fn into_results(self) -> Vec<shared::taxonomy_lint_vo::LintResult> {
         match self {
             AdapterOutcome::Results(r) => r,
             AdapterOutcome::Skipped => Vec::new(),

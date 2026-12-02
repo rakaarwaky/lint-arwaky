@@ -22,27 +22,27 @@
 // renderer prints "file" for line 0 (UX-S5-003).
 
 use rayon::prelude::*;
-use shared_cli_commands::LintResult;
+use shared::LintResult;
 
-use shared_quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
-use shared_quality_rules::contract_quality_protocol::ICodeMetricAnalyzerProtocol;
-use shared_quality_rules::contract_quality_protocol::IDeadInheritanceProtocol;
-use shared_quality_rules::contract_quality_protocol::ILineCheckerProtocol;
-use shared_quality_rules::contract_quality_protocol::IMandatoryClassProtocol;
-use shared_quality_rules::contract_quality_protocol::{IBypassCheckerProtocol, WHOLE_FILE};
-use shared_quality_rules::taxonomy_quality_rules_request::CodeAnalysisRequest;
-use shared_quality_rules::taxonomy_quality_rules_response::CodeAnalysisResponse;
-use shared_quality_rules::taxonomy_quality_rules_vo::AesCodeAnalysisViolation;
+use crate::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
+use crate::contract_quality_protocol::ICodeMetricAnalyzerProtocol;
+use crate::contract_quality_protocol::IDeadInheritanceProtocol;
+use crate::contract_quality_protocol::ILineCheckerProtocol;
+use crate::contract_quality_protocol::IMandatoryClassProtocol;
+use crate::contract_quality_protocol::{IBypassCheckerProtocol, WHOLE_FILE};
+use crate::taxonomy_quality_rules_request::CodeAnalysisRequest;
+use crate::taxonomy_quality_rules_response::CodeAnalysisResponse;
+use crate::taxonomy_quality_rules_vo::AesCodeAnalysisViolation;
 
-use shared_common::taxonomy_severity_vo::Severity;
-use shared_common::utility_architecture_layer_detector::{
+use config_system::ArchitectureConfig;
+use shared::taxonomy_severity_vo::Severity;
+use shared::utility_architecture_layer_detector::{
     collect_layer_keys, detect_layer_from_prefix, extract_filename, get_layer_def,
     resolve_specialized_layer,
 };
-use shared_common::{LayerMapVO, LayerNameVO};
-use shared_config_system::ArchitectureConfig;
+use shared::{LayerMapVO, LayerNameVO};
 
-use shared_quality_rules::utility_violation_formatter::format_code_analysis_violation;
+use crate::utility_violation_formatter::format_code_analysis_violation;
 use std::sync::Arc;
 
 // ─── Block 1: Module Declaration ───────────────────────────
@@ -164,7 +164,7 @@ impl CodeAnalysisOrchestrator {
     /// violations.
     pub fn run_analysis_with_entries(
         &self,
-        files: &[shared_filesystem::taxonomy_filesystem_vo::FileEntry],
+        files: &[filesystem::taxonomy_filesystem_vo::FileEntry],
     ) -> Vec<LintResult> {
         if !self.config.enabled.value {
             return Vec::new();
@@ -243,8 +243,8 @@ impl CodeAnalysisOrchestrator {
                     return v;
                 }
 
-                // Skip barrel files (single source: shared_common::DEFAULT_RULE_EXCEPTIONS)
-                if shared_common::DEFAULT_RULE_EXCEPTIONS.contains(&filename) {
+                // Skip barrel files (single source: shared::DEFAULT_RULE_EXCEPTIONS)
+                if shared::DEFAULT_RULE_EXCEPTIONS.contains(&filename) {
                     return v;
                 }
 
@@ -326,9 +326,9 @@ impl CodeAnalysisOrchestrator {
                 }
                 let msg = format_code_analysis_violation(&aes_violation);
                 let vname =
-                    shared_common::taxonomy_violation_item_vo::parse_violation_name("AES305", &msg);
-                let why = shared_common::taxonomy_violation_item_vo::parse_why(&msg);
-                let fix = shared_common::taxonomy_violation_item_vo::parse_fix(&msg);
+                    shared::taxonomy_violation_item_vo::parse_violation_name("AES305", &msg);
+                let why = shared::taxonomy_violation_item_vo::parse_why(&msg);
+                let fix = shared::taxonomy_violation_item_vo::parse_fix(&msg);
                 violations.push(LintResult::new_arch_with_name(
                     &file_path,
                     WHOLE_FILE,

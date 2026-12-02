@@ -5,17 +5,17 @@
 // conformance are stamped with RULE_CODE_ROADMAP_DOC ("AES606").
 // The capability stamps the document path on every finding.
 
-use shared_doc_rules::contract_doc_protocol::IRoadmapDocProtocol;
-use shared_doc_rules::taxonomy_doc_audit_context_vo::DocAuditContext;
-use shared_doc_rules::taxonomy_doc_rules_constant as consts;
-use shared_doc_rules::taxonomy_doc_rules_request::{DocFinding, DocSource};
-use shared_doc_rules::taxonomy_doc_rules_violation_vo::DOC_VIOLATION_NAMES;
-use shared_doc_rules::utility_doc_common_checks::{
+use crate::contract_doc_protocol::IRoadmapDocProtocol;
+use crate::taxonomy_doc_audit_context_vo::DocAuditContext;
+use crate::taxonomy_doc_rules_constant as consts;
+use crate::taxonomy_doc_rules_request::{DocFinding, DocSource};
+use crate::taxonomy_doc_rules_violation_vo::DOC_VIOLATION_NAMES;
+use crate::utility_doc_common_checks::{
     detect_doc_heading, heading_defect_messages, missing_link_violation_type, required_links,
 };
-use shared_doc_rules::utility_doc_fr_format_checks::{PrIdParityDefect, detect_pr_id_parity};
-use shared_doc_rules::utility_doc_line_drift::detect_doc_line_drift;
-use shared_doc_rules::utility_markdown_scanner::doc_h2_contract;
+use crate::utility_doc_fr_format_checks::{PrIdParityDefect, detect_pr_id_parity};
+use crate::utility_doc_line_drift::detect_doc_line_drift;
+use crate::utility_markdown_scanner::doc_h2_contract;
 
 // ─── Block 1: Module Declaration ───────────────────────────
 
@@ -62,13 +62,11 @@ impl RoadmapCapability {
 
         // Template body conformance.
         let drift = detect_doc_line_drift(text, consts::ROADMAP_TEMPLATE_LINES);
-        findings.extend(
-            shared_doc_rules::utility_doc_line_drift::line_drift_findings(
-                drift,
-                consts::ROADMAP_DOC,
-                consts::RULE_CODE_ROADMAP_DOC,
-            ),
-        );
+        findings.extend(crate::utility_doc_line_drift::line_drift_findings(
+            drift,
+            consts::ROADMAP_DOC,
+            consts::RULE_CODE_ROADMAP_DOC,
+        ));
 
         // PR-ID parity (PRD ↔ ROADMAP).
         if let Some(prd) = context
@@ -131,9 +129,7 @@ impl RoadmapCapability {
                 )
                 .with_reason(reason, fix);
                 f.severity =
-                    shared_doc_rules::taxonomy_doc_rules_violation_vo::severity_for_violation(
-                        violation,
-                    );
+                    crate::taxonomy_doc_rules_violation_vo::severity_for_violation(violation);
                 findings.push(f);
             }
         }

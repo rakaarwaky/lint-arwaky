@@ -1,14 +1,12 @@
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_severity_vo::Severity;
-use shared_orphan_rules::contract_orphan_protocol::IContractOrphanProtocol;
-use shared_orphan_rules::taxonomy_orphan_rules_vo::FileParseResultVO;
-use shared_orphan_rules::utility_orphan_filename::{
-    content_contains_whole_word, file_basename, file_suffix,
-};
-use shared_orphan_rules::utility_orphan_paths::summarize_names;
-use shared_quality_rules::taxonomy_quality_rules_vo::{
+use crate::contract_orphan_protocol::IContractOrphanProtocol;
+use crate::taxonomy_orphan_rules_vo::FileParseResultVO;
+use crate::utility_orphan_filename::{content_contains_whole_word, file_basename, file_suffix};
+use crate::utility_orphan_paths::summarize_names;
+use quality_rules::taxonomy_quality_rules_vo::{
     InheritanceMap, OrphanIndicatorResult, ReachabilityResult,
 };
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_severity_vo::Severity;
 use std::collections::HashMap;
 
 // ─── Block 1: Module Declaration ────────────────────────────
@@ -176,11 +174,11 @@ impl IContractOrphanProtocol for ContractOrphanAnalyzer {
 
 // ─── Block 3: Module Helpers ────────────
 
-use shared_orphan_rules::utility_orphan_paths::is_path_alive;
+use crate::utility_orphan_paths::is_path_alive;
 
 impl ContractOrphanAnalyzer {
     fn extract_trait_names(&self, file_path: &str, content: &str) -> Vec<String> {
-        match shared_orphan_rules::parse_file_content(file_path, content) {
+        match crate::parse_file_content(file_path, content) {
             FileParseResultVO::Rust(result) => result.trait_names(),
             FileParseResultVO::Python(result) => result.class_names(),
             FileParseResultVO::TypeScript(result) => result.trait_names(),
@@ -199,7 +197,7 @@ impl ContractOrphanAnalyzer {
             if content.is_empty() {
                 continue;
             }
-            match shared_orphan_rules::parse_file_content(cf, &content) {
+            match crate::parse_file_content(cf, &content) {
                 FileParseResultVO::Rust(result) => {
                     let has_impl = result.has_trait_impl(trait_name);
                     tracing::debug!(
@@ -266,8 +264,8 @@ impl ContractOrphanAnalyzer {
     ) -> bool {
         for cf in search_files {
             let cb = file_basename(cf);
-            // Barrel file check (single source: shared_common::DEFAULT_RULE_EXCEPTIONS)
-            if !shared_common::DEFAULT_RULE_EXCEPTIONS.contains(&cb.as_str()) {
+            // Barrel file check (single source: shared::DEFAULT_RULE_EXCEPTIONS)
+            if !shared::DEFAULT_RULE_EXCEPTIONS.contains(&cb.as_str()) {
                 continue;
             }
             let barrel_content = content_map.get(cf).cloned().unwrap_or_default();

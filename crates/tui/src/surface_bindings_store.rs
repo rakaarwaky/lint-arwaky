@@ -527,9 +527,9 @@ pub fn help_text() -> String {
     output.push_str(&format!(
         "\nLayout: 3 panels at {} columns or wider; one panel below that.\n\
          Minimum terminal: {}x{} — below it the app asks you to resize.\n",
-        shared_tui::utility_tui_theme::NARROW_BREAKPOINT_WIDTH,
-        shared_tui::utility_tui_theme::MIN_TERMINAL_WIDTH,
-        shared_tui::utility_tui_theme::MIN_TERMINAL_HEIGHT,
+        crate::utility_tui_theme::NARROW_BREAKPOINT_WIDTH,
+        crate::utility_tui_theme::MIN_TERMINAL_WIDTH,
+        crate::utility_tui_theme::MIN_TERMINAL_HEIGHT,
     ));
     output.push_str("\nFor screen readers, use `lint-arwaky-cli` instead.\n");
     output

@@ -3,6 +3,7 @@
 // BF-1: `dry_run` is passed per-request via `execute(path, dry_run)`
 // V3:  Wiring updated to compose 4 focused capabilities per FR.
 
+use crate::IFixAggregate;
 use crate::agent_fix_orchestrator::FixOrchestrator;
 use crate::agent_fix_orchestrator::FixOrchestratorDeps;
 use crate::capabilities_block_marker_fix::BlockMarkerFix;
@@ -10,13 +11,12 @@ use crate::capabilities_bypass_fix::BypassFix;
 use crate::capabilities_symbol_rename::SymbolRename;
 use crate::capabilities_unused_import_fix::UnusedImportFix;
 use crate::capabilities_violation_report::ViolationReport;
-use shared_auto_fix::IFixAggregate;
-use shared_auto_fix::{
+use crate::{
     IBlockMarkerFixProtocol, IBypassFixProtocol, ISymbolRenameProtocol, IUnusedImportFixProtocol,
     IViolationReportProtocol,
 };
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
 use std::sync::Arc;
 
 #[derive(Clone)]
@@ -59,10 +59,8 @@ impl AutoFixContainer {
     /// Construct orchestrator with filesystem aggregate — creates IO internally.
     pub fn orchestrator_with_filesystem(
         &self,
-        _filesystem: Arc<
-            dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate,
-        >,
-        io: Arc<dyn shared_filesystem::IFileSystemIOProtocol>,
+        _filesystem: Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
+        io: Arc<dyn filesystem::IFileSystemIOProtocol>,
     ) -> Arc<dyn IFixAggregate> {
         self.orchestrator(io)
     }

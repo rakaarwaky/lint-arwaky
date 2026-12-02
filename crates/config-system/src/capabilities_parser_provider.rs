@@ -1,14 +1,14 @@
 // PURPOSE: ConfigParserProvider — implements IConfigMergeProtocol (FR-003: Config Merger)
-use shared_common::taxonomy_common_vo::ErrorMessage;
-use shared_common::taxonomy_language_vo::ConfigLanguage;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_config_system::contract_config_protocol::IConfigMergeProtocol;
-use shared_config_system::taxonomy_config_system_error::ConfigError;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
-use shared_config_system::taxonomy_config_system_vo::ConfigKey;
-use shared_config_system::taxonomy_config_system_vo::ProjectConfig;
-use shared_config_system::utility_config_parser::default_config_for_language;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use crate::contract_config_protocol::IConfigMergeProtocol;
+use crate::taxonomy_config_system_error::ConfigError;
+use crate::taxonomy_config_system_vo::ArchitectureConfig;
+use crate::taxonomy_config_system_vo::ConfigKey;
+use crate::taxonomy_config_system_vo::ProjectConfig;
+use crate::utility_config_parser::default_config_for_language;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use shared::taxonomy_common_vo::ErrorMessage;
+use shared::taxonomy_language_vo::ConfigLanguage;
+use shared::taxonomy_path_vo::FilePath;
 use std::sync::Arc;
 
 // ─── Block 1: Module Declaration ───────────────────────────
@@ -57,7 +57,7 @@ impl IConfigMergeProtocol for ConfigParserProvider {
     }
 
     fn parse_config_yaml_with_warnings(&self, yaml_str: &str) -> (ArchitectureConfig, Vec<String>) {
-        shared_config_system::utility_config_parser::parse_config_yaml_with_warnings(yaml_str)
+        crate::utility_config_parser::parse_config_yaml_with_warnings(yaml_str)
     }
 
     /// FR-003: lock the `architecture:` section to the embedded defaults.
@@ -78,7 +78,7 @@ impl IConfigMergeProtocol for ConfigParserProvider {
         let embedded = default_config_for_language(language.as_str());
         let mut merged = embedded;
         fold_user_rule_toggles(&mut merged, config);
-        let (merged_layers, _) = shared_config_system::utility_config_merger::merge_config(&merged);
+        let (merged_layers, _) = crate::utility_config_merger::merge_config(&merged);
         merged.layers = merged_layers;
         // User policy fields carry through; architecture business fields stay
         // from the embedded defaults.

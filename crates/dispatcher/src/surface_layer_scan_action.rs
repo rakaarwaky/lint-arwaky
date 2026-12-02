@@ -6,8 +6,8 @@
 // rules per layer: every rule group still runs over the same workspace (import
 // cycles and orphans are cross-file facts), and only the reporting is narrowed.
 
-use shared_common::ViolationItem;
-use shared_common::utility_architecture_layer_detector::detect_layer_from_prefix;
+use shared::ViolationItem;
+use shared::utility_architecture_layer_detector::detect_layer_from_prefix;
 
 use crate::surface_check_action::{ScanOptions, collect_scan};
 

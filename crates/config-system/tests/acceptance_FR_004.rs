@@ -1,8 +1,8 @@
 // FR-004 — Multi-Workspace Analysis
 mod mock_common;
 
-use shared_common::FilePath;
-use shared_config_system::ConfigRequest;
+use config_system_lint_arwaky::ConfigRequest;
+use shared::FilePath;
 use std::fs;
 use tempfile::TempDir;
 

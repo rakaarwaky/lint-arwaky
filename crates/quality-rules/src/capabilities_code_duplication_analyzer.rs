@@ -15,11 +15,11 @@
 //   8. `others` (matching files) resolved at output time only for flagged files,
 //      avoiding per-window HashSet cloning and String key allocations.
 
-use shared_common::LintMessage;
-use shared_config_system::ArchitectureConfig;
-use shared_quality_rules::contract_quality_protocol::ICodeMetricAnalyzerProtocol;
-use shared_quality_rules::taxonomy_quality_rules_vo::AesCodeAnalysisViolation;
-use shared_quality_rules::utility_code_duplication_detector::{is_import_line, normalize_line};
+use crate::contract_quality_protocol::ICodeMetricAnalyzerProtocol;
+use crate::taxonomy_quality_rules_vo::AesCodeAnalysisViolation;
+use crate::utility_code_duplication_detector::{is_import_line, normalize_line};
+use config_system::ArchitectureConfig;
+use shared::LintMessage;
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 use std::sync::Arc;

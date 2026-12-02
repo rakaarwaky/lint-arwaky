@@ -3,12 +3,12 @@
 // Handles removal of the pre-commit hook script from `.git/hooks/`.
 // Idempotent — returns success even if the hook does not exist.
 
-use shared_common::taxonomy_job_vo::SuccessStatus;
-use shared_common::taxonomy_message_vo::LintMessage;
+use shared::taxonomy_job_vo::SuccessStatus;
+use shared::taxonomy_message_vo::LintMessage;
 
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_git_hooks::contract_git_hooks_protocol::IHookUninstallProtocol;
-use shared_git_hooks::taxonomy_git_hooks_error::GitHookError;
+use crate::contract_git_hooks_protocol::IHookUninstallProtocol;
+use crate::taxonomy_git_hooks_error::GitHookError;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use std::sync::Arc;
 
 // ─── Block 1: Module Declaration ───────────────────────────

@@ -4,16 +4,16 @@
 // for 7 client formats (Claude, Cursor, Windsurf, Copilot, Hermes, VS Code, All)
 // and resolves the lint-arwaky-mcp binary path.
 
-use shared_common::taxonomy_job_vo::McpConfigVO;
-use shared_project_setup::contract_setup_protocol::IMcpConfigGenerationProtocol;
-use shared_project_setup::taxonomy_project_setup_vo::McpBinaryNameVO;
+use crate::contract_setup_protocol::IMcpConfigGenerationProtocol;
+use crate::taxonomy_project_setup_vo::McpBinaryNameVO;
+use shared::taxonomy_job_vo::McpConfigVO;
 
 use std::collections::HashMap;
 
 // ─── Block 1: Module Declaration ───────────────────────────
 
 /// Business logic for MCP config generation. Delegates auxiliary file operations
-/// to the utility layer (`shared_project_setup::utility_project_setup_helpers`).
+/// to the utility layer (`crate::utility_project_setup_helpers`).
 pub struct SetupMcpConfigGenerator;
 
 impl Default for SetupMcpConfigGenerator {

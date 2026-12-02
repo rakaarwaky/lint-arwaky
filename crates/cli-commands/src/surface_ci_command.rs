@@ -1,9 +1,9 @@
 // PURPOSE: CI command — CLI thin wrapper
 // Calls dispatcher for CI business logic, only adds CLI output.
-use shared_common::ExitCode;
+use shared::ExitCode;
 use tracing::{error, info};
 
-use shared_common::{FilePath, Threshold};
+use shared::{FilePath, Threshold};
 
 /// Parameters for the CI command — the same aggregate bundle `scan` uses,
 /// because `ci` scores the same rule groups.

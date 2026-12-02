@@ -5,7 +5,7 @@
 // client paths against workspace escapes. No dispatcher logic lives here.
 use serde_json::Value;
 use serde_json::json;
-use shared_common::taxonomy_violation_item_vo::ViolationItem;
+use shared::taxonomy_violation_item_vo::ViolationItem;
 use std::path::{Component, Path, PathBuf};
 
 /// Serialize violations to JSON (mirrors old execute_* shape + severity).

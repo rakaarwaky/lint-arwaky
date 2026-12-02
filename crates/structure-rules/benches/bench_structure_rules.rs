@@ -1,8 +1,8 @@
 use criterion::{Criterion, criterion_group, criterion_main};
-use shared_structure_rules::taxonomy_structure_rules_request::StructureRequest;
-use shared_structure_rules::taxonomy_structure_rules_response::StructureResponse;
 use std::path::PathBuf;
 use structure_rules_lint_arwaky::root_structure_rules_container::RootStructureRulesContainer;
+use structure_rules_lint_arwaky::taxonomy_structure_rules_request::StructureRequest;
+use structure_rules_lint_arwaky::taxonomy_structure_rules_response::StructureResponse;
 
 /// The per-folder cost of the folder-layout audit.
 ///

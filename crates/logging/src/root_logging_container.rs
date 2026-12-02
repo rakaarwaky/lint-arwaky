@@ -3,13 +3,13 @@
 
 use std::sync::Arc;
 
+use crate::LogVerbosity;
 use crate::agent_logging_orchestrator::LoggingOrchestrator;
 use crate::capabilities_phase_timer::PhaseTimerCapability;
 use crate::capabilities_subscriber_init::SubscriberInit;
 use crate::capabilities_walker_reporter::WalkerReporter;
-use shared_logging::LogVerbosity;
-use shared_logging::contract_logging_aggregate::ILoggingAggregate;
-use shared_logging::taxonomy_logging_request::{LoggingRequest, LoggingRequestKind};
+use crate::contract_logging_aggregate::ILoggingAggregate;
+use crate::taxonomy_logging_request::{LoggingRequest, LoggingRequestKind};
 
 // ─── Block 1: Module Declaration ───────────────────────────
 
@@ -21,12 +21,10 @@ pub struct LoggingContainer {
 
 impl LoggingContainer {
     pub fn new() -> Self {
-        let subscriber: Arc<dyn shared_logging::ISubscriberInstallProtocol> =
+        let subscriber: Arc<dyn crate::ISubscriberInstallProtocol> =
             Arc::new(SubscriberInit::default());
-        let timer: Arc<dyn shared_logging::IPhaseTimerProtocol> =
-            Arc::new(PhaseTimerCapability::new());
-        let walker: Arc<dyn shared_logging::IWalkerReportProtocol> =
-            Arc::new(WalkerReporter::new());
+        let timer: Arc<dyn crate::IPhaseTimerProtocol> = Arc::new(PhaseTimerCapability::new());
+        let walker: Arc<dyn crate::IWalkerReportProtocol> = Arc::new(WalkerReporter::new());
         Self {
             orchestrator: LoggingOrchestrator::new(subscriber, timer, walker),
         }

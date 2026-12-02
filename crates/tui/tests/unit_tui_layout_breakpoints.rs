@@ -10,7 +10,7 @@
 //! called, so these tests only see widths >= 40.
 
 use ratatui::layout::{Constraint, Direction, Layout, Rect};
-use shared_tui::utility_tui_theme::{
+use tui_lint_arwaky::utility_tui_theme::{
     MIN_TERMINAL_WIDTH, NARROW_BREAKPOINT_WIDTH, PANEL_FILE_LIST_WIDTH_PCT,
     PANEL_PREVIEW_WIDTH_PCT, PANEL_TREE_WIDTH_PCT, is_full_three_column,
 };

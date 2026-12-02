@@ -17,19 +17,19 @@ use dispatcher::surface_setup_action::{collect_init, collect_install, collect_mc
 use dispatcher::surface_version_action::collect_version;
 
 use crate::{ActionFlags, LintExecutionResult, LintOutcome};
-use shared_auto_fix::IFixAggregate;
-use shared_common::FilePath;
-use shared_config_system::{IConfigFileReaderAggregate, IConfigOrchestratorAggregate};
-use shared_external_lint::IExternalLintAggregate;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_git_hooks::IGitHooksAggregate;
-use shared_import_rules::IImportRunnerAggregate;
-use shared_maintenance::IMaintenanceAggregate;
-use shared_naming_rules::INamingRunnerAggregate;
-use shared_orphan_rules::IOrphanAggregate;
-use shared_project_setup::ISetupAggregate;
-use shared_quality_rules::ICodeAnalysisAggregate;
-use shared_role_rules::IRoleRunnerAggregate;
+use auto_fix::IFixAggregate;
+use config_system::{IConfigFileReaderAggregate, IConfigOrchestratorAggregate};
+use external_lint::IExternalLintAggregate;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+use git_hooks::IGitHooksAggregate;
+use import_rules::IImportRunnerAggregate;
+use maintenance::IMaintenanceAggregate;
+use naming_rules::INamingRunnerAggregate;
+use orphan_rules::IOrphanAggregate;
+use project_setup::ISetupAggregate;
+use quality_rules::ICodeAnalysisAggregate;
+use role_rules::IRoleRunnerAggregate;
+use shared::FilePath;
 
 use std::sync::Arc;
 
@@ -48,8 +48,8 @@ pub struct SurfaceLintExecutor {
     import_orchestrator: Option<Arc<dyn IImportRunnerAggregate>>,
     naming_orchestrator: Option<Arc<dyn INamingRunnerAggregate>>,
     role_orchestrator: Option<Arc<dyn IRoleRunnerAggregate>>,
-    structure_orchestrator: Option<Arc<dyn shared_structure_rules::IStructureAggregate>>,
-    doc_orchestrator: Option<Arc<dyn shared_doc_rules::IDocRunnerAggregate>>,
+    structure_orchestrator: Option<Arc<dyn structure_rules::IStructureAggregate>>,
+    doc_orchestrator: Option<Arc<dyn doc_rules::IDocRunnerAggregate>>,
     filesystem: Arc<dyn IFilesystemAggregate>,
     fs_seam: Arc<dispatcher::surface_check_action::FilesystemSeam>,
     fs_factory: Arc<dyn Fn() -> dispatcher::surface_check_action::FilesystemSeam + Send + Sync>,
@@ -160,7 +160,7 @@ impl SurfaceLintExecutor {
 
     pub fn with_structure_orchestrator(
         mut self,
-        structure_orchestrator: Arc<dyn shared_structure_rules::IStructureAggregate>,
+        structure_orchestrator: Arc<dyn structure_rules::IStructureAggregate>,
     ) -> Self {
         self.structure_orchestrator = Some(structure_orchestrator);
         self
@@ -168,7 +168,7 @@ impl SurfaceLintExecutor {
 
     pub fn with_doc_orchestrator(
         mut self,
-        doc_orchestrator: Arc<dyn shared_doc_rules::IDocRunnerAggregate>,
+        doc_orchestrator: Arc<dyn doc_rules::IDocRunnerAggregate>,
     ) -> Self {
         self.doc_orchestrator = Some(doc_orchestrator);
         self
@@ -212,7 +212,7 @@ impl SurfaceLintExecutor {
             None => FilePath::new(".".to_string()).unwrap_or_default(),
         };
         orchestrator
-            .execute(shared_config_system::ConfigRequest::ignored_paths(&root))
+            .execute(config_system::ConfigRequest::ignored_paths(&root))
             .into_patterns()
             .values
             .iter()
@@ -413,7 +413,7 @@ external, structure, doc, and config aggregates."
             Ok(path) => path,
             Err(error) => return error,
         });
-        let threshold = shared_common::Threshold::new(flags.threshold);
+        let threshold = shared::Threshold::new(flags.threshold);
         match collect_ci(deps, fp, threshold) {
             Ok(report) => {
                 let status = if report.pass { "PASS" } else { "FAIL" };
@@ -584,7 +584,7 @@ external, structure, doc, and config aggregates."
             }
         };
         let diagnostics = collect_doctor(maintenance);
-        shared_tui::utility_report_formatter::format_doctor_report(&diagnostics)
+        crate::utility_report_formatter::format_doctor_report(&diagnostics)
     }
 
     pub fn init(&self, _flags: &ActionFlags) -> LintExecutionResult {
@@ -759,7 +759,7 @@ external, structure, doc, and config aggregates."
 /// it the panel showed an unmarked list beside a single global total, so going
 /// from "437 violations" to "which rows" meant reading the preview and matching
 /// paths back by eye (#1322).
-fn count_by_file(violations: &[shared_common::ViolationItem]) -> Vec<(String, usize)> {
+fn count_by_file(violations: &[shared::ViolationItem]) -> Vec<(String, usize)> {
     let mut counts: Vec<(String, usize)> = Vec::new();
     for v in violations {
         let path = v.file.value.to_string();
@@ -771,7 +771,7 @@ fn count_by_file(violations: &[shared_common::ViolationItem]) -> Vec<(String, us
     counts
 }
 
-fn format_violations(path: &str, violations: &[shared_common::ViolationItem]) -> String {
+fn format_violations(path: &str, violations: &[shared::ViolationItem]) -> String {
     if violations.is_empty() {
         return format!("No violations found for {}.", path);
     }

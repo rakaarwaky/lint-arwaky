@@ -1,8 +1,8 @@
 // PURPOSE: structure-rules contract tests — AES701–AES703 must fire on a
 // misplaced folder layout and stay silent on a conforming one.
-use shared_structure_rules::taxonomy_structure_rules_request::StructureRequest;
-use shared_structure_rules::taxonomy_structure_rules_response::StructureResponse;
 use structure_rules_lint_arwaky::root_structure_rules_container::RootStructureRulesContainer;
+use structure_rules_lint_arwaky::taxonomy_structure_rules_request::StructureRequest;
+use structure_rules_lint_arwaky::taxonomy_structure_rules_response::StructureResponse;
 
 use std::fs;
 use std::path::Path;
@@ -305,11 +305,18 @@ fn aes703_fires_when_surface_folder_holds_utility_files() {
         root.join("crates/cli/surface_git_command.rs").as_path(),
         "pub fn git() {}",
     );
-    // 添加utility文件（应触发违规）
+    // A co-located `utility_*` file is now legal in a flat surface crate, so it
+    // must NOT fire. A `capabilities_*` file is the genuinely-misplaced layer:
+    // capabilities belong in a feature folder, not a surface.
     write(
         root.join("crates/cli/utility_output_text_formatter.rs")
             .as_path(),
         "pub fn fmt() {}",
+    );
+    write(
+        root.join("crates/cli/capabilities_scan_analyzer.rs")
+            .as_path(),
+        "pub struct ScanAnalyzer;",
     );
     // 添加lib.rs
     write(root.join("crates/cli/lib.rs").as_path(), "");
@@ -318,7 +325,7 @@ fn aes703_fires_when_surface_folder_holds_utility_files() {
     let findings = audit(root);
     assert!(
         has(&findings, "AES703", "surface_has_misplaced_files"),
-        "utility files inside a surface folder are forbidden; got: {findings:#?}"
+        "a capabilities file inside a surface folder is misplaced; got: {findings:#?}"
     );
 }
 
@@ -431,18 +438,6 @@ fn conforming_workspace_reports_no_findings() {
     write(
         root.join("crates/calculator/BACKLOG.md").as_path(),
         "# Calculator — BACKLOG",
-    );
-    // the shared layer mirror that a complete feature owes (AES702).
-    write(
-        root.join("crates/shared/src/calculator/contract_calculator_protocol.rs")
-            .as_path(),
-        "pub trait CalculatorProtocol {}",
-    );
-    // the root container a complete feature owes (AES702)
-    write(
-        root.join("crates/calculator/src/root_calculator_container.rs")
-            .as_path(),
-        "pub struct CalculatorContainer;",
     );
     for prefix in [
         "contract_",

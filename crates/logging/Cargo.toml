@@ -11,8 +11,6 @@ publish = true
 workspace = true
 
 [dependencies]
-shared-common.workspace = true
-shared-logging.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
 

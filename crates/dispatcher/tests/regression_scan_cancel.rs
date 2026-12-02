@@ -11,7 +11,7 @@ mod mock_common;
 
 use std::sync::atomic::AtomicBool;
 
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePath;
 
 /// Many-file fixture (100+ linted files across crates/modules/packages) so a
 /// full scan is not trivially fast.
@@ -158,7 +158,7 @@ fn cancel_flipped_mid_scan_subfolder_prefix_filters_partial_violations() {
     // non-None filter_prefix.
     opts.member = Some("crates/naming_violations/src".to_string());
 
-    let scope_before = shared_cli_commands::classify_scan_scope(
+    let scope_before = shared::classify_scan_scope(
         &fixture.to_string_lossy(),
         &fixture
             .join("crates/naming_violations/src")

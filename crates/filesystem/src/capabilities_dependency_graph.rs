@@ -5,8 +5,8 @@
 // Capabilities: struct DependencyGraph — implements IGraphProtocol
 // 3-block structure per the AES capability role (AES403)
 
-use shared_filesystem::contract_filesystem_protocol::IGraphProtocol;
-use shared_filesystem::taxonomy_filesystem_vo::{
+use crate::contract_filesystem_protocol::IGraphProtocol;
+use crate::taxonomy_filesystem_vo::{
     DefinitionEntry, FileEntry, FileNodeVO, ImplEntry, ImportEdgeVO, ImportEntry,
 };
 use std::collections::{HashMap, HashSet};

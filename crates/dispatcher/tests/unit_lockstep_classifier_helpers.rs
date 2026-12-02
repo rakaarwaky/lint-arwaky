@@ -16,7 +16,7 @@
 // semantics both copies share today; they are the ground truth, not a
 // re-implementation.
 
-use shared_doc_rules::utility_doc_collector::{
+use doc_rules::utility_doc_collector::{
     exposes_capability_in_cargo_toml as doc_exposes, has_surface_cargo_deps as doc_surface_deps,
 };
 use std::fs;

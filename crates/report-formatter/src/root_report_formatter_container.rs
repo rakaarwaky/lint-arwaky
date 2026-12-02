@@ -7,7 +7,7 @@ use crate::capabilities_json_formatter::JsonFormatter;
 use crate::capabilities_junit_formatter::JunitFormatter;
 use crate::capabilities_sarif_formatter::SarifFormatter;
 use crate::capabilities_text_formatter::TextFormatter;
-use shared_report_formatter::contract_report_formatter_aggregate::IReportFormatterAggregate;
+use crate::contract_report_formatter_aggregate::IReportFormatterAggregate;
 
 use std::sync::Arc;
 

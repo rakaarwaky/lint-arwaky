@@ -1,8 +1,8 @@
 // Acceptance tests — verify AES101 (naming convention) violations are fixable via symbol rename.
+use auto_fix_lint_arwaky::FixRequest;
+use auto_fix_lint_arwaky::IFixAggregate;
 use auto_fix_lint_arwaky::root_auto_fix_container::AutoFixContainer;
-use shared_auto_fix::FixRequest;
-use shared_auto_fix::IFixAggregate;
-use shared_common::FilePath;
+use shared::FilePath;
 use tempfile::TempDir;
 
 fn make_orch() -> std::sync::Arc<dyn IFixAggregate> {

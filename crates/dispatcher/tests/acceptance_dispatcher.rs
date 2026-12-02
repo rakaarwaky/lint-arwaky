@@ -1,9 +1,9 @@
 // Acceptance tests — dispatcher surface actions produce valid output.
 mod mock_common;
 
-use shared_cli_commands::LintResult;
-use shared_common::ViolationItem;
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::LintResult;
+use shared::ViolationItem;
+use shared::taxonomy_path_vo::FilePath;
 
 fn fixture_path(relative: &str) -> std::path::PathBuf {
     std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))

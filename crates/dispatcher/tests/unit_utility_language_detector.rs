@@ -1,9 +1,7 @@
 mod mock_common;
 
-use shared_common::taxonomy_language_vo::Language;
-use shared_filesystem::utility_language_detector::{
-    detect_language, detect_language_info, is_lintable,
-};
+use filesystem::utility_language_detector::{detect_language, detect_language_info, is_lintable};
+use shared::taxonomy_language_vo::Language;
 
 #[test]
 fn detect_language_info_flags() {

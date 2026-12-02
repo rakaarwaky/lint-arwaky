@@ -6,16 +6,16 @@
 // capabilities through their protocol traits. It holds the capabilities only
 // as `Arc<dyn I*Protocol>` trait objects, so the agent never names a concrete
 // capability and stays free of capability imports.
-use shared_doc_rules::contract_doc_aggregate::IDocRunnerAggregate;
-use shared_doc_rules::contract_doc_protocol::{
+use crate::contract_doc_aggregate::IDocRunnerAggregate;
+use crate::contract_doc_protocol::{
     IAgentsDocProtocol, IArchitectureDocProtocol, IBacklogDocProtocol, IContributingDocProtocol,
     IDataDocProtocol, IDesignDocProtocol, IFrdDocProtocol, IPrdDocProtocol, IReadmeDocProtocol,
     IRoadmapDocProtocol,
 };
-use shared_doc_rules::taxonomy_doc_audit_context_vo::DocAuditContext;
-use shared_doc_rules::taxonomy_doc_rules_request::DocRequest;
-use shared_doc_rules::taxonomy_doc_rules_response::DocResponse;
-use shared_doc_rules::utility_doc_collector;
+use crate::taxonomy_doc_audit_context_vo::DocAuditContext;
+use crate::taxonomy_doc_rules_request::DocRequest;
+use crate::taxonomy_doc_rules_response::DocResponse;
+use crate::utility_doc_collector;
 use std::sync::Arc;
 
 // ─── Block 1: Module Declaration ──────────────────────────────────────────
@@ -90,7 +90,7 @@ impl IDocRunnerAggregate for DocOrchestrator {
             .iter()
             .map(|document| context.relative_path(document))
             .collect::<Vec<_>>();
-        let absent = shared_doc_rules::taxonomy_doc_rules_constant::REQUIRED_ROOT_DOCS
+        let absent = crate::taxonomy_doc_rules_constant::REQUIRED_ROOT_DOCS
             .iter()
             .filter(|name| !root.join(name).is_file())
             .map(|name| name.to_string())

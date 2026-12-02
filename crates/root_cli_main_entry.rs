@@ -5,11 +5,11 @@ use clap::{ArgAction, Parser, Subcommand};
 use std::str::FromStr;
 use std::sync::Arc;
 
+use cli_commands::Format;
+use cli_commands::ScanGroup;
 use logging::LogVerbosity;
 use logging::root_logging_container::LoggingContainer;
-use shared_cli_commands::Format;
-use shared_cli_commands::ScanGroup;
-use shared_common::{FilePath, GitBranchName, Threshold};
+use shared::{FilePath, GitBranchName, Threshold};
 
 fn init_tracing(verbosity: LogVerbosity) {
     LoggingContainer::new().init(verbosity, true);
@@ -182,26 +182,26 @@ struct GroupScanValues {
 /// signature short, mirroring the `*CommandParams` pattern used by the
 /// `cli_commands` surface handlers.
 struct GroupScanDeps {
-    filesystem: Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
+    filesystem: Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
     fs_seam: dispatcher::surface_check_action::FilesystemSeam,
-    config_orchestrator: Arc<dyn shared_config_system::IConfigOrchestratorAggregate>,
-    code_analysis_linter: Arc<dyn shared_quality_rules::ICodeAnalysisAggregate>,
-    import_orchestrator: Arc<dyn shared_import_rules::IImportRunnerAggregate>,
-    naming_orchestrator: Arc<dyn shared_naming_rules::INamingRunnerAggregate>,
-    orphan_orchestrator: Arc<dyn shared_orphan_rules::IOrphanAggregate>,
-    role_orchestrator: Arc<dyn shared_role_rules::IRoleRunnerAggregate>,
-    external_lint: Arc<dyn shared_external_lint::IExternalLintAggregate>,
-    structure_orchestrator: Arc<dyn shared_structure_rules::IStructureAggregate>,
-    doc_orchestrator: Arc<dyn shared_doc_rules::IDocRunnerAggregate>,
-    report_formatter: Arc<dyn shared_report_formatter::IReportFormatterAggregate>,
-    config_file_reader: Arc<dyn shared_config_system::IConfigFileReaderAggregate>,
+    config_orchestrator: Arc<dyn config_system::IConfigOrchestratorAggregate>,
+    code_analysis_linter: Arc<dyn quality_rules::ICodeAnalysisAggregate>,
+    import_orchestrator: Arc<dyn import_rules::IImportRunnerAggregate>,
+    naming_orchestrator: Arc<dyn naming_rules::INamingRunnerAggregate>,
+    orphan_orchestrator: Arc<dyn orphan_rules::IOrphanAggregate>,
+    role_orchestrator: Arc<dyn role_rules::IRoleRunnerAggregate>,
+    external_lint: Arc<dyn external_lint::IExternalLintAggregate>,
+    structure_orchestrator: Arc<dyn structure_rules::IStructureAggregate>,
+    doc_orchestrator: Arc<dyn doc_rules::IDocRunnerAggregate>,
+    report_formatter: Arc<dyn report_formatter::IReportFormatterAggregate>,
+    config_file_reader: Arc<dyn config_system::IConfigFileReaderAggregate>,
     scan_aggregates: dispatcher::surface_check_action::ScanAggregates,
     ignored_paths: Vec<String>,
 }
 
 /// Dispatch `scan`/`check` to a single linter group or all linters based on
 /// the `--group` flag.
-fn dispatch_group_scan(values: &GroupScanValues, deps: &GroupScanDeps) -> shared_common::ExitCode {
+fn dispatch_group_scan(values: &GroupScanValues, deps: &GroupScanDeps) -> shared::ExitCode {
     let group = values.group.as_ref();
     let path = &values.path;
     let format = &values.format;
@@ -369,9 +369,8 @@ fn main() {
     init_tracing(verbosity_from_flag(cli.verbose));
 
     let fs_container = filesystem::root_filesystem_container::FilesystemContainer::new();
-    let filesystem: Arc<
-        dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate,
-    > = fs_container.orchestrator();
+    let filesystem: Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate> =
+        fs_container.orchestrator();
     let filesystem_io = fs_container.io();
     let filesystem_workspace = fs_container.workspace();
     let filesystem_tool_resolution = fs_container.tool_resolution();
@@ -409,14 +408,14 @@ fn main() {
     let naming_container = naming_rules::root_naming_rules_container::NamingContainer::new(
         Arc::new(
             config_orchestrator
-                .execute(shared_config_system::ConfigRequest::load_sync(
+                .execute(config_system::ConfigRequest::load_sync(
                     &FilePath::new(".".to_string()).unwrap_or_default(),
                 ))
                 .into_sync_config(),
         ),
-        Arc::new(shared_common::LayerMapVO::new(
+        Arc::new(shared::LayerMapVO::new(
             config_orchestrator
-                .execute(shared_config_system::ConfigRequest::load_sync(
+                .execute(config_system::ConfigRequest::load_sync(
                     &FilePath::new(".".to_string()).unwrap_or_default(),
                 ))
                 .into_sync_config()
@@ -445,7 +444,7 @@ fn main() {
 
     let role_container = role_rules::root_role_rules_container::RoleContainer::new_with_config(
         config_orchestrator
-            .execute(shared_config_system::ConfigRequest::load_sync(
+            .execute(config_system::ConfigRequest::load_sync(
                 &FilePath::new(".".to_string()).unwrap_or_default(),
             ))
             .into_sync_config(),
@@ -457,7 +456,7 @@ fn main() {
     // BF-1: dry_run is now per-request via execute(path, dry_run), not baked into orchestrator.
     // Factory ignores the bool parameter for backwards compatibility; callers pass dry_run to execute().
     let fix_orchestrator_factory: Arc<
-        dyn Fn(bool) -> Arc<dyn shared_auto_fix::IFixAggregate> + Send + Sync,
+        dyn Fn(bool) -> Arc<dyn auto_fix::IFixAggregate> + Send + Sync,
     > = {
         let container = auto_fix_container;
         let fs_for_factory = filesystem.clone();
@@ -502,12 +501,12 @@ fn main() {
 
     let report_formatter_container =
         report_formatter::root_report_formatter_container::ReportFormatterContainer::new();
-    let report_formatter: Arc<dyn shared_report_formatter::IReportFormatterAggregate> =
+    let report_formatter: Arc<dyn report_formatter::IReportFormatterAggregate> =
         report_formatter_container.orchestrator();
 
     // Extract ignored_paths from config for all sub-commands.
     let ignored_paths: Vec<String> = config_orchestrator
-        .execute(shared_config_system::ConfigRequest::ignored_paths(
+        .execute(config_system::ConfigRequest::ignored_paths(
             &FilePath::new(".".to_string()).unwrap_or_default(),
         ))
         .into_patterns()
@@ -675,9 +674,9 @@ fn main() {
                     );
                     println!("{}", report.message);
                     if report.success {
-                        shared_common::ExitCode::OK
+                        shared::ExitCode::OK
                     } else {
-                        shared_common::ExitCode::RUNTIME_ERROR
+                        shared::ExitCode::RUNTIME_ERROR
                     }
                 }
                 Err(e) => {
@@ -690,7 +689,7 @@ fn main() {
                         "CLI git-hook action failed"
                     );
                     eprintln!("{e}");
-                    shared_common::ExitCode::RUNTIME_ERROR
+                    shared::ExitCode::RUNTIME_ERROR
                 }
             }
         }
@@ -713,9 +712,9 @@ fn main() {
                     );
                     println!("{}", report.message);
                     if report.success {
-                        shared_common::ExitCode::OK
+                        shared::ExitCode::OK
                     } else {
-                        shared_common::ExitCode::RUNTIME_ERROR
+                        shared::ExitCode::RUNTIME_ERROR
                     }
                 }
                 Err(e) => {
@@ -728,14 +727,14 @@ fn main() {
                         "CLI git-hook action failed"
                     );
                     eprintln!("{e}");
-                    shared_common::ExitCode::RUNTIME_ERROR
+                    shared::ExitCode::RUNTIME_ERROR
                 }
             }
         }
         Command::Version => {
             let report = dispatcher::surface_version_action::collect_version();
             println!("lint-arwaky {}", report.version);
-            shared_common::ExitCode::OK
+            shared::ExitCode::OK
         }
     };
 

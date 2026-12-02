@@ -1,15 +1,13 @@
 // PURPOSE: MemberRootPlacementAuditor — AES705: a member dir root carries
 // wiring only; every layer file belongs to a folder beneath it.
 
-use shared_structure_rules::contract_structure_protocol::IStructureMemberRootProtocol;
-use shared_structure_rules::taxonomy_structure_rules_constant as consts;
-use shared_structure_rules::taxonomy_structure_rules_request::{
-    StructureFinding, StructureRequest,
-};
-use shared_structure_rules::taxonomy_structure_rules_response::StructureResponse;
-use shared_structure_rules::taxonomy_structure_rules_vo::LayerFile;
-use shared_structure_rules::utility_structure_parsers;
-use shared_structure_rules::utility_structure_parsers::{find_workspace_root, rel_posix, sorted};
+use crate::contract_structure_protocol::IStructureMemberRootProtocol;
+use crate::taxonomy_structure_rules_constant as consts;
+use crate::taxonomy_structure_rules_request::{StructureFinding, StructureRequest};
+use crate::taxonomy_structure_rules_response::StructureResponse;
+use crate::taxonomy_structure_rules_vo::LayerFile;
+use crate::utility_structure_parsers;
+use crate::utility_structure_parsers::{find_workspace_root, rel_posix, sorted};
 
 use std::path::{Path, PathBuf};
 

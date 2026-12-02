@@ -6,23 +6,21 @@
 // RULE_CODE_PRD_DOC ("AES605"). The capability stamps the document
 // path on every finding.
 
-use shared_doc_rules::contract_doc_protocol::IPrdDocProtocol;
-use shared_doc_rules::taxonomy_doc_audit_context_vo::DocAuditContext;
-use shared_doc_rules::taxonomy_doc_rules_constant as consts;
-use shared_doc_rules::taxonomy_doc_rules_request::{DocFinding, DocSource};
-use shared_doc_rules::taxonomy_doc_rules_violation_vo::DOC_VIOLATION_NAMES;
-use shared_doc_rules::utility_doc_aspect_entry_checks::{
-    AspectEntryDefect, detect_aspect_entry_tables,
-};
-use shared_doc_rules::utility_doc_common_checks::{
+use crate::contract_doc_protocol::IPrdDocProtocol;
+use crate::taxonomy_doc_audit_context_vo::DocAuditContext;
+use crate::taxonomy_doc_rules_constant as consts;
+use crate::taxonomy_doc_rules_request::{DocFinding, DocSource};
+use crate::taxonomy_doc_rules_violation_vo::DOC_VIOLATION_NAMES;
+use crate::utility_doc_aspect_entry_checks::{AspectEntryDefect, detect_aspect_entry_tables};
+use crate::utility_doc_common_checks::{
     detect_doc_heading, heading_defect_messages, missing_link_violation_type, required_links,
 };
-use shared_doc_rules::utility_doc_entry_regexes::pr_entry_re;
-use shared_doc_rules::utility_doc_fr_format_checks::{
+use crate::utility_doc_entry_regexes::pr_entry_re;
+use crate::utility_doc_fr_format_checks::{
     PrIdParityDefect, detect_api_method_existence, detect_pr_id_parity,
 };
-use shared_doc_rules::utility_doc_line_drift::detect_doc_line_drift;
-use shared_doc_rules::utility_markdown_scanner::{doc_h2_contract, sections};
+use crate::utility_doc_line_drift::detect_doc_line_drift;
+use crate::utility_markdown_scanner::{doc_h2_contract, sections};
 
 // ─── Block 1: Module Declaration ───────────────────────────
 
@@ -70,13 +68,11 @@ impl PrdCapability {
 
         // Template body conformance.
         let drift = detect_doc_line_drift(text, consts::PRD_TEMPLATE_LINES);
-        findings.extend(
-            shared_doc_rules::utility_doc_line_drift::line_drift_findings(
-                drift,
-                consts::PRD_DOC,
-                consts::RULE_CODE_PRD_DOC,
-            ),
-        );
+        findings.extend(crate::utility_doc_line_drift::line_drift_findings(
+            drift,
+            consts::PRD_DOC,
+            consts::RULE_CODE_PRD_DOC,
+        ));
 
         // Spec purity: PRD names no source file and carries no status.
         // (Implemented via shared checks below where a root master exists.)
@@ -163,9 +159,7 @@ impl PrdCapability {
                 )
                 .with_reason(reason, fix);
                 f.severity =
-                    shared_doc_rules::taxonomy_doc_rules_violation_vo::severity_for_violation(
-                        violation,
-                    );
+                    crate::taxonomy_doc_rules_violation_vo::severity_for_violation(violation);
                 findings.push(f);
             }
         }

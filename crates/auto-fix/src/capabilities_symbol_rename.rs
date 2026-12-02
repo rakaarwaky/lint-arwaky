@@ -2,15 +2,15 @@
 //
 // Implements ISymbolRenameProtocol to perform mechanical symbol renaming
 // with word-boundary-aware replacement. Pure rename logic lives in
-// shared_auto_fix::utility_word_boundary; this struct owns the
+// crate::utility_word_boundary; this struct owns the
 // IFileSystemIOProtocol seam directly.
 
-use shared_auto_fix::contract_fix_protocol::ISymbolRenameProtocol;
-use shared_auto_fix::utility_word_boundary::{word_boundary_count, word_boundary_replace};
-use shared_auto_fix::{FailReason, FixOutcome, RUST_KEYWORDS, SkipReason};
-use shared_common::taxonomy_name_vo::SymbolName;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use crate::contract_fix_protocol::ISymbolRenameProtocol;
+use crate::utility_word_boundary::{word_boundary_count, word_boundary_replace};
+use crate::{FailReason, FixOutcome, RUST_KEYWORDS, SkipReason};
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use shared::taxonomy_name_vo::SymbolName;
+use shared::taxonomy_path_vo::FilePath;
 use std::sync::Arc;
 
 // ─── Block 1: Module Declaration ───────────────────────────

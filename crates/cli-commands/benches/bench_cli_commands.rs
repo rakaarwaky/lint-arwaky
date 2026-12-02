@@ -1,20 +1,20 @@
 // Benchmark tests for cli-commands — formatting and scan dispatch throughput.
+use cli_commands::{ScanMode, ScanRequest, ScanTarget};
 use criterion::{BenchmarkId, Criterion, criterion_group, criterion_main};
-use shared_cli_commands::taxonomy_cli_commands_request::{ScanMode, ScanRequest, ScanTarget};
 
 fn bench_format_lint_results(c: &mut Criterion) {
     let mut group = c.benchmark_group("format_lint_results");
     group.significance_level(0.05).confidence_level(0.95);
 
-    let results: Vec<shared_common::LintResult> = (0..100)
-        .map(|i| shared_common::taxonomy_lint_vo::LintResult {
-            file: shared_common::FilePath::new(format!("src/file_{}.rs", i)).unwrap(),
-            line: shared_common::LineNumber::new(i as i64),
+    let results: Vec<shared::LintResult> = (0..100)
+        .map(|i| shared::taxonomy_lint_vo::LintResult {
+            file: shared::FilePath::new(format!("src/file_{}.rs", i)).unwrap(),
+            line: shared::LineNumber::new(i as i64),
             column: Default::default(),
-            code: shared_common::ErrorCode::raw(format!("AES{}", 100 + (i % 10))),
-            message: shared_common::LintMessage::new(format!("violation at file_{}.rs:{}", i, i)),
+            code: shared::ErrorCode::raw(format!("AES{}", 100 + (i % 10))),
+            message: shared::LintMessage::new(format!("violation at file_{}.rs:{}", i, i)),
             source: None,
-            severity: shared_common::Severity::MEDIUM,
+            severity: shared::Severity::MEDIUM,
             enclosing_scope: None,
             related_locations: Default::default(),
             violation_name: Default::default(),

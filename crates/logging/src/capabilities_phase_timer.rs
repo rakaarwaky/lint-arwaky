@@ -1,8 +1,8 @@
 // PURPOSE: PhaseTimer — timing scan phases and emitting structured events.
 // One capability seam that wraps any closure with elapsed_ms reporting.
 
-use shared_logging::contract_logging_protocol::IPhaseTimerProtocol;
-use shared_logging::taxonomy_logging_vo::{OptionalCount, PhaseTimerVO};
+use crate::contract_logging_protocol::IPhaseTimerProtocol;
+use crate::taxonomy_logging_vo::{OptionalCount, PhaseTimerVO};
 use tracing::info;
 
 // ─── Block 1: Module Declaration ───────────────────────────

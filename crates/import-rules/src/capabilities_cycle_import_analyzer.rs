@@ -1,21 +1,21 @@
 // PURPOSE: DependencyCycleAnalyzer — AES205: circular dependency detection
+use filesystem::taxonomy_filesystem_vo::ImportEntry;
 use rayon::iter::IntoParallelRefIterator;
 use rayon::iter::ParallelIterator;
-use shared_cli_commands::LintResult;
-use shared_common::taxonomy_layer_vo::LayerMapVO;
-use shared_common::taxonomy_layer_vo::LayerNameVO;
-use shared_common::taxonomy_name_vo::SymbolName;
-use shared_common::utility_architecture_layer_detector;
-use shared_common::{FilePath, FilePathList, Severity};
-use shared_filesystem::taxonomy_filesystem_vo::ImportEntry;
+use shared::LintResult;
+use shared::taxonomy_layer_vo::LayerMapVO;
+use shared::taxonomy_layer_vo::LayerNameVO;
+use shared::taxonomy_name_vo::SymbolName;
+use shared::utility_architecture_layer_detector;
+use shared::{FilePath, FilePathList, Severity};
 
-use shared_config_system::ArchitectureConfig;
-use shared_import_rules::contract_import_protocol::ICycleImportProtocol;
-use shared_import_rules::taxonomy_import_rules_constant::AES205_RULE_CODE;
-use shared_import_rules::taxonomy_import_rules_error::ImportError;
-use shared_import_rules::taxonomy_import_rules_vo::DependencyEdge;
-use shared_import_rules::utility_cycle_detector;
-use shared_import_rules::utility_import_module_parser;
+use crate::contract_import_protocol::ICycleImportProtocol;
+use crate::taxonomy_import_rules_constant::AES205_RULE_CODE;
+use crate::taxonomy_import_rules_error::ImportError;
+use crate::taxonomy_import_rules_vo::DependencyEdge;
+use crate::utility_cycle_detector;
+use crate::utility_import_module_parser;
+use config_system::ArchitectureConfig;
 
 use std::collections::HashMap;
 

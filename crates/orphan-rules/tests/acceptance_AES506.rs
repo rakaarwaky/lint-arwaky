@@ -1,9 +1,9 @@
 // Acceptance tests — AES506: Surface orphan detection.
+use orphan_rules_lint_arwaky::ISurfacesOrphanProtocol;
 use orphan_rules_lint_arwaky::capabilities_orphan_surfaces_analyzer::SurfacesOrphanAnalyzer;
-use shared_common::taxonomy_path_vo::FilePath;
-use shared_common::taxonomy_severity_vo::Severity;
-use shared_orphan_rules::ISurfacesOrphanProtocol;
-use shared_quality_rules::taxonomy_quality_rules_vo::{InboundLinkMap, ReachabilityResult};
+use quality_rules::taxonomy_quality_rules_vo::{InboundLinkMap, ReachabilityResult};
+use shared::taxonomy_path_vo::FilePath;
+use shared::taxonomy_severity_vo::Severity;
 use std::collections::{HashMap, HashSet};
 
 fn empty_reachability() -> ReachabilityResult {

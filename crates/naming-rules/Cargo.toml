@@ -11,10 +11,9 @@ publish = true
 workspace = true
 
 [dependencies]
-shared-common.workspace = true
-shared-config-system.workspace = true
-shared-filesystem.workspace = true
-shared-naming-rules.workspace = true
+shared.workspace = true
+config-system.workspace = true
+filesystem.workspace = true
 regex.workspace = true
 rayon.workspace = true
 

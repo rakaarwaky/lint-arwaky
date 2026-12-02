@@ -6,7 +6,7 @@
 //   1. Config YAML staged into `OUT_DIR` for
 //      `shared-project-setup-lint-arwaky`.
 //   2. Release version emitted into `OUT_DIR/release_version.rs` for
-//      `shared-common-lint-arwaky`.
+//      `shared-lint-arwaky`.
 //   3. Comrak codegen of the doc-linter shape constants into
 //      `OUT_DIR/doc_generated.rs` for `shared-doc-rules-lint-arwaky`.
 //
@@ -15,8 +15,8 @@
 // package to an isolated directory, so any path above the crate root is
 // missing there). `resolve_assets` walks up from the manifest dir to the
 // ancestor that carries `config/`; the three manifest
-// layouts (`crates/shared/src/{project_setup,common,doc_rules}`) all land
-// on `crates/shared/` in a workspace build.
+// layouts (`crates/shared` and `crates/shared/src/{project_setup,doc_rules}`)
+// all land on `crates/shared/` in a workspace build.
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -67,6 +67,15 @@ fn resolve_assets(manifest_dir: &Path) -> PathBuf {
             None => break,
         }
     }
+    // Merged-consumer signature: invoked from `crates/doc-rules/` rather than
+    // `crates/shared/src/doc_rules/`. The assets live one level up at
+    // `crates/shared/` — return `manifest_dir/../shared` which carries `config/`.
+    if let Some(parent) = manifest_dir.parent() {
+        let fallback = parent.join("shared");
+        if fallback.join("config").is_dir() {
+            return fallback;
+        }
+    }
     eprintln!(
         "Assets not found: no ancestor of {} carries config/",
         manifest_dir.display()
@@ -76,9 +85,13 @@ fn resolve_assets(manifest_dir: &Path) -> PathBuf {
 
 /// True when this script is being invoked for the doc-rules package. The
 /// Comrak codegen runs only for doc_rules; the other packages share the
-/// script but their manifests carry no doc-rules templates.
+/// script but their manifests carry no doc-rules templates. Recognises both
+/// the original `crates/shared/src/doc_rules/` layout and the merged
+/// `crates/doc-rules/` layout (whose manifest dir is named `doc-rules`).
 fn is_doc_rules(manifest_dir: &Path) -> bool {
-    manifest_dir.file_name().is_some_and(|n| n == "doc_rules")
+    manifest_dir
+        .file_name()
+        .is_some_and(|n| n == "doc_rules" || n == "doc-rules")
 }
 
 /// Copy `config/lint_arwaky.config.yaml` into `OUT_DIR`.
@@ -146,7 +159,7 @@ fn stage_release_version(manifest_dir: &Path, out_dir: &Path) {
 }
 
 /// Walk up from `start` to the directory carrying `VERSION`. The crate sits
-/// at `crates/shared/src/common`, so the workspace root is three levels up;
+/// at `crates/shared`, so the workspace root is two levels up;
 /// the loop also covers the packaged layout where the file is copied in
 /// beside the manifest.
 fn find_version_file(start: &Path) -> Option<PathBuf> {
@@ -172,11 +185,20 @@ fn find_version_file(start: &Path) -> Option<PathBuf> {
 /// template automatically.
 fn stage_doc_rules(manifest_dir: &Path, out_dir: &Path) {
     // The templates live under `crates/shared/template/`.
-    // From the doc_rules manifest dir that is two levels up.
-    let shared_dir = manifest_dir
-        .parent()
-        .and_then(|p| p.parent())
-        .unwrap_or(manifest_dir);
+    // From `crates/shared/src/doc_rules/` that is two levels up.
+    // From `crates/doc-rules/` (merged layout) that is one level up.
+    let shared_dir = if manifest_dir.file_name().is_some_and(|n| n == "doc-rules") {
+        manifest_dir
+            .parent()
+            .map(|p| p.join("shared"))
+            .unwrap_or_else(|| manifest_dir.to_path_buf())
+    } else {
+        manifest_dir
+            .parent()
+            .and_then(|p| p.parent())
+            .map(|p| p.to_path_buf())
+            .unwrap_or_else(|| manifest_dir.to_path_buf())
+    };
     let template_dir = shared_dir.join("template");
 
     println!("cargo:rerun-if-changed={}", template_dir.display());

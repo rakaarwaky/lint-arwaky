@@ -15,8 +15,8 @@ use crate::capabilities_doc_frd::FrdCapability;
 use crate::capabilities_doc_prd::PrdCapability;
 use crate::capabilities_doc_readme::ReadmeCapability;
 use crate::capabilities_doc_roadmap::RoadmapCapability;
-use shared_doc_rules::contract_doc_aggregate::IDocRunnerAggregate;
-use shared_doc_rules::contract_doc_protocol::{
+use crate::contract_doc_aggregate::IDocRunnerAggregate;
+use crate::contract_doc_protocol::{
     IAgentsDocProtocol, IArchitectureDocProtocol, IBacklogDocProtocol, IContributingDocProtocol,
     IDataDocProtocol, IDesignDocProtocol, IFrdDocProtocol, IPrdDocProtocol, IReadmeDocProtocol,
     IRoadmapDocProtocol,

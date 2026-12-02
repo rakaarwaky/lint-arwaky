@@ -2,9 +2,9 @@
 // Tests [tool.lint-arwaky] section parsing per FR-009 spec.
 mod mock_common;
 
+use config_system_lint_arwaky::IConfigMergeProtocol;
 use config_system_lint_arwaky::capabilities_parser_provider::ConfigParserProvider;
-use shared_common::FilePath;
-use shared_config_system::IConfigMergeProtocol;
+use shared::FilePath;
 use std::fs;
 use tempfile::TempDir;
 

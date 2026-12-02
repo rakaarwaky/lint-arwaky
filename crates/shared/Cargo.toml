@@ -1,0 +1,58 @@
+[package]
+name = "shared-lint-arwaky"
+version.workspace = true
+edition = "2024"
+description = "The single shared crate of the lint-arwaky workspace: taxonomy (`_vo`, `_entity`, `_event`, `_error`, `_constant`), contract (`_port`, `_protocol`, `_aggregate`), and utility types shared across every lint-arwaky crate."
+license = "MIT"
+repository = "https://github.com/rakaarwaky/lint-arwaky"
+publish = true
+# `mock_common.rs` and `mock_filesystem.rs` in tests/ are helper modules pulled
+# into other crates' test targets via `#[path]`. They contain no `#[test]`
+# functions, so disable auto-discovery so cargo does not treat them as their
+# own standalone test targets.
+autotests = false
+# Emits the release version from the workspace `VERSION` file, so every crate
+# that prints a version reads one number instead of its own package version.
+# The shared build script lives in this crate's directory.
+build = "build.rs"
+
+[build-dependencies]
+comrak.workspace = true
+
+# The crate root is `src/lib.rs`, the standard layout.
+[lib]
+name = "shared"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+# The integration suite lives in `crates/shared/tests/` next to this manifest.
+# Cross-crate contract/e2e tests that exercise the L0 sibling crates
+# (filesystem, config-system) live in those crates' own test directories;
+# shared only tests its own kernel types here.
+[[test]]
+name = "unit_common_layer_detector"
+path = "tests/unit_common_layer_detector.rs"
+[[test]]
+name = "unit_shared_taxonomy_vo_hotspots"
+path = "tests/unit_shared_taxonomy_vo_hotspots.rs"
+
+[[bench]]
+name = "bench_shared"
+path = "benches/bench_shared.rs"
+harness = false
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+chrono.workspace = true
+clap.workspace = true
+syn.workspace = true
+tracing-subscriber.workspace = true
+proc-macro2 = { version = "1", features = ["span-locations"] }
+
+[dev-dependencies]
+criterion = { version = "0.8.2", features = ["html_reports"] }
+tempfile = "3.27.0"

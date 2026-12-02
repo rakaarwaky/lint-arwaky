@@ -1,4 +1,4 @@
-use shared_role_rules::utility_signature_parser::{
+use role_rules_lint_arwaky::utility_signature_parser::{
     extract_python_method_signatures, extract_trait_method_signatures,
     extract_typescript_method_signatures, python_signature_uses_forbidden_primitive,
     signature_uses_forbidden_primitive, typescript_signature_uses_forbidden_primitive,

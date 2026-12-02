@@ -7,17 +7,17 @@ use std::time::Duration;
 
 use tracing::{error, info, warn};
 
-use shared_common::ExitCode;
-use shared_file_watch::contract_watch_aggregate::IWatchAggregate;
-use shared_file_watch::contract_watch_protocol::{
+use crate::contract_watch_aggregate::IWatchAggregate;
+use crate::contract_watch_protocol::{
     IChangeFilterProtocol, IChangeLintProtocol, IWatchLifecycleProtocol,
 };
-use shared_file_watch::taxonomy_file_watch_request::WatchRequest;
-use shared_file_watch::taxonomy_file_watch_response::WatchResponse;
-use shared_file_watch::taxonomy_file_watch_vo::ChangeLintSummary;
-use shared_file_watch::taxonomy_file_watch_vo::{WatchConfig, WatchOutputEvent};
-use shared_quality_rules::CodeAnalysisRequest;
-use shared_quality_rules::ICodeAnalysisAggregate;
+use crate::taxonomy_file_watch_request::WatchRequest;
+use crate::taxonomy_file_watch_response::WatchResponse;
+use crate::taxonomy_file_watch_vo::ChangeLintSummary;
+use crate::taxonomy_file_watch_vo::{WatchConfig, WatchOutputEvent};
+use quality_rules::CodeAnalysisRequest;
+use quality_rules::ICodeAnalysisAggregate;
+use shared::ExitCode;
 
 // ─── Block 1: Module Declaration ───────────────────────────
 
@@ -52,9 +52,9 @@ impl WatchOrchestrator {
             .linter
             .execute(CodeAnalysisRequest::RunAnalysis { files: vec![] })
             .into_violations();
-        let score = shared_common::Score::new(
-            shared_quality_rules::utility_compliance_score::compute_score(&results),
-        );
+        let score = shared::Score::new(quality_rules::utility_compliance_score::compute_score(
+            &results,
+        ));
         info!(
             violations = results.len(),
             score = score.value(),
@@ -62,7 +62,7 @@ impl WatchOrchestrator {
         );
         let critical = results
             .iter()
-            .filter(|r| r.severity == shared_common::Severity::CRITICAL)
+            .filter(|r| r.severity == shared::Severity::CRITICAL)
             .count();
         InitialLint {
             violations: results.len(),
@@ -81,7 +81,7 @@ impl WatchOrchestrator {
             path: config.path.value().to_string(),
         });
         info!(
-            version = shared_common::RELEASE_VERSION,
+            version = shared::RELEASE_VERSION,
             target = config.path.value(),
             "Watch mode started, press Ctrl+C to stop"
         );

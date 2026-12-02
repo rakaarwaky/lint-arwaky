@@ -4,7 +4,7 @@ use criterion::{Criterion, criterion_group, criterion_main};
 use dispatcher_lint_arwaky::surface_check_action::{
     FilesystemSeam, ScanAggregates, ScanOptions, collect_scan,
 };
-use shared_common::taxonomy_path_vo::FilePath;
+use shared::taxonomy_path_vo::FilePath;
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Instant;
@@ -56,7 +56,7 @@ fn build_scan_aggregates(root: &str) -> ScanAggregates {
     let quality = quality_container.code_analysis_linter();
 
     let sync_config = config_orchestrator
-        .execute(shared_config_system::ConfigRequest::load_sync(
+        .execute(config_system::ConfigRequest::load_sync(
             &FilePath::new(root.to_string()).unwrap_or_default(),
         ))
         .into_sync_config();
@@ -73,7 +73,7 @@ fn build_scan_aggregates(root: &str) -> ScanAggregates {
 
     let naming_container = naming_rules::root_naming_rules_container::NamingContainer::new(
         Arc::new(sync_config.clone()),
-        Arc::new(shared_common::LayerMapVO::new(sync_config.layers.clone())),
+        Arc::new(shared::LayerMapVO::new(sync_config.layers.clone())),
     );
     let naming = naming_container.orchestrator();
 
@@ -126,7 +126,7 @@ fn run_scan(
     agg: &ScanAggregates,
     root: &str,
     member: Option<&str>,
-) -> Result<Vec<shared_common::ViolationItem>, String> {
+) -> Result<Vec<shared::ViolationItem>, String> {
     let full = fixture_path(root);
     let opts = ScanOptions {
         path: Some(FilePath::new(full.to_string_lossy().to_string()).expect("valid fixture path")),
@@ -140,13 +140,13 @@ fn run_scan(
 }
 
 /// Scan the whole workspace root (`workspaces-good`) — `scan .`.
-fn scan_full_root(agg: &ScanAggregates) -> Result<Vec<shared_common::ViolationItem>, String> {
+fn scan_full_root(agg: &ScanAggregates) -> Result<Vec<shared::ViolationItem>, String> {
     run_scan(agg, "workspaces-good", None)
 }
 
 /// Scan a single member dir (`workspaces-good/crates`) — `scan crates`.
 /// Per PR 2 this still walks the full root; only the report narrows.
-fn scan_member_targeted(agg: &ScanAggregates) -> Result<Vec<shared_common::ViolationItem>, String> {
+fn scan_member_targeted(agg: &ScanAggregates) -> Result<Vec<shared::ViolationItem>, String> {
     run_scan(agg, "workspaces-good", Some("crates"))
 }
 
@@ -154,7 +154,7 @@ fn scan_member_targeted(agg: &ScanAggregates) -> Result<Vec<shared_common::Viola
 /// output (excludes criterion warm-up/iteration overhead).
 fn time_scan<F>(f: F) -> u128
 where
-    F: Fn() -> Result<Vec<shared_common::ViolationItem>, String>,
+    F: Fn() -> Result<Vec<shared::ViolationItem>, String>,
 {
     let start = Instant::now();
     let violations = f().expect("scan must succeed");
@@ -170,7 +170,7 @@ where
 /// Median of `BENCH_LATENCY_REPS` timings of `f` for stable advisory output.
 fn median_ns<F>(f: F) -> u128
 where
-    F: Fn() -> Result<Vec<shared_common::ViolationItem>, String>,
+    F: Fn() -> Result<Vec<shared::ViolationItem>, String>,
 {
     const BENCH_LATENCY_REPS: usize = 5;
     let mut samples: Vec<u128> = (0..BENCH_LATENCY_REPS).map(|_| time_scan(&f)).collect();

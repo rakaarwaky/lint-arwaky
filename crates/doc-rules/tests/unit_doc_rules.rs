@@ -8,13 +8,13 @@
 // violation kind (UX-S3-001), and the shared heading-defect copy (UX-S2-004).
 
 use doc_rules_lint_arwaky::capabilities_doc_agents::AgentsCapability;
+use doc_rules_lint_arwaky::contract_doc_protocol::IAgentsDocProtocol;
 use doc_rules_lint_arwaky::root_doc_rules_container::RootDocRulesContainer;
-use shared_common::taxonomy_severity_vo::Severity;
-use shared_doc_rules::contract_doc_protocol::IAgentsDocProtocol;
-use shared_doc_rules::taxonomy_doc_audit_context_vo::{DocAuditContext, StrictModeOverride};
-use shared_doc_rules::taxonomy_doc_rules_constant as consts;
-use shared_doc_rules::taxonomy_doc_rules_request::{DocRequest, DocSource};
-use shared_doc_rules::taxonomy_doc_rules_response::DocResponse;
+use doc_rules_lint_arwaky::taxonomy_doc_audit_context_vo::{DocAuditContext, StrictModeOverride};
+use doc_rules_lint_arwaky::taxonomy_doc_rules_constant as consts;
+use doc_rules_lint_arwaky::taxonomy_doc_rules_request::{DocRequest, DocSource};
+use doc_rules_lint_arwaky::taxonomy_doc_rules_response::DocResponse;
+use shared::taxonomy_severity_vo::Severity;
 use std::path::PathBuf;
 
 /// Build an audit context over in-memory documents keyed by path relative to
@@ -123,7 +123,7 @@ fn response_reports_audited_and_absent_documents() {
 /// violations stay HIGH.
 #[test]
 fn severity_is_assigned_per_violation_kind() {
-    use shared_doc_rules::taxonomy_doc_rules_violation_vo::severity_for_violation;
+    use doc_rules_lint_arwaky::taxonomy_doc_rules_violation_vo::severity_for_violation;
     assert_eq!(
         severity_for_violation(consts::DOC_STRUCTURE_VIOLATION_LINE_DRIFT),
         Severity::MEDIUM
@@ -146,7 +146,9 @@ fn severity_is_assigned_per_violation_kind() {
 /// and returns the matching violation type.
 #[test]
 fn heading_defect_messages_names_the_document() {
-    use shared_doc_rules::utility_doc_common_checks::{HeadingDefect, heading_defect_messages};
+    use doc_rules_lint_arwaky::utility_doc_common_checks::{
+        HeadingDefect, heading_defect_messages,
+    };
     let (violation, message, _why, _fix) = heading_defect_messages(
         consts::AGENTS_DOC,
         &HeadingDefect::H2Missing {

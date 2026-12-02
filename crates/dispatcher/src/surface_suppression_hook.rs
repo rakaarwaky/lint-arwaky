@@ -1,9 +1,7 @@
 // PURPOSE: Config resolution is scoped to the discovered workspace root,
 // never the raw CLI target, so a member-scoped scan can't bind to a foreign
 // parent project's config.
-use shared_config_system::{
-    IConfigFileReaderAggregate, taxonomy_config_system_vo::ArchitectureConfig,
-};
+use config_system::{IConfigFileReaderAggregate, taxonomy_config_system_vo::ArchitectureConfig};
 
 use crate::surface_check_action::FilesystemSeam;
 
@@ -28,7 +26,7 @@ pub fn load_suppressed_rule_codes(
     let root_path = std::path::Path::new(root);
     let fs_ref = fs.aggregate.as_ref();
     let ws_root = fs_ref
-        .execute(shared_filesystem::FilesystemRequest::find_workspace_root(
+        .execute(filesystem::FilesystemRequest::find_workspace_root(
             root_path,
         ))
         .into_root()
@@ -48,7 +46,7 @@ fn collect_suppressed_codes_from_content(content: Option<&str>) -> Vec<String> {
         return Vec::new();
     };
     let (config, _) =
-        shared_config_system::utility_config_parser::parse_config_yaml_with_warnings(content);
+        config_system::utility_config_parser::parse_config_yaml_with_warnings(content);
     collect_suppressed_codes(&config)
 }
 
@@ -94,7 +92,7 @@ mod tests {
 
     #[test]
     fn collect_suppressed_codes_lists_disabled_rule_codes() {
-        let config = shared_config_system::utility_config_parser::parse_config_yaml(
+        let config = config_system::utility_config_parser::parse_config_yaml(
             "architecture:\n  rules:\n    AES702:\n      enabled: false\n",
         );
         let codes = collect_suppressed_codes(&config);

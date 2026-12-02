@@ -6,11 +6,11 @@
 // US5: Graph queries (dependents, dependencies, reachability).
 
 use filesystem_lint_arwaky::capabilities_dependency_graph::DependencyGraph;
-use shared_common::taxonomy_language_vo::Language;
-use shared_filesystem::contract_filesystem_protocol::IGraphProtocol;
-use shared_filesystem::taxonomy_filesystem_vo::{
+use filesystem_lint_arwaky::contract_filesystem_protocol::IGraphProtocol;
+use filesystem_lint_arwaky::taxonomy_filesystem_vo::{
     DefinitionEntry, FileEntry, ImplEntry, ImportEntry, ImportType,
 };
+use shared::taxonomy_language_vo::Language;
 use std::path::{Path, PathBuf};
 
 fn make_file_entry(path: &str, lang: Language) -> FileEntry {

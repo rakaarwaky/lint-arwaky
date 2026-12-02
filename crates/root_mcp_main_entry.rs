@@ -7,8 +7,8 @@ use mcp_server::surface_mcp_tool_command::LintArwakyMcpServer;
 use rmcp::ServiceExt;
 // SECURITY: stdio is the only supported rmcp transport. Re-review the
 // RUSTSEC-2026-0189 exception in deny.toml before adding HTTP/SSE transport.
+use config_system::utility_config_parser::parse_config_yaml;
 use rmcp::transport::stdio;
-use shared_config_system::utility_config_parser::parse_config_yaml;
 use std::sync::Arc;
 
 fn init_tracing() {
@@ -43,9 +43,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         fs_factory: deps.fs_factory,
         orphan_factory: deps.orphan_factory,
         parse_config_yaml,
-        parse_adapter_names:
-            shared_config_system::utility_config_parser::parse_adapter_names_from_yaml,
-        parse_score_threshold: shared_config_system::utility_config_parser::parse_score_threshold,
+        parse_adapter_names: config_system::utility_config_parser::parse_adapter_names_from_yaml,
+        parse_score_threshold: config_system::utility_config_parser::parse_score_threshold,
         server_version: dispatcher::surface_version_action::collect_version().version,
         workspace_root: std::env::current_dir()?.canonicalize()?,
         allow_mutations: std::env::var("LINT_ARWAKY_MCP_ALLOW_MUTATIONS")

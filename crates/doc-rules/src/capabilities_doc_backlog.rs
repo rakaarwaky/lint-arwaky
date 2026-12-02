@@ -5,21 +5,19 @@
 // entry-table conformance are stamped with RULE_CODE_BACKLOG_DOC
 // ("AES607"). The capability stamps the document path on every finding.
 
-use shared_doc_rules::contract_doc_protocol::IBacklogDocProtocol;
-use shared_doc_rules::taxonomy_doc_audit_context_vo::DocAuditContext;
-use shared_doc_rules::taxonomy_doc_rules_constant as consts;
-use shared_doc_rules::taxonomy_doc_rules_request::{DocFinding, DocSource};
-use shared_doc_rules::utility_doc_aspect_entry_checks::{
-    AspectEntryDefect, detect_aspect_entry_tables,
-};
-use shared_doc_rules::utility_doc_common_checks::{
+use crate::contract_doc_protocol::IBacklogDocProtocol;
+use crate::taxonomy_doc_audit_context_vo::DocAuditContext;
+use crate::taxonomy_doc_rules_constant as consts;
+use crate::taxonomy_doc_rules_request::{DocFinding, DocSource};
+use crate::utility_doc_aspect_entry_checks::{AspectEntryDefect, detect_aspect_entry_tables};
+use crate::utility_doc_common_checks::{
     backlog_required_links, collect_union_id_set, detect_doc_heading, heading_defect_messages,
     missing_link_violation_type,
 };
-use shared_doc_rules::utility_doc_entry_regexes::backlog_entry_re;
-use shared_doc_rules::utility_doc_fr_format_checks::collect_any_id_set;
-use shared_doc_rules::utility_doc_line_drift::detect_doc_line_drift;
-use shared_doc_rules::utility_markdown_scanner::{doc_h2_contract, sections};
+use crate::utility_doc_entry_regexes::backlog_entry_re;
+use crate::utility_doc_fr_format_checks::collect_any_id_set;
+use crate::utility_doc_line_drift::detect_doc_line_drift;
+use crate::utility_markdown_scanner::{doc_h2_contract, sections};
 
 // ─── Block 1: Module Declaration ───────────────────────────
 
@@ -67,13 +65,11 @@ impl BacklogCapability {
 
         // Template body conformance.
         let drift = detect_doc_line_drift(text, consts::BACKLOG_TEMPLATE_LINES);
-        findings.extend(
-            shared_doc_rules::utility_doc_line_drift::line_drift_findings(
-                drift,
-                consts::BACKLOG_DOC,
-                consts::RULE_CODE_BACKLOG_DOC,
-            ),
-        );
+        findings.extend(crate::utility_doc_line_drift::line_drift_findings(
+            drift,
+            consts::BACKLOG_DOC,
+            consts::RULE_CODE_BACKLOG_DOC,
+        ));
 
         // BACKLOG ID-level alignment against its paired spec union.
         Self::check_backlog_alignment(document, context, findings);
@@ -95,9 +91,7 @@ impl BacklogCapability {
                 )
                 .with_reason(reason, fix);
                 f.severity =
-                    shared_doc_rules::taxonomy_doc_rules_violation_vo::severity_for_violation(
-                        violation,
-                    );
+                    crate::taxonomy_doc_rules_violation_vo::severity_for_violation(violation);
                 findings.push(f);
             }
         }
@@ -345,16 +339,17 @@ impl BacklogCapability {
             None,
         );
 
-        let defects =
-            shared_doc_rules::utility_doc_common_checks::detect_backlog_qualifier_alignment(
-                document,
-                union.as_ref(),
-            );
+        let defects = crate::utility_doc_common_checks::detect_backlog_qualifier_alignment(
+            document,
+            union.as_ref(),
+        );
         for defect in defects {
             let defect_line = defect.line();
             let (violation, message, reason, fix) = match defect {
-                shared_doc_rules::utility_doc_common_checks::BacklogQualifierDefect::TokenNotDeclared {
-                    line: _, token, valid,
+                crate::utility_doc_common_checks::BacklogQualifierDefect::TokenNotDeclared {
+                    line: _,
+                    token,
+                    valid,
                 } => {
                     let code = if context.is_root_document(document) {
                         consts::PR_BACKLOG_ID_MISSING
@@ -367,10 +362,16 @@ impl BacklogCapability {
                             "BACKLOG entry `{{{token}}}` has no matching ID in the paired spec"
                         ),
                         "A BACKLOG entry traces to its spec through the ID".to_string(),
-                        format!("Rename the entry to an ID the spec declares: {}.", valid.join(", ")),
+                        format!(
+                            "Rename the entry to an ID the spec declares: {}.",
+                            valid.join(", ")
+                        ),
                     )
                 }
-                shared_doc_rules::utility_doc_common_checks::BacklogQualifierDefect::IdNoEntry { line: _, id } => {
+                crate::utility_doc_common_checks::BacklogQualifierDefect::IdNoEntry {
+                    line: _,
+                    id,
+                } => {
                     let code = if context.is_root_document(document) {
                         consts::BACKLOG_ID_NOT_PR
                     } else {
@@ -383,13 +384,19 @@ impl BacklogCapability {
                         format!("Add a BACKLOG entry `{{{id}}}`"),
                     )
                 }
-                shared_doc_rules::utility_doc_common_checks::BacklogQualifierDefect::StrayId {
-                    line: _, token, id, valid,
+                crate::utility_doc_common_checks::BacklogQualifierDefect::StrayId {
+                    line: _,
+                    token,
+                    id,
+                    valid,
                 } => (
                     consts::BACKLOG_QUALIFIER_MISMATCH,
                     format!("BACKLOG entry `{{{token}}}` cites undeclared id `{id}`"),
                     "An entry can only cite IDs the paired spec declares".to_string(),
-                    format!("Remove `{id}` or add it to the spec's declared IDs: {}.", valid.join(", ")),
+                    format!(
+                        "Remove `{id}` or add it to the spec's declared IDs: {}.",
+                        valid.join(", ")
+                    ),
                 ),
             };
             findings.push(

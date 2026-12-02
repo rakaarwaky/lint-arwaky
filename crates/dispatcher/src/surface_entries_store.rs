@@ -13,11 +13,11 @@
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use shared_common::FilePath;
-use shared_filesystem::FilesystemRequest;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
-use shared_naming_rules::{BENCHES_DIR, TESTS_DIR};
+use filesystem::FilesystemRequest;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+use filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
+use naming_rules::{BENCHES_DIR, TESTS_DIR};
+use shared::FilePath;
 
 /// Discover the test and bench files under *root* and return them as entries.
 ///
