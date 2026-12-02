@@ -20,38 +20,56 @@ AI agents working in this workspace must know the AES 7-layer naming convention,
 | Setup           | `CARGO_INCREMENTAL=0 cargo build --release` |
 | Activation      | None                                        |
 
-## Project Structure  
+## Project Structure
+
+**Target layout (post-migration):** One flat crate per feature — every crate's `src/` co-locates all layers (`agent_*`, `capabilities_*`, `contract_*`, `taxonomy_*`, `utility_*`, `root_*`, `lib.rs`); no per-feature sub-crates under `crates/shared/`. Common member layout: `src/`, `benches/`, `tests/`, `Cargo.toml`, `BACKLOG.md` + `FRD.md` (feature/surface rule crates) or `DESIGN.md` (surface crates) or `DATA.md` (the `shared` folder). The crate rows below show only the level tag `[L<n>]` and any per-crate doc deviations.
 
 ```text
 .
-├── crates/                            # Rust workspace crates
-│   ├── auto-fix/                      # auto-fix engine (bypass, symbol rename, unused import)
-│   ├── cli-commands/                  # CLI command handlers (surface)
-│   ├── config-system/                 # config parsing + workspace detection
-│   ├── dispatcher/                    # command dispatch + panic isolation (surface)
-│   ├── doc-rules/                     # doc-shape + line-drift checks (AES6xx)
-│   ├── external-lint/                 # shells out to clippy/ruff/eslint/mypy
-│   ├── file-watch/                    # watch mode (notify-based)
-│   ├── filesystem/                    # filesystem scanning / repo discovery
-│   ├── git-hooks/                     # pre-commit / pre-push hook integration
-│   ├── import-rules/                  # layer & import boundary (AES2xx)
-│   ├── logging/                       # structured logging
-│   ├── maintenance/                   # codebase maintenance checks
-│   ├── mcp-server/                    # MCP protocol adapter (surface)
-│   ├── naming-rules/                  # naming rule checks (AES1xx)
-│   ├── orphan-rules/                  # orphan detection (AES5xx)
-│   ├── project-setup/                 # scaffold / init
-│   ├── quality-rules/                 # file & content quality (AES3xx)
-│   ├── report-formatter/              # violation report formatting
-│   ├── role-rules/                    # role/layer enforcement (AES4xx)
-│   ├── shared/                        # shared layer: contracts, VO, utility ,templates
-│   ├── structure-rules/               # folder structure (AES7xx)
-│   └── tui/                           # terminal UI (surface)
-├── workspaces-bad/                    # scanner fixtures: intentional AES violations
-├── workspaces-good/                   # scanner fixtures: clean AES-conformant code
-├── scripts/                           # release, install, gates, podman helpers
-└── AGENTS.md                          # this file
+├── crates/
+│   ├── lib.rs                           # root binary crate composition root
+│   ├── root_cli_main_entry.rs           # CLI entry (root_* composition file)
+│   ├── root_entry_container.rs          # DI wiring root (root_* composition file)
+│   ├── root_mcp_main_entry.rs           # MCP entry (root_* composition file)
+│   ├── root_tui_main_entry.rs           # TUI entry (root_* composition file)
+│   ├── auto-fix/                        # auto-fix engine (bypass, symbol rename, unused import) [L2]
+│   ├── cli-commands/                    # CLI command handlers (surface) [L3, surface, DESIGN.md]
+│   ├── config-system/                   # config parsing + workspace detection [L0]
+│   ├── dispatcher/                      # command dispatch + panic isolation (surface) [L3, surface, DESIGN.md]
+│   ├── doc-rules/                       # doc-shape + line-drift checks (AES6xx) [L1]
+│   ├── external-lint/                   # shells out to clippy/ruff/eslint/mypy [L1, AGENTS.md, ARCHITECTURE.md, CONTRIBUTING.md, PRD.md, README.md, ROADMAP.md]
+│   ├── file-watch/                      # watch mode (notify-based) [L2]
+│   ├── filesystem/                      # filesystem scanning / repo discovery [L0]
+│   ├── git-hooks/                       # pre-commit / pre-push hook integration [L2]
+│   ├── import-rules/                    # layer & import boundary (AES2xx) [L1]
+│   ├── logging/                         # structured logging [L2]
+│   ├── maintenance/                     # codebase maintenance checks [L2]
+│   ├── mcp-server/                      # MCP protocol adapter (surface) [L3, surface, DESIGN.md]
+│   ├── naming-rules/                    # naming rule checks (AES1xx) [L1]
+│   ├── orphan-rules/                    # orphan detection (AES5xx) [L1]
+│   ├── project-setup/                   # scaffold / init [L2]
+│   ├── quality-rules/                   # file & content quality (AES3xx) [L1]
+│   ├── report-formatter/                # violation report formatting [L2]
+│   ├── role-rules/                      # role/layer enforcement (AES4xx) [L1]
+│   ├── shared/                          # shared folder [L0, DATA.md]
+│   ├── structure-rules/                 # folder structure (AES7xx) [L1]
+│   └── tui/                             # terminal UI (surface) [L3, surface, DESIGN.md]
+├── workspaces-bad/                      # scanner fixtures: intentional AES violations
+├── workspaces-good/                     # scanner fixtures: clean AES-conformant code
+├── scripts/                             # release, install, gates, podman helpers
+└── AGENTS.md                            # this file
 ```
+
+### Where Things Live
+
+| Question | Answer |
+| -------- | ------ |
+| CLI / TUI / MCP entry points | `crates/root_cli_main_entry.rs`, `crates/root_tui_main_entry.rs`, `crates/root_mcp_main_entry.rs` |
+| DI wiring (composition root) | `crates/root_entry_container.rs` (wired from `crates/lib.rs`) |
+| AES-group → crate mapping | AES1xx → `naming-rules`, AES2xx → `import-rules`, AES3xx → `quality-rules`, AES4xx → `role-rules`, AES5xx → `orphan-rules`, AES6xx → `doc-rules`, AES7xx → `structure-rules` |
+| Intentional-violation scanner fixtures | `workspaces-bad/` |
+| Clean AES-conformant fixtures | `workspaces-good/` |
+| Shared cross-feature types (VOs, macros) | `crates/shared/src/` (leaf shared folder; will become `package shared-lint-arwaky`, `lib shared` after the flat-crate migration) |
 
 ## Commands
 
