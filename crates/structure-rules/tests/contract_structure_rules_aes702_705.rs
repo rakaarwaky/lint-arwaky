@@ -1,5 +1,5 @@
-// PURPOSE: structure-rules contract tests — AES702 forbidden files and
-// root-container checks plus AES705 member-root layout.
+// PURPOSE: structure-rules contract tests — AES702 root-container checks plus
+// AES705 member-root layout.
 use structure_rules_lint_arwaky::root_structure_rules_container::RootStructureRulesContainer;
 use structure_rules_lint_arwaky::taxonomy_structure_rules_request::StructureRequest;
 use structure_rules_lint_arwaky::taxonomy_structure_rules_response::StructureResponse;
@@ -57,14 +57,18 @@ fn fix_audit(root: &Path) -> Vec<String> {
     }
 }
 
-// ─── AES702: feature folder forbidden files ──────────────────────────────────
+// ─── AES702: flat-crate co-location ─────────────────────────────────────────
+// In the flat model a feature crate's `src/` legally co-locates its own
+// `capability` + `agent` files beside `utility_*`, `taxonomy_*`, `contract_*`,
+// and `surface_*` files. The retired `feature_has_forbidden_files` check must
+// therefore stay silent even when a co-located `taxonomy_*` file is present.
 
 #[test]
-fn aes702_fires_when_a_feature_folder_holds_forbidden_files() {
+fn aes702_stays_silent_when_a_feature_folder_co_locates_a_taxonomy_file() {
     let tmp = tempfile::tempdir().unwrap();
     let root = tmp.path();
-    // A feature folder that also holds a taxonomy file — taxonomy belongs in
-    // shared, not in a feature folder.
+    // A feature folder that co-locates a taxonomy file: in the flat model the
+    // taxonomy file is a legal member of the same flat crate.
     write(
         root.join("crates/calculator/src/agent_calc_orchestrator.rs")
             .as_path(),
@@ -82,8 +86,8 @@ fn aes702_fires_when_a_feature_folder_holds_forbidden_files() {
     );
     let findings = audit(root);
     assert!(
-        has(&findings, "AES702", "feature_has_forbidden_files"),
-        "expected feature_has_forbidden_files, got: {findings:#?}"
+        !has(&findings, "AES702", "feature_has_forbidden_files"),
+        "a co-located taxonomy file must not fire; got: {findings:#?}"
     );
 }
 

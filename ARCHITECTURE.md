@@ -451,6 +451,8 @@ Group 6 enforces document structure, cross-reference integrity, and template con
 | Heading structure | Zero or >1 H1; a required H2 is absent; an H2 outside required ∪ allowed                        |
 | Crosslinks        | Reference section is missing one of the document's required link targets                        |
 
+The table below lists only the **doc-specific** invariants. Every row also answers the three shared invariants above with the doc's own AES stamp. "Entry carries aspect H4s" means the entry section holds its per-aspect H4 subsections, in order, with at least the seed-minimum rows.
+
 ### Document × Invariant
 
 | Code   | Document          | Reference links                                                                  | Specific invariants                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
@@ -520,7 +522,7 @@ Each member appears exactly once at its level; a member's level is the highest l
 
 > `root_*` composition files appear in members that act as composition roots (typically L2/L3 members and the shared folder); L1 rule members do not carry `root_*` files. Surface members carry `DESIGN.md` + `BACKLOG.md` rather than `FRD.md` + `BACKLOG.md`.
 
-### AES701 — Shared Folder Purity
+### AES701 — Shared-Crate Purity
 
 | Field      | Value                                                                                                                                                                                        |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -534,20 +536,20 @@ Each member appears exactly once at its level; a member's level is the highest l
 | Field      | Value                                                                                                                                                                                                                                                                                                                           |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Severity   | MEDIUM (report)                                                                                                                                                                                                                                                                                                                 |
-| Fires when | `feature_missing_agent` (capabilities but no orchestrator), `feature_missing_capability` (orchestrator but no capabilities), `feature_has_forbidden_files` (foreign layer file), `feature_missing_doc_pair` (no FRD.md/BACKLOG.md), `feature_missing_root_container` (no `root_*` composition), `doc_pair_without_orchestrator` |
+| Fires when | `feature_missing_agent` (capabilities but no orchestrator), `feature_missing_capability` (orchestrator but no capabilities), `feature_missing_doc_pair` (no FRD.md/BACKLOG.md), `feature_missing_root_container` (no `root_*` composition), `doc_pair_without_orchestrator` |
 | Scope      | Member subdirectories (`crates/`, `modules/`, `packages/`)                                                                                                                                                                                                                                                                      |
-| Fix        | Add the missing orchestrator/capabilities file, remove foreign files, add the doc pair, or add a `root_*` composition file                                                                                                                                                                                                      |
+| Fix        | Add the missing orchestrator/capabilities file, add the doc pair, or add a `root_*` composition file                                                                                                                                                                                                                           |
 
-Note: the retired `feature_missing_shared_subfolder` check and its test assertions are removed when the flat-crate migration lands.
+Note: the retired `feature_missing_shared_subfolder` and `feature_has_forbidden_files` checks are removed when the flat-crate migration lands — in the flat model, `utility_*`, `taxonomy_*`, `contract_*`, and `surface_*` files are legal co-located members of a flat feature crate's `src/`.
 
 ### AES703 — Surface Folder Purity
 
 | Field      | Value                                                                                                                                                  |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Severity   | MEDIUM (report)                                                                                                                                        |
-| Fires when | `surface_has_misplaced_files` (holds a `capabilities_*`, `agent_*`, or `utility_*` file), `surface_missing_design_md`, or `surface_missing_backlog_md` |
+| Fires when | `surface_has_misplaced_files` (holds a `capabilities_*` or `agent_*` file — a co-located `utility_*`/`taxonomy_*` is legal), `surface_missing_design_md`, or `surface_missing_backlog_md` |
 | Scope      | Surface-dominated folders under member dirs                                                                                                            |
-| Fix        | Move capability/agent/utility files out; add DESIGN.md and BACKLOG.md                                                                                  |
+| Fix        | Move the capability/agent file into the owning feature folder; add DESIGN.md and BACKLOG.md                                                            |
 
 ### AES704 — Test Suite Coverage
 

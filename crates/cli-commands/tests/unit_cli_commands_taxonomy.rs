@@ -2,7 +2,6 @@
 use clap::Parser;
 use cli_commands::Format;
 use cli_commands::ScanGroup;
-use cli_commands::taxonomy_cli_commands_request::{ScanMode, ScanRequest, ScanTarget};
 use cli_commands::taxonomy_cli_commands_vo::{COMMAND_CATALOG, command_catalog};
 use cli_commands::taxonomy_cli_commands_vo::{Cli, Commands};
 use cli_commands::taxonomy_cli_commands_vo::{
@@ -11,6 +10,7 @@ use cli_commands::taxonomy_cli_commands_vo::{
 use cli_commands::taxonomy_cli_commands_vo::{
     TransportEndpoint, TransportProtocol, TransportUrlVO,
 };
+use cli_commands::{ScanMode, ScanRequest, ScanTarget};
 use shared::Score;
 use shared::taxonomy_severity_vo::Severity;
 

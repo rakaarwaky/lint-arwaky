@@ -524,18 +524,18 @@ project-root/
 | Field | Value |
 | ----- | ----- |
 | Severity | MEDIUM (report) |
-| Fires when | `feature_missing_agent` (capabilities but no orchestrator), `feature_missing_capability` (orchestrator but no capabilities), `feature_has_forbidden_files` (foreign layer file), `feature_missing_doc_pair` (no FRD.md/BACKLOG.md), `feature_missing_root_container` (no `root_*` composition), `doc_pair_without_orchestrator` |
+| Fires when | `feature_missing_agent` (capabilities but no orchestrator), `feature_missing_capability` (orchestrator but no capabilities), `feature_missing_doc_pair` (no FRD.md/BACKLOG.md), `feature_missing_root_container` (no `root_*` composition), `doc_pair_without_orchestrator` |
 | Scope | Member subdirectories (`crates/`, `modules/`, `packages/`) |
-| Fix | Add the missing orchestrator/capabilities file, remove foreign files, add the doc pair, or add a `root_*` composition file |
+| Fix | Add the missing orchestrator/capabilities file, add the doc pair, or add a `root_*` composition file |
 
 ### AES703 — Surface Folder Purity
 
 | Field | Value |
 | ----- | ----- |
 | Severity | MEDIUM (report) |
-| Fires when | `surface_has_misplaced_files` (holds a `capabilities_*`, `agent_*`, or `utility_*` file), `surface_missing_design_md`, or `surface_missing_backlog_md` |
+| Fires when | `surface_has_misplaced_files` (holds a `capabilities_*` or `agent_*` file — a co-located `utility_*`/`taxonomy_*` is legal), `surface_missing_design_md`, or `surface_missing_backlog_md` |
 | Scope | Surface-dominated folders under member dirs |
-| Fix | Move capability/agent/utility files out; add DESIGN.md and BACKLOG.md |
+| Fix | Move the capability/agent file into the owning feature folder; add DESIGN.md and BACKLOG.md |
 
 ### AES704 — Test Suite Coverage
 

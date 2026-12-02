@@ -176,16 +176,26 @@ fn container_reaches_every_auditor_seam() {
 fn container_resolves_up_to_the_workspace_root_from_a_member_directory() {
     let tmp = tempfile::tempdir().expect("temp dir must be creatable");
     let root = tmp.path();
-    write_feature(root, "crates", "split");
+    // A feature that owes an orchestrator: capabilities + doc pair but no
+    // `agent_*_orchestrator` and no `root_*` container.
+    write(
+        &root.join("crates/split/src/capabilities_split_analyzer.rs"),
+        "pub struct Split;\n",
+    );
+    write(&root.join("crates/split/FRD.md"), "# FRD\n");
+    write(&root.join("crates/split/BACKLOG.md"), "# BACKLOG\n");
+
+    // Scan the member dir itself, the way `scan workspaces-bad/crates` does.
+    // A co-located `taxonomy_*` file is a legal flat-crate member, so it must
+    // NOT fire — but the missing orchestrator does, proving the member-dir scan
+    // still resolves up to the workspace root and sees the feature beneath it.
     write(
         &root.join("crates/split/src/taxonomy_domain_vo.rs"),
         "pub struct Domain;\n",
     );
-
-    // Scan the member dir itself, the way `scan workspaces-bad/crates` does.
     let findings = audit(&root.join("crates"));
     assert!(
-        has(&findings, "AES702", "feature_has_forbidden_files"),
+        has(&findings, "AES702", "feature_missing_agent"),
         "a member-dir scan must resolve up to the workspace root and still see the \
          feature folders beneath it; got {findings:?}"
     );

@@ -12,7 +12,6 @@ pub mod surface_watch_command;
 
 // ── Merged mirror barrel: taxonomy and utility types ──
 pub mod taxonomy_action_vo;
-pub mod taxonomy_cli_commands_request;
 pub mod taxonomy_cli_commands_vo;
 pub mod utility_output_text_formatter;
 pub mod utility_report_delta;

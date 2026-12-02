@@ -25,9 +25,6 @@ pub const FEATURE_HEALTH_VIOLATION_MISSING_AGENT: &str = "feature_missing_agent"
 /// A feature folder holds an agent orchestrator but no capability.
 pub const FEATURE_HEALTH_VIOLATION_MISSING_CAPABILITY: &str = "feature_missing_capability";
 
-/// A feature folder holds a file from a foreign layer (utility, surface, taxonomy, contract).
-pub const FEATURE_HEALTH_VIOLATION_FORBIDDEN_FILES: &str = "feature_has_forbidden_files";
-
 /// A feature folder lacks its FRD.md + BACKLOG.md doc pair.
 pub const FEATURE_HEALTH_VIOLATION_NO_DOC_PAIR: &str = "feature_missing_doc_pair";
 
@@ -129,9 +126,6 @@ pub const MEMBER_DIRS: &[&str] = &["crates", "modules", "packages"];
 
 /// Layer prefixes the kernel crate (`<member>/shared/`) rejects.
 pub const SHARED_FORBIDDEN_PREFIXES: &[&str] = &["capabilities_", "agent_", "surface_"];
-
-/// Layer prefixes forbidden in a feature folder: they belong in shared or a surface folder.
-pub const FEATURE_FORBIDDEN_PREFIXES: &[&str] = &["utility_", "surface_", "taxonomy_", "contract_"];
 
 /// The agent orchestrator suffix that marks a feature folder.
 pub const ORCHESTRATOR_SUFFIX: &str = "_orchestrator";

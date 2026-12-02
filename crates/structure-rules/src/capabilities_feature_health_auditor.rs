@@ -41,14 +41,7 @@ impl IStructureFeatureHealthProtocol for FeatureHealthAuditor {
                     continue;
                 }
                 let folder_rel = rel_posix(&folder, &ws_root);
-                check_feature_folder(
-                    &folder,
-                    &folder_rel,
-                    &member,
-                    &ws_root,
-                    &inventory,
-                    &mut findings,
-                );
+                check_feature_folder(&folder, &folder_rel, &member, &inventory, &mut findings);
                 check_reverse_doc_orchestrator(&folder, &folder_rel, &mut findings);
             }
         }
@@ -76,14 +69,12 @@ fn folder_name(folder: &std::path::Path) -> String {
         .to_string()
 }
 
-/// AES702 — a feature folder carries capabilities and agents,
-/// has no foreign layer files (utility, surface, taxonomy, contract), and
+/// AES702 — a feature folder carries capabilities and agents and
 /// documents itself with FRD.md + BACKLOG.md.
 fn check_feature_folder(
     folder: &std::path::Path,
     rel: &str,
     member: &std::path::Path,
-    ws_root: &std::path::Path,
     inventory: &crate::taxonomy_structure_rules_vo::FolderInventory,
     findings: &mut Vec<StructureFinding>,
 ) {
@@ -137,26 +128,6 @@ fn check_feature_folder(
                 "Add a root_<concept>_container file to the feature folder, its 'src/' subfolder, or the member root that wires the folder's capabilities to their contracts. `<concept>` substitutes the feature's own concept name.",
             ),
         );
-    }
-
-    // Forbidden files: feature folders hold only capabilities and agents.
-    for file in &inventory.files {
-        let foreign = consts::FEATURE_FORBIDDEN_PREFIXES
-            .iter()
-            .any(|p| file.stem.starts_with(*p));
-        if !foreign {
-            continue;
-        }
-        findings.push(StructureFinding::new(
-            consts::RULE_CODE_FEATURE_HEALTH,
-            consts::FEATURE_HEALTH_VIOLATION_FORBIDDEN_FILES,
-            file.rel(ws_root),
-            format!("feature folder '{rel}' holds '{}'", file.name),
-        )
-        .with_reason(
-            "A feature folder carries only capabilities and agent files. Utility, taxonomy, contract, and surface files belong elsewhere.",
-            "Move the file to shared/, or to the surface folder that owns its layer.",
-        ));
     }
 
     // Docs: forward direction; the reverse doc check runs from the contract.

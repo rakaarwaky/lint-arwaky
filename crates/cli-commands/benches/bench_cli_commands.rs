@@ -1,5 +1,5 @@
 // Benchmark tests for cli-commands — formatting and scan dispatch throughput.
-use cli_commands::taxonomy_cli_commands_request::{ScanMode, ScanRequest, ScanTarget};
+use cli_commands::{ScanMode, ScanRequest, ScanTarget};
 use criterion::{BenchmarkId, Criterion, criterion_group, criterion_main};
 
 fn bench_format_lint_results(c: &mut Criterion) {
