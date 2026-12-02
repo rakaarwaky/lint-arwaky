@@ -154,7 +154,7 @@ dependencies = [
 
 [[package]]
 name = "auto-fix-lint-arwaky"
-version = "3.18.7"
+version = "3.18.8"
 dependencies = [
  "criterion",
  "filesystem-lint-arwaky",
@@ -463,7 +463,7 @@ checksum = "c8d4a3bb8b1e0c1050499d1815f5ab16d04f0959b233085fb31653fbfc9d98f9"
 
 [[package]]
 name = "cli-commands"
-version = "3.18.7"
+version = "3.18.8"
 dependencies = [
  "auto-fix-lint-arwaky",
  "clap",
@@ -548,7 +548,7 @@ dependencies = [
 
 [[package]]
 name = "config-system-lint-arwaky"
-version = "3.18.7"
+version = "3.18.8"
 dependencies = [
  "criterion",
  "dashmap",
@@ -933,7 +933,7 @@ dependencies = [
 
 [[package]]
 name = "dispatcher-lint-arwaky"
-version = "3.18.7"
+version = "3.18.8"
 dependencies = [
  "auto-fix-lint-arwaky",
  "config-system-lint-arwaky",
@@ -965,7 +965,7 @@ dependencies = [
 
 [[package]]
 name = "doc-rules-lint-arwaky"
-version = "3.18.7"
+version = "3.18.8"
 dependencies = [
  "comrak",
  "config-system-lint-arwaky",
@@ -1047,7 +1047,7 @@ dependencies = [
 
 [[package]]
 name = "external-lint-lint-arwaky"
-version = "3.18.7"
+version = "3.18.8"
 dependencies = [
  "anyhow",
  "config-system-lint-arwaky",
@@ -1128,7 +1128,7 @@ dependencies = [
 
 [[package]]
 name = "file-watch-lint-arwaky"
-version = "3.18.7"
+version = "3.18.8"
 dependencies = [
  "async-trait",
  "criterion",
@@ -1156,7 +1156,7 @@ dependencies = [
 
 [[package]]
 name = "filesystem-lint-arwaky"
-version = "3.18.7"
+version = "3.18.8"
 dependencies = [
  "anyhow",
  "camino",
@@ -1378,7 +1378,7 @@ dependencies = [
 
 [[package]]
 name = "git-hooks-lint-arwaky"
-version = "3.18.7"
+version = "3.18.8"
 dependencies = [
  "criterion",
  "file-watch-lint-arwaky",
@@ -1536,7 +1536,7 @@ dependencies = [
 
 [[package]]
 name = "import-rules-lint-arwaky"
-version = "3.18.7"
+version = "3.18.8"
 dependencies = [
  "config-system-lint-arwaky",
  "criterion",
@@ -1763,7 +1763,7 @@ checksum = "0717cef1bc8b636c6e1c1bbdefc09e6322da8a9321966e8928ef80d20f7f770f"
 
 [[package]]
 name = "lint_arwaky-arwaky"
-version = "3.18.7"
+version = "3.18.8"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1836,7 +1836,7 @@ checksum = "0ceec5bc11778974d1bcb055b18002eba7f4b3518b6a0081b3af5f21666da9ad"
 
 [[package]]
 name = "logging-lint-arwaky"
-version = "3.18.7"
+version = "3.18.8"
 dependencies = [
  "criterion",
  "tempfile",
@@ -1865,7 +1865,7 @@ dependencies = [
 
 [[package]]
 name = "maintenance-lint-arwaky"
-version = "3.18.7"
+version = "3.18.8"
 dependencies = [
  "criterion",
  "filesystem-lint-arwaky",
@@ -1887,7 +1887,7 @@ dependencies = [
 
 [[package]]
 name = "mcp-server-lint-arwaky"
-version = "3.18.7"
+version = "3.18.8"
 dependencies = [
  "auto-fix-lint-arwaky",
  "cli-commands",
@@ -1988,7 +1988,7 @@ dependencies = [
 
 [[package]]
 name = "naming-rules-lint-arwaky"
-version = "3.18.7"
+version = "3.18.8"
 dependencies = [
  "config-system-lint-arwaky",
  "criterion",
@@ -2258,7 +2258,7 @@ dependencies = [
 
 [[package]]
 name = "orphan-rules-lint-arwaky"
-version = "3.18.7"
+version = "3.18.8"
 dependencies = [
  "config-system-lint-arwaky",
  "criterion",
@@ -2617,7 +2617,7 @@ dependencies = [
 
 [[package]]
 name = "project-setup-lint-arwaky"
-version = "3.18.7"
+version = "3.18.8"
 dependencies = [
  "criterion",
  "dirs",
@@ -2637,7 +2637,7 @@ checksum = "d55d956fa96f5ec02be2e13af0e20391a5aa83d6a074e3ad368959d0fab299ea"
 
 [[package]]
 name = "quality-rules-lint-arwaky"
-version = "3.18.7"
+version = "3.18.8"
 dependencies = [
  "config-system-lint-arwaky",
  "criterion",
@@ -2891,7 +2891,7 @@ checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
 
 [[package]]
 name = "report-formatter-lint-arwaky"
-version = "3.18.7"
+version = "3.18.8"
 dependencies = [
  "criterion",
  "serde",
@@ -2945,7 +2945,7 @@ dependencies = [
 
 [[package]]
 name = "role-rules-lint-arwaky"
-version = "3.18.7"
+version = "3.18.8"
 dependencies = [
  "config-system-lint-arwaky",
  "criterion",
@@ -3158,7 +3158,7 @@ dependencies = [
 
 [[package]]
 name = "shared-lint-arwaky"
-version = "3.18.7"
+version = "3.18.8"
 dependencies = [
  "chrono",
  "clap",
@@ -3270,7 +3270,7 @@ checksum = "7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f"
 
 [[package]]
 name = "structure-rules-lint-arwaky"
-version = "3.18.7"
+version = "3.18.8"
 dependencies = [
  "criterion",
  "doc-rules-lint-arwaky",
@@ -3805,7 +3805,7 @@ dependencies = [
 
 [[package]]
 name = "tui-lint-arwaky"
-version = "3.18.7"
+version = "3.18.8"
 dependencies = [
  "anyhow",
  "arboard",
