@@ -13,6 +13,8 @@ use crate::contract_fix_protocol::{
     IViolationReportProtocol,
 };
 use crate::{FIXABLE_CODES, FixOutcome, FixResult, RUST_KEYWORDS, SkipReason};
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem::taxonomy_filesystem_vo::FileEntry;
 use quality_rules::CodeAnalysisRequest;
 use quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
 use shared::taxonomy_common_error::ErrorMessage;
@@ -20,8 +22,6 @@ use shared::taxonomy_lint_vo::LintResult;
 use shared::taxonomy_message_vo::LintMessage;
 use shared::taxonomy_path_vo::FilePath;
 use shared::{AdapterName, Count, DescriptionVO, ErrorCode};
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
 use std::path::Path;
 use std::sync::Arc;
 

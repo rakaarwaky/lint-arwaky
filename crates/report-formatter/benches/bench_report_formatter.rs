@@ -9,7 +9,7 @@ use report_formatter_lint_arwaky::capabilities_junit_formatter::JunitFormatter;
 use report_formatter_lint_arwaky::capabilities_sarif_formatter::SarifFormatter;
 use report_formatter_lint_arwaky::capabilities_text_formatter::TextFormatter;
 use shared::{AdapterName, ErrorCode, FilePath, LineNumber, LintMessage, Severity};
-use shared_cli_commands::{LintResult, ScanReport};
+use shared::{LintResult, ScanReport};
 
 fn report_with_n_violations(n: usize) -> ScanReport {
     let results = (0..n)

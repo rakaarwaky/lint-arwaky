@@ -1,8 +1,8 @@
 // Utility: stateless path filtering shared by all feature crates.
 // AES404 allows utility files to import the taxonomy/shared layer.
 //
-// Extracted from filesystem::utility_filesystem_io and
-// filesystem::utility_workspace_detection to eliminate AES305 duplication.
+// Extracted from crate::utility_filesystem_io and
+// crate::utility_workspace_detection to eliminate AES305 duplication.
 
 /// Path segments split on `/` or `\`.
 fn path_segments(rel_path: &str) -> Vec<&str> {

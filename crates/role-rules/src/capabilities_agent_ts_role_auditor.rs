@@ -6,9 +6,9 @@
 
 use crate::contract_role_protocol::IAgentRoleProtocol;
 use crate::taxonomy_role_rules_constant::AGENT_FORBIDDEN_IO_TYPESCRIPT;
+use filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
 use shared::taxonomy_lint_vo::LintResult;
 use shared::taxonomy_severity_vo::Severity;
-use shared_filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
 
 use crate::utility_agent_role_checker;
 use crate::utility_agent_role_io_checker;

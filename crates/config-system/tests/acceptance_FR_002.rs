@@ -1,8 +1,8 @@
 // FR-002 — Multi-Language Support
 mod mock_common;
 
+use config_system_lint_arwaky::ConfigRequest;
 use shared::FilePath;
-use shared_config_system::ConfigRequest;
 use std::fs;
 use tempfile::TempDir;
 

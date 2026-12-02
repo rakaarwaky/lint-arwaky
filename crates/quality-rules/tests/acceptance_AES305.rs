@@ -2,9 +2,9 @@
 // Create two files with >50% overlap, verify violation
 use std::path::PathBuf;
 
+use config_system::ArchitectureConfig;
 use quality_rules_lint_arwaky::ICodeMetricAnalyzerProtocol;
 use quality_rules_lint_arwaky::capabilities_code_duplication_analyzer::CodeDuplicationAnalyzer;
-use shared_config_system::ArchitectureConfig;
 
 use std::sync::Arc;
 
@@ -17,7 +17,7 @@ fn analyzer_with_rulevo(
     rulevo: quality_rules_lint_arwaky::CodeAnalysisRuleVO,
 ) -> CodeDuplicationAnalyzer {
     let mut config = ArchitectureConfig::default();
-    config.rules.push(shared_config_system::ArchitectureRule {
+    config.rules.push(config_system::ArchitectureRule {
         name: shared::taxonomy_message_vo::DescriptionVO::new("AES305".to_string()),
         code_analysis: rulevo,
         ..Default::default()

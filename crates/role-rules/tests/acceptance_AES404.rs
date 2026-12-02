@@ -1,11 +1,11 @@
 // Acceptance test AES404 — Utility purity.
 // Utility files must not define structs, enums, classes, impl blocks, or type aliases.
-use role_rules_lint_arwaky::root_role_rules_container::RoleContainer;
-use role_rules_lint_arwaky::taxonomy_role_rules_request::RoleRequest;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
-use shared_filesystem::taxonomy_filesystem_vo::{
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
+use filesystem::taxonomy_filesystem_vo::{
     FileEntry, Language, ParseMetadata, RustMetadata, TypeScriptMetadata,
 };
+use role_rules_lint_arwaky::root_role_rules_container::RoleContainer;
+use role_rules_lint_arwaky::taxonomy_role_rules_request::RoleRequest;
 use std::path::PathBuf;
 
 fn make_file(path: &str, lang: Language, content: &str) -> FileEntry {
@@ -162,7 +162,7 @@ fn aes404_rust_utility_with_type_alias_detected() {
 #[test]
 fn aes404_metadata_trait_impl_reported() {
     let meta = RustMetadata {
-        impl_blocks: vec![shared_filesystem::taxonomy_filesystem_vo::RustImplItem {
+        impl_blocks: vec![filesystem::taxonomy_filesystem_vo::RustImplItem {
             trait_name: Some("IHelperProtocol".into()),
             trait_path: Some("shared::IHelperProtocol".into()),
             implementor_type: "Helper".into(),
@@ -195,7 +195,7 @@ fn aes404_metadata_trait_impl_reported() {
 #[test]
 fn aes404_metadata_inherent_impl_reported() {
     let meta = RustMetadata {
-        impl_blocks: vec![shared_filesystem::taxonomy_filesystem_vo::RustImplItem {
+        impl_blocks: vec![filesystem::taxonomy_filesystem_vo::RustImplItem {
             trait_name: None,
             trait_path: None,
             implementor_type: "Helper".into(),
@@ -320,7 +320,7 @@ fn aes404_metadata_ts_interface_and_type_reported() {
 #[test]
 fn aes404_metadata_clean_no_violation() {
     let meta = RustMetadata {
-        function_definitions: vec![shared_filesystem::taxonomy_filesystem_vo::RustFnItem {
+        function_definitions: vec![filesystem::taxonomy_filesystem_vo::RustFnItem {
             name: "helper".into(),
             has_body: true,
         }],

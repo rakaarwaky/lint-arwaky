@@ -4,11 +4,11 @@
 // layer suffix; AES103 reads the *test-suite* prefix of files that live in
 // `tests/` and `benches/`, where the prefix is the virtual folder. Files outside
 // those two directories carry no test-type prefix, so this seam is silent for them.
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
 use shared::taxonomy_layer_vo::LayerMapVO;
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_path_vo::FilePathList;
 use shared::taxonomy_violation_item_vo::ViolationItem;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
 
 /// FR-NamingRules-003: check every file inside `tests/` and `benches/` against
 /// the flat test-type prefix vocabulary (AES103).

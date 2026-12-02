@@ -1,13 +1,13 @@
 // PURPOSE: CI entry point — CI threshold validation business logic, no formatting.
 use crate::surface_entries_store;
+use config_system::ConfigRequest;
+use filesystem::FilesystemRequest;
 use import_rules::taxonomy_import_rules_request::ImportRequest;
 use naming_rules::taxonomy_naming_rules_request::NamingRequest;
 use orphan_rules::OrphanRequest;
 use quality_rules::CodeAnalysisRequest;
 use role_rules::taxonomy_role_rules_request::RoleRequest;
 use shared::{BooleanVO, FilePath, Score, Severity, Threshold};
-use shared_config_system::ConfigRequest;
-use shared_filesystem::FilesystemRequest;
 
 /// CI evaluation result — formatted by CLI/MCP surfaces.
 #[derive(Debug, Clone, Default)]

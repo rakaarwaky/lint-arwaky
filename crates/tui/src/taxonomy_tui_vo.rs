@@ -195,7 +195,7 @@ impl FileEntry {
 
 // ─── Lint execution result ─────────────────────────────────────────────
 // Re-exported from shared-tui (single source of truth).
-pub use shared_tui::{LintExecutionResult, LintOutcome};
+pub use crate::{LintExecutionResult, LintOutcome};
 
 // ─── Scan update ───────────────────────────────────────────────────────
 

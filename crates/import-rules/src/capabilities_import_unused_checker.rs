@@ -8,9 +8,9 @@ use crate::taxonomy_import_rules_constant::AES203_RULE_CODE;
 use crate::taxonomy_import_rules_error::ImportError;
 use crate::utility_import_resolver;
 use crate::utility_import_symbol_extractor;
+use filesystem::taxonomy_filesystem_vo::ImportEntry;
+use shared::LintResult;
 use shared::{FilePath, LintMessage, Severity, SymbolName};
-use shared_cli_commands::LintResult;
-use shared_filesystem::taxonomy_filesystem_vo::ImportEntry;
 use std::collections::HashMap;
 
 // ─── Block 1: Module Declaration ────────────────────────────

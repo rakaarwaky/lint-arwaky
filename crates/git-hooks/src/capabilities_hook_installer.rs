@@ -5,8 +5,8 @@ use shared::taxonomy_path_vo::FilePath;
 
 use crate::contract_git_hooks_protocol::IHookInstallProtocol;
 use crate::taxonomy_git_hooks_error::GitHookError;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_filesystem::taxonomy_filesystem_vo::FileMode;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem::taxonomy_filesystem_vo::FileMode;
 use std::sync::Arc;
 
 // ─── Block 1: Module Declaration ───────────────────────────

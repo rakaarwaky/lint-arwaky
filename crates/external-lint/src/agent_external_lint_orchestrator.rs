@@ -24,14 +24,14 @@ use crate::contract_external_lint_protocol::ILinterAdapterProtocol;
 use crate::taxonomy_external_lint_request::ExternalLintRequest;
 use crate::taxonomy_external_lint_response::ExternalLintResponse;
 use crate::taxonomy_external_lint_vo::ExternalLintContext;
+use filesystem::FilesystemRequest;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem::taxonomy_filesystem_vo::ProjectLanguagesVO;
 use shared::AdapterNameList;
 use shared::taxonomy_adapter_name_vo::AdapterName;
+use shared::taxonomy_lint_vo::LintResultList;
 use shared::taxonomy_path_vo::FilePath;
-use shared_cli_commands::taxonomy_result_vo::LintResultList;
-use shared_filesystem::FilesystemRequest;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_filesystem::taxonomy_filesystem_vo::ProjectLanguagesVO;
 use tracing::warn;
 
 // ─── Block 1: Module Declaration ───────────────────────────
@@ -250,7 +250,7 @@ impl IExternalLintAggregate for ExternalLintOrchestrator {
 /// it carries the per-adapter results back to the orchestrator and is only
 /// used inside `scan_all_with_context`'s parallel loop.
 enum AdapterOutcome {
-    Results(Vec<shared_cli_commands::taxonomy_result_vo::LintResult>),
+    Results(Vec<shared::taxonomy_lint_vo::LintResult>),
     Skipped,
 }
 
@@ -310,7 +310,7 @@ impl AdapterOutcome {
         }
     }
 
-    fn into_results(self) -> Vec<shared_cli_commands::taxonomy_result_vo::LintResult> {
+    fn into_results(self) -> Vec<shared::taxonomy_lint_vo::LintResult> {
         match self {
             AdapterOutcome::Results(r) => r,
             AdapterOutcome::Skipped => Vec::new(),

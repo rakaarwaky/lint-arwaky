@@ -1,8 +1,8 @@
 // Unit tests — TextFormatter (FR-001): human-readable output with severity badges.
 use report_formatter_lint_arwaky::capabilities_text_formatter::TextFormatter;
+use shared::DiagnosticSeverity;
 use shared::{AdapterName, ErrorCode, FilePath, LineNumber, LintMessage, Severity};
-use shared_cli_commands::DiagnosticSeverity;
-use shared_cli_commands::{Format, LintResult, PipelineDiagnostic, ScanReport};
+use shared::{Format, LintResult, PipelineDiagnostic, ScanReport};
 
 use report_formatter_lint_arwaky::ITextFormatProtocol;
 

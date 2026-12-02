@@ -5,12 +5,12 @@
 use std::sync::Arc;
 use tracing::debug;
 
-use shared::FilePath;
-use shared_config_system::{
+use config_system::{
     ArchitectureConfig, ConfigLanguage, ConfigRequest, IConfigOrchestratorAggregate,
 };
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_filesystem::taxonomy_filesystem_request::FilesystemRequest;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+use filesystem::taxonomy_filesystem_request::FilesystemRequest;
+use shared::FilePath;
 
 use crate::surface_check_action::FilesystemSeam;
 use orphan_rules::IOrphanAggregate;

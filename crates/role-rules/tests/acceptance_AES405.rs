@@ -1,9 +1,9 @@
 // Acceptance test AES405 — Agent composition.
 // Agent files must have >= 1 aggregate implementor and max 3 types.
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
+use filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
 use role_rules_lint_arwaky::root_role_rules_container::RoleContainer;
 use role_rules_lint_arwaky::taxonomy_role_rules_request::RoleRequest;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
-use shared_filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
 use std::path::PathBuf;
 
 fn make_file(path: &str, lang: Language, content: &str) -> FileEntry {

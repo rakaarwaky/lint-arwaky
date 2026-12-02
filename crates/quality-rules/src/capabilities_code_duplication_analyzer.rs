@@ -18,8 +18,8 @@
 use crate::contract_quality_protocol::ICodeMetricAnalyzerProtocol;
 use crate::taxonomy_quality_rules_vo::AesCodeAnalysisViolation;
 use crate::utility_code_duplication_detector::{is_import_line, normalize_line};
+use config_system::ArchitectureConfig;
 use shared::LintMessage;
-use shared_config_system::ArchitectureConfig;
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 use std::sync::Arc;

@@ -4,6 +4,8 @@
 // judge. The audit used to drop such a file before the rules ran, so a
 // zero-byte file with a broken name produced a clean report — a silent pass
 // on the state that most needs a finding.
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
+use filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
 use naming_rules_lint_arwaky::INamingRunnerAggregate;
 use naming_rules_lint_arwaky::SUFFIX_POLICY_STRICT;
 use naming_rules_lint_arwaky::agent_naming_orchestrator::{
@@ -19,8 +21,6 @@ use shared::SuffixPolicyVO;
 use shared::taxonomy_layer_vo::LayerNameVO;
 use shared::taxonomy_layer_vo::{LayerDefinition, LayerMapVO};
 use shared::taxonomy_violation_item_vo::ViolationItem;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
-use shared_filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;

@@ -1,5 +1,5 @@
 use crate::contract_quality_protocol::IDeadInheritanceProtocol;
-use shared_cli_commands::LintResult;
+use shared::LintResult;
 
 use crate::utility_bypass_detector::skip_cfg_test_block;
 use shared::taxonomy_severity_vo::Severity;

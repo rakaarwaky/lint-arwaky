@@ -78,7 +78,7 @@ impl GitHooksOrchestrator {
         self.hook_install.as_ref()
     }
 
-    pub fn run_git_hooks_check(&self, path: &FilePath) -> shared_cli_commands::LintResultList {
+    pub fn run_git_hooks_check(&self, path: &FilePath) -> shared::LintResultList {
         self.diff_detection.run_git_diff_check(path)
     }
 

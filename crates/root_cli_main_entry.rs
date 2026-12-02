@@ -5,11 +5,11 @@ use clap::{ArgAction, Parser, Subcommand};
 use std::str::FromStr;
 use std::sync::Arc;
 
+use cli_commands::Format;
+use cli_commands::ScanGroup;
 use logging::LogVerbosity;
 use logging::root_logging_container::LoggingContainer;
 use shared::{FilePath, GitBranchName, Threshold};
-use shared_cli_commands::Format;
-use shared_cli_commands::ScanGroup;
 
 fn init_tracing(verbosity: LogVerbosity) {
     LoggingContainer::new().init(verbosity, true);
@@ -182,9 +182,9 @@ struct GroupScanValues {
 /// signature short, mirroring the `*CommandParams` pattern used by the
 /// `cli_commands` surface handlers.
 struct GroupScanDeps {
-    filesystem: Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
+    filesystem: Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
     fs_seam: dispatcher::surface_check_action::FilesystemSeam,
-    config_orchestrator: Arc<dyn shared_config_system::IConfigOrchestratorAggregate>,
+    config_orchestrator: Arc<dyn config_system::IConfigOrchestratorAggregate>,
     code_analysis_linter: Arc<dyn quality_rules::ICodeAnalysisAggregate>,
     import_orchestrator: Arc<dyn import_rules::IImportRunnerAggregate>,
     naming_orchestrator: Arc<dyn naming_rules::INamingRunnerAggregate>,
@@ -194,7 +194,7 @@ struct GroupScanDeps {
     structure_orchestrator: Arc<dyn structure_rules::IStructureAggregate>,
     doc_orchestrator: Arc<dyn doc_rules::IDocRunnerAggregate>,
     report_formatter: Arc<dyn report_formatter::IReportFormatterAggregate>,
-    config_file_reader: Arc<dyn shared_config_system::IConfigFileReaderAggregate>,
+    config_file_reader: Arc<dyn config_system::IConfigFileReaderAggregate>,
     scan_aggregates: dispatcher::surface_check_action::ScanAggregates,
     ignored_paths: Vec<String>,
 }
@@ -369,9 +369,8 @@ fn main() {
     init_tracing(verbosity_from_flag(cli.verbose));
 
     let fs_container = filesystem::root_filesystem_container::FilesystemContainer::new();
-    let filesystem: Arc<
-        dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate,
-    > = fs_container.orchestrator();
+    let filesystem: Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate> =
+        fs_container.orchestrator();
     let filesystem_io = fs_container.io();
     let filesystem_workspace = fs_container.workspace();
     let filesystem_tool_resolution = fs_container.tool_resolution();
@@ -409,14 +408,14 @@ fn main() {
     let naming_container = naming_rules::root_naming_rules_container::NamingContainer::new(
         Arc::new(
             config_orchestrator
-                .execute(shared_config_system::ConfigRequest::load_sync(
+                .execute(config_system::ConfigRequest::load_sync(
                     &FilePath::new(".".to_string()).unwrap_or_default(),
                 ))
                 .into_sync_config(),
         ),
         Arc::new(shared::LayerMapVO::new(
             config_orchestrator
-                .execute(shared_config_system::ConfigRequest::load_sync(
+                .execute(config_system::ConfigRequest::load_sync(
                     &FilePath::new(".".to_string()).unwrap_or_default(),
                 ))
                 .into_sync_config()
@@ -445,7 +444,7 @@ fn main() {
 
     let role_container = role_rules::root_role_rules_container::RoleContainer::new_with_config(
         config_orchestrator
-            .execute(shared_config_system::ConfigRequest::load_sync(
+            .execute(config_system::ConfigRequest::load_sync(
                 &FilePath::new(".".to_string()).unwrap_or_default(),
             ))
             .into_sync_config(),
@@ -507,7 +506,7 @@ fn main() {
 
     // Extract ignored_paths from config for all sub-commands.
     let ignored_paths: Vec<String> = config_orchestrator
-        .execute(shared_config_system::ConfigRequest::ignored_paths(
+        .execute(config_system::ConfigRequest::ignored_paths(
             &FilePath::new(".".to_string()).unwrap_or_default(),
         ))
         .into_patterns()

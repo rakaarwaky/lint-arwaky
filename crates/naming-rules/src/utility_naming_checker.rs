@@ -1,4 +1,5 @@
 // PURPOSE: Shared helpers for naming checkers — stem/suffix extraction, result construction.
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
 use shared::taxonomy_common_vo::ColumnNumber;
 use shared::taxonomy_common_vo::LineNumber;
 use shared::taxonomy_error_vo::ErrorCode;
@@ -6,7 +7,6 @@ use shared::taxonomy_message_vo::LintMessage;
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_severity_vo::Severity;
 use shared::taxonomy_violation_item_vo::ViolationItem;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
 
 /// Extract the file stem using the last dot (rfind), consistent across all checkers.
 ///

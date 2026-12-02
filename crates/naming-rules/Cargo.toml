@@ -12,8 +12,8 @@ workspace = true
 
 [dependencies]
 shared.workspace = true
-shared-config-system.workspace = true
-shared-filesystem.workspace = true
+config-system.workspace = true
+filesystem.workspace = true
 regex.workspace = true
 rayon.workspace = true
 

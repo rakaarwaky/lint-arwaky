@@ -1,13 +1,13 @@
 // PURPOSE: DependencyCycleAnalyzer — AES205: circular dependency detection
+use filesystem::taxonomy_filesystem_vo::ImportEntry;
 use rayon::iter::IntoParallelRefIterator;
 use rayon::iter::ParallelIterator;
+use shared::LintResult;
 use shared::taxonomy_layer_vo::LayerMapVO;
 use shared::taxonomy_layer_vo::LayerNameVO;
 use shared::taxonomy_name_vo::SymbolName;
 use shared::utility_architecture_layer_detector;
 use shared::{FilePath, FilePathList, Severity};
-use shared_cli_commands::LintResult;
-use shared_filesystem::taxonomy_filesystem_vo::ImportEntry;
 
 use crate::contract_import_protocol::ICycleImportProtocol;
 use crate::taxonomy_import_rules_constant::AES205_RULE_CODE;
@@ -15,7 +15,7 @@ use crate::taxonomy_import_rules_error::ImportError;
 use crate::taxonomy_import_rules_vo::DependencyEdge;
 use crate::utility_cycle_detector;
 use crate::utility_import_module_parser;
-use shared_config_system::ArchitectureConfig;
+use config_system::ArchitectureConfig;
 
 use std::collections::HashMap;
 

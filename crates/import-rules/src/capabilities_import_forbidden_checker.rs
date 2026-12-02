@@ -6,20 +6,20 @@
 // 2. Config rules (YAML) can override/extend forbidden lists for specific scopes.
 // 3. Single check per file — no duplicate violations.
 
+use filesystem::taxonomy_filesystem_vo::{ImportEntry, ImportType, Language};
 use orphan_rules::parse_file_content;
 use orphan_rules::taxonomy_orphan_rules_vo::{AstImportVO, FileParseResultVO};
 use shared::taxonomy_layer_vo::LayerMapVO;
 use shared::taxonomy_layer_vo::LayerNameVO;
 use shared::utility_architecture_layer_detector;
 use shared::{FilePath, FilePathList, Identity, Severity};
-use shared_cli_commands::{LintResult, LintResultList};
-use shared_filesystem::taxonomy_filesystem_vo::{ImportEntry, ImportType, Language};
+use shared::{LintResult, LintResultList};
 
 use crate::contract_import_protocol::IImportForbiddenProtocol;
 use crate::taxonomy_import_rules_constant::AES201_RULE_CODE;
 use crate::taxonomy_import_rules_error::ImportError;
 use crate::utility_import_resolver;
-use shared_config_system::ArchitectureConfig;
+use config_system::ArchitectureConfig;
 use std::collections::{HashMap, HashSet};
 
 // ─── Block 1: Module Declaration ───────────────────────────

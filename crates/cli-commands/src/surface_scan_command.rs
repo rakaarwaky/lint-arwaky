@@ -1,20 +1,20 @@
 // PURPOSE: Check/scan commands — CLI formatting + exit-code mapping.
 // Calls dispatcher for business logic, only adds CLI output.
+use config_system::IConfigOrchestratorAggregate;
 use dispatcher::surface_check_action::FilesystemSeam;
 use dispatcher::surface_orphan_action::OrphanFactory;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use quality_rules::ICodeAnalysisAggregate;
 use shared::ExitCode;
 use shared::FilePath;
 use shared::ViolationItem;
 use shared::format_as_str;
-use shared_config_system::IConfigOrchestratorAggregate;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use std::sync::Arc;
 use structure_rules::IStructureAggregate;
 use tracing::error;
 
-use shared_cli_commands::Format;
-use shared_cli_commands::utility_output_text_formatter::output_violations;
+use crate::Format;
+use crate::utility_output_text_formatter::output_violations;
 
 /// Parameters for the `scan` command.
 pub struct ScanCommandParams {
@@ -105,7 +105,7 @@ pub struct ExternalCommandParams {
     pub report_formatter: Arc<dyn report_formatter::IReportFormatterAggregate>,
     pub filesystem: Arc<dyn IFilesystemAggregate>,
     pub filesystem_seam: FilesystemSeam,
-    pub config_file_reader: Arc<dyn shared_config_system::IConfigFileReaderAggregate>,
+    pub config_file_reader: Arc<dyn config_system::IConfigFileReaderAggregate>,
     pub filter: Option<String>,
     pub layer: Option<String>,
     pub ignored_paths: Vec<String>,
@@ -117,7 +117,7 @@ pub struct DocsCommandParams {
     pub format: Format,
     pub doc_orchestrator: Arc<dyn doc_rules::IDocRunnerAggregate>,
     pub fs_seam: FilesystemSeam,
-    pub config_file_reader: Arc<dyn shared_config_system::IConfigFileReaderAggregate>,
+    pub config_file_reader: Arc<dyn config_system::IConfigFileReaderAggregate>,
     pub strict: bool,
     pub rules: Option<String>,
     pub layer: Option<String>,
@@ -131,7 +131,7 @@ pub struct StructureCommandParams {
     pub report_formatter: Arc<dyn report_formatter::IReportFormatterAggregate>,
     pub filesystem: Arc<dyn IFilesystemAggregate>,
     pub filesystem_seam: FilesystemSeam,
-    pub config_file_reader: Arc<dyn shared_config_system::IConfigFileReaderAggregate>,
+    pub config_file_reader: Arc<dyn config_system::IConfigFileReaderAggregate>,
     pub filter: Option<String>,
     pub layer: Option<String>,
     pub ignored_paths: Vec<String>,

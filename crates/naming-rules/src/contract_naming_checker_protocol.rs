@@ -5,11 +5,11 @@
 // concrete return type each, so a capability implements its trait outright
 // and never carries unimplemented stubs.
 
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
 use shared::taxonomy_layer_vo::LayerMapVO;
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_path_vo::FilePathList;
 use shared::taxonomy_violation_item_vo::ViolationItem;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
 
 /// FR-NamingRules-001: check each file's stem against the layer_concern_role
 /// convention (AES101).

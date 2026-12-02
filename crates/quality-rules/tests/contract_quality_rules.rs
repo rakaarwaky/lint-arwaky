@@ -17,8 +17,8 @@ use quality_rules_lint_arwaky::IDeadInheritanceProtocol;
 use quality_rules_lint_arwaky::ILineCheckerProtocol;
 use quality_rules_lint_arwaky::IMandatoryClassProtocol;
 
+use config_system::ArchitectureConfig;
 use shared::LayerMapVO;
-use shared_config_system::ArchitectureConfig;
 
 // ── ArchLineChecker → ILineCheckerProtocol ──────────────────
 

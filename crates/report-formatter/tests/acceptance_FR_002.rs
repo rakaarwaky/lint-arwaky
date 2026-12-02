@@ -1,9 +1,9 @@
 // FR-002 — JSON Format Output
 use report_formatter_lint_arwaky::IJsonFormatProtocol;
 use report_formatter_lint_arwaky::capabilities_json_formatter::JsonFormatter;
+use shared::DiagnosticSeverity;
 use shared::{AdapterName, ErrorCode, FilePath, LineNumber, LintMessage, Severity};
-use shared_cli_commands::DiagnosticSeverity;
-use shared_cli_commands::{LintResult, PipelineDiagnostic, ScanReport};
+use shared::{LintResult, PipelineDiagnostic, ScanReport};
 
 fn parse(out: &str) -> serde_json::Value {
     serde_json::from_str(out).expect("output must be valid JSON")

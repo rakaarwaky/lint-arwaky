@@ -2,8 +2,8 @@
 use quality_rules_lint_arwaky::{
     CodeAnalysisRuleVO, IDeadInheritanceProtocol, IMandatoryClassProtocol,
 };
+use shared::LintResult;
 use shared::{BooleanVO, LayerDefinition};
-use shared_cli_commands::LintResult;
 
 use quality_rules_lint_arwaky::capabilities_dead_inheritance_checker::DeadInheritanceChecker;
 use quality_rules_lint_arwaky::capabilities_mandatory_definition_checker::MandatoryDefinitionChecker;

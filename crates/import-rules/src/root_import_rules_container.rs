@@ -1,13 +1,13 @@
 // PURPOSE: ImportContainer — wiring for import-rules feature (root layer, wiring only)
 use crate::agent_import_orchestrator::{ImportOrchestrator, ImportOrchestratorDeps};
+use config_system::{ArchitectureConfig, IConfigOrchestratorAggregate};
 use shared::FilePath;
-use shared_config_system::{ArchitectureConfig, IConfigOrchestratorAggregate};
 
 use crate::IImportRunnerAggregate;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_filesystem::contract_filesystem_protocol::IParserProtocol;
-use shared_filesystem::contract_filesystem_protocol::IWorkspaceProtocol;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem::contract_filesystem_protocol::IParserProtocol;
+use filesystem::contract_filesystem_protocol::IWorkspaceProtocol;
 use std::sync::Arc;
 
 pub struct ImportContainer {
@@ -46,7 +46,7 @@ impl ImportContainer {
     ) -> Self {
         let fp = FilePath::new(project_root.to_string()).unwrap_or_default();
         let config = orchestrator
-            .execute(shared_config_system::ConfigRequest::load_sync(&fp))
+            .execute(config_system::ConfigRequest::load_sync(&fp))
             .into_sync_config();
         Self::new_with_config(
             config,

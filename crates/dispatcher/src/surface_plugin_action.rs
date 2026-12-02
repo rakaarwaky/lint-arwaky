@@ -1,8 +1,8 @@
 // PURPOSE: PluginCommandsSurface — adapter/plugin listing business logic, no formatting.
 use external_lint::IExternalLintAggregate;
+use filesystem::FilesystemRequest;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use shared::AdapterNameList;
-use shared_filesystem::FilesystemRequest;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use std::sync::Arc;
 
 pub fn collect_adapters(external_lint: Arc<dyn IExternalLintAggregate>) -> AdapterNameList {

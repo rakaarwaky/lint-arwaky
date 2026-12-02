@@ -24,7 +24,7 @@ pub fn collect_structure(
     root: &str,
     structure_orchestrator: Arc<dyn IStructureAggregate>,
     fs_seam: &crate::surface_check_action::FilesystemSeam,
-    config_file_reader: &dyn shared_config_system::IConfigFileReaderAggregate,
+    config_file_reader: &dyn config_system::IConfigFileReaderAggregate,
 ) -> Result<Vec<ViolationItem>, String> {
     if !std::path::Path::new(root).is_dir() {
         return Err(format!("Error: path '{root}' does not exist"));

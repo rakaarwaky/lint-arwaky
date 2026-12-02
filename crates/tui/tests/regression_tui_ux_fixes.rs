@@ -5,11 +5,11 @@
 
 use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 use shared::Severity;
-use shared_tui::utility_tui_theme as theme;
 use tui_lint_arwaky::surface_bindings_store::{ShortcutAction, action_for};
 use tui_lint_arwaky::surface_tui_command::{from_key_event, too_small_message};
 use tui_lint_arwaky::taxonomy_tui_event::TuiEvent;
 use tui_lint_arwaky::taxonomy_tui_vo::{AesLayer, FileEntry};
+use tui_lint_arwaky::utility_tui_theme as theme;
 
 fn key(code: KeyCode) -> KeyEvent {
     KeyEvent::new(code, KeyModifiers::NONE)

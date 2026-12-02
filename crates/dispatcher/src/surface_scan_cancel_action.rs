@@ -12,13 +12,13 @@ use shared::ViolationItem;
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
 
+use config_system::ConfigRequest;
+use filesystem::FilesystemRequest;
 use import_rules::taxonomy_import_rules_request::ImportRequest;
 use naming_rules::taxonomy_naming_rules_request::NamingRequest;
 use orphan_rules::OrphanRequest;
 use quality_rules::CodeAnalysisRequest;
 use role_rules::taxonomy_role_rules_request::RoleRequest;
-use shared_config_system::ConfigRequest;
-use shared_filesystem::FilesystemRequest;
 
 use crate::surface_check_action::{
     ScanAggregates, ScanOptions, apply_filter, build_entries, build_import_map,
@@ -77,7 +77,7 @@ where
         None => root.clone(),
     };
     // Always scan the full workspace root; the scope only narrows the report.
-    let scope = shared_cli_commands::classify_scan_scope(&root, &target_path);
+    let scope = shared::classify_scan_scope(&root, &target_path);
     let scan_root = root.clone();
     let report_target = Path::new(&target_path);
     let workspace_root = Path::new(&root);

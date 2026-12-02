@@ -3,12 +3,12 @@
 #[path = "../../shared/tests/mock_filesystem.rs"]
 mod mock_filesystem;
 
+use config_system::ArchitectureConfig;
 use mock_filesystem::{mock_filesystem, mock_workspace};
 use orphan_rules_lint_arwaky::root_orphan_detector_container::OrphanContainer;
 use orphan_rules_lint_arwaky::{OrphanFileListVO, OrphanRequest};
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_severity_vo::Severity;
-use shared_config_system::ArchitectureConfig;
 
 #[test]
 fn container_creates_with_default_config() {
@@ -120,7 +120,7 @@ fn analyzer_returns_empty_for_disabled_config() {
 
 #[test]
 fn analyzer_check_orphans_with_context_returns_empty_for_no_files() {
-    use shared_filesystem::taxonomy_filesystem_vo::{
+    use filesystem::taxonomy_filesystem_vo::{
         GraphAnalysisContext, ImportGraph, InboundLinkMap, InheritanceMap,
     };
     use std::collections::HashMap;

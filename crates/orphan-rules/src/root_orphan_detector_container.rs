@@ -1,8 +1,8 @@
 use crate::agent_orphan_orchestrator::{ArchOrphanAnalyzer, ArchOrphanDeps};
+use config_system::{ArchitectureConfig, IConfigOrchestratorAggregate};
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+use filesystem::contract_filesystem_protocol::IWorkspaceProtocol;
 use shared::taxonomy_path_vo::FilePath;
-use shared_config_system::{ArchitectureConfig, IConfigOrchestratorAggregate};
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_filesystem::contract_filesystem_protocol::IWorkspaceProtocol;
 
 use crate::IOrphanAggregate;
 
@@ -83,7 +83,7 @@ impl OrphanContainer {
     ) -> Self {
         let fp = FilePath::new(project_root.to_string()).unwrap_or_default();
         let config = orchestrator
-            .execute(shared_config_system::ConfigRequest::load_sync(&fp))
+            .execute(config_system::ConfigRequest::load_sync(&fp))
             .into_sync_config();
         Self::new_with_config(config, filesystem, workspace)
     }

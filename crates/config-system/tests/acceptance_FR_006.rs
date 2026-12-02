@@ -2,10 +2,10 @@
 // Tests threshold validation and adapter enablement per FR-006 spec.
 mod mock_common;
 
+use config_system_lint_arwaky::utility_config_parser::validate_thresholds;
+use config_system_lint_arwaky::{AdapterEntry, AdapterStatus, ProjectConfig, Thresholds};
 use shared::AdapterName;
 use shared::{Count, Score};
-use shared_config_system::utility_config_parser::validate_thresholds;
-use shared_config_system::{AdapterEntry, AdapterStatus, ProjectConfig, Thresholds};
 
 fn check(config: &ProjectConfig) -> bool {
     validate_thresholds(config).is_valid
@@ -70,7 +70,7 @@ fn us6_score_threshold_above_100_is_invalid() {
 fn us6_unknown_adapter_defaults_to_enabled() {
     let config = ProjectConfig::default();
     assert!(
-        shared_config_system::utility_config_parser::is_adapter_enabled(
+        config_system_lint_arwaky::utility_config_parser::is_adapter_enabled(
             &config,
             &AdapterName::raw("unknown_adapter")
         )
@@ -115,7 +115,7 @@ fn us6_adapter_disabled_via_status_field() {
         ..Default::default()
     };
     assert!(
-        !shared_config_system::utility_config_parser::is_adapter_enabled(
+        !config_system_lint_arwaky::utility_config_parser::is_adapter_enabled(
             &config,
             &AdapterName::raw("mypy")
         )
@@ -126,7 +126,7 @@ fn us6_adapter_disabled_via_status_field() {
 fn unknown_config_keys_are_reported() {
     let yaml = "architecture:\n  treshold: 90\n  enabled: true\n  rules:\n    AES999:\n      enabled: true\n      typo_field: true\n";
     let (_, warnings) =
-        shared_config_system::utility_config_parser::parse_config_yaml_with_warnings(yaml);
+        config_system_lint_arwaky::utility_config_parser::parse_config_yaml_with_warnings(yaml);
     assert!(
         warnings
             .iter()
@@ -146,7 +146,7 @@ fn one_bad_field_does_not_discard_other_valid_fields() {
     let yaml =
         "architecture:\n  enabled: definitely-not-a-boolean\n  mandatory_class_definition: true\n";
     let (config, warnings) =
-        shared_config_system::utility_config_parser::parse_config_yaml_with_warnings(yaml);
+        config_system_lint_arwaky::utility_config_parser::parse_config_yaml_with_warnings(yaml);
     assert!(config.mandatory_class_definition.value);
     assert!(!warnings.is_empty());
 }
@@ -155,7 +155,7 @@ fn one_bad_field_does_not_discard_other_valid_fields() {
 fn conflicting_legacy_layers_produce_a_migration_warning() {
     let yaml = "architecture:\n  rules:\n    AES101:\n      layers: { taxonomy: {} }\n    AES102:\n      layers: { contract: {} }\n";
     let (_, warnings) =
-        shared_config_system::utility_config_parser::parse_config_yaml_with_warnings(yaml);
+        config_system_lint_arwaky::utility_config_parser::parse_config_yaml_with_warnings(yaml);
     assert!(
         warnings
             .iter()

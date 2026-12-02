@@ -10,8 +10,7 @@ workspace = true
 
 [dependencies]
 shared.workspace = true
-shared-filesystem.workspace = true
-shared-cli-commands.workspace = true
+filesystem.workspace = true
 quality-rules.workspace = true
 tracing.workspace = true
 serde = { workspace = true }

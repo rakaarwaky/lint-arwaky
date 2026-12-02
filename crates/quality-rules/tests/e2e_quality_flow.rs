@@ -1,8 +1,8 @@
 // PURPOSE: E2E tests — full pipeline: temp dir with quality violations → container → analysis → verify all types found
 use quality_rules_lint_arwaky::CodeAnalysisContainer;
 
+use filesystem::taxonomy_filesystem_vo::FileEntry;
 use quality_rules_lint_arwaky::CodeAnalysisRequest;
-use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
 use std::path::PathBuf;
 
 #[test]
@@ -67,8 +67,8 @@ fn e2e_detects_all_violation_types() {
 
 #[test]
 fn e2e_disabled_config_returns_empty() {
+    use config_system::ArchitectureConfig;
     use shared::BooleanVO;
-    use shared_config_system::ArchitectureConfig;
 
     let config = ArchitectureConfig {
         enabled: BooleanVO::new(false),

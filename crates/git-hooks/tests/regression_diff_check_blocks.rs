@@ -51,7 +51,7 @@ fn make_repo() -> TempDir {
     tmp
 }
 
-fn run_check(tmp: &TempDir) -> shared_cli_commands::LintResultList {
+fn run_check(tmp: &TempDir) -> shared::LintResultList {
     let fc = filesystem::root_filesystem_container::FilesystemContainer::new();
     let linter = quality_rules::root_quality_rules_container::CodeAnalysisContainer::new()
         .code_analysis_linter();

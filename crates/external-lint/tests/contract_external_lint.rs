@@ -389,7 +389,7 @@ impl ILinterAdapterProtocol for StubAdapter {
 }
 
 fn orchestrator_with(
-    languages: shared_filesystem::taxonomy_filesystem_vo::ProjectLanguagesVO,
+    languages: filesystem::taxonomy_filesystem_vo::ProjectLanguagesVO,
 ) -> (
     external_lint_lint_arwaky::agent_external_lint_orchestrator::ExternalLintOrchestrator,
     Arc<StubAdapter>,
@@ -426,7 +426,7 @@ fn orchestrator_with(
 
 #[test]
 fn orchestrator_runs_adapter_when_filesystem_reports_a_language() {
-    use shared_filesystem::taxonomy_filesystem_vo::ProjectLanguagesVO;
+    use filesystem::taxonomy_filesystem_vo::ProjectLanguagesVO;
 
     let languages = ProjectLanguagesVO {
         has_rust: true,

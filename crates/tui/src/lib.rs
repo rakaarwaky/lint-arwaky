@@ -17,11 +17,16 @@ pub mod surface_tui_layout;
 pub mod taxonomy_tui_event;
 pub mod taxonomy_tui_vo;
 
+pub mod taxonomy_lint_execution_vo;
+pub mod utility_file_system;
+pub mod utility_report_formatter;
+pub mod utility_tui_theme;
+
 // ─── Re-exports ────────────────────────────────────────────
 // The TUI taxonomy used to live in the shared layer crate (shared-tui); it
 // moved here because the TUI is its only consumer (issue #572).
 
-pub use shared_tui::{LintExecutionResult, LintOutcome};
+pub use taxonomy_lint_execution_vo::{LintExecutionResult, LintOutcome, outcome_label};
 pub use taxonomy_tui_event::TuiEvent;
 pub use taxonomy_tui_vo::ActionFlags;
 pub use taxonomy_tui_vo::AdapterInfo;

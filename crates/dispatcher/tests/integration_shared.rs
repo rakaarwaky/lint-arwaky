@@ -2,6 +2,7 @@
 
 use std::collections::HashMap;
 
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
 use shared::taxonomy_common_vo::{BooleanVO, ColumnNumber, Count, LineNumber, Score};
 use shared::taxonomy_error_vo::ErrorCode;
 use shared::taxonomy_layer_vo::LayerNameVO;
@@ -13,7 +14,6 @@ use shared::taxonomy_message_vo::LintMessage;
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_path_vo::FilePathList;
 use shared::taxonomy_severity_vo::Severity;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
 
 /// Build a full lint result chain: Config → LayerMap → LintResult.
 #[test]

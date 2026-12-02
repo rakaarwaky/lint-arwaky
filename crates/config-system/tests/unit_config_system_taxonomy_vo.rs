@@ -1,19 +1,19 @@
 // Unit tests — shared/config_system taxonomy types.
-use shared::taxonomy_language_vo::ConfigLanguage;
-use shared_config_system::taxonomy_config_system_error::ConfigError;
-use shared_config_system::taxonomy_config_system_vo::ConfigKey;
-use shared_config_system::taxonomy_config_system_vo::ValidationResult;
-use shared_config_system::taxonomy_config_system_vo::WorkspaceInfo;
-use shared_config_system::taxonomy_config_system_vo::{
+use config_system_lint_arwaky::taxonomy_config_system_error::ConfigError;
+use config_system_lint_arwaky::taxonomy_config_system_vo::ConfigKey;
+use config_system_lint_arwaky::taxonomy_config_system_vo::ValidationResult;
+use config_system_lint_arwaky::taxonomy_config_system_vo::WorkspaceInfo;
+use config_system_lint_arwaky::taxonomy_config_system_vo::{
     AdapterEntry, AdapterStatus, ProjectConfig, Thresholds,
 };
-use shared_config_system::taxonomy_config_system_vo::{
+use config_system_lint_arwaky::taxonomy_config_system_vo::{
     ArchitectureConfig, ArchitectureRule, NamingRuleVO, RoleRuleVO,
 };
-use shared_config_system::taxonomy_config_system_vo::{ConfigResult, ConfigSource};
-use shared_config_system::{
+use config_system_lint_arwaky::taxonomy_config_system_vo::{ConfigResult, ConfigSource};
+use config_system_lint_arwaky::{
     ConfigKey as ConfigKeyRe, ConfigLanguage as ConfigLanguageRe, ProjectConfig as ProjectConfigRe,
 };
+use shared::taxonomy_language_vo::ConfigLanguage;
 use std::str::FromStr;
 
 // ── ConfigLanguage ──────────────────────────────────────────
@@ -231,8 +231,8 @@ fn barrel_reexports_are_same_types() {
 
 #[test]
 fn unknown_rule_key_warnings_omit_code_analysis_rule_vo_fields() {
+    use config_system_lint_arwaky::utility_config_parser::parse_config_yaml_with_warnings;
     use quality_rules::CodeAnalysisRuleVO;
-    use shared_config_system::utility_config_parser::parse_config_yaml_with_warnings;
 
     let yaml = r#"
 architecture:

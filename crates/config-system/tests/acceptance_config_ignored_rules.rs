@@ -7,7 +7,7 @@
 // `lint_arwaky.config.yaml` and parses only the keys it needs — the same
 // contract `parse_adapter_entries_from_yaml` already has.
 
-use shared_config_system::utility_config_parser::parse_ignored_rules_from_yaml;
+use config_system_lint_arwaky::utility_config_parser::parse_ignored_rules_from_yaml;
 
 #[test]
 fn empty_list_parses_to_no_suppressions() {

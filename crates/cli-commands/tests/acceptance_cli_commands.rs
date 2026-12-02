@@ -1,6 +1,6 @@
 // Acceptance tests — cli commands produce valid output.
+use cli_commands::Format;
 use shared::FilePath;
-use shared_cli_commands::Format;
 use std::sync::Arc;
 
 #[test]
@@ -11,8 +11,8 @@ fn acceptance_scan_command_returns_exit_code() {
         fn(
             Option<FilePath>,
             Format,
-            Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
-            Option<Arc<dyn shared_config_system::IConfigOrchestratorAggregate>>,
+            Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
+            Option<Arc<dyn config_system::IConfigOrchestratorAggregate>>,
             Option<String>,
             Option<String>,
         ) -> shared::ExitCode,
@@ -26,7 +26,7 @@ fn acceptance_quality_command_compiles() {
             Option<FilePath>,
             Format,
             Arc<dyn quality_rules::ICodeAnalysisAggregate>,
-            Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
+            Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
             Option<String>,
             Vec<String>,
         ) -> shared::ExitCode,
@@ -41,7 +41,7 @@ fn acceptance_role_command_compiles() {
             Format,
             Arc<dyn role_rules::IRoleRunnerAggregate>,
             Arc<dyn report_formatter::IReportFormatterAggregate>,
-            Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
+            Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
             Option<String>,
             Vec<String>,
         ) -> shared::ExitCode,
@@ -56,7 +56,7 @@ fn acceptance_import_command_compiles() {
             Format,
             Arc<dyn import_rules::IImportRunnerAggregate>,
             Arc<dyn report_formatter::IReportFormatterAggregate>,
-            Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
+            Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
             Option<String>,
             Vec<String>,
         ) -> shared::ExitCode,
@@ -71,7 +71,7 @@ fn acceptance_naming_command_compiles() {
             Format,
             Arc<dyn naming_rules::INamingRunnerAggregate>,
             Arc<dyn report_formatter::IReportFormatterAggregate>,
-            Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
+            Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
             Option<String>,
             Vec<String>,
         ) -> shared::ExitCode,

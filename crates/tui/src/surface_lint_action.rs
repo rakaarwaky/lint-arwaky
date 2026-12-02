@@ -18,7 +18,9 @@ use dispatcher::surface_version_action::collect_version;
 
 use crate::{ActionFlags, LintExecutionResult, LintOutcome};
 use auto_fix::IFixAggregate;
+use config_system::{IConfigFileReaderAggregate, IConfigOrchestratorAggregate};
 use external_lint::IExternalLintAggregate;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use git_hooks::IGitHooksAggregate;
 use import_rules::IImportRunnerAggregate;
 use maintenance::IMaintenanceAggregate;
@@ -28,8 +30,6 @@ use project_setup::ISetupAggregate;
 use quality_rules::ICodeAnalysisAggregate;
 use role_rules::IRoleRunnerAggregate;
 use shared::FilePath;
-use shared_config_system::{IConfigFileReaderAggregate, IConfigOrchestratorAggregate};
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 
 use std::sync::Arc;
 
@@ -212,7 +212,7 @@ impl SurfaceLintExecutor {
             None => FilePath::new(".".to_string()).unwrap_or_default(),
         };
         orchestrator
-            .execute(shared_config_system::ConfigRequest::ignored_paths(&root))
+            .execute(config_system::ConfigRequest::ignored_paths(&root))
             .into_patterns()
             .values
             .iter()
@@ -584,7 +584,7 @@ external, structure, doc, and config aggregates."
             }
         };
         let diagnostics = collect_doctor(maintenance);
-        shared_tui::utility_report_formatter::format_doctor_report(&diagnostics)
+        crate::utility_report_formatter::format_doctor_report(&diagnostics)
     }
 
     pub fn init(&self, _flags: &ActionFlags) -> LintExecutionResult {

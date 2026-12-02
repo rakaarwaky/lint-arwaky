@@ -8,9 +8,9 @@
 
 use crate::contract_role_protocol::IAgentRoleProtocol;
 use crate::taxonomy_role_rules_constant::AGENT_FORBIDDEN_IO_RUST;
+use filesystem::taxonomy_filesystem_vo::FileEntry;
 use shared::taxonomy_lint_vo::LintResult;
 use shared::taxonomy_severity_vo::Severity;
-use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
 
 use crate::utility_agent_role_checker;
 use crate::utility_agent_role_io_checker;
@@ -313,7 +313,7 @@ impl AgentRustRoleAuditor {
     ) {
         let (injected, _distinct) = utility_agent_role_checker::count_protocol_fields(
             content,
-            shared_filesystem::taxonomy_filesystem_vo::Language::Rust,
+            filesystem::taxonomy_filesystem_vo::Language::Rust,
         );
         // A feature whose shared module declares exactly one protocol is a
         // single-subsystem feature. Forcing a second seam adds one that does

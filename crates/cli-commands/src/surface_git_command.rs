@@ -5,7 +5,7 @@ use shared::{ExitCode, GitBranchName};
 use std::sync::Arc;
 use tracing::error;
 
-use shared_cli_commands::utility_output_text_formatter::format_location;
+use crate::utility_output_text_formatter::format_location;
 
 pub fn handle_git_diff(
     code_analysis_linter: Arc<dyn ICodeAnalysisAggregate>,
@@ -25,10 +25,8 @@ pub fn handle_git_diff(
             println!("Files changed: {}", report.files.len());
             println!();
 
-            let mut per_file: std::collections::BTreeMap<
-                String,
-                Vec<&shared_cli_commands::LintResult>,
-            > = std::collections::BTreeMap::new();
+            let mut per_file: std::collections::BTreeMap<String, Vec<&crate::LintResult>> =
+                std::collections::BTreeMap::new();
             for r in &report.results {
                 per_file.entry(r.file.value.clone()).or_default().push(r);
             }

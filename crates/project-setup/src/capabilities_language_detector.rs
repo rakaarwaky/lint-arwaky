@@ -6,7 +6,7 @@
 
 use crate::contract_setup_protocol::ILanguageDetectionProtocol;
 use crate::taxonomy_project_setup_vo::{ProjectLanguageVO, ProjectLanguagesVO};
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 
 use std::sync::Arc;
 

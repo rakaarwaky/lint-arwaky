@@ -8,9 +8,9 @@
 //   detect non-constant declarations.
 
 use crate::contract_role_protocol::ITaxonomyRoleProtocol;
+use filesystem::taxonomy_filesystem_vo::{FileEntry, ParseMetadata};
 use shared::taxonomy_lint_vo::LintResult;
 use shared::taxonomy_severity_vo::Severity;
-use shared_filesystem::taxonomy_filesystem_vo::{FileEntry, ParseMetadata};
 
 // ─── Block 1: Module Declaration ───────────────────────────
 pub struct TaxonomyRoleChecker {}
@@ -153,12 +153,10 @@ impl TaxonomyRoleChecker {
         let path_str = file.path.to_string_lossy();
         let content = &file.content;
         let primitives: &[&str] = match file.language {
-            shared_filesystem::taxonomy_filesystem_vo::Language::Rust => Self::RUST_PRIMITIVES,
-            shared_filesystem::taxonomy_filesystem_vo::Language::Python => Self::PY_PRIMITIVES,
-            shared_filesystem::taxonomy_filesystem_vo::Language::TypeScript
-            | shared_filesystem::taxonomy_filesystem_vo::Language::JavaScript => {
-                Self::JS_PRIMITIVES
-            }
+            filesystem::taxonomy_filesystem_vo::Language::Rust => Self::RUST_PRIMITIVES,
+            filesystem::taxonomy_filesystem_vo::Language::Python => Self::PY_PRIMITIVES,
+            filesystem::taxonomy_filesystem_vo::Language::TypeScript
+            | filesystem::taxonomy_filesystem_vo::Language::JavaScript => Self::JS_PRIMITIVES,
             _ => return,
         };
 

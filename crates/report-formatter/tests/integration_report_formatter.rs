@@ -8,7 +8,7 @@ use report_formatter_lint_arwaky::capabilities_junit_formatter::JunitFormatter;
 use report_formatter_lint_arwaky::capabilities_sarif_formatter::SarifFormatter;
 use report_formatter_lint_arwaky::capabilities_text_formatter::TextFormatter;
 use shared::{AdapterName, ErrorCode, FilePath, LineNumber, LintMessage, Severity};
-use shared_cli_commands::{Format, LintResult, ScanReport};
+use shared::{Format, LintResult, ScanReport};
 use std::sync::Arc;
 
 fn make_orchestrator() -> ReportFormatterOrchestrator {

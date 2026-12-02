@@ -1,10 +1,10 @@
 // PURPOSE: ConfigYamlReader — implements IConfigReadProtocol (FR-001: Config Discovery)
+use crate::contract_config_protocol::IConfigReadProtocol;
+use crate::taxonomy_config_system_error::ConfigError;
+use crate::taxonomy_config_system_vo::ConfigSource;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use shared::taxonomy_language_vo::ConfigLanguage;
 use shared::taxonomy_path_vo::FilePath;
-use shared_config_system::contract_config_protocol::IConfigReadProtocol;
-use shared_config_system::taxonomy_config_system_error::ConfigError;
-use shared_config_system::taxonomy_config_system_vo::ConfigSource;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use std::sync::Arc;
 
 use tracing::warn;
@@ -155,9 +155,7 @@ impl IConfigReadProtocol for ConfigYamlReader {
                         let path = FilePath::new(candidate.to_string_lossy().to_string()).map_err(
                             |e| {
                                 ConfigError::new(
-                                    shared_config_system::taxonomy_config_system_vo::ConfigKey::new(
-                                        "config.list",
-                                    ),
+                                    crate::taxonomy_config_system_vo::ConfigKey::new("config.list"),
                                     shared::ErrorMessage::new(format!(
                                         "Failed to create FilePath: {}",
                                         e
@@ -180,8 +178,8 @@ impl IConfigReadProtocol for ConfigYamlReader {
         Ok(found)
     }
 
-    fn read_config_from_content(&self, content: &str) -> Vec<shared_config_system::AdapterEntry> {
-        shared_config_system::utility_config_parser::parse_adapter_entries_from_yaml(content)
+    fn read_config_from_content(&self, content: &str) -> Vec<crate::AdapterEntry> {
+        crate::utility_config_parser::parse_adapter_entries_from_yaml(content)
     }
 }
 

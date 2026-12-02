@@ -8,13 +8,13 @@ use quality_rules_lint_arwaky::capabilities_check_bypass_checker::BypassChecker;
 use quality_rules_lint_arwaky::capabilities_code_duplication_analyzer::CodeDuplicationAnalyzer;
 use quality_rules_lint_arwaky::capabilities_line_checker::ArchLineChecker;
 
+use config_system::ArchitectureConfig;
+use filesystem::taxonomy_filesystem_vo::FileEntry;
 use quality_rules_lint_arwaky::CodeAnalysisRequest;
 use quality_rules_lint_arwaky::IBypassCheckerProtocol;
 use quality_rules_lint_arwaky::ICodeMetricAnalyzerProtocol;
 use quality_rules_lint_arwaky::ILineCheckerProtocol;
 use shared::{Count, LayerDefinition};
-use shared_config_system::ArchitectureConfig;
-use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
 
 fn generate_content(lines: usize) -> String {
     (0..lines)

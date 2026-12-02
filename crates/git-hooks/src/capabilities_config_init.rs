@@ -6,8 +6,8 @@
 
 use crate::contract_git_hooks_protocol::IConfigInitProtocol;
 use crate::taxonomy_git_hooks_vo::HookIgnoreUpdateVO;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use shared::taxonomy_message_vo::DescriptionVO;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use std::sync::Arc;
 
 // ─── Block 1: Module Declaration ───────────────────────────

@@ -6,7 +6,7 @@
 // external lint results section, diagnostics section, and compliance score.
 use crate::contract_report_formatter_protocol::ITextFormatProtocol;
 use shared::taxonomy_message_vo::DisplayContent;
-use shared_cli_commands::{Format, LintResult, ScanReport};
+use shared::{Format, LintResult, ScanReport};
 use std::collections::BTreeMap;
 
 // ─── Block 1: Module Declaration ───────────────────────────
@@ -177,9 +177,9 @@ fn format_text_report(report: &ScanReport) -> DisplayContent {
         out.push_str("-------------------------------------------\n");
         for d in &report.diagnostics {
             let sev_label = match d.severity {
-                shared_cli_commands::DiagnosticSeverity::Warning => "WARNING",
-                shared_cli_commands::DiagnosticSeverity::Error => "ERROR",
-                shared_cli_commands::DiagnosticSeverity::Info => "INFO",
+                shared::DiagnosticSeverity::Warning => "WARNING",
+                shared::DiagnosticSeverity::Error => "ERROR",
+                shared::DiagnosticSeverity::Info => "INFO",
             };
             out.push_str(&format!("  [{}] [{}] {}\n", sev_label, d.source, d.message));
         }

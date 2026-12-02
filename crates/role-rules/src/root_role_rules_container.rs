@@ -20,7 +20,7 @@ use crate::capabilities_taxonomy_role_auditor::TaxonomyRoleChecker;
 use crate::capabilities_utility_python_role_auditor::UtilityPythonRoleAuditor;
 use crate::capabilities_utility_rust_role_auditor::UtilityRustRoleAuditor;
 use crate::capabilities_utility_ts_role_auditor::UtilityTypeScriptRoleAuditor;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
 use std::sync::Arc;
 
 // ─── Block 1: Module Declaration ───────────────────────────

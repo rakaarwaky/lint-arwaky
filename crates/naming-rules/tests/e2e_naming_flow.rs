@@ -1,4 +1,6 @@
 // E2E tests — full pipeline: temp dir → config → container → audit → violations.
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
+use filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
 use naming_rules_lint_arwaky::INamingRunnerAggregate;
 use naming_rules_lint_arwaky::SUFFIX_POLICY_STRICT;
 use naming_rules_lint_arwaky::agent_naming_orchestrator::{
@@ -14,8 +16,6 @@ use shared::PatternList;
 use shared::SuffixPolicyVO;
 use shared::taxonomy_layer_vo::LayerNameVO;
 use shared::taxonomy_layer_vo::{LayerDefinition, LayerMapVO};
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
-use shared_filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
 use std::collections::HashMap;
 use std::sync::Arc;
 use tempfile::TempDir;
@@ -250,9 +250,9 @@ fn e2e_container_wiring_produces_same_results() {
 // ── FR-Config: Rule disabled in config → no violations for that rule ──
 
 fn make_config_with_disabled_aes101() -> ArchitectureConfig {
+    use config_system::taxonomy_config_system_vo::ArchitectureRule;
     use shared::taxonomy_common_vo::BooleanVO;
     use shared::taxonomy_error_vo::ErrorCode;
-    use shared_config_system::taxonomy_config_system_vo::ArchitectureRule;
 
     ArchitectureConfig {
         rules: vec![ArchitectureRule {
@@ -385,10 +385,10 @@ fn e2e_a_nested_test_file_fires_the_flatness_half_only() {
 
 #[test]
 fn e2e_aes103_disabled_in_config_skips_the_prefix_check() {
+    use config_system::taxonomy_config_system_vo::ArchitectureRule;
     use shared::taxonomy_common_vo::BooleanVO;
     use shared::taxonomy_error_vo::ErrorCode;
     use shared::taxonomy_message_vo::DescriptionVO;
-    use shared_config_system::taxonomy_config_system_vo::ArchitectureRule;
 
     let tmp = TempDir::new().unwrap();
     let source = make_file_entries(tmp.path(), &["capabilities_user_checker.rs"]);

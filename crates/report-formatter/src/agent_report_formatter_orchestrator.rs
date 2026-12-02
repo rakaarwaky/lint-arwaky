@@ -8,7 +8,7 @@ use crate::contract_report_formatter_protocol::IJsonFormatProtocol;
 use crate::contract_report_formatter_protocol::ISarifFormatProtocol;
 use crate::contract_report_formatter_protocol::ITextFormatProtocol;
 use shared::taxonomy_message_vo::DisplayContent;
-use shared_cli_commands::{Format, ScanReport};
+use shared::{Format, ScanReport};
 use std::sync::Arc;
 
 // ─── Block 1: Module Declaration ───────────────────────────

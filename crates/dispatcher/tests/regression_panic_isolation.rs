@@ -175,18 +175,15 @@ impl doc_rules::IDocRunnerAggregate for CleanDoc {
 /// Config aggregate — reports no ignored paths and no workspaces.
 struct CleanConfig;
 
-impl shared_config_system::IConfigOrchestratorAggregate for CleanConfig {
-    fn execute(
-        &self,
-        request: shared_config_system::ConfigRequest,
-    ) -> shared_config_system::ConfigResponse {
+impl config_system::IConfigOrchestratorAggregate for CleanConfig {
+    fn execute(&self, request: config_system::ConfigRequest) -> config_system::ConfigResponse {
         match request {
-            shared_config_system::ConfigRequest::IgnoredPaths { .. } => {
-                shared_config_system::ConfigResponse::IgnoredPaths {
+            config_system::ConfigRequest::IgnoredPaths { .. } => {
+                config_system::ConfigResponse::IgnoredPaths {
                     patterns: shared::PatternList::new(Vec::<String>::new()),
                 }
             }
-            _ => shared_config_system::ConfigResponse::DiscoverWorkspaces {
+            _ => config_system::ConfigResponse::DiscoverWorkspaces {
                 workspaces: Vec::new(),
             },
         }

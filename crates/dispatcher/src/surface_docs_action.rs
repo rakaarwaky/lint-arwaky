@@ -80,7 +80,7 @@ pub fn collect_docs(
     root: &str,
     doc_orchestrator: Arc<dyn IDocRunnerAggregate>,
     fs_seam: &crate::surface_check_action::FilesystemSeam,
-    config_file_reader: &dyn shared_config_system::IConfigFileReaderAggregate,
+    config_file_reader: &dyn config_system::IConfigFileReaderAggregate,
     strict_override: StrictModeOverride,
 ) -> Result<Vec<DocsFinding>, String> {
     if !std::path::Path::new(root).is_dir() {
@@ -166,7 +166,7 @@ pub fn load_doc_rules_config_from_yaml(
     let root_path = std::path::Path::new(root);
     let fs_ref = fs_seam.aggregate.as_ref();
     let ws_root = fs_ref
-        .execute(shared_filesystem::FilesystemRequest::find_workspace_root(
+        .execute(filesystem::FilesystemRequest::find_workspace_root(
             root_path,
         ))
         .into_root()
@@ -236,7 +236,7 @@ pub fn collect_scaffold(
     // Resolve the workspace root so member discovery matches what the doc
     // audit sees.
     let ws_root = fs
-        .execute(shared_filesystem::FilesystemRequest::find_workspace_root(
+        .execute(filesystem::FilesystemRequest::find_workspace_root(
             root_path,
         ))
         .into_root()
@@ -263,7 +263,7 @@ pub fn collect_scaffold(
         let target = base_dir.join(doc_name);
         let rel = doc_name.to_string();
         let exists = fs
-            .execute(shared_filesystem::FilesystemRequest::path_exists(&target))
+            .execute(filesystem::FilesystemRequest::path_exists(&target))
             .into_path_exists();
         if exists {
             items.push(ScaffoldWriteItem {
@@ -295,9 +295,7 @@ pub fn collect_scaffold(
             });
         } else {
             let ok = fs
-                .execute(shared_filesystem::FilesystemRequest::write_file(
-                    &target, &content,
-                ))
+                .execute(filesystem::FilesystemRequest::write_file(&target, &content))
                 .into_op_ok();
             items.push(ScaffoldWriteItem {
                 path: rel,
@@ -350,7 +348,7 @@ pub fn collect_scaffold(
                 .into_owned();
             let rel_str = rel.as_str();
             let exists = fs
-                .execute(shared_filesystem::FilesystemRequest::path_exists(&target))
+                .execute(filesystem::FilesystemRequest::path_exists(&target))
                 .into_path_exists();
             if exists {
                 items.push(ScaffoldWriteItem {
@@ -384,9 +382,7 @@ pub fn collect_scaffold(
                 // Ensure parent dir exists (the member folder is already on disk,
                 // so this should be a no-op, but guard against a missing dir).
                 let dir_ok = fs
-                    .execute(shared_filesystem::FilesystemRequest::create_dir_all(
-                        &member_dir,
-                    ))
+                    .execute(filesystem::FilesystemRequest::create_dir_all(&member_dir))
                     .into_op_ok();
                 if !dir_ok {
                     items.push(ScaffoldWriteItem {
@@ -399,9 +395,7 @@ pub fn collect_scaffold(
                     continue;
                 }
                 let ok = fs
-                    .execute(shared_filesystem::FilesystemRequest::write_file(
-                        &target, &content,
-                    ))
+                    .execute(filesystem::FilesystemRequest::write_file(&target, &content))
                     .into_op_ok();
                 items.push(ScaffoldWriteItem {
                     path: rel_str.to_string(),

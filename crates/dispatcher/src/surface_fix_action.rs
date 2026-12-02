@@ -3,14 +3,14 @@
 // Supports dry-run mode (preview only) via the fix_orchestrator_factory closure.
 // Adapted: sync (no async_trait, no tokio).
 use auto_fix::{FixRequest, IFixAggregate};
+use filesystem::FilesystemRequest;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+use filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
 use quality_rules::ICodeAnalysisAggregate;
 use shared::ExitCode;
 use shared::FilePath;
-use shared_cli_commands::FixDelta;
-use shared_cli_commands::LintResult;
-use shared_filesystem::FilesystemRequest;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
+use shared::FixDelta;
+use shared::LintResult;
 
 use quality_rules::CodeAnalysisRequest;
 use std::sync::Arc;

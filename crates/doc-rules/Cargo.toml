@@ -23,7 +23,7 @@ criterion = { version = "0.8.2", features = ["html_reports"] }
 tempfile = "3"
 serde_json.workspace = true
 dispatcher.workspace = true
-shared-config-system.workspace = true
+config-system.workspace = true
 
 [build-dependencies]
 comrak.workspace = true

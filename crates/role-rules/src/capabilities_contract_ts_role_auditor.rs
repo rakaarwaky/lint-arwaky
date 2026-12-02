@@ -14,9 +14,9 @@ use crate::contract_role_protocol::IContractRoleProtocol;
 use crate::utility_signature_parser::{
     extract_typescript_method_signatures, typescript_signature_uses_forbidden_primitive,
 };
+use filesystem::taxonomy_filesystem_vo::FileEntry;
 use shared::taxonomy_lint_vo::LintResult;
 use shared::taxonomy_severity_vo::Severity;
-use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
 
 use crate::utility_contract_role_checker as utility;
 

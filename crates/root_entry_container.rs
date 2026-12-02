@@ -3,9 +3,11 @@
 use std::sync::Arc;
 
 use auto_fix::contract_fix_aggregate::IFixAggregate;
+use config_system::contract_config_orchestrator_aggregate::IConfigOrchestratorAggregate;
 use dispatcher::surface_orphan_action::OrphanFactory;
 use doc_rules::IDocRunnerAggregate;
 use external_lint::contract_external_lint_aggregate::IExternalLintAggregate;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use git_hooks::contract_git_hooks_aggregate::IGitHooksAggregate;
 use import_rules::contract_import_runner_aggregate::IImportRunnerAggregate;
 use maintenance::contract_maintenance_aggregate::IMaintenanceAggregate;
@@ -14,19 +16,17 @@ use orphan_rules::contract_orphan_aggregate::IOrphanAggregate;
 use project_setup::contract_setup_aggregate::ISetupAggregate;
 use quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
 use role_rules::contract_role_runner_aggregate::IRoleRunnerAggregate;
-use shared_config_system::contract_config_orchestrator_aggregate::IConfigOrchestratorAggregate;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use structure_rules::contract_structure_aggregate::IStructureAggregate;
 
 /// All shared dependencies constructed once and consumed by entry points.
 pub struct CommonDeps {
     pub filesystem: Arc<dyn IFilesystemAggregate>,
-    pub filesystem_io: Arc<dyn shared_filesystem::IFileSystemIOProtocol>,
-    pub filesystem_parser: Arc<dyn shared_filesystem::IParserProtocol>,
+    pub filesystem_io: Arc<dyn filesystem::IFileSystemIOProtocol>,
+    pub filesystem_parser: Arc<dyn filesystem::IParserProtocol>,
     pub fs_seam: Arc<dispatcher::surface_check_action::FilesystemSeam>,
     pub config_orchestrator: Arc<dyn IConfigOrchestratorAggregate>,
-    pub config_file_reader: Arc<dyn shared_config_system::IConfigFileReaderAggregate>,
-    pub config_reader: Arc<dyn shared_config_system::IConfigReadProtocol>,
+    pub config_file_reader: Arc<dyn config_system::IConfigFileReaderAggregate>,
+    pub config_reader: Arc<dyn config_system::IConfigReadProtocol>,
     pub code_analysis_linter: Arc<dyn ICodeAnalysisAggregate>,
     pub import_orchestrator: Arc<dyn IImportRunnerAggregate>,
     pub naming_orchestrator: Arc<dyn INamingRunnerAggregate>,
@@ -85,14 +85,14 @@ impl CommonDeps {
         let naming_container = naming_rules::root_naming_rules_container::NamingContainer::new(
             Arc::new(
                 config_orchestrator
-                    .execute(shared_config_system::ConfigRequest::load_sync(
+                    .execute(config_system::ConfigRequest::load_sync(
                         &shared::taxonomy_path_vo::FilePath::new(".").unwrap_or_default(),
                     ))
                     .into_sync_config(),
             ),
             Arc::new(shared::LayerMapVO::new(
                 config_orchestrator
-                    .execute(shared_config_system::ConfigRequest::load_sync(
+                    .execute(config_system::ConfigRequest::load_sync(
                         &shared::taxonomy_path_vo::FilePath::new(".").unwrap_or_default(),
                     ))
                     .into_sync_config()
@@ -121,7 +121,7 @@ impl CommonDeps {
 
         let role_container = role_rules::root_role_rules_container::RoleContainer::new_with_config(
             config_orchestrator
-                .execute(shared_config_system::ConfigRequest::load_sync(
+                .execute(config_system::ConfigRequest::load_sync(
                     &shared::taxonomy_path_vo::FilePath::new(".").unwrap_or_default(),
                 ))
                 .into_sync_config(),

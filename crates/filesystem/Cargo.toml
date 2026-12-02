@@ -37,7 +37,7 @@ anyhow = "1.0.104"
 
 # Shared types
 shared.workspace = true
-shared-filesystem.workspace = true
+serde.workspace = true
 tracing.workspace = true
 
 [dev-dependencies]

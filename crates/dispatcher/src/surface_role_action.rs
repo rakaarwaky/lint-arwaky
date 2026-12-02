@@ -5,11 +5,11 @@
 // forbidden by the architecture rules).
 use std::sync::Arc;
 
+use filesystem::FilesystemRequest;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use role_rules::IRoleRunnerAggregate;
 use role_rules::taxonomy_role_rules_request::RoleRequest;
 use shared::FilePath;
-use shared_filesystem::FilesystemRequest;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 
 use shared::ViolationItem;
 

@@ -11,18 +11,18 @@
 
 use crate::ICommandExecutorProtocol;
 use crate::contract_external_lint_protocol::ILinterAdapterProtocol;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem::contract_filesystem_protocol::IToolResolutionProtocol;
 use serde::Deserialize;
 use shared::LinterOperationError;
 use shared::taxonomy_adapter_name_vo::AdapterName;
 use shared::taxonomy_common_vo::{ColumnNumber, LineNumber};
 use shared::taxonomy_error_vo::ErrorCode;
 use shared::taxonomy_lint_vo::LocationList;
+use shared::taxonomy_lint_vo::{LintResult, LintResultList};
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_severity_vo::Severity;
 use shared::{ComplianceStatus, LintMessage};
-use shared_cli_commands::taxonomy_result_vo::{LintResult, LintResultList};
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_filesystem::contract_filesystem_protocol::IToolResolutionProtocol;
 use std::sync::Arc;
 use tracing::debug;
 

@@ -1,10 +1,10 @@
 // PURPOSE: GitContainer — composition root that wires Capabilities to Contract traits and bootstraps the git hooks subsystem (root layer)
 
 use crate::{IGitHooksAggregate, IHookInstallProtocol, IHookUninstallProtocol};
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use quality_rules::ICodeAnalysisAggregate;
 use shared::FilePath;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 
 use std::sync::Arc;
 

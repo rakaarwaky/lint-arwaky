@@ -9,7 +9,7 @@ use crate::taxonomy_report_formatter_vo::{SarifDriver, SarifRule};
 use crate::taxonomy_report_formatter_vo::{SarifLog, SarifRun, SarifTool};
 use crate::taxonomy_report_formatter_vo::{SarifMessage, SarifResult};
 use shared::taxonomy_message_vo::DisplayContent;
-use shared_cli_commands::{Format, LintResult, ScanReport};
+use shared::{Format, LintResult, ScanReport};
 
 // ─── Block 1: Module Declaration ───────────────────────────
 /// SarifFormatter — produces SARIF 2.1.0 JSON output from ScanReport.

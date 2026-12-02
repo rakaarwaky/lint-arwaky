@@ -1,18 +1,17 @@
-// PURPOSE: taxonomy_fix_delta_vo — compare the pre-fix and post-fix violation
-// sets so a fix run reports what actually changed instead of a count
-// subtraction.
+// PURPOSE: FixDelta — compare the pre-fix and post-fix violation sets so a
+// fix run reports what actually changed instead of a count subtraction.
 //
 // `collect_fix` used to derive its outcome from
-// `results.len().saturating_sub(after.len())`. Two runs with the same count but
-// a different rule set were therefore indistinguishable from a no-op: a fix
-// that resolved one finding and introduced another reported "Fixed 0
+// `results.len().saturating_sub(after.len())`. Two runs with the same count
+// but a different rule set were therefore indistinguishable from a no-op: a
+// fix that resolved one finding and introduced another reported "Fixed 0
 // violations" and a policy failure, with nothing naming the regression.
 //
-// Comparison is by *identity* — (file, line, code) — because that is the tuple
-// a maintainer acts on. A violation that moved to a different line is a new
-// finding as far as the report is concerned, which is the honest reading: the
-// fixer is expected to be deterministic.
-use shared::taxonomy_lint_vo::LintResult;
+// Comparison is by *identity* — (file, line, code) — because that is the
+// tuple a maintainer acts on. A violation that moved to a different line is
+// a new finding as far as the report is concerned, which is the honest
+// reading: the fixer is expected to be deterministic.
+use crate::taxonomy_lint_vo::LintResult;
 use std::collections::HashSet;
 
 /// What a fix run changed. Pure data; the caller decides the exit code.

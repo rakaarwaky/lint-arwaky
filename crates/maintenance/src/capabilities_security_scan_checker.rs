@@ -1,8 +1,8 @@
 use crate::contract_maintenance_protocol::ISecurityScanProtocol;
 use crate::taxonomy_maintenance_vo::{SecurityFinding, SecurityScanReport};
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use shared::taxonomy_adapter_name_vo::ToolName;
 use shared::taxonomy_path_vo::FilePath;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use std::path::Path;
 use std::sync::Arc;
 

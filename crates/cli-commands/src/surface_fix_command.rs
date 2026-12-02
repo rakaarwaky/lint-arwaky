@@ -6,13 +6,13 @@ use shared::{ExitCode, FilePath};
 use std::sync::Arc;
 use tracing::{error, info};
 
-use shared_cli_commands::utility_output_text_formatter::format_location;
+use crate::utility_output_text_formatter::format_location;
 
 pub fn handle_fix(
     path: Option<FilePath>,
     dry_run: bool,
     code_analysis_linter: Arc<dyn ICodeAnalysisAggregate>,
-    filesystem: Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
+    filesystem: Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
     fix_orchestrator_factory: Arc<dyn Fn(bool) -> Arc<dyn IFixAggregate> + Send + Sync>,
     ignored: &[String],
 ) -> ExitCode {

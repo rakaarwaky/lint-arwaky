@@ -9,10 +9,9 @@ license = "MIT"
 workspace = true
 
 [dependencies]
-shared-cli-commands.workspace = true
 shared.workspace = true
 file-watch.workspace = true
-shared-filesystem.workspace = true
+filesystem.workspace = true
 quality-rules.workspace = true
 serde.workspace = true
 serde_json.workspace = true

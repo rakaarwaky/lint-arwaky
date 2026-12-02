@@ -9,8 +9,8 @@ use crate::{
     IDeadInheritanceProtocol, ILineCheckerProtocol, IMandatoryClassProtocol,
 };
 
+use config_system::{ArchitectureConfig, IConfigOrchestratorAggregate};
 use shared::FilePath;
-use shared_config_system::{ArchitectureConfig, IConfigOrchestratorAggregate};
 
 use shared::LayerMapVO;
 use std::sync::Arc;
@@ -62,7 +62,7 @@ impl CodeAnalysisContainer {
     ) -> Self {
         let fp = FilePath::new(project_root.to_string()).unwrap_or_default();
         let config = orchestrator
-            .execute(shared_config_system::ConfigRequest::load_sync(&fp))
+            .execute(config_system::ConfigRequest::load_sync(&fp))
             .into_sync_config();
         let layer_map = LayerMapVO::new(config.layers.clone());
         Self::new_with_config(config, layer_map)

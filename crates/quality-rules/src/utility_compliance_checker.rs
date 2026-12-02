@@ -1,7 +1,7 @@
 // PURPOSE: CRITICAL severity detection — pure helper
 
+use shared::LintResult;
 use shared::Severity;
-use shared_cli_commands::LintResult;
 
 /// Returns true if any result has CRITICAL severity.
 pub fn contains_critical_severity(results: &[LintResult]) -> bool {

@@ -21,9 +21,6 @@ pub use quality_rules;
 pub use report_formatter;
 pub use role_rules;
 pub use shared;
-pub use shared_cli_commands;
-pub use shared_config_system;
-pub use shared_filesystem;
 pub use tui;
 
 // ── Root entry wiring ──────────────────────────────────────

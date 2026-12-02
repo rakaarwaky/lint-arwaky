@@ -1,6 +1,6 @@
 use crate::contract_maintenance_protocol::IAdapterHealthProtocol;
 use crate::taxonomy_maintenance_vo::{HealthCheckAdapterVO, HealthCheckResult};
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use std::sync::Arc;
 
 use crate::utility_maintenance_helpers;

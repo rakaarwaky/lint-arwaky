@@ -1,6 +1,7 @@
 // Contract tests — verify all capabilities implement their declared protocol traits.
 // Each checker struct must be usable as a trait object for its corresponding protocol.
 
+use filesystem::taxonomy_filesystem_vo::FileEntry;
 use role_rules_lint_arwaky::RoleClassifier;
 use role_rules_lint_arwaky::agent_role_orchestrator::RoleCheckerDeps;
 use role_rules_lint_arwaky::agent_role_orchestrator::RoleOrchestrator;
@@ -24,14 +25,13 @@ use role_rules_lint_arwaky::{
     IRoleRunnerAggregate, ISurfaceRoleProtocol, ITaxonomyRoleProtocol, IUtilityRoleProtocol,
 };
 use shared::LintResult;
-use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
 use std::sync::Arc;
 
 fn dummy_file() -> FileEntry {
     FileEntry {
         path: std::path::PathBuf::from("src/test.rs"),
         extension: "rs".to_string(),
-        language: shared_filesystem::taxonomy_filesystem_vo::Language::Rust,
+        language: filesystem::taxonomy_filesystem_vo::Language::Rust,
         size: 10,
         content: "fn foo() {}".to_string(),
         parse_ok: true,
@@ -253,7 +253,7 @@ fn role_classifier_skips_bare_stem_without_underscore() {
 
 #[test]
 fn role_orchestrator_implements_aggregate() {
-    let config = shared_config_system::taxonomy_config_system_vo::ArchitectureConfig::default();
+    let config = config_system::taxonomy_config_system_vo::ArchitectureConfig::default();
     let rust_auditor = Arc::new(CapabilitiesRustRoleAuditor::new());
     let deps = RoleCheckerDeps {
         classifier: Arc::new(RoleClassifier::new()),

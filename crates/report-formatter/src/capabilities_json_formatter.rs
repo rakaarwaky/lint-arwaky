@@ -4,7 +4,7 @@ use crate::taxonomy_report_formatter_vo::{
     JsonDiagnostic, JsonReportDto, JsonSummary, JsonViolation,
 };
 use shared::taxonomy_message_vo::DisplayContent;
-use shared_cli_commands::{Format, ScanReport};
+use shared::{Format, ScanReport};
 
 // ─── Block 1: Module Declaration ────────────────────────────
 

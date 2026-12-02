@@ -1,11 +1,11 @@
 use crate::contract_orphan_protocol::ICapabilitiesOrphanProtocol;
 use crate::taxonomy_orphan_rules_vo::FileParseResultVO;
 use crate::utility_orphan_filename::file_stem;
+use filesystem::contract_filesystem_protocol::IWorkspaceProtocol;
 use quality_rules::taxonomy_quality_rules_vo::{OrphanIndicatorResult, ReachabilityResult};
 use shared::taxonomy_common_vo::PatternList;
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_severity_vo::Severity;
-use shared_filesystem::contract_filesystem_protocol::IWorkspaceProtocol;
 use std::collections::HashMap;
 use std::sync::Arc;
 

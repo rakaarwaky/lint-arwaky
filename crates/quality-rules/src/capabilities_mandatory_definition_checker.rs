@@ -1,5 +1,5 @@
 use crate::contract_quality_protocol::IMandatoryClassProtocol;
-use shared_cli_commands::LintResult;
+use shared::LintResult;
 
 use crate::utility_mandatory_checker::rust_declares_type;
 use shared::taxonomy_layer_vo::LayerDefinition;

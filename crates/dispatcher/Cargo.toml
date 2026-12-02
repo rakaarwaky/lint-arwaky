@@ -7,13 +7,14 @@ license = "MIT"
 
 [dependencies]
 auto-fix.workspace = true
-shared-cli-commands.workspace = true
+# dispatcher uses shared's scan-scope and fix-delta taxonomy types (ScanScope,
+# classify_scan_scope, FixDelta, LintResult) - no cli-commands dep needed.
 shared.workspace = true
-shared-config-system.workspace = true
+config-system.workspace = true
 doc-rules.workspace = true
 external-lint.workspace = true
 file-watch.workspace = true
-shared-filesystem.workspace = true
+filesystem.workspace = true
 git-hooks.workspace = true
 import-rules.workspace = true
 maintenance.workspace = true
@@ -48,7 +49,7 @@ external-lint.workspace = true
 structure-rules.workspace = true
 doc-rules.workspace = true
 shared.workspace = true
-shared-config-system.workspace = true
+report-formatter.workspace = true
 
 [[bench]]
 name = "bench_dispatcher"

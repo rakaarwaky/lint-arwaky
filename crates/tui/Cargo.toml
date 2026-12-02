@@ -8,10 +8,10 @@ license = "MIT"
 [dependencies]
 auto-fix.workspace = true
 shared.workspace = true
-shared-config-system.workspace = true
+config-system.workspace = true
 doc-rules.workspace = true
 external-lint.workspace = true
-shared-filesystem.workspace = true
+filesystem.workspace = true
 git-hooks.workspace = true
 import-rules.workspace = true
 maintenance.workspace = true
@@ -21,7 +21,6 @@ project-setup.workspace = true
 quality-rules.workspace = true
 role-rules.workspace = true
 structure-rules.workspace = true
-shared-tui.workspace = true
 dispatcher = { workspace = true }
 anyhow = { workspace = true }
 tracing = { workspace = true }

@@ -13,13 +13,13 @@
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
+use config_system::taxonomy_config_system_vo::AdapterEntry;
 use external_lint::ExternalLintRequest;
 use external_lint::IExternalLintAggregate;
 use external_lint::taxonomy_external_lint_vo::ExternalLintContext;
+use filesystem::FilesystemRequest;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use shared::FilePath;
-use shared_config_system::taxonomy_config_system_vo::AdapterEntry;
-use shared_filesystem::FilesystemRequest;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 
 use shared::ViolationItem;
 
@@ -29,7 +29,7 @@ pub fn collect_external_direct(
     path: Option<FilePath>,
     external_lint: Arc<dyn IExternalLintAggregate>,
     filesystem: Arc<dyn IFilesystemAggregate>,
-    config_file_reader: &dyn shared_config_system::IConfigFileReaderAggregate,
+    config_file_reader: &dyn config_system::IConfigFileReaderAggregate,
     filter: Option<String>,
     ignored_paths: &[String],
 ) -> Result<Vec<ViolationItem>, String> {
@@ -173,7 +173,7 @@ pub fn filter_outside_member_dirs(
 pub fn load_config_entries(
     root_path: &std::path::Path,
     fs: &dyn IFilesystemAggregate,
-    reader: &dyn shared_config_system::IConfigFileReaderAggregate,
+    reader: &dyn config_system::IConfigFileReaderAggregate,
 ) -> Vec<AdapterEntry> {
     reader
         .read_config_files(root_path, &FsView { fs })
@@ -213,7 +213,7 @@ pub fn find_config_content(
 pub fn load_ignored_rules(
     root_path: &std::path::Path,
     fs: &dyn IFilesystemAggregate,
-    reader: &dyn shared_config_system::IConfigFileReaderAggregate,
+    reader: &dyn config_system::IConfigFileReaderAggregate,
 ) -> Vec<String> {
     reader
         .read_config_files(root_path, &FsView { fs })
@@ -227,7 +227,7 @@ struct FsView<'a> {
     fs: &'a dyn IFilesystemAggregate,
 }
 
-impl shared_config_system::IConfigFileReadFs for FsView<'_> {
+impl config_system::IConfigFileReadFs for FsView<'_> {
     fn path_exists(&self, path: &std::path::Path) -> bool {
         self.fs
             .execute(FilesystemRequest::path_exists(path))
@@ -246,7 +246,7 @@ pub fn collect_external(
     external_lint: Arc<dyn IExternalLintAggregate>,
     filter: Option<String>,
     filesystem: Arc<dyn IFilesystemAggregate>,
-    config_file_reader: &dyn shared_config_system::IConfigFileReaderAggregate,
+    config_file_reader: &dyn config_system::IConfigFileReaderAggregate,
 ) -> Result<Vec<ViolationItem>, String> {
     let ignored: Vec<String> = Vec::new();
     collect_external_direct(
@@ -271,7 +271,7 @@ pub fn collect_single_file_external(
     external_lint: &Arc<dyn IExternalLintAggregate>,
     config_entries: Vec<AdapterEntry>,
     fs: &dyn IFilesystemAggregate,
-    config_file_reader: &dyn shared_config_system::IConfigFileReaderAggregate,
+    config_file_reader: &dyn config_system::IConfigFileReaderAggregate,
 ) -> Vec<ViolationItem> {
     let context = single_file_external_context(
         scan_root,

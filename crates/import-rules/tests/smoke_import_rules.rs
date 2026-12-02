@@ -1,4 +1,9 @@
 // PURPOSE: Smoke tests — quick boot + respond within 5s.
+use config_system::ArchitectureConfig;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem::contract_filesystem_protocol::IParserProtocol;
+use filesystem::contract_filesystem_protocol::IWorkspaceProtocol;
 use import_rules_lint_arwaky::capabilities_cycle_import_analyzer::DependencyCycleAnalyzer;
 use import_rules_lint_arwaky::capabilities_dummy_import_checker::DummyImportChecker;
 use import_rules_lint_arwaky::capabilities_import_forbidden_checker::ArchImportForbiddenChecker;
@@ -16,11 +21,6 @@ use shared::taxonomy_layer_vo::LayerDefinition;
 use shared::taxonomy_layer_vo::LayerNameVO;
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_path_vo::FilePathList;
-use shared_config_system::ArchitectureConfig;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_filesystem::contract_filesystem_protocol::IParserProtocol;
-use shared_filesystem::contract_filesystem_protocol::IWorkspaceProtocol;
 use std::collections::HashMap;
 use std::sync::Arc;
 fn minimal_config() -> ArchitectureConfig {
@@ -147,15 +147,15 @@ fn smoke_mandatory_checker_fix_text_names_missing_import() {
     )]);
     let imports_map: std::collections::HashMap<
         String,
-        Vec<shared_filesystem::taxonomy_filesystem_vo::ImportEntry>,
+        Vec<filesystem::taxonomy_filesystem_vo::ImportEntry>,
     > = HashMap::from([(
         "/tmp/project/capabilities_handler.rs".to_string(),
-        vec![shared_filesystem::taxonomy_filesystem_vo::ImportEntry {
+        vec![filesystem::taxonomy_filesystem_vo::ImportEntry {
             source_file: std::path::PathBuf::from("/tmp/project/capabilities_handler.rs"),
             raw_path: "std::collections::HashMap".to_string(),
             resolved_path: None,
-            import_type: shared_filesystem::taxonomy_filesystem_vo::ImportType::Use,
-            language: shared_filesystem::taxonomy_filesystem_vo::Language::Rust,
+            import_type: filesystem::taxonomy_filesystem_vo::ImportType::Use,
+            language: filesystem::taxonomy_filesystem_vo::Language::Rust,
             is_dynamic: false,
             is_resolved: false,
             symbols: vec!["HashMap".to_string()],
@@ -243,15 +243,15 @@ fn smoke_dummy_checker_detects_dummy_import_subtype() {
     let layer_map = shared::LayerMapVO::new(layers);
     let imports_map: std::collections::HashMap<
         String,
-        Vec<shared_filesystem::taxonomy_filesystem_vo::ImportEntry>,
+        Vec<filesystem::taxonomy_filesystem_vo::ImportEntry>,
     > = std::collections::HashMap::from([(
         "/tmp/project/capabilities_handler.rs".to_string(),
-        vec![shared_filesystem::taxonomy_filesystem_vo::ImportEntry {
+        vec![filesystem::taxonomy_filesystem_vo::ImportEntry {
             source_file: std::path::PathBuf::from("/tmp/project/capabilities_handler.rs"),
             raw_path: "foo::bar".to_string(),
             resolved_path: None,
-            import_type: shared_filesystem::taxonomy_filesystem_vo::ImportType::Use,
-            language: shared_filesystem::taxonomy_filesystem_vo::Language::Rust,
+            import_type: filesystem::taxonomy_filesystem_vo::ImportType::Use,
+            language: filesystem::taxonomy_filesystem_vo::Language::Rust,
             is_dynamic: false,
             is_resolved: false,
             symbols: vec!["bar".to_string()],

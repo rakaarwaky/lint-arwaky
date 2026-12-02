@@ -8,8 +8,8 @@
 use git_hooks::{GitHooksRequest, IGitHooksAggregate};
 use quality_rules::CodeAnalysisRequest;
 use quality_rules::ICodeAnalysisAggregate;
+use shared::LintResult;
 use shared::{FilePath, GitBranchName};
-use shared_cli_commands::LintResult;
 use std::process::Command;
 use std::sync::Arc;
 
@@ -38,7 +38,7 @@ pub fn collect_git_diff(
     let files: Vec<FilePath> = changed_files
         .into_iter()
         .filter(|fp| {
-            shared_filesystem::utility_language_detector::is_lintable(fp)
+            filesystem::utility_language_detector::is_lintable(fp)
                 && filter.map(|f| fp.value.contains(f)).unwrap_or(true)
         })
         .collect();
@@ -46,15 +46,15 @@ pub fn collect_git_diff(
     let mut results: Vec<LintResult> = Vec::new();
     if !files.is_empty() {
         // Build FileEntry list from changed files (matching capabilities_diff_checker.rs)
-        let mut entries: Vec<shared_filesystem::taxonomy_filesystem_vo::FileEntry> = Vec::new();
+        let mut entries: Vec<filesystem::taxonomy_filesystem_vo::FileEntry> = Vec::new();
         for fp in &files {
             let joined = std::path::Path::new(&project_path.value).join(&fp.value);
             if let Ok(content) = std::fs::read_to_string(&joined) {
                 let size = content.len() as u64;
-                entries.push(shared_filesystem::taxonomy_filesystem_vo::FileEntry {
+                entries.push(filesystem::taxonomy_filesystem_vo::FileEntry {
                     path: joined,
                     extension: fp.extension(),
-                    language: shared_filesystem::utility_language_detector::detect_language(fp),
+                    language: filesystem::utility_language_detector::detect_language(fp),
                     size,
                     content,
                     parse_ok: size > 0,

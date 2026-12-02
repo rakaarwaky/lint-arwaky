@@ -12,7 +12,7 @@ use role_rules_lint_arwaky::IAgentRoleProtocol;
 use role_rules_lint_arwaky::capabilities_agent_rust_role_auditor::AgentRustRoleAuditor;
 use role_rules_lint_arwaky::capabilities_agent_ts_role_auditor::AgentTsRoleAuditor;
 
-use shared_filesystem::taxonomy_filesystem_vo::{
+use filesystem::taxonomy_filesystem_vo::{
     FileEntry, Language, ParseMetadata, PythonClassItem, PythonMetadata, RustImplItem,
     RustMetadata, TSClassItem, TypeScriptMetadata,
 };

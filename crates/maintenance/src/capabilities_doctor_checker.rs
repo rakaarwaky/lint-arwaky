@@ -1,10 +1,10 @@
 use crate::contract_maintenance_protocol::IDoctorProtocol;
 use crate::taxonomy_maintenance_vo::{DoctorResultVO, ToolchainDiagnostics};
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use shared::taxonomy_adapter_name_vo::AdapterName;
 use shared::taxonomy_message_vo::ComplianceStatus;
 use shared::taxonomy_message_vo::DescriptionVO;
 use shared::taxonomy_path_vo::FilePathList;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use std::sync::Arc;
 
 use crate::utility_maintenance_helpers;

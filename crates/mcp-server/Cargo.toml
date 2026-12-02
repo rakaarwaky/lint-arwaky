@@ -7,12 +7,12 @@ license = "MIT"
 
 [dependencies]
 auto-fix.workspace = true
-shared-cli-commands.workspace = true
+cli-commands.workspace = true
 shared.workspace = true
-shared-config-system.workspace = true
+config-system.workspace = true
 doc-rules.workspace = true
 external-lint.workspace = true
-shared-filesystem.workspace = true
+filesystem.workspace = true
 git-hooks.workspace = true
 import-rules.workspace = true
 maintenance.workspace = true

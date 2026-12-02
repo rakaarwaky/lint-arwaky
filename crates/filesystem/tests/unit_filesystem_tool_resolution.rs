@@ -1,8 +1,8 @@
 // Unit tests for CapabilitiesToolResolution — FR-004: Tool Resolution.
 use filesystem_lint_arwaky::capabilities_tool_resolution::CapabilitiesToolResolution;
+use filesystem_lint_arwaky::contract_filesystem_protocol::IToolResolutionProtocol;
 use shared::taxonomy_adapter_name_vo::ToolName;
 use shared::taxonomy_path_vo::FilePath;
-use shared_filesystem::contract_filesystem_protocol::IToolResolutionProtocol;
 use tempfile::TempDir;
 
 fn make_tool() -> CapabilitiesToolResolution {

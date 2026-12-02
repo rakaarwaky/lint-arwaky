@@ -1,22 +1,22 @@
 use quality_rules::taxonomy_quality_rules_vo::{
     GraphAnalysisContext, OrphanIndicatorResult, ReachabilityResult,
 };
-use shared_cli_commands::taxonomy_result_vo::LintResult;
+use shared::taxonomy_lint_vo::LintResult;
 
 use shared::taxonomy_path_vo::FilePath;
 
 use crate::IOrphanAggregate;
 use crate::{OrphanRequest, OrphanResponse, PROGRESS_INTERVAL, ctrl_c_flag};
+use config_system::ArchitectureConfig;
 use shared::taxonomy_severity_vo::Severity;
-use shared_config_system::ArchitectureConfig;
 
 use crate::OrphanFileListVO;
 use crate::{
     IAgentOrphanProtocol, ICapabilitiesOrphanProtocol, IContractOrphanProtocol,
     ISurfacesOrphanProtocol, ITaxonomyOrphanProtocol, IUtilityOrphanProtocol,
 };
-use shared_filesystem::FilesystemRequest;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+use filesystem::FilesystemRequest;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 
 use role_rules::taxonomy_role_rules_constant::{
     LAYER_AGENT, LAYER_CAPABILITIES, LAYER_CONTRACT, LAYER_SURFACES, LAYER_TAXONOMY, LAYER_UTILITY,
@@ -66,7 +66,7 @@ pub struct ArchOrphanDeps {
     pub agent_analyzer: Arc<dyn IAgentOrphanProtocol>,
     pub surfaces_analyzer: Arc<dyn ISurfacesOrphanProtocol>,
     pub filesystem: Arc<dyn IFilesystemAggregate>,
-    pub filesystem_workspace: Arc<dyn shared_filesystem::IWorkspaceProtocol>,
+    pub filesystem_workspace: Arc<dyn filesystem::IWorkspaceProtocol>,
 }
 
 pub struct ArchOrphanAnalyzer {
@@ -165,7 +165,7 @@ impl ArchOrphanAnalyzer {
 
     pub fn check_orphans_with_entries(
         &self,
-        files: &[shared_filesystem::taxonomy_filesystem_vo::FileEntry],
+        files: &[filesystem::taxonomy_filesystem_vo::FileEntry],
         context: &GraphAnalysisContext,
     ) -> Vec<LintResult> {
         self.check_orphans_with_entries_detailed(files, context)
@@ -175,7 +175,7 @@ impl ArchOrphanAnalyzer {
     /// Entry-based variant that also reports cancellation and unread-file state.
     pub fn check_orphans_with_entries_detailed(
         &self,
-        files: &[shared_filesystem::taxonomy_filesystem_vo::FileEntry],
+        files: &[filesystem::taxonomy_filesystem_vo::FileEntry],
         context: &GraphAnalysisContext,
     ) -> OrphanScanOutcome {
         if !self.config.enabled.value {

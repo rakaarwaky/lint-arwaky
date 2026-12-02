@@ -10,13 +10,12 @@ repository.workspace = true
 [dependencies]
 clap.workspace = true
 auto-fix.workspace = true
-shared-cli-commands.workspace = true
 shared.workspace = true
-shared-config-system.workspace = true
+config-system.workspace = true
 doc-rules.workspace = true
 external-lint.workspace = true
 file-watch.workspace = true
-shared-filesystem.workspace = true
+filesystem.workspace = true
 import-rules.workspace = true
 maintenance.workspace = true
 naming-rules.workspace = true
@@ -27,6 +26,7 @@ report-formatter.workspace = true
 role-rules.workspace = true
 structure-rules.workspace = true
 dispatcher = { workspace = true }
+serde.workspace = true
 serde_json = { workspace = true }
 dirs = { workspace = true }
 ctrlc = { workspace = true }

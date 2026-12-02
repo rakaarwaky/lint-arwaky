@@ -5,7 +5,7 @@
 // dispatcher and TUI surfaces need (adapters + ignored_rules from
 // `lint_arwaky.config.yaml`) was previously hand-rolled in
 // `surface_external_action` with direct file reads; it now lives in the
-// config-system crate (`config_system::ConfigFileReader`) behind this
+// config-system crate (`crate::ConfigFileReader`) behind this
 // aggregate contract.
 // ─── Block 1: Module Declarations ──────────────────────────
 use crate::taxonomy_config_system_vo::AdapterEntry;

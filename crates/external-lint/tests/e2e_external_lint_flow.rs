@@ -160,11 +160,11 @@ fn e2e_full_pipeline_rust_python() {
     // Step 2: Build orchestrator with matching adapters
     let lint_exec: Arc<dyn ICommandExecutorProtocol> = Arc::new(MockCmdExecutor);
     let files = vec!["main.rs".to_string(), "app.py".to_string()];
-    let _fs_arc: Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate> =
+    let _fs_arc: Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate> =
         Arc::new(MockFilesystem::with_files(files.clone()));
-    let tr_arc: Arc<dyn shared_filesystem::IToolResolutionProtocol> =
+    let tr_arc: Arc<dyn filesystem::IToolResolutionProtocol> =
         Arc::new(MockFilesystem::with_files(files.clone()));
-    let io_arc: Arc<dyn shared_filesystem::IFileSystemIOProtocol> =
+    let io_arc: Arc<dyn filesystem::IFileSystemIOProtocol> =
         Arc::new(MockFilesystem::with_files(files.clone()));
 
     let mut adapters: HashMap<String, Arc<dyn ILinterAdapterProtocol>> = HashMap::new();
@@ -242,11 +242,11 @@ fn e2e_full_pipeline_js_only() {
 
     let lint_exec: Arc<dyn ICommandExecutorProtocol> = Arc::new(MockCmdExecutor);
     let files = vec!["app.ts".to_string()];
-    let fs_arc: Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate> =
+    let fs_arc: Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate> =
         Arc::new(MockFilesystem::with_files(files.clone()));
-    let tr_arc: Arc<dyn shared_filesystem::IToolResolutionProtocol> =
+    let tr_arc: Arc<dyn filesystem::IToolResolutionProtocol> =
         Arc::new(MockFilesystem::with_files(files.clone()));
-    let io_arc: Arc<dyn shared_filesystem::IFileSystemIOProtocol> =
+    let io_arc: Arc<dyn filesystem::IFileSystemIOProtocol> =
         Arc::new(MockFilesystem::with_files(files.clone()));
 
     let mut adapters: HashMap<String, Arc<dyn ILinterAdapterProtocol>> = HashMap::new();

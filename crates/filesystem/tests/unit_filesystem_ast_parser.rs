@@ -1,8 +1,8 @@
 // Unit tests for ASTParser — FR-001: AST Parsing & Import Extraction.
 use filesystem_lint_arwaky::capabilities_ast_parser::ASTParser;
+use filesystem_lint_arwaky::contract_filesystem_protocol::IParserProtocol;
+use filesystem_lint_arwaky::taxonomy_filesystem_vo::FileEntry;
 use shared::taxonomy_language_vo::Language;
-use shared_filesystem::contract_filesystem_protocol::IParserProtocol;
-use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
 use std::path::PathBuf;
 
 fn make_entry(path: &str, content: &str, language: Language) -> FileEntry {
@@ -95,7 +95,7 @@ fn parse_typescript_captures_enum_declarations() {
     parser.parse_all(&mut files);
     assert!(files[0].parse_ok);
     let meta = match &files[0].parse_metadata {
-        Some(shared_filesystem::taxonomy_filesystem_vo::ParseMetadata::TypeScript(m)) => m,
+        Some(filesystem_lint_arwaky::taxonomy_filesystem_vo::ParseMetadata::TypeScript(m)) => m,
         other => panic!("expected TypeScript metadata, got: {other:?}"),
     };
     assert!(
@@ -256,7 +256,7 @@ fn parse_parallel_multiple_files() {
 
 #[test]
 fn test_extract_rust_metadata_used_identifiers() {
-    use shared_filesystem::utility_ast_rust::extract_rust_metadata;
+    use filesystem_lint_arwaky::utility_ast_rust::extract_rust_metadata;
 
     let content = r#"
 use taxonomy::vo::UserVO;
@@ -307,7 +307,7 @@ fn ast_cache_evicts_old_entries_at_capacity() {
 // each head shape is pinned here.
 
 fn rust_impl_trait(content: &str) -> Option<String> {
-    use shared_filesystem::utility_ast_rust::extract_rust_metadata;
+    use filesystem_lint_arwaky::utility_ast_rust::extract_rust_metadata;
     let mut parser = tree_sitter::Parser::new();
     parser
         .set_language(&tree_sitter_rust::LANGUAGE.into())
@@ -375,7 +375,7 @@ fn inherent_impl_has_no_trait_name() {
 // "ArchitectureRow"… "ArchitectureRule" instead of "RuleRow".
 
 fn rust_impl_implementor(content: &str) -> Option<String> {
-    use shared_filesystem::utility_ast_rust::extract_rust_metadata;
+    use filesystem_lint_arwaky::utility_ast_rust::extract_rust_metadata;
     let mut parser = tree_sitter::Parser::new();
     parser
         .set_language(&tree_sitter_rust::LANGUAGE.into())

@@ -1,4 +1,5 @@
 // Smoke tests — quick boot + respond within 5s.
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
 use naming_rules_lint_arwaky::SUFFIX_POLICY_STRICT;
 use naming_rules_lint_arwaky::capabilities_naming_convention_checker::NamingConventionChecker;
 use naming_rules_lint_arwaky::root_naming_rules_container::NamingContainer;
@@ -13,7 +14,6 @@ use shared::taxonomy_layer_vo::LayerNameVO;
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_path_vo::FilePathList;
 use shared::taxonomy_violation_item_vo::ViolationItem;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
 use std::collections::HashMap;
 use std::sync::Arc;
 

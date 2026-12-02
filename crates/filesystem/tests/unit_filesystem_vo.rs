@@ -1,12 +1,12 @@
 // Unit tests — shared/filesystem taxonomy VOs.
-use shared::taxonomy_language_vo::Language;
-use shared_filesystem::taxonomy_filesystem_vo::{
+use filesystem_lint_arwaky::taxonomy_filesystem_vo::{
     ByteCount, CacheStatsVO, DefinitionEntry, FileEntry, FileExtension, FileMode, FileNodeVO,
     GitCommandResult, GraphAnalysisContext, GraphData, GraphStatsVO, ImplEntry, ImportEdgeVO,
     ImportEntry, ImportGraph, ImportType, InboundLinkMap, InheritanceMap, MemoryBudgetVO,
     ParseMetadata, ParseWarning, ParsedLines, RustMetadata, RustUseItem, ScanConfigVO, ScanStage,
     ScanTiming, ToolName,
 };
+use shared::taxonomy_language_vo::Language;
 use std::collections::HashMap;
 use std::path::PathBuf;
 

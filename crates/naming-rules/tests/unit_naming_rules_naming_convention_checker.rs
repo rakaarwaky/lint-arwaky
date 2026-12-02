@@ -131,7 +131,7 @@ fn min_words_above_cache_table_is_honored_exactly() {
     // operator configured a floor of 11. Drive through the public trait
     // method so `min_words_from_config` + `naming_regex` are exercised.
     let checker = checker();
-    let mut config = shared_config_system::ArchitectureConfig::default();
+    let mut config = config_system::ArchitectureConfig::default();
     config.naming.word_count = shared::taxonomy_common_vo::Count::new(11);
     let mut results = Vec::<shared::ViolationItem>::new();
     // 10-word stem with a recognized layer prefix (violates min_words=11).
@@ -153,7 +153,7 @@ fn min_words_above_cache_table_is_honored_exactly() {
 
 fn run_min_words(min_words: u64, files: &[&str]) -> Vec<shared::ViolationItem> {
     let checker = checker();
-    let mut config = shared_config_system::ArchitectureConfig::default();
+    let mut config = config_system::ArchitectureConfig::default();
     config.naming.word_count =
         shared::taxonomy_common_vo::Count::new(min_words.try_into().unwrap());
     let mut results = Vec::<shared::ViolationItem>::new();

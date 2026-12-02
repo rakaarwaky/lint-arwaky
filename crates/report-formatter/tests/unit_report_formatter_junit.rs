@@ -1,9 +1,9 @@
 // Unit tests — JunitFormatter (FR-004): JUnit XML output and xml_escape (FR-007).
 use report_formatter_lint_arwaky::capabilities_junit_formatter::JunitFormatter;
 use report_formatter_lint_arwaky::capabilities_junit_formatter::xml_escape;
+use shared::DiagnosticSeverity;
 use shared::{AdapterName, ErrorCode, FilePath, LineNumber, LintMessage, Severity};
-use shared_cli_commands::DiagnosticSeverity;
-use shared_cli_commands::{Format, LintResult, PipelineDiagnostic, ScanReport};
+use shared::{Format, LintResult, PipelineDiagnostic, ScanReport};
 
 use report_formatter_lint_arwaky::IJUnitFormatProtocol;
 

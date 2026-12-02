@@ -12,7 +12,7 @@ use std::sync::Arc;
 
 use dispatcher::surface_check_action::FilesystemSeam;
 use dispatcher::surface_orphan_action::OrphanFactory;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use tui_lint_arwaky::surface_event_action::SurfaceActionHandler;
 use tui_lint_arwaky::surface_lint_action::SurfaceLintExecutor;
 use tui_lint_arwaky::surface_preview_view::{PreviewView, max_scroll_for_state};
@@ -30,9 +30,9 @@ struct NoOpFsAggregate;
 impl IFilesystemAggregate for NoOpFsAggregate {
     fn execute(
         &self,
-        _request: shared_filesystem::taxonomy_filesystem_request::FilesystemRequest,
-    ) -> shared_filesystem::taxonomy_filesystem_response::FilesystemResponse {
-        shared_filesystem::taxonomy_filesystem_response::FilesystemResponse::Has { exists: false }
+        _request: filesystem::taxonomy_filesystem_request::FilesystemRequest,
+    ) -> filesystem::taxonomy_filesystem_response::FilesystemResponse {
+        filesystem::taxonomy_filesystem_response::FilesystemResponse::Has { exists: false }
     }
 }
 
@@ -43,7 +43,7 @@ fn no_op_fs_aggregate() -> Arc<NoOpFsAggregate> {
 /// Build a `SurfaceLintExecutor` whose aggregates are all no-ops; MoveBottom
 /// in this test never starts a background action, so no protocol is invoked.
 fn no_op_executor() -> Arc<SurfaceLintExecutor> {
-    use shared_filesystem::contract_filesystem_protocol::{
+    use filesystem::contract_filesystem_protocol::{
         IParserProtocol, IToolResolutionProtocol, IWorkspaceProtocol,
     };
 
@@ -88,8 +88,8 @@ fn no_op_executor() -> Arc<SurfaceLintExecutor> {
         fn detect_project_languages(
             &self,
             _root: &std::path::Path,
-        ) -> shared_filesystem::taxonomy_filesystem_vo::ProjectLanguagesVO {
-            shared_filesystem::taxonomy_filesystem_vo::ProjectLanguagesVO::default()
+        ) -> filesystem::taxonomy_filesystem_vo::ProjectLanguagesVO {
+            filesystem::taxonomy_filesystem_vo::ProjectLanguagesVO::default()
         }
         fn resolve_orphan_module_path(
             &self,
@@ -105,17 +105,17 @@ fn no_op_executor() -> Arc<SurfaceLintExecutor> {
     #[expect(dead_code)]
     struct P;
     impl IParserProtocol for P {
-        fn parse_warnings(&self) -> &[shared_filesystem::taxonomy_filesystem_vo::ParseWarning] {
+        fn parse_warnings(&self) -> &[filesystem::taxonomy_filesystem_vo::ParseWarning] {
             &[]
         }
-        fn import_list(&self) -> Vec<shared_filesystem::taxonomy_filesystem_vo::ImportEntry> {
+        fn import_list(&self) -> Vec<filesystem::taxonomy_filesystem_vo::ImportEntry> {
             Vec::new()
         }
-        fn parse_all(&self, _files: &mut [shared_filesystem::taxonomy_filesystem_vo::FileEntry]) {}
+        fn parse_all(&self, _files: &mut [filesystem::taxonomy_filesystem_vo::FileEntry]) {}
         fn imports_for(
             &self,
             _path: &std::path::Path,
-        ) -> Vec<shared_filesystem::taxonomy_filesystem_vo::ImportEntry> {
+        ) -> Vec<filesystem::taxonomy_filesystem_vo::ImportEntry> {
             Vec::new()
         }
         fn extract(
@@ -123,7 +123,7 @@ fn no_op_executor() -> Arc<SurfaceLintExecutor> {
             _path: &std::path::Path,
             _content: &str,
             _language: shared::taxonomy_language_vo::Language,
-        ) -> Vec<shared_filesystem::taxonomy_filesystem_vo::ImportEntry> {
+        ) -> Vec<filesystem::taxonomy_filesystem_vo::ImportEntry> {
             Vec::new()
         }
         fn resolve_barrel_imports(&self, _root_dir: &std::path::Path) {}

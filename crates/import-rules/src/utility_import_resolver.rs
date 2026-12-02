@@ -1,6 +1,6 @@
+use filesystem::taxonomy_filesystem_vo::ImportEntry;
 use shared::taxonomy_common_vo::LineNumber;
 use shared::taxonomy_layer_vo::{Identity, LayerNameVO};
-use shared_filesystem::taxonomy_filesystem_vo::ImportEntry;
 
 // ═══════════════════════════════════════════════════════════════
 // ImportEntry-based functions (direct field access)

@@ -7,6 +7,8 @@
 
 use crate::taxonomy_import_rules_error::ImportError;
 use crate::taxonomy_import_rules_vo::DependencyEdge;
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
+use filesystem::taxonomy_filesystem_vo::ImportEntry;
 use shared::taxonomy_layer_vo::Identity;
 use shared::taxonomy_layer_vo::LayerMapVO;
 use shared::taxonomy_layer_vo::LayerNameVO;
@@ -17,8 +19,6 @@ use shared::taxonomy_message_vo::LintMessage;
 use shared::taxonomy_name_vo::SymbolName;
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_path_vo::FilePathList;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
-use shared_filesystem::taxonomy_filesystem_vo::ImportEntry;
 use std::collections::HashMap;
 
 pub trait ICycleImportProtocol: Send + Sync {

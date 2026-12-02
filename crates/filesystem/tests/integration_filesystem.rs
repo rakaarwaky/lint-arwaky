@@ -1,9 +1,9 @@
 // Integration tests — full DI wiring via FilesystemContainer.
+use filesystem_lint_arwaky::FilesystemRequest;
+use filesystem_lint_arwaky::contract_filesystem_aggregate::IFilesystemAggregate;
 use filesystem_lint_arwaky::root_filesystem_container::FilesystemContainer;
 use shared::PatternList;
 use shared::taxonomy_path_vo::FilePath;
-use shared_filesystem::FilesystemRequest;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use tempfile::TempDir;

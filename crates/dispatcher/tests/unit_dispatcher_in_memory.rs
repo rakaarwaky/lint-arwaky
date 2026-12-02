@@ -71,7 +71,7 @@ fn collect_role_missing_path_errors() {
     let c = filesystem::root_filesystem_container::FilesystemContainer::new();
     let orch = c.orchestrator();
     let role = role_rules::root_role_rules_container::RoleContainer::new_with_config(
-        shared_config_system::taxonomy_config_system_vo::ArchitectureConfig::default(),
+        config_system::taxonomy_config_system_vo::ArchitectureConfig::default(),
     )
     .orchestrator();
     let result = dispatcher_lint_arwaky::surface_role_action::collect_role(

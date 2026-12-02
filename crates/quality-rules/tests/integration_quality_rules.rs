@@ -1,9 +1,9 @@
 // PURPOSE: Integration tests — CodeAnalysisContainer wiring and full check pipeline
 use quality_rules_lint_arwaky::CodeAnalysisContainer;
 
+use config_system::ArchitectureConfig;
 use quality_rules_lint_arwaky::CodeAnalysisRequest;
 use shared::FilePath;
-use shared_config_system::ArchitectureConfig;
 
 // ── Container construction ──────────────────────────────────
 
@@ -45,11 +45,11 @@ fn run_analysis_with_empty_entries_returns_empty() {
 /// named by the orchestrator's summary.
 #[test]
 fn disabled_aes304_rule_is_skipped_and_named() {
-    use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
+    use filesystem::taxonomy_filesystem_vo::FileEntry;
     use std::path::PathBuf;
 
     let mut config = ArchitectureConfig::default();
-    config.rules.push(shared_config_system::ArchitectureRule {
+    config.rules.push(config_system::ArchitectureRule {
         name: shared::taxonomy_message_vo::DescriptionVO::new("AES304".to_string()),
         enabled: shared::BooleanVO::new(false),
         ..Default::default()
@@ -80,11 +80,11 @@ fn disabled_aes304_rule_is_skipped_and_named() {
 /// UX-S5-002: an enabled rule still fires when the config lists it.
 #[test]
 fn enabled_aes304_rule_fires() {
-    use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
+    use filesystem::taxonomy_filesystem_vo::FileEntry;
     use std::path::PathBuf;
 
     let mut config = ArchitectureConfig::default();
-    config.rules.push(shared_config_system::ArchitectureRule {
+    config.rules.push(config_system::ArchitectureRule {
         name: shared::taxonomy_message_vo::DescriptionVO::new("AES304".to_string()),
         enabled: shared::BooleanVO::new(true),
         ..Default::default()
@@ -117,12 +117,12 @@ fn skipped_rule_codes_names_disabled_rules() {
     use quality_rules_lint_arwaky::agent_quality_orchestrator::RuleEnabled;
 
     let mut config = ArchitectureConfig::default();
-    config.rules.push(shared_config_system::ArchitectureRule {
+    config.rules.push(config_system::ArchitectureRule {
         name: shared::taxonomy_message_vo::DescriptionVO::new("AES301".to_string()),
         enabled: shared::BooleanVO::new(false),
         ..Default::default()
     });
-    config.rules.push(shared_config_system::ArchitectureRule {
+    config.rules.push(config_system::ArchitectureRule {
         name: shared::taxonomy_message_vo::DescriptionVO::new("AES304".to_string()),
         enabled: shared::BooleanVO::new(false),
         ..Default::default()
@@ -141,7 +141,7 @@ fn skipped_rule_codes_names_disabled_rules() {
 
 #[test]
 fn run_analysis_empty_content_produces_no_finding_without_layer_config() {
-    use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
+    use filesystem::taxonomy_filesystem_vo::FileEntry;
     use std::path::PathBuf;
 
     // UX-S5-001: an empty file that cannot be resolved to a layer definition
@@ -165,8 +165,8 @@ fn run_analysis_empty_content_produces_no_finding_without_layer_config() {
 
 #[test]
 fn run_analysis_unparseable_file_with_layer_def_produces_aes302() {
+    use filesystem::taxonomy_filesystem_vo::FileEntry;
     use shared::taxonomy_layer_vo::LayerNameVO;
-    use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
     use std::path::PathBuf;
 
     // UX-S5-001: an empty/unparseable file that resolves to a layer with a
@@ -210,7 +210,7 @@ fn run_analysis_unparseable_file_with_layer_def_produces_aes302() {
 
 #[test]
 fn run_analysis_detects_bypass_in_code() {
-    use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
+    use filesystem::taxonomy_filesystem_vo::FileEntry;
     use std::path::PathBuf;
 
     let container = CodeAnalysisContainer::new();
@@ -248,7 +248,7 @@ fn score_perfect_when_no_violations() {
 fn format_report_returns_content() {
     let container = CodeAnalysisContainer::new();
     let linter = container.code_analysis_linter();
-    let _results = shared_cli_commands::LintResultList::new(Vec::new());
+    let _results = shared::LintResultList::new(Vec::new());
     let _root = FilePath::new("/project".to_string()).unwrap();
     // The format_report path is removed; we keep the test but assert that it works via violations.
     // To avoid type mismatch, we create a dummy empty file entry instead of LintResultList.

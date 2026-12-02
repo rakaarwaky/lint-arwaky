@@ -17,9 +17,9 @@ use crate::taxonomy_role_rules_constant::{
     MAX_CONTROL_FLOW, MAX_FN_COUNT_PASSIVE, MAX_FN_COUNT_SMART, MAX_FN_COUNT_UTILITY,
 };
 use crate::taxonomy_role_rules_vo::{SurfaceTier, classify_surface_tier};
+use filesystem::taxonomy_filesystem_vo::{FileEntry, Language, ParseMetadata};
 use shared::taxonomy_lint_vo::LintResult;
 use shared::taxonomy_severity_vo::Severity;
-use shared_filesystem::taxonomy_filesystem_vo::{FileEntry, Language, ParseMetadata};
 
 // ─── Block 1: Module Declaration ───────────────────────────
 pub struct SurfaceRoleChecker {}

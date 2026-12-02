@@ -11,13 +11,13 @@ use crate::utility_naming_output::{exemption_clause, naming_finding};
 use crate::utility_test_prefix::{
     has_legal_prefix, matched_prefix, nested_under, prefix_list, prefixes_for, slot_of,
 };
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
 use rayon::prelude::{IntoParallelRefIterator, ParallelIterator};
 use shared::taxonomy_layer_vo::LayerMapVO;
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_path_vo::FilePathList;
 use shared::taxonomy_severity_vo::Severity;
 use shared::taxonomy_violation_item_vo::ViolationItem;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
 
 // ─── Block 1: Module Declaration ──────────────────────────────
 

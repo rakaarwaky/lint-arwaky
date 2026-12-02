@@ -2,15 +2,15 @@
 // Implements IFileSystemIOProtocol by delegating to utility_filesystem_io stateless functions.
 // 3-block structure per the AES capability role (AES403).
 
+use crate::contract_filesystem_protocol::IFileSystemIOProtocol;
+use crate::taxonomy_filesystem_vo::{
+    ByteCount, FileExtension, FileMode, GitCommandResult, ParsedLines, ScanTiming,
+};
+use crate::utility_filesystem_io;
 use shared::taxonomy_adapter_name_vo::ToolName;
 use shared::taxonomy_common_vo::PatternList;
 use shared::taxonomy_lint_vo::ContentString;
 use shared::taxonomy_path_vo::FilePath;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_filesystem::taxonomy_filesystem_vo::{
-    ByteCount, FileExtension, FileMode, GitCommandResult, ParsedLines, ScanTiming,
-};
-use shared_filesystem::utility_filesystem_io;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 

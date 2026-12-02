@@ -1,8 +1,8 @@
 // Unit tests — JsonFormatter (FR-002): structured pretty-printed JSON output.
 use report_formatter_lint_arwaky::capabilities_json_formatter::JsonFormatter;
+use shared::DiagnosticSeverity;
 use shared::{AdapterName, ErrorCode, FilePath, LineNumber, LintMessage, Severity};
-use shared_cli_commands::DiagnosticSeverity;
-use shared_cli_commands::{Format, LintResult, PipelineDiagnostic, ScanReport};
+use shared::{Format, LintResult, PipelineDiagnostic, ScanReport};
 
 use report_formatter_lint_arwaky::IJsonFormatProtocol;
 

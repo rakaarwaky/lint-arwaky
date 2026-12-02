@@ -1,19 +1,19 @@
 // PURPOSE: report command — counts per member plus what changed since the last
 // run. Runs the same scan as `scan`, then prints a table instead of violations.
+use crate::ReportSnapshot;
+use crate::utility_report_delta::compare;
+use crate::utility_report_renderer::render_report;
+use crate::utility_report_snapshot::{read_store, target_key, write_store};
 use dispatcher::surface_check_action::{FilesystemSeam, ScanOptions};
+use filesystem::FilesystemRequest;
 use shared::{ExitCode, FilePath};
-use shared_cli_commands::ReportSnapshot;
-use shared_cli_commands::utility_report_delta::compare;
-use shared_cli_commands::utility_report_renderer::render_report;
-use shared_cli_commands::utility_report_snapshot::{read_store, target_key, write_store};
-use shared_filesystem::FilesystemRequest;
 use std::collections::BTreeMap;
 use std::path::Path;
 use std::sync::Arc;
 use tracing::error;
 
+use config_system::IConfigOrchestratorAggregate;
 use quality_rules::ICodeAnalysisAggregate;
-use shared_config_system::IConfigOrchestratorAggregate;
 use structure_rules::IStructureAggregate;
 
 /// Parameters for the `report` command.

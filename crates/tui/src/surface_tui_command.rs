@@ -164,21 +164,21 @@ impl TuiCommandSurface {
                     let area = frame.area();
 
                     // W5: guard — refuse to draw the full layout on a too-small terminal.
-                    let min_h = shared_tui::utility_tui_theme::MIN_TERMINAL_HEIGHT;
-                    let min_w = shared_tui::utility_tui_theme::MIN_TERMINAL_WIDTH;
+                    let min_h = crate::utility_tui_theme::MIN_TERMINAL_HEIGHT;
+                    let min_w = crate::utility_tui_theme::MIN_TERMINAL_WIDTH;
                     if area.height < min_h || area.width < min_w {
                         let message = too_small_message(area.width, area.height, min_w, min_h);
                         let line = Line::from(vec![Span::styled(
                             message,
                             Style::default()
-                                .fg(shared_tui::utility_tui_theme::color(
-                                    shared_tui::utility_tui_theme::KEY,
+                                .fg(crate::utility_tui_theme::color(
+                                    crate::utility_tui_theme::KEY,
                                 ))
-                                .add_modifier(shared_tui::utility_tui_theme::EMPHASIS_HEADING),
+                                .add_modifier(crate::utility_tui_theme::EMPHASIS_HEADING),
                         )]);
                         let paragraph = Paragraph::new(line)
-                            .style(Style::default().bg(shared_tui::utility_tui_theme::color(
-                                shared_tui::utility_tui_theme::BACKGROUND,
+                            .style(Style::default().bg(crate::utility_tui_theme::color(
+                                crate::utility_tui_theme::BACKGROUND,
                             )))
                             .wrap(ratatui::widgets::Wrap { trim: true })
                             .alignment(Alignment::Center);
@@ -421,33 +421,33 @@ fn render_header(state: &AppState, frame: &mut ratatui::Frame, area: ratatui::la
     let line = Line::from(vec![
         Span::styled(
             " lint-arwaky TUI ",
-            Style::default().fg(shared_tui::utility_tui_theme::color(
-                shared_tui::utility_tui_theme::HEADER,
+            Style::default().fg(crate::utility_tui_theme::color(
+                crate::utility_tui_theme::HEADER,
             )),
         ),
         Span::styled(
             "\u{2502} ",
-            Style::default().fg(shared_tui::utility_tui_theme::color(
-                shared_tui::utility_tui_theme::SEPARATOR,
+            Style::default().fg(crate::utility_tui_theme::color(
+                crate::utility_tui_theme::SEPARATOR,
             )),
         ),
         Span::styled(
             "Path: ",
-            Style::default().fg(shared_tui::utility_tui_theme::color(
-                shared_tui::utility_tui_theme::SEPARATOR,
+            Style::default().fg(crate::utility_tui_theme::color(
+                crate::utility_tui_theme::SEPARATOR,
             )),
         ),
         Span::styled(
             &state.navigation.current_dir,
-            Style::default().fg(shared_tui::utility_tui_theme::color(
-                shared_tui::utility_tui_theme::LABEL,
+            Style::default().fg(crate::utility_tui_theme::color(
+                crate::utility_tui_theme::LABEL,
             )),
         ),
         Span::styled("  ", Style::default()),
         Span::styled(
             "[q/Esc] Quit",
-            Style::default().fg(shared_tui::utility_tui_theme::color(
-                shared_tui::utility_tui_theme::SEPARATOR,
+            Style::default().fg(crate::utility_tui_theme::color(
+                crate::utility_tui_theme::SEPARATOR,
             )),
         ),
     ]);

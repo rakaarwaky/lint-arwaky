@@ -8,9 +8,9 @@
 use crate::contract_fix_protocol::ISymbolRenameProtocol;
 use crate::utility_word_boundary::{word_boundary_count, word_boundary_replace};
 use crate::{FailReason, FixOutcome, RUST_KEYWORDS, SkipReason};
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use shared::taxonomy_name_vo::SymbolName;
 use shared::taxonomy_path_vo::FilePath;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use std::sync::Arc;
 
 // ─── Block 1: Module Declaration ───────────────────────────

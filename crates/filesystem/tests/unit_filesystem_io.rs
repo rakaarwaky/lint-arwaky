@@ -1,8 +1,8 @@
 // Unit tests for CapabilitiesFileSystemIO — FR-003: File I/O & Directory Operations.
 use filesystem_lint_arwaky::capabilities_filesystem_io::CapabilitiesFileSystemIO;
+use filesystem_lint_arwaky::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem_lint_arwaky::taxonomy_filesystem_vo::FileExtension;
 use shared::PatternList;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_filesystem::taxonomy_filesystem_vo::FileExtension;
 use std::path::Path;
 use tempfile::TempDir;
 
@@ -186,7 +186,7 @@ fn scan_directory_with_ignored_root_multi_segment_pattern() {
     std::fs::create_dir_all(&src).unwrap();
     std::fs::write(src.join("lib.rs"), "fn lib() {}").unwrap();
     let ignored = vec!["internal/lint-arwaky/.worktrees".to_string()];
-    let files = shared_filesystem::utility_filesystem_io::scan_directory_with_ignored_root(
+    let files = filesystem_lint_arwaky::utility_filesystem_io::scan_directory_with_ignored_root(
         tmp.path().join("internal").as_path(),
         tmp.path(),
         &ignored,
@@ -206,7 +206,7 @@ fn scan_directory_with_ignored_root_excludes_matched_subtree() {
     std::fs::create_dir_all(wt.join("feature-x")).unwrap();
     std::fs::write(wt.join("feature-x").join("main.rs"), "fn main() {}").unwrap();
     let ignored = vec!["internal/lint-arwaky/.worktrees".to_string()];
-    let files = shared_filesystem::utility_filesystem_io::scan_directory_with_ignored_root(
+    let files = filesystem_lint_arwaky::utility_filesystem_io::scan_directory_with_ignored_root(
         internal.as_path(),
         tmp.path(),
         &ignored,
@@ -269,7 +269,7 @@ fn set_permissions_works() {
     let io = make_io();
     io.set_permissions(
         &file,
-        shared_filesystem::taxonomy_filesystem_vo::FileMode::new(0o644),
+        filesystem_lint_arwaky::taxonomy_filesystem_vo::FileMode::new(0o644),
     )
     .unwrap();
     let meta = io.metadata(&file).unwrap();

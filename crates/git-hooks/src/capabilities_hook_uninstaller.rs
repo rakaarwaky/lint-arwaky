@@ -8,7 +8,7 @@ use shared::taxonomy_message_vo::LintMessage;
 
 use crate::contract_git_hooks_protocol::IHookUninstallProtocol;
 use crate::taxonomy_git_hooks_error::GitHookError;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use std::sync::Arc;
 
 // ─── Block 1: Module Declaration ───────────────────────────

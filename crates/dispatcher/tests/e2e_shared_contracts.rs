@@ -4,8 +4,8 @@
 #[test]
 fn e2e_all_aggregates_support_arc_dynamic_dispatch() {
     fn assert_arc<T: ?Sized>() {}
-    assert_arc::<dyn shared_config_system::IConfigOrchestratorAggregate>();
-    assert_arc::<dyn shared_filesystem::IFilesystemAggregate>();
+    assert_arc::<dyn config_system::IConfigOrchestratorAggregate>();
+    assert_arc::<dyn filesystem::IFilesystemAggregate>();
     assert_arc::<dyn quality_rules::ICodeAnalysisAggregate>();
     assert_arc::<dyn import_rules::IImportRunnerAggregate>();
     assert_arc::<dyn naming_rules::INamingRunnerAggregate>();
@@ -25,15 +25,15 @@ fn e2e_all_aggregates_support_arc_dynamic_dispatch() {
 fn e2e_all_protocols_are_object_safe() {
     fn assert_trait<T: ?Sized>() {}
     // Config — 3 protocols + 1 aggregate
-    assert_trait::<dyn shared_config_system::IConfigReadProtocol>();
-    assert_trait::<dyn shared_config_system::IWorkspaceMembersProtocol>();
-    assert_trait::<dyn shared_config_system::IConfigMergeProtocol>();
+    assert_trait::<dyn config_system::IConfigReadProtocol>();
+    assert_trait::<dyn config_system::IWorkspaceMembersProtocol>();
+    assert_trait::<dyn config_system::IConfigMergeProtocol>();
     // Filesystem
-    assert_trait::<dyn shared_filesystem::IFileSystemIOProtocol>();
-    assert_trait::<dyn shared_filesystem::IGraphProtocol>();
-    assert_trait::<dyn shared_filesystem::IParserProtocol>();
-    assert_trait::<dyn shared_filesystem::IToolResolutionProtocol>();
-    assert_trait::<dyn shared_filesystem::IWorkspaceProtocol>();
+    assert_trait::<dyn filesystem::IFileSystemIOProtocol>();
+    assert_trait::<dyn filesystem::IGraphProtocol>();
+    assert_trait::<dyn filesystem::IParserProtocol>();
+    assert_trait::<dyn filesystem::IToolResolutionProtocol>();
+    assert_trait::<dyn filesystem::IWorkspaceProtocol>();
     // Rules
     assert_trait::<dyn import_rules::IImportForbiddenProtocol>();
     assert_trait::<dyn import_rules::IImportMandatoryProtocol>();

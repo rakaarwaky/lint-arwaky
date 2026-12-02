@@ -140,10 +140,10 @@ fn smoke_all_adapters_created_quickly() {
     let lint_exec: Arc<dyn ICommandExecutorProtocol> = Arc::new(MockCmdExecutor);
     let cmd_exec: Arc<dyn external_lint_lint_arwaky::ICommandExecutorProtocol> =
         Arc::new(MockCmdExecutor);
-    let _fs: Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate> =
+    let _fs: Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate> =
         Arc::new(MockFilesystem::new());
-    let tr: Arc<dyn shared_filesystem::IToolResolutionProtocol> = Arc::new(MockFilesystem::new());
-    let io: Arc<dyn shared_filesystem::IFileSystemIOProtocol> = Arc::new(MockFilesystem::new());
+    let tr: Arc<dyn filesystem::IToolResolutionProtocol> = Arc::new(MockFilesystem::new());
+    let io: Arc<dyn filesystem::IFileSystemIOProtocol> = Arc::new(MockFilesystem::new());
 
     let path = FilePath::new("/tmp".to_string()).unwrap();
 

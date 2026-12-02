@@ -20,17 +20,17 @@ use crate::taxonomy_import_rules_constant::{
 };
 use crate::taxonomy_import_rules_request::ImportRequest;
 use crate::taxonomy_import_rules_response::ImportResponse;
+use config_system::ArchitectureConfig;
+use filesystem::FilesystemRequest;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem::contract_filesystem_protocol::IParserProtocol;
+use filesystem::contract_filesystem_protocol::IWorkspaceProtocol;
+use filesystem::taxonomy_filesystem_vo::{FileEntry, ImportEntry, ParseMetadata};
+use shared::LintResult;
 use shared::{
     ContentString, ErrorMessage, FilePath, FilePathList, ScanError, Severity, SymbolName,
 };
-use shared_cli_commands::LintResult;
-use shared_config_system::ArchitectureConfig;
-use shared_filesystem::FilesystemRequest;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_filesystem::contract_filesystem_protocol::IParserProtocol;
-use shared_filesystem::contract_filesystem_protocol::IWorkspaceProtocol;
-use shared_filesystem::taxonomy_filesystem_vo::{FileEntry, ImportEntry, ParseMetadata};
 
 use shared::taxonomy_layer_vo::LayerMapVO;
 use tracing::warn;

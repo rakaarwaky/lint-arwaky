@@ -1,9 +1,9 @@
 // Smoke test — verify the filesystem crate boots and core operations respond within 5s.
+use filesystem_lint_arwaky::FilesystemRequest;
 use filesystem_lint_arwaky::root_filesystem_container::FilesystemContainer;
+use filesystem_lint_arwaky::taxonomy_filesystem_vo::FileEntry;
 use shared::PatternList;
 use shared::taxonomy_language_vo::Language;
-use shared_filesystem::FilesystemRequest;
-use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
 use std::path::PathBuf;
 use tempfile::TempDir;
 

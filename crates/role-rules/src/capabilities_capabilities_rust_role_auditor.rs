@@ -10,9 +10,9 @@
 // implementor, single protocol, block markers, banner hygiene).
 
 use crate::contract_role_protocol::ICapabilitiesRoleProtocol;
+use filesystem::taxonomy_filesystem_vo::{ExternalReferenceMap, FileEntry};
 use shared::taxonomy_lint_vo::LintResult;
 use shared::taxonomy_severity_vo::Severity;
-use shared_filesystem::taxonomy_filesystem_vo::{ExternalReferenceMap, FileEntry};
 
 use crate::utility_capabilities_role_checker;
 

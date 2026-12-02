@@ -5,6 +5,10 @@
 use auto_fix::{
     IBypassFixProtocol, IFixAggregate, ISymbolRenameProtocol, IUnusedImportFixProtocol,
 };
+use config_system::{
+    IConfigMergeProtocol, IConfigOrchestratorAggregate, IConfigReadProtocol,
+    IWorkspaceMembersProtocol,
+};
 use external_lint::{
     ICargoDirProtocol, ICommandExecutorProtocol, IExternalLintAggregate,
     IExternalLintSelectorProtocol, IJsToolResolutionProtocol, ILinterAdapterProtocol,
@@ -12,6 +16,10 @@ use external_lint::{
 };
 use file_watch::{
     IChangeFilterProtocol, IChangeLintProtocol, IWatchAggregate, IWatchLifecycleProtocol,
+};
+use filesystem::{
+    IFileSystemIOProtocol, IFilesystemAggregate, IGraphProtocol, IParserProtocol,
+    IToolResolutionProtocol, IWorkspaceProtocol,
 };
 use git_hooks::{
     IConfigInitProtocol, IDiffDetectionProtocol, IGitHooksAggregate, IHookInstallProtocol,
@@ -48,14 +56,6 @@ use report_formatter::{
 use role_rules::{
     IAgentRoleProtocol, ICapabilitiesRoleProtocol, IClassificationProtocol, IContractRoleProtocol,
     IRoleRunnerAggregate, ISurfaceRoleProtocol, ITaxonomyRoleProtocol, IUtilityRoleProtocol,
-};
-use shared_config_system::{
-    IConfigMergeProtocol, IConfigOrchestratorAggregate, IConfigReadProtocol,
-    IWorkspaceMembersProtocol,
-};
-use shared_filesystem::{
-    IFileSystemIOProtocol, IFilesystemAggregate, IGraphProtocol, IParserProtocol,
-    IToolResolutionProtocol, IWorkspaceProtocol,
 };
 
 fn assert_trait<T: ?Sized>() {}
@@ -445,12 +445,12 @@ fn project_setup_contracts_are_send_sync() {
 // ── Core VOs are Send + Sync (used across async boundaries) ─
 #[test]
 fn core_value_objects_are_send_sync() {
+    use config_system::{ConfigSource, ProjectConfig};
+    use filesystem::FileEntry;
     use shared::{
         AdapterError, ErrorCode, FilePath, Identity, JobId, Language, LintResult, Score, Severity,
         Threshold,
     };
-    use shared_config_system::{ConfigSource, ProjectConfig};
-    use shared_filesystem::FileEntry;
 
     assert_send_sync::<FilePath>();
     assert_send_sync::<Identity>();

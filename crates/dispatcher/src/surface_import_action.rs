@@ -2,11 +2,11 @@
 // Adapted: sync — IImportRunnerAggregate::run_audit is now sync. No tokio runtime.
 use std::sync::Arc;
 
+use filesystem::FilesystemRequest;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use import_rules::IImportRunnerAggregate;
 use import_rules::taxonomy_import_rules_request::ImportRequest;
 use shared::FilePath;
-use shared_filesystem::FilesystemRequest;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 
 use shared::ViolationItem;
 

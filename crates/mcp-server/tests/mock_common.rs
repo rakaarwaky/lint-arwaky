@@ -174,10 +174,9 @@ fn make_action_surface_with(allow_mutations: bool) -> McpActionSurface {
         orphan_factory: Arc::new(|_config, _fs, _ws| -> Arc<dyn IOrphanAggregate> {
             unimplemented!("QA #641 test stub: orphan factory is not exercised")
         }),
-        parse_config_yaml: shared_config_system::utility_config_parser::parse_config_yaml,
-        parse_adapter_names:
-            shared_config_system::utility_config_parser::parse_adapter_names_from_yaml,
-        parse_score_threshold: shared_config_system::utility_config_parser::parse_score_threshold,
+        parse_config_yaml: config_system::utility_config_parser::parse_config_yaml,
+        parse_adapter_names: config_system::utility_config_parser::parse_adapter_names_from_yaml,
+        parse_score_threshold: config_system::utility_config_parser::parse_score_threshold,
         server_version: "0.0.0-qa-test".to_string(),
         // The config tests hand this surface their own `tempfile::TempDir`
         // paths, so the confinement root has to contain them. Confinement

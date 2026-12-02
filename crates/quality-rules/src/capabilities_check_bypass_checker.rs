@@ -9,7 +9,7 @@ use std::borrow::Cow;
 
 use crate::contract_quality_protocol::IBypassCheckerProtocol;
 use crate::taxonomy_code_analysis_vo::CodeAnalysisRuleVO;
-use shared_cli_commands::LintResult;
+use shared::LintResult;
 
 use crate::utility_bypass_detector::{
     is_inside_string_or_char, matches_word_token, skip_brace_block, skip_cfg_test_block,

@@ -2,10 +2,10 @@
 use auto_fix_lint_arwaky::FixOutcome;
 use auto_fix_lint_arwaky::IBlockMarkerFixProtocol;
 use auto_fix_lint_arwaky::capabilities_block_marker_fix::BlockMarkerFix;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use shared::LineNumber;
 use shared::taxonomy_lint_vo::ContentString;
 use shared::taxonomy_path_vo::FilePath;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use std::collections::HashMap;
 use std::io;
 use std::path::{Path, PathBuf};
@@ -76,10 +76,7 @@ impl IFileSystemIOProtocol for MockIO {
     fn is_source_file(&self, _path: &Path) -> bool {
         false
     }
-    fn is_source_ext(
-        &self,
-        _ext: &shared_filesystem::taxonomy_filesystem_vo::FileExtension,
-    ) -> bool {
+    fn is_source_ext(&self, _ext: &filesystem::taxonomy_filesystem_vo::FileExtension) -> bool {
         true
     }
     fn get_basename<'a>(&self, path: &'a str) -> &'a str {
@@ -112,8 +109,8 @@ impl IFileSystemIOProtocol for MockIO {
         &self,
         _src: &Path,
         _dst: &Path,
-    ) -> Result<shared_filesystem::taxonomy_filesystem_vo::ByteCount, io::Error> {
-        Ok(shared_filesystem::taxonomy_filesystem_vo::ByteCount { bytes: 0 })
+    ) -> Result<filesystem::taxonomy_filesystem_vo::ByteCount, io::Error> {
+        Ok(filesystem::taxonomy_filesystem_vo::ByteCount { bytes: 0 })
     }
     fn create_dir_all(&self, _path: &Path) -> Result<(), io::Error> {
         Ok(())
@@ -124,7 +121,7 @@ impl IFileSystemIOProtocol for MockIO {
     fn set_permissions(
         &self,
         _path: &Path,
-        _mode: shared_filesystem::taxonomy_filesystem_vo::FileMode,
+        _mode: filesystem::taxonomy_filesystem_vo::FileMode,
     ) -> io::Result<()> {
         Ok(())
     }
@@ -135,18 +132,15 @@ impl IFileSystemIOProtocol for MockIO {
         &self,
         _args: &[&str],
         _dir: &str,
-    ) -> shared_filesystem::taxonomy_filesystem_vo::GitCommandResult {
-        shared_filesystem::taxonomy_filesystem_vo::GitCommandResult::new(
+    ) -> filesystem::taxonomy_filesystem_vo::GitCommandResult {
+        filesystem::taxonomy_filesystem_vo::GitCommandResult::new(
             String::new(),
             String::new(),
             true,
         )
     }
-    fn parse_output_lines(
-        &self,
-        _output: &str,
-    ) -> shared_filesystem::taxonomy_filesystem_vo::ParsedLines {
-        shared_filesystem::taxonomy_filesystem_vo::ParsedLines::new(vec![])
+    fn parse_output_lines(&self, _output: &str) -> filesystem::taxonomy_filesystem_vo::ParsedLines {
+        filesystem::taxonomy_filesystem_vo::ParsedLines::new(vec![])
     }
     fn run_external_command_in(
         &self,
@@ -156,10 +150,10 @@ impl IFileSystemIOProtocol for MockIO {
     ) -> (String, String, bool) {
         (String::new(), String::new(), true)
     }
-    fn timing(&self) -> &shared_filesystem::ScanTiming {
+    fn timing(&self) -> &filesystem::ScanTiming {
         use std::sync::OnceLock;
-        static TIMING: OnceLock<shared_filesystem::ScanTiming> = OnceLock::new();
-        TIMING.get_or_init(shared_filesystem::ScanTiming::default)
+        static TIMING: OnceLock<filesystem::ScanTiming> = OnceLock::new();
+        TIMING.get_or_init(filesystem::ScanTiming::default)
     }
 }
 

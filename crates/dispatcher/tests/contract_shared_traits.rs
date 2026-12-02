@@ -3,6 +3,7 @@
 
 use std::collections::HashMap;
 
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
 use shared::taxonomy_adapter_name_vo::AdapterName;
 use shared::taxonomy_common_vo::{BooleanVO, ColumnNumber, Count, LineNumber, PatternList, Score};
 use shared::taxonomy_error_vo::{
@@ -16,7 +17,6 @@ use shared::taxonomy_message_vo::DescriptionVO;
 use shared::taxonomy_message_vo::LintMessage;
 use shared::taxonomy_path_vo::{DirectoryPath, FilePath};
 use shared::taxonomy_severity_vo::Severity;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
 
 // ── FilePath ────────────────────────────────────────────────
 
@@ -464,19 +464,16 @@ fn architecture_config_is_send_sync() {
 // they can be used as dyn Trait in a where clause.
 
 fn _assert_object_safe_filesystem_aggregate<
-    T: shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate,
+    T: filesystem::contract_filesystem_aggregate::IFilesystemAggregate,
 >() {
 }
-fn _assert_object_safe_parser<
-    T: shared_filesystem::contract_filesystem_protocol::IParserProtocol,
->() {
-}
+fn _assert_object_safe_parser<T: filesystem::contract_filesystem_protocol::IParserProtocol>() {}
 fn _assert_object_safe_workspace<
-    T: shared_filesystem::contract_filesystem_protocol::IWorkspaceProtocol,
+    T: filesystem::contract_filesystem_protocol::IWorkspaceProtocol,
 >() {
 }
 fn _assert_object_safe_config_orch<
-    T: shared_config_system::contract_config_orchestrator_aggregate::IConfigOrchestratorAggregate,
+    T: config_system::contract_config_orchestrator_aggregate::IConfigOrchestratorAggregate,
 >() {
 }
 

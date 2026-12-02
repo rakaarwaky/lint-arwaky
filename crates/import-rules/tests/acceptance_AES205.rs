@@ -1,4 +1,5 @@
 // PURPOSE: Acceptance tests — AES205 circular dependency detection.
+use config_system::ArchitectureConfig;
 use import_rules_lint_arwaky::capabilities_cycle_import_analyzer::DependencyCycleAnalyzer;
 use import_rules_lint_arwaky::contract_import_protocol::ICycleImportProtocol;
 use import_rules_lint_arwaky::taxonomy_import_rules_vo::DependencyEdge;
@@ -8,7 +9,6 @@ use shared::taxonomy_layer_vo::LayerNameVO;
 use shared::taxonomy_layer_vo::{LayerDefinition, LayerMapVO};
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_path_vo::FilePathList;
-use shared_config_system::ArchitectureConfig;
 use std::collections::HashMap;
 
 fn analyzer() -> DependencyCycleAnalyzer {
@@ -159,12 +159,12 @@ fn aes205_scan_cross_layer_dependency_detected() {
     let content = "use agent::runner;\n\nfn process() { runner::run(); }\n";
     content_map.insert(file_path.to_string(), content.to_string());
 
-    let entry = shared_filesystem::taxonomy_filesystem_vo::ImportEntry {
+    let entry = filesystem::taxonomy_filesystem_vo::ImportEntry {
         source_file: std::path::PathBuf::from(file_path),
         raw_path: "agent::runner".to_string(),
         resolved_path: None,
-        import_type: shared_filesystem::taxonomy_filesystem_vo::ImportType::Use,
-        language: shared_filesystem::taxonomy_filesystem_vo::Language::Rust,
+        import_type: filesystem::taxonomy_filesystem_vo::ImportType::Use,
+        language: filesystem::taxonomy_filesystem_vo::Language::Rust,
         is_dynamic: false,
         is_resolved: false,
         symbols: Vec::new(),
@@ -208,12 +208,12 @@ fn aes205_scan_mutual_cross_layer_cycle() {
     );
     imports_map.insert(
         f1.to_string(),
-        vec![shared_filesystem::taxonomy_filesystem_vo::ImportEntry {
+        vec![filesystem::taxonomy_filesystem_vo::ImportEntry {
             source_file: std::path::PathBuf::from(f1),
             raw_path: "agent::runner".to_string(),
             resolved_path: None,
-            import_type: shared_filesystem::taxonomy_filesystem_vo::ImportType::Use,
-            language: shared_filesystem::taxonomy_filesystem_vo::Language::Rust,
+            import_type: filesystem::taxonomy_filesystem_vo::ImportType::Use,
+            language: filesystem::taxonomy_filesystem_vo::Language::Rust,
             is_dynamic: false,
             is_resolved: false,
             symbols: Vec::new(),
@@ -231,12 +231,12 @@ fn aes205_scan_mutual_cross_layer_cycle() {
     );
     imports_map.insert(
         f2.to_string(),
-        vec![shared_filesystem::taxonomy_filesystem_vo::ImportEntry {
+        vec![filesystem::taxonomy_filesystem_vo::ImportEntry {
             source_file: std::path::PathBuf::from(f2),
             raw_path: "capabilities::handler".to_string(),
             resolved_path: None,
-            import_type: shared_filesystem::taxonomy_filesystem_vo::ImportType::Use,
-            language: shared_filesystem::taxonomy_filesystem_vo::Language::Rust,
+            import_type: filesystem::taxonomy_filesystem_vo::ImportType::Use,
+            language: filesystem::taxonomy_filesystem_vo::Language::Rust,
             is_dynamic: false,
             is_resolved: false,
             symbols: Vec::new(),

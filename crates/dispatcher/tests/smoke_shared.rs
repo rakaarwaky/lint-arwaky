@@ -18,7 +18,7 @@ fn shared_vos_construct() {
 #[test]
 fn shared_config_system_vos_construct() {
     let start = std::time::Instant::now();
-    let _lang = shared_config_system::ConfigLanguage::Rust;
+    let _lang = config_system::ConfigLanguage::Rust;
     let elapsed = start.elapsed();
     assert!(
         elapsed.as_secs() < 5,
@@ -45,7 +45,7 @@ fn shared_role_violation_vo_construct() {
 fn shared_filesystem_vos_construct() {
     use std::path::PathBuf;
     let start = std::time::Instant::now();
-    let _fe = shared_filesystem::FileEntry {
+    let _fe = filesystem::FileEntry {
         path: PathBuf::from("src/main.rs"),
         extension: "rs".to_string(),
         language: shared::Language::Rust,

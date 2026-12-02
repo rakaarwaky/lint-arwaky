@@ -12,8 +12,7 @@ use std::process::Command;
 
 mod mock_common;
 
-fn fs() -> std::sync::Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate>
-{
+fn fs() -> std::sync::Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate> {
     filesystem::root_filesystem_container::FilesystemContainer::new().orchestrator()
 }
 

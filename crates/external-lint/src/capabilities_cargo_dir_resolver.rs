@@ -4,8 +4,8 @@
 use std::sync::Arc;
 
 use crate::ICargoDirProtocol;
+use filesystem::contract_filesystem_protocol::IToolResolutionProtocol;
 use shared::taxonomy_path_vo::FilePath;
-use shared_filesystem::contract_filesystem_protocol::IToolResolutionProtocol;
 
 // ─── Block 1: Module Declaration ───────────────────────────
 

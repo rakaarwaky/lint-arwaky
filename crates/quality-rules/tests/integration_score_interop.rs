@@ -1,4 +1,5 @@
 // PURPOSE: Integration tests — shared VO interop that terminates in compute_score.
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
 use quality_rules_lint_arwaky::utility_compliance_score::compute_score;
 use shared::taxonomy_adapter_name_vo::AdapterName;
 use shared::taxonomy_common_vo::{ColumnNumber, LineNumber};
@@ -9,7 +10,6 @@ use shared::taxonomy_lint_vo::{LocationList, ScopeRef};
 use shared::taxonomy_message_vo::LintMessage;
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_severity_vo::Severity;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
 
 /// Verify VO interop: FilePath → LintResult → LintResultList → compute_score.
 #[test]

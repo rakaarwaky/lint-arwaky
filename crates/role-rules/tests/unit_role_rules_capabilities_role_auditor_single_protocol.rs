@@ -1,12 +1,12 @@
 // AES403 sub-checks — one protocol per capability file.
+use filesystem::taxonomy_filesystem_vo::FileEntry;
 use role_rules_lint_arwaky::ICapabilitiesRoleProtocol;
 use role_rules_lint_arwaky::capabilities_capabilities_python_role_auditor::CapabilitiesPythonRoleAuditor;
 use role_rules_lint_arwaky::capabilities_capabilities_rust_role_auditor::CapabilitiesRustRoleAuditor;
 use role_rules_lint_arwaky::capabilities_capabilities_ts_role_auditor::CapabilitiesTypeScriptRoleAuditor;
 use shared::Severity;
-use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
 
-use shared_filesystem::taxonomy_filesystem_vo::Language;
+use filesystem::taxonomy_filesystem_vo::Language;
 use std::path::PathBuf;
 
 fn checker() -> Box<dyn ICapabilitiesRoleProtocol> {

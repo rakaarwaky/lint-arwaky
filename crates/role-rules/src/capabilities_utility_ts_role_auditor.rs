@@ -11,8 +11,8 @@
 // utility_utility_role_checker.rs.
 
 use crate::contract_role_protocol::IUtilityRoleProtocol;
+use filesystem::taxonomy_filesystem_vo::{FileEntry, ParseMetadata};
 use shared::taxonomy_lint_vo::LintResult;
-use shared_filesystem::taxonomy_filesystem_vo::{FileEntry, ParseMetadata};
 
 use crate::utility_utility_role_checker as utility;
 

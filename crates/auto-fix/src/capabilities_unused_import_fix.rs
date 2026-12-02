@@ -7,9 +7,9 @@
 
 use crate::contract_fix_protocol::IUnusedImportFixProtocol;
 use crate::{FailReason, FixOutcome, SkipReason};
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use shared::LineNumber;
 use shared::taxonomy_path_vo::FilePath;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use std::sync::Arc;
 
 // ─── Block 1: Module Declaration ───────────────────────────

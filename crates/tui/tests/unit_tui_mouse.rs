@@ -13,8 +13,8 @@ use std::sync::Arc;
 
 use dispatcher::surface_check_action::FilesystemSeam;
 use dispatcher::surface_orphan_action::OrphanFactory;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use quality_rules::{CodeAnalysisRequest, CodeAnalysisResponse, ICodeAnalysisAggregate};
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use tui_lint_arwaky::surface_event_action::SurfaceActionHandler;
 use tui_lint_arwaky::surface_lint_action::SurfaceLintExecutor;
 use tui_lint_arwaky::surface_tui_layout::compute_panel_layout;
@@ -28,8 +28,8 @@ struct StubFilesystemAggregate;
 impl IFilesystemAggregate for StubFilesystemAggregate {
     fn execute(
         &self,
-        _request: shared_filesystem::taxonomy_filesystem_request::FilesystemRequest,
-    ) -> shared_filesystem::taxonomy_filesystem_response::FilesystemResponse {
+        _request: filesystem::taxonomy_filesystem_request::FilesystemRequest,
+    ) -> filesystem::taxonomy_filesystem_response::FilesystemResponse {
         unimplemented!("mouse click tests never invoke the filesystem aggregate")
     }
 }

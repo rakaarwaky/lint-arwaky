@@ -1,8 +1,8 @@
 // PURPOSE: Acceptance test AES301 — max line count exceeded
 // Create a file with >1000 lines, verify violation when configured with max_lines < line count
 use quality_rules_lint_arwaky::ILineCheckerProtocol;
+use shared::LintResult;
 use shared::{Count, LayerDefinition};
-use shared_cli_commands::LintResult;
 
 use quality_rules_lint_arwaky::capabilities_line_checker::ArchLineChecker;
 

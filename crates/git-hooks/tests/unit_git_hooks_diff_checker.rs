@@ -1,13 +1,13 @@
 // Unit tests — DiffChecker: lintable filter, get_diff, run_git_diff_check.
 
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem::taxonomy_filesystem_vo::{GitCommandResult, ParsedLines, ScanTiming};
 use git_hooks_lint_arwaky::capabilities_diff_checker::{DiffChecker, is_lintable_file};
 use git_hooks_lint_arwaky::contract_git_hooks_protocol::IDiffDetectionProtocol;
 use quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
 use quality_rules::taxonomy_quality_rules_request::CodeAnalysisRequest;
 use quality_rules::taxonomy_quality_rules_response::CodeAnalysisResponse;
 use shared::FilePath;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_filesystem::taxonomy_filesystem_vo::{GitCommandResult, ParsedLines, ScanTiming};
 use std::sync::Arc;
 
 // ─── Mock IO that returns rename-status output ─────────────
@@ -80,10 +80,7 @@ impl IFileSystemIOProtocol for RenameMockIo {
     fn is_source_file(&self, _path: &std::path::Path) -> bool {
         false
     }
-    fn is_source_ext(
-        &self,
-        _ext: &shared_filesystem::taxonomy_filesystem_vo::FileExtension,
-    ) -> bool {
+    fn is_source_ext(&self, _ext: &filesystem::taxonomy_filesystem_vo::FileExtension) -> bool {
         false
     }
     fn get_basename<'a>(&self, path: &'a str) -> &'a str {
@@ -124,8 +121,8 @@ impl IFileSystemIOProtocol for RenameMockIo {
         &self,
         _src: &std::path::Path,
         _dst: &std::path::Path,
-    ) -> Result<shared_filesystem::taxonomy_filesystem_vo::ByteCount, std::io::Error> {
-        Ok(shared_filesystem::taxonomy_filesystem_vo::ByteCount::new(0))
+    ) -> Result<filesystem::taxonomy_filesystem_vo::ByteCount, std::io::Error> {
+        Ok(filesystem::taxonomy_filesystem_vo::ByteCount::new(0))
     }
     fn create_dir_all(&self, _path: &std::path::Path) -> Result<(), std::io::Error> {
         Ok(())
@@ -136,7 +133,7 @@ impl IFileSystemIOProtocol for RenameMockIo {
     fn set_permissions(
         &self,
         _path: &std::path::Path,
-        _mode: shared_filesystem::taxonomy_filesystem_vo::FileMode,
+        _mode: filesystem::taxonomy_filesystem_vo::FileMode,
     ) -> std::io::Result<()> {
         Ok(())
     }

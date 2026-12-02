@@ -6,12 +6,12 @@
 // LintResult constructor, the I/O exemption, and the language flags — live
 // here and are shared by all three.
 
+use filesystem::taxonomy_filesystem_vo::FileEntry;
 use shared::FilePath;
 use shared::taxonomy_language_vo::Language;
 use shared::taxonomy_language_vo::LanguageInfo;
 use shared::taxonomy_lint_vo::LintResult;
 use shared::taxonomy_severity_vo::Severity;
-use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
 
 /// True when `path` names a contract-layer file.
 ///

@@ -3,8 +3,8 @@ use quality_rules_lint_arwaky::CodeAnalysisContainer;
 use quality_rules_lint_arwaky::contains_critical_severity;
 
 use quality_rules_lint_arwaky::CodeAnalysisRequest;
+use shared::LintResult;
 use shared::Severity;
-use shared_cli_commands::LintResult;
 
 #[test]
 fn container_creation_smoke() {
@@ -19,7 +19,7 @@ fn orchestrator_creation_smoke() {
 
 #[test]
 fn basic_check_on_simple_file() {
-    use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
+    use filesystem::taxonomy_filesystem_vo::FileEntry;
     use std::path::PathBuf;
 
     let container = CodeAnalysisContainer::new();

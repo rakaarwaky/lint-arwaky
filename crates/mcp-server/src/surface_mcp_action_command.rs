@@ -7,9 +7,12 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use auto_fix::IFixAggregate;
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
+use config_system::{IConfigOrchestratorAggregate, IConfigReadProtocol};
 use dispatcher::surface_orphan_action::OrphanFactory;
 use doc_rules::IDocRunnerAggregate;
 use external_lint::IExternalLintAggregate;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use git_hooks::IGitHooksAggregate;
 use import_rules::IImportRunnerAggregate;
 use maintenance::IMaintenanceAggregate;
@@ -23,9 +26,6 @@ use role_rules::{
 };
 use shared::Threshold;
 use shared::taxonomy_path_vo::FilePath;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
-use shared_config_system::{IConfigOrchestratorAggregate, IConfigReadProtocol};
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 
 use crate::surface_mcp_action_view::violations_response;
 pub use crate::surface_mcp_action_view::{
@@ -42,7 +42,7 @@ pub struct McpServerDependencies {
     pub git_hooks_aggregate: Arc<dyn IGitHooksAggregate>,
     pub setup_orchestrator: Arc<dyn ISetupAggregate>,
     pub config_orchestrator: Arc<dyn IConfigOrchestratorAggregate>,
-    pub config_file_reader: Arc<dyn shared_config_system::IConfigFileReaderAggregate>,
+    pub config_file_reader: Arc<dyn config_system::IConfigFileReaderAggregate>,
     pub config_reader: Arc<dyn IConfigReadProtocol>,
     pub external_lint: Arc<dyn IExternalLintAggregate>,
     pub import_orchestrator: Arc<dyn IImportRunnerAggregate>,
@@ -51,7 +51,7 @@ pub struct McpServerDependencies {
     pub doc_orchestrator: Arc<dyn IDocRunnerAggregate>,
     pub structure_orchestrator: Arc<dyn structure_rules::IStructureAggregate>,
     pub filesystem: Arc<dyn IFilesystemAggregate>,
-    pub filesystem_parser: Arc<dyn shared_filesystem::IParserProtocol>,
+    pub filesystem_parser: Arc<dyn filesystem::IParserProtocol>,
     pub fs_seam: Arc<dispatcher::surface_check_action::FilesystemSeam>,
     pub fs_factory: Arc<dyn Fn() -> dispatcher::surface_check_action::FilesystemSeam + Send + Sync>,
     pub orphan_factory: Arc<OrphanFactory>,
@@ -415,7 +415,7 @@ impl McpActionSurface {
         let ignored = self
             .deps
             .config_orchestrator
-            .execute(shared_config_system::ConfigRequest::ignored_paths(&fp))
+            .execute(config_system::ConfigRequest::ignored_paths(&fp))
             .into_patterns()
             .values
             .iter()

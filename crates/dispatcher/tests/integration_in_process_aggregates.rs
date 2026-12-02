@@ -62,7 +62,7 @@ fn build_scan_aggregates(root: &str) -> ScanAggregates {
     let import = import_container.orchestrator();
 
     let sync_config = config_orchestrator
-        .execute(shared_config_system::ConfigRequest::load_sync(
+        .execute(config_system::ConfigRequest::load_sync(
             &FilePath::new(root.to_string()).unwrap_or_default(),
         ))
         .into_sync_config();

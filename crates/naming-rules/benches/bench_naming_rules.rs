@@ -1,5 +1,7 @@
 // Benchmark tests for naming-rules — convention checker, suffix checker, orchestrator.
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
 use criterion::{BenchmarkId, Criterion, criterion_group, criterion_main};
+use filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
 use naming_rules_lint_arwaky::INamingConventionProtocol;
 use naming_rules_lint_arwaky::INamingRunnerAggregate;
 use naming_rules_lint_arwaky::ISuffixPolicyProtocol;
@@ -18,8 +20,6 @@ use shared::taxonomy_layer_vo::{LayerDefinition, LayerMapVO};
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_path_vo::FilePathList;
 use shared::taxonomy_violation_item_vo::ViolationItem;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
-use shared_filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;

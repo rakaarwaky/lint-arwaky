@@ -7,10 +7,10 @@
 // written as a bare `struct` + two `impl` lines would trip a second,
 // unrelated rule and make these tests assert the wrong thing. The banner block
 // is factored out below so each fixture states only the defect it is about.
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
+use filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
 use role_rules_lint_arwaky::root_role_rules_container::RoleContainer;
 use role_rules_lint_arwaky::taxonomy_role_rules_request::RoleRequest;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
-use shared_filesystem::taxonomy_filesystem_vo::{FileEntry, Language};
 use std::path::PathBuf;
 
 fn make_file(path: &str, lang: Language, content: &str) -> FileEntry {

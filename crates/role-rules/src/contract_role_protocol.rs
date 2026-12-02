@@ -5,10 +5,10 @@
 // concrete return type each, so a capability implements its trait outright
 // and never carries unimplemented stubs. One trait per FR-RoleRules-001..007.
 
+use filesystem::taxonomy_filesystem_vo::ExternalReferenceMap;
+use filesystem::taxonomy_filesystem_vo::FileEntry;
 use shared::taxonomy_layer_vo::LayerNameVO;
 use shared::taxonomy_lint_vo::LintResult;
-use shared_filesystem::taxonomy_filesystem_vo::ExternalReferenceMap;
-use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
 
 /// FR-RoleRules-001: classify each file by its filename prefix to determine its
 /// AES layer, then dispatch to the layer-specific role checker. The prefix is

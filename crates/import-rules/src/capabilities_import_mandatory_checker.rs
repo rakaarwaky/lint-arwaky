@@ -1,18 +1,18 @@
 // PURPOSE: ArchImportMandatoryChecker — AES202: enforce mandatory import rules
 // Uses ImportEntry fields directly — no text-based parsing, no bridge functions.
 
+use filesystem::taxonomy_filesystem_vo::ImportEntry;
 use shared::taxonomy_layer_vo::LayerMapVO;
 use shared::taxonomy_layer_vo::LayerNameVO;
 use shared::utility_architecture_layer_detector;
 use shared::{FilePath, FilePathList, Identity, Severity};
-use shared_cli_commands::{LintResult, LintResultList};
-use shared_filesystem::taxonomy_filesystem_vo::ImportEntry;
+use shared::{LintResult, LintResultList};
 
 use crate::contract_import_protocol::IImportMandatoryProtocol;
 use crate::taxonomy_import_rules_constant::AES202_RULE_CODE;
 use crate::taxonomy_import_rules_error::ImportError;
 use crate::utility_import_resolver;
-use shared_config_system::ArchitectureConfig;
+use config_system::ArchitectureConfig;
 use std::collections::{HashMap, HashSet};
 use std::sync::LazyLock;
 

@@ -132,7 +132,7 @@ fn fix_verdict_runtime_error_outranks_policy() {
 
 /// Build a real filesystem aggregate over a scratch tree.
 fn fs_aggregate()
--> std::sync::Arc<dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate> {
+-> std::sync::Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate> {
     filesystem::root_filesystem_container::FilesystemContainer::new().orchestrator()
 }
 

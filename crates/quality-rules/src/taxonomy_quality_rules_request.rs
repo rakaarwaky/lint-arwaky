@@ -1,6 +1,6 @@
 // PURPOSE: CodeAnalysisRequest — request payload for the code_analysis aggregate
 
-use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
+use filesystem::taxonomy_filesystem_vo::FileEntry;
 
 pub enum CodeAnalysisRequest {
     /// Run quality checks on pre-parsed file entries from the filesystem crate.

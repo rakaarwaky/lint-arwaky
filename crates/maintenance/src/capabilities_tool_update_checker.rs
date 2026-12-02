@@ -1,6 +1,6 @@
 use crate::contract_maintenance_protocol::IToolUpdateProtocol;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use shared::taxonomy_adapter_name_vo::ToolName;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use std::sync::Arc;
 
 // ─── Block 1: Module Declaration ───────────────────────────

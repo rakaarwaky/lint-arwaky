@@ -1,7 +1,7 @@
+use crate::contract_config_protocol::IWorkspaceMembersProtocol;
+use crate::taxonomy_config_system_vo::WorkspaceType;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use shared::taxonomy_path_vo::FilePath;
-use shared_config_system::contract_config_protocol::IWorkspaceMembersProtocol;
-use shared_config_system::taxonomy_config_system_vo::WorkspaceType;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use std::sync::Arc;
 use tracing::warn;
 

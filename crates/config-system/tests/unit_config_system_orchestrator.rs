@@ -8,8 +8,8 @@ use config_system_lint_arwaky::capabilities_parser_provider::ConfigParserProvide
 // ConfigRulesValidator removed: validation is a shared utility function
 use config_system_lint_arwaky::capabilities_workspace_detector::WorkspaceDetector;
 use config_system_lint_arwaky::capabilities_yaml_reader::ConfigYamlReader;
+use config_system_lint_arwaky::{ConfigLanguage, ConfigRequest, IConfigOrchestratorAggregate};
 use shared::FilePath;
-use shared_config_system::{ConfigLanguage, ConfigRequest, IConfigOrchestratorAggregate};
 
 use std::fs;
 use std::sync::Arc;

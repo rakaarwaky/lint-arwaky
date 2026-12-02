@@ -1,6 +1,7 @@
 // Unit tests — shared/common taxonomy VOs and utilities.
 mod mock_common;
 
+use filesystem_lint_arwaky::utility_command_runner::{run_command, run_command_in_dir};
 use shared::taxonomy_adapter_name_vo::AdapterName;
 use shared::taxonomy_common_error::ExitCode;
 use shared::taxonomy_common_vo::{
@@ -24,7 +25,6 @@ use shared::taxonomy_severity_vo::Severity;
 use shared::taxonomy_threshold_vo::Threshold;
 use shared::{ComplianceStatus, LintMessage};
 use shared::{LintResult, LintResultList};
-use shared_filesystem::utility_command_runner::{run_command, run_command_in_dir};
 use std::str::FromStr;
 
 // ── FilePath ────────────────────────────────────────────────

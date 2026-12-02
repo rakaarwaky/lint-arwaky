@@ -6,13 +6,11 @@
 // Metadata extraction delegated to utility_ast_rust/python/typescript
 // Import extraction reuses stored Tree to avoid double parsing (P2.2)
 
+use crate::contract_filesystem_protocol::IParserProtocol;
+use crate::taxonomy_filesystem_vo::{FileEntry, ImportEntry, ParseMetadata, ParseWarning};
 use dashmap::DashMap;
 use rayon::iter::{IntoParallelRefMutIterator, ParallelIterator};
 use shared::taxonomy_language_vo::Language;
-use shared_filesystem::contract_filesystem_protocol::IParserProtocol;
-use shared_filesystem::taxonomy_filesystem_vo::{
-    FileEntry, ImportEntry, ParseMetadata, ParseWarning,
-};
 use std::collections::VecDeque;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, OnceLock, RwLock};
@@ -98,9 +96,7 @@ impl IParserProtocol for ASTParser {
                     .map(|symbol| {
                         let mut single = entry.clone();
                         single.symbols = vec![symbol.clone()];
-                        shared_filesystem::utility_barrel_resolution::resolve_single_import(
-                            single, root_dir,
-                        )
+                        crate::utility_barrel_resolution::resolve_single_import(single, root_dir)
                     })
                     .collect();
 
@@ -110,11 +106,9 @@ impl IParserProtocol for ASTParser {
                     resolved.push(entry);
                 }
             } else {
-                resolved.push(
-                    shared_filesystem::utility_barrel_resolution::resolve_single_import(
-                        entry, root_dir,
-                    ),
-                );
+                resolved.push(crate::utility_barrel_resolution::resolve_single_import(
+                    entry, root_dir,
+                ));
             }
         }
 
@@ -193,7 +187,7 @@ impl ASTParser {
                         let has_errors = tree.root_node().has_error();
 
                         // Extract imports using the tree directly — no clone needed.
-                        let imports = shared_filesystem::utility_import_extractor::extract_imports(
+                        let imports = crate::utility_import_extractor::extract_imports(
                             &entry.path,
                             &entry.content,
                             entry.language,
@@ -296,28 +290,25 @@ fn extract_metadata_from_tree(
     language: Language,
 ) -> ParseMetadata {
     match language {
-        Language::Rust => ParseMetadata::Rust(
-            shared_filesystem::utility_ast_rust::extract_rust_metadata(tree, content),
-        ),
+        Language::Rust => ParseMetadata::Rust(crate::utility_ast_rust::extract_rust_metadata(
+            tree, content,
+        )),
         Language::Python => {
-            let mut meta =
-                shared_filesystem::utility_ast_python::extract_python_metadata(tree, content);
+            let mut meta = crate::utility_ast_python::extract_python_metadata(tree, content);
             meta.used_identifiers =
-                shared_filesystem::utility_ast_python::extract_python_identifiers(tree, content);
+                crate::utility_ast_python::extract_python_identifiers(tree, content);
             ParseMetadata::Python(meta)
         }
         Language::TypeScript => {
-            let mut meta =
-                shared_filesystem::utility_ast_typescript::extract_ts_metadata(tree, content);
+            let mut meta = crate::utility_ast_typescript::extract_ts_metadata(tree, content);
             meta.used_identifiers =
-                shared_filesystem::utility_ast_typescript::extract_ts_identifiers(tree, content);
+                crate::utility_ast_typescript::extract_ts_identifiers(tree, content);
             ParseMetadata::TypeScript(meta)
         }
         Language::JavaScript => {
-            let mut meta =
-                shared_filesystem::utility_ast_typescript::extract_ts_metadata(tree, content);
+            let mut meta = crate::utility_ast_typescript::extract_ts_metadata(tree, content);
             meta.used_identifiers =
-                shared_filesystem::utility_ast_typescript::extract_ts_identifiers(tree, content);
+                crate::utility_ast_typescript::extract_ts_identifiers(tree, content);
             ParseMetadata::JavaScript(meta)
         }
         Language::Unknown => ParseMetadata::Unknown,
@@ -332,7 +323,7 @@ impl ASTParser {
         if tree.is_some() {
             self.touch_cache_key(path);
         }
-        shared_filesystem::utility_import_extractor::extract_imports(
+        crate::utility_import_extractor::extract_imports(
             path,
             content,
             language,

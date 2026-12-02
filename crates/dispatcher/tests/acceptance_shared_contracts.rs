@@ -6,8 +6,8 @@ fn assert_send_sync<T: Send + Sync + ?Sized>() {}
 // FR-001: All contract traits must be Send + Sync (cross-thread safety for async contexts)
 #[test]
 fn fr_001_all_aggregates_are_send_sync() {
-    assert_send_sync::<dyn shared_config_system::IConfigOrchestratorAggregate>();
-    assert_send_sync::<dyn shared_filesystem::IFilesystemAggregate>();
+    assert_send_sync::<dyn config_system::IConfigOrchestratorAggregate>();
+    assert_send_sync::<dyn filesystem::IFilesystemAggregate>();
     assert_send_sync::<dyn quality_rules::ICodeAnalysisAggregate>();
     assert_send_sync::<dyn import_rules::IImportRunnerAggregate>();
     assert_send_sync::<dyn naming_rules::INamingRunnerAggregate>();
@@ -25,19 +25,19 @@ fn fr_001_all_aggregates_are_send_sync() {
 #[test]
 fn fr_001_all_protocols_are_send_sync() {
     // Config
-    assert_send_sync::<dyn shared_config_system::IConfigReadProtocol>();
-    assert_send_sync::<dyn shared_config_system::IWorkspaceMembersProtocol>();
-    assert_send_sync::<dyn shared_config_system::IWorkspaceMembersProtocol>();
-    assert_send_sync::<dyn shared_config_system::IConfigMergeProtocol>();
-    assert_send_sync::<dyn shared_config_system::IConfigMergeProtocol>();
-    assert_send_sync::<dyn shared_config_system::IConfigMergeProtocol>();
-    assert_send_sync::<dyn shared_config_system::IConfigReadProtocol>();
+    assert_send_sync::<dyn config_system::IConfigReadProtocol>();
+    assert_send_sync::<dyn config_system::IWorkspaceMembersProtocol>();
+    assert_send_sync::<dyn config_system::IWorkspaceMembersProtocol>();
+    assert_send_sync::<dyn config_system::IConfigMergeProtocol>();
+    assert_send_sync::<dyn config_system::IConfigMergeProtocol>();
+    assert_send_sync::<dyn config_system::IConfigMergeProtocol>();
+    assert_send_sync::<dyn config_system::IConfigReadProtocol>();
     // Filesystem
-    assert_send_sync::<dyn shared_filesystem::IFileSystemIOProtocol>();
-    assert_send_sync::<dyn shared_filesystem::IGraphProtocol>();
-    assert_send_sync::<dyn shared_filesystem::IParserProtocol>();
-    assert_send_sync::<dyn shared_filesystem::IToolResolutionProtocol>();
-    assert_send_sync::<dyn shared_filesystem::IWorkspaceProtocol>();
+    assert_send_sync::<dyn filesystem::IFileSystemIOProtocol>();
+    assert_send_sync::<dyn filesystem::IGraphProtocol>();
+    assert_send_sync::<dyn filesystem::IParserProtocol>();
+    assert_send_sync::<dyn filesystem::IToolResolutionProtocol>();
+    assert_send_sync::<dyn filesystem::IWorkspaceProtocol>();
     // Rules
     assert_send_sync::<dyn import_rules::IImportForbiddenProtocol>();
     assert_send_sync::<dyn import_rules::IImportMandatoryProtocol>();
@@ -112,12 +112,12 @@ fn fr_001_all_protocols_are_send_sync() {
 // FR-002: Core VOs must be Send + Sync (cross-thread safety)
 #[test]
 fn fr_002_core_value_objects_are_send_sync() {
+    use config_system::{ConfigSource, ProjectConfig};
+    use filesystem::FileEntry;
     use shared::{
         AdapterError, ErrorCode, FilePath, Identity, JobId, Language, LintResult, Score, Severity,
         Threshold,
     };
-    use shared_config_system::{ConfigSource, ProjectConfig};
-    use shared_filesystem::FileEntry;
 
     assert_send_sync::<FilePath>();
     assert_send_sync::<Identity>();
@@ -140,21 +140,21 @@ fn fr_002_core_value_objects_are_send_sync() {
 fn fr_003_all_contract_traits_are_object_safe() {
     fn assert_trait<T: ?Sized>() {}
     // Config — 10 protocols + 1 aggregate = 11 contract seams
-    assert_trait::<dyn shared_config_system::IConfigReadProtocol>();
-    assert_trait::<dyn shared_config_system::IWorkspaceMembersProtocol>();
-    assert_trait::<dyn shared_config_system::IWorkspaceMembersProtocol>();
-    assert_trait::<dyn shared_config_system::IConfigMergeProtocol>();
-    assert_trait::<dyn shared_config_system::IConfigMergeProtocol>();
-    assert_trait::<dyn shared_config_system::IConfigMergeProtocol>();
-    assert_trait::<dyn shared_config_system::IConfigReadProtocol>();
-    assert_trait::<dyn shared_config_system::IConfigOrchestratorAggregate>();
+    assert_trait::<dyn config_system::IConfigReadProtocol>();
+    assert_trait::<dyn config_system::IWorkspaceMembersProtocol>();
+    assert_trait::<dyn config_system::IWorkspaceMembersProtocol>();
+    assert_trait::<dyn config_system::IConfigMergeProtocol>();
+    assert_trait::<dyn config_system::IConfigMergeProtocol>();
+    assert_trait::<dyn config_system::IConfigMergeProtocol>();
+    assert_trait::<dyn config_system::IConfigReadProtocol>();
+    assert_trait::<dyn config_system::IConfigOrchestratorAggregate>();
     // Filesystem
-    assert_trait::<dyn shared_filesystem::IFileSystemIOProtocol>();
-    assert_trait::<dyn shared_filesystem::IGraphProtocol>();
-    assert_trait::<dyn shared_filesystem::IParserProtocol>();
-    assert_trait::<dyn shared_filesystem::IToolResolutionProtocol>();
-    assert_trait::<dyn shared_filesystem::IWorkspaceProtocol>();
-    assert_trait::<dyn shared_filesystem::IFilesystemAggregate>();
+    assert_trait::<dyn filesystem::IFileSystemIOProtocol>();
+    assert_trait::<dyn filesystem::IGraphProtocol>();
+    assert_trait::<dyn filesystem::IParserProtocol>();
+    assert_trait::<dyn filesystem::IToolResolutionProtocol>();
+    assert_trait::<dyn filesystem::IWorkspaceProtocol>();
+    assert_trait::<dyn filesystem::IFilesystemAggregate>();
     // Rules
     assert_trait::<dyn import_rules::IImportForbiddenProtocol>();
     assert_trait::<dyn import_rules::IImportMandatoryProtocol>();

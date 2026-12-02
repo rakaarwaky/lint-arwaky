@@ -22,7 +22,7 @@
 // renderer prints "file" for line 0 (UX-S5-003).
 
 use rayon::prelude::*;
-use shared_cli_commands::LintResult;
+use shared::LintResult;
 
 use crate::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
 use crate::contract_quality_protocol::ICodeMetricAnalyzerProtocol;
@@ -34,13 +34,13 @@ use crate::taxonomy_quality_rules_request::CodeAnalysisRequest;
 use crate::taxonomy_quality_rules_response::CodeAnalysisResponse;
 use crate::taxonomy_quality_rules_vo::AesCodeAnalysisViolation;
 
+use config_system::ArchitectureConfig;
 use shared::taxonomy_severity_vo::Severity;
 use shared::utility_architecture_layer_detector::{
     collect_layer_keys, detect_layer_from_prefix, extract_filename, get_layer_def,
     resolve_specialized_layer,
 };
 use shared::{LayerMapVO, LayerNameVO};
-use shared_config_system::ArchitectureConfig;
 
 use crate::utility_violation_formatter::format_code_analysis_violation;
 use std::sync::Arc;
@@ -164,7 +164,7 @@ impl CodeAnalysisOrchestrator {
     /// violations.
     pub fn run_analysis_with_entries(
         &self,
-        files: &[shared_filesystem::taxonomy_filesystem_vo::FileEntry],
+        files: &[filesystem::taxonomy_filesystem_vo::FileEntry],
     ) -> Vec<LintResult> {
         if !self.config.enabled.value {
             return Vec::new();

@@ -1,10 +1,8 @@
 // Unit tests — Formatting utility tests: group_by_member, status_icon, output structure.
+use cli_commands::utility_output_text_formatter::{group_by_member, hierarchy_key, status_icon};
+use cli_commands::{ScanScope, classify_scan_scope};
 use shared::ViolationItem;
 use shared::{ColumnNumber, ErrorCode, FilePath, LineNumber, LintMessage, LintResult, Severity};
-use shared_cli_commands::utility_output_text_formatter::{
-    group_by_member, hierarchy_key, status_icon,
-};
-use shared_cli_commands::{ScanScope, classify_scan_scope};
 
 fn violation(file: &str, code: &str, line: i64) -> ViolationItem {
     ViolationItem {

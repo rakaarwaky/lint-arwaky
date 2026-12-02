@@ -4,9 +4,9 @@
 use dispatcher::surface_orphan_action::OrphanFactory;
 use filesystem::root_filesystem_container::FilesystemContainer;
 use quality_rules::root_quality_rules_container::CodeAnalysisContainer;
-use shared_tui::{LintExecutionResult, LintOutcome, outcome_label};
 use std::sync::Arc;
 use tui_lint_arwaky::surface_lint_action::SurfaceLintExecutor;
+use tui_lint_arwaky::{LintExecutionResult, LintOutcome, outcome_label};
 
 fn build_executor() -> Arc<SurfaceLintExecutor> {
     let code_container = CodeAnalysisContainer::new();

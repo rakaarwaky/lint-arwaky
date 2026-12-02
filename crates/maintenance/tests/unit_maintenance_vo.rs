@@ -1,5 +1,5 @@
-// Unit tests — shared/maintenance taxonomy types.
-use maintenance::{MaintenanceRequest, MaintenanceResponse, SelfUpdateResultVO};
+// Unit tests — maintenance taxonomy types.
+use maintenance_lint_arwaky::{MaintenanceRequest, MaintenanceResponse, SelfUpdateResultVO};
 
 // ── SelfUpdateResultVO ─────────────────────────────────────
 #[test]

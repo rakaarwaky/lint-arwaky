@@ -7,7 +7,7 @@ use report_formatter_lint_arwaky::capabilities_json_formatter::JsonFormatter;
 use report_formatter_lint_arwaky::capabilities_junit_formatter::JunitFormatter;
 use report_formatter_lint_arwaky::capabilities_sarif_formatter::SarifFormatter;
 use report_formatter_lint_arwaky::capabilities_text_formatter::TextFormatter;
-use shared_cli_commands::{Format, ScanReport};
+use shared::{Format, ScanReport};
 use std::sync::Arc;
 
 #[test]

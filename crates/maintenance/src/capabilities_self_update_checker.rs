@@ -2,8 +2,8 @@ use crate::contract_maintenance_protocol::ISelfUpdateProtocol;
 use crate::taxonomy_maintenance_constant::GITHUB_REPO;
 use crate::taxonomy_maintenance_vo::SelfUpdateResultVO;
 use crate::utility_maintenance_helpers;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use shared::taxonomy_adapter_name_vo::ToolName;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 

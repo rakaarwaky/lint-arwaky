@@ -15,8 +15,8 @@ use crate::{
     IBlockMarkerFixProtocol, IBypassFixProtocol, ISymbolRenameProtocol, IUnusedImportFixProtocol,
     IViolationReportProtocol,
 };
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use std::sync::Arc;
 
 #[derive(Clone)]
@@ -59,10 +59,8 @@ impl AutoFixContainer {
     /// Construct orchestrator with filesystem aggregate — creates IO internally.
     pub fn orchestrator_with_filesystem(
         &self,
-        _filesystem: Arc<
-            dyn shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate,
-        >,
-        io: Arc<dyn shared_filesystem::IFileSystemIOProtocol>,
+        _filesystem: Arc<dyn filesystem::contract_filesystem_aggregate::IFilesystemAggregate>,
+        io: Arc<dyn filesystem::IFileSystemIOProtocol>,
     ) -> Arc<dyn IFixAggregate> {
         self.orchestrator(io)
     }

@@ -11,6 +11,8 @@ use crate::contract_git_hooks_protocol::IDiffDetectionProtocol;
 pub use crate::taxonomy_git_hooks_constant::ANALYSIS_FAILURE_CODE;
 use crate::taxonomy_git_hooks_constant::LINTABLE_EXTENSIONS;
 use file_watch::GitDiffResultVO;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem::taxonomy_filesystem_vo::FileEntry;
 use quality_rules::Language;
 use quality_rules::contract_code_analysis_aggregate::ICodeAnalysisAggregate;
 use quality_rules::taxonomy_quality_rules_request::CodeAnalysisRequest;
@@ -23,9 +25,7 @@ use shared::taxonomy_message_vo::LintMessage;
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_path_vo::{FilePathList, RenamedFile, RenamedFileList};
 use shared::taxonomy_severity_vo::Severity;
-use shared_cli_commands::{LintResult, LintResultList};
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
+use shared::{LintResult, LintResultList};
 
 use std::sync::Arc;
 

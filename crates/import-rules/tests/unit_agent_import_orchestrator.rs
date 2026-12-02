@@ -3,6 +3,18 @@
 //! These tests were formerly inline `#[cfg(test)]` in `agent_import_orchestrator.rs` (Block 3,
 //! lines 506–1267). They moved here per AES103 (test files live in `tests/` with a legal prefix).
 
+use config_system::ArchitectureConfig;
+use config_system::taxonomy_config_system_vo::ArchitectureRule;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem::contract_filesystem_protocol::IParserProtocol;
+use filesystem::contract_filesystem_protocol::IWorkspaceProtocol;
+use filesystem::taxonomy_filesystem_request::FilesystemRequest;
+use filesystem::taxonomy_filesystem_response::FilesystemResponse;
+use filesystem::taxonomy_filesystem_vo::{
+    ByteCount, FileEntry, FileExtension, FileMode, GitCommandResult, ImportEntry, Language,
+    ParseWarning, ParsedLines, ProjectLanguagesVO, ScanTiming,
+};
 use import_rules_lint_arwaky::agent_import_orchestrator::ImportOrchestrator;
 use import_rules_lint_arwaky::agent_import_orchestrator::ImportOrchestratorDeps;
 use import_rules_lint_arwaky::capabilities_cycle_import_analyzer::DependencyCycleAnalyzer;
@@ -25,6 +37,7 @@ use import_rules_lint_arwaky::taxonomy_import_rules_error::ImportError;
 use import_rules_lint_arwaky::taxonomy_import_rules_request::ImportRequest;
 use import_rules_lint_arwaky::taxonomy_import_rules_response::ImportResponse;
 use import_rules_lint_arwaky::taxonomy_import_rules_vo::DependencyEdge;
+use shared::LintResult;
 use shared::taxonomy_adapter_name_vo::ToolName;
 use shared::taxonomy_language_vo::ConfigLanguage;
 use shared::taxonomy_layer_vo::Identity;
@@ -33,19 +46,6 @@ use shared::taxonomy_message_vo::{DescriptionVO, LintMessage};
 use shared::{
     BooleanVO, ContentString, Count, ErrorCode, ErrorMessage, FilePath, FilePathList,
     LayerDefinition, LayerMapVO, LayerNameVO, NamingConfig, PatternList, Severity, SymbolName,
-};
-use shared_cli_commands::LintResult;
-use shared_config_system::ArchitectureConfig;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureRule;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_filesystem::contract_filesystem_protocol::IParserProtocol;
-use shared_filesystem::contract_filesystem_protocol::IWorkspaceProtocol;
-use shared_filesystem::taxonomy_filesystem_request::FilesystemRequest;
-use shared_filesystem::taxonomy_filesystem_response::FilesystemResponse;
-use shared_filesystem::taxonomy_filesystem_vo::{
-    ByteCount, FileEntry, FileExtension, FileMode, GitCommandResult, ImportEntry, Language,
-    ParseWarning, ParsedLines, ProjectLanguagesVO, ScanTiming,
 };
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -525,7 +525,7 @@ fn rule_unavailable_record_appears_when_checker_fails() {
         Arc::new(FailingCycle),
         Arc::new(FailingDummy),
     );
-    let file_entries = vec![shared_filesystem::taxonomy_filesystem_vo::FileEntry {
+    let file_entries = vec![filesystem::taxonomy_filesystem_vo::FileEntry {
         path: PathBuf::from("/tmp/main.rs"),
         extension: "rs".to_string(),
         language: Language::Rust,
@@ -618,7 +618,7 @@ fn failing_checker_does_not_block_other_rules() {
     let entries = build_test_import_entries(file, content);
     let mut imports_map = HashMap::new();
     imports_map.insert(file.to_string(), entries);
-    let file_entries = vec![shared_filesystem::taxonomy_filesystem_vo::FileEntry {
+    let file_entries = vec![filesystem::taxonomy_filesystem_vo::FileEntry {
         path: PathBuf::from(file),
         extension: "rs".to_string(),
         language: Language::Rust,
@@ -691,7 +691,7 @@ fn disabled_rule_produces_no_findings() {
     let entries = build_test_import_entries(file, content);
     let mut imports_map = HashMap::new();
     imports_map.insert(file.to_string(), entries);
-    let file_entries = vec![shared_filesystem::taxonomy_filesystem_vo::FileEntry {
+    let file_entries = vec![filesystem::taxonomy_filesystem_vo::FileEntry {
         path: PathBuf::from(file),
         extension: "rs".to_string(),
         language: Language::Rust,
@@ -728,7 +728,7 @@ fn skip_record_for_unparseable_or_empty_files() {
         vec![],
     );
     let skipped_files = vec![
-        shared_filesystem::taxonomy_filesystem_vo::FileEntry {
+        filesystem::taxonomy_filesystem_vo::FileEntry {
             path: PathBuf::from("/tmp/project/broken.rs"),
             extension: "rs".to_string(),
             language: Language::Rust,
@@ -737,7 +737,7 @@ fn skip_record_for_unparseable_or_empty_files() {
             parse_ok: false,
             parse_metadata: None,
         },
-        shared_filesystem::taxonomy_filesystem_vo::FileEntry {
+        filesystem::taxonomy_filesystem_vo::FileEntry {
             path: PathBuf::from("/tmp/project/empty.rs"),
             extension: "rs".to_string(),
             language: Language::Rust,

@@ -3,10 +3,10 @@
 pub use shared::taxonomy_lint_vo::LintResultList;
 
 // ── Re-export graph types from filesystem (canonical home) ──
-pub use shared_filesystem::taxonomy_filesystem_vo::GraphAnalysisContext;
-pub use shared_filesystem::taxonomy_filesystem_vo::ImportGraph;
-pub use shared_filesystem::taxonomy_filesystem_vo::InboundLinkMap;
-pub use shared_filesystem::taxonomy_filesystem_vo::InheritanceMap;
+pub use filesystem::taxonomy_filesystem_vo::GraphAnalysisContext;
+pub use filesystem::taxonomy_filesystem_vo::ImportGraph;
+pub use filesystem::taxonomy_filesystem_vo::InboundLinkMap;
+pub use filesystem::taxonomy_filesystem_vo::InheritanceMap;
 
 use serde::{Deserialize, Serialize};
 use shared::taxonomy_path_vo::FilePath;

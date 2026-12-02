@@ -1,18 +1,18 @@
 // Unit tests — shared/cli_commands taxonomy types.
 use clap::Parser;
-use shared::Score;
-use shared::taxonomy_severity_vo::Severity;
-use shared_cli_commands::Format;
-use shared_cli_commands::ScanGroup;
-use shared_cli_commands::taxonomy_cli_commands_request::{ScanMode, ScanRequest, ScanTarget};
-use shared_cli_commands::taxonomy_cli_commands_vo::{COMMAND_CATALOG, command_catalog};
-use shared_cli_commands::taxonomy_cli_commands_vo::{Cli, Commands};
-use shared_cli_commands::taxonomy_cli_commands_vo::{
+use cli_commands::Format;
+use cli_commands::ScanGroup;
+use cli_commands::taxonomy_cli_commands_request::{ScanMode, ScanRequest, ScanTarget};
+use cli_commands::taxonomy_cli_commands_vo::{COMMAND_CATALOG, command_catalog};
+use cli_commands::taxonomy_cli_commands_vo::{Cli, Commands};
+use cli_commands::taxonomy_cli_commands_vo::{
     DiagnosticSeverity, PipelineDiagnostic, PipelineError, ScanReport,
 };
-use shared_cli_commands::taxonomy_cli_commands_vo::{
+use cli_commands::taxonomy_cli_commands_vo::{
     TransportEndpoint, TransportProtocol, TransportUrlVO,
 };
+use shared::Score;
+use shared::taxonomy_severity_vo::Severity;
 
 // ── Cli / Commands (clap) ───────────────────────────────────
 #[test]
@@ -160,9 +160,9 @@ fn command_catalog_contains_core_commands() {
     let catalog = command_catalog();
     assert_eq!(catalog.len(), COMMAND_CATALOG.len());
     for (name, _, _) in COMMAND_CATALOG {
-        assert!(catalog.contains_key(&shared_cli_commands::ActionName::from(*name)));
+        assert!(catalog.contains_key(&cli_commands::ActionName::from(*name)));
     }
-    let check = catalog.get(&shared_cli_commands::ActionName::from("check"));
+    let check = catalog.get(&cli_commands::ActionName::from("check"));
     assert!(check.is_some());
     assert!(!check.unwrap().example.value.is_empty());
 }
@@ -187,7 +187,7 @@ fn command_catalog_does_not_advertise_removed_subcommands() {
         "surface",
     ] {
         assert!(
-            !catalog.contains_key(&shared_cli_commands::ActionName::from(name)),
+            !catalog.contains_key(&cli_commands::ActionName::from(name)),
             "catalog must not advertise standalone '{name}' — it is a scan group, not a command"
         );
     }
@@ -197,7 +197,7 @@ fn command_catalog_does_not_advertise_removed_subcommands() {
 fn command_metadata_display() {
     let catalog = command_catalog();
     let check = catalog
-        .get(&shared_cli_commands::ActionName::from("check"))
+        .get(&cli_commands::ActionName::from("check"))
         .expect("check exists");
     let rendered = check.to_string();
     assert!(rendered.contains('('));

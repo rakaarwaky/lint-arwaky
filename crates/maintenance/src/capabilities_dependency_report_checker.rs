@@ -1,7 +1,7 @@
 use crate::contract_maintenance_protocol::IDependencyReportProtocol;
 use crate::taxonomy_maintenance_vo::{DependencyInfo, DependencyReport};
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use shared::taxonomy_path_vo::FilePath;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
 use std::path::Path;
 use std::sync::Arc;
 

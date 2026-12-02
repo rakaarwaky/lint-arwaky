@@ -4,8 +4,8 @@
 // boundary. Config merging tests are in unit_config_system_orchestrator.rs.
 mod mock_common;
 
+use config_system_lint_arwaky::{ConfigLanguage, IConfigReadProtocol};
 use shared::FilePath;
-use shared_config_system::{ConfigLanguage, IConfigReadProtocol};
 use std::fs;
 use tempfile::TempDir;
 
@@ -51,7 +51,7 @@ fn us5_valid_file_within_root_is_read() {
 
 #[test]
 fn us5_config_language_prevents_path_injection() {
-    use shared_config_system::ConfigLanguage;
+    use config_system_lint_arwaky::ConfigLanguage;
     use std::str::FromStr;
     assert!(ConfigLanguage::from_str("rust").is_ok());
     assert!(ConfigLanguage::from_str("python").is_ok());

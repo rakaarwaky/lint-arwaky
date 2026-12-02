@@ -8,8 +8,8 @@
 // These tests pin the two halves of the fix: the typed structs reject unknown
 // keys with the dotted path in the message, and the load path turns a rejected
 // config into a reported error instead of a silent fall back.
-use shared_config_system::taxonomy_config_system_vo::ProjectConfig;
-use shared_config_system::utility_config_parser::{
+use config_system_lint_arwaky::taxonomy_config_system_vo::ProjectConfig;
+use config_system_lint_arwaky::utility_config_parser::{
     parse_project_config, validate_adapters, validate_project_config, validate_thresholds,
 };
 
@@ -144,7 +144,7 @@ fn a_config_with_no_file_is_not_an_error_but_a_broken_file_is() {
     // `load_config_for_language` uses these two states differently: absent is
     // normal (embedded defaults are the documented fallback), unreadable is a
     // prerequisite failure. `ConfigResult::has_errors` is that distinction.
-    let absent = shared_config_system::taxonomy_config_system_vo::ConfigResult::default();
+    let absent = config_system_lint_arwaky::taxonomy_config_system_vo::ConfigResult::default();
     assert!(!absent.has_errors());
 
     let broken = absent.clone().with_errors(vec!["bad".to_string()]);

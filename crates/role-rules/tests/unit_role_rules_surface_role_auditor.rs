@@ -1,9 +1,9 @@
 // Unit tests for SurfaceRoleChecker — surfaces-layer role audit (AES406).
+use filesystem::taxonomy_filesystem_vo::FileEntry;
 use role_rules_lint_arwaky::ISurfaceRoleProtocol;
 use role_rules_lint_arwaky::capabilities_surface_role_auditor::SurfaceRoleChecker;
-use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
 
-use shared_filesystem::taxonomy_filesystem_vo::{
+use filesystem::taxonomy_filesystem_vo::{
     Language, ParseMetadata, RustMetadata, TypeScriptMetadata,
 };
 use std::path::PathBuf;
@@ -98,7 +98,7 @@ fn fn_count_over_passive_limit_flagged() {
 fn fn_count_over_passive_limit_metadata_flagged() {
     let meta = RustMetadata {
         function_definitions: (0..51)
-            .map(|i| shared_filesystem::taxonomy_filesystem_vo::RustFnItem {
+            .map(|i| filesystem::taxonomy_filesystem_vo::RustFnItem {
                 name: format!("func_{}", i),
                 has_body: true,
             })
@@ -191,7 +191,7 @@ fn fn_count_python_under_utility_limit_no_violation() {
 fn fn_count_typescript_metadata_passive_51_flagged() {
     let meta = TypeScriptMetadata {
         function_definitions: (0..51)
-            .map(|i| shared_filesystem::taxonomy_filesystem_vo::TSFnItem {
+            .map(|i| filesystem::taxonomy_filesystem_vo::TSFnItem {
                 name: format!("func_{}", i),
                 has_body: true,
             })
@@ -217,7 +217,7 @@ fn fn_count_typescript_smart_exempt_no_violation_at_30() {
     // orchestrator skips check_fn_count_limit for the smart tier entirely.
     let meta = TypeScriptMetadata {
         function_definitions: (0..30)
-            .map(|i| shared_filesystem::taxonomy_filesystem_vo::TSFnItem {
+            .map(|i| filesystem::taxonomy_filesystem_vo::TSFnItem {
                 name: format!("func_{}", i),
                 has_body: true,
             })
@@ -238,7 +238,7 @@ fn fn_count_passive_26_functions_now_clean() {
     // MAX_FN_COUNT_PASSIVE is 50; 26 functions in a passive-tier file is clean.
     let meta = RustMetadata {
         function_definitions: (0..26)
-            .map(|i| shared_filesystem::taxonomy_filesystem_vo::RustFnItem {
+            .map(|i| filesystem::taxonomy_filesystem_vo::RustFnItem {
                 name: format!("func_{}", i),
                 has_body: true,
             })
@@ -260,7 +260,7 @@ fn fn_count_passive_51_functions_flagged() {
     // named SURFACE_FN_COUNT.
     let meta = RustMetadata {
         function_definitions: (0..51)
-            .map(|i| shared_filesystem::taxonomy_filesystem_vo::RustFnItem {
+            .map(|i| filesystem::taxonomy_filesystem_vo::RustFnItem {
                 name: format!("func_{}", i),
                 has_body: true,
             })

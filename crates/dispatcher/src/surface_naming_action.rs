@@ -8,13 +8,13 @@
 // filesystem aggregate.
 use std::sync::Arc;
 
+use filesystem::FilesystemRequest;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use naming_rules::INamingRunnerAggregate;
 use naming_rules::taxonomy_naming_audit_stats_vo::NamingAuditStats;
 use naming_rules::taxonomy_naming_rules_request::NamingRequest;
 use naming_rules::taxonomy_naming_rules_response::NamingResponse;
 use shared::FilePath;
-use shared_filesystem::FilesystemRequest;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 
 use shared::ViolationItem;
 

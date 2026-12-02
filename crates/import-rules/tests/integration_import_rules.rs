@@ -1,4 +1,10 @@
 // PURPOSE: Integration tests — ImportContainer wiring with real filesystem aggregate.
+use config_system::ArchitectureConfig;
+use filesystem::FilesystemRequest;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem::contract_filesystem_protocol::IParserProtocol;
+use filesystem::contract_filesystem_protocol::IWorkspaceProtocol;
 use import_rules_lint_arwaky::root_import_rules_container::ImportContainer;
 use import_rules_lint_arwaky::taxonomy_import_rules_request::ImportRequest;
 use shared::NamingConfig;
@@ -7,12 +13,6 @@ use shared::taxonomy_layer_vo::LayerDefinition;
 use shared::taxonomy_layer_vo::LayerNameVO;
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_path_vo::FilePathList;
-use shared_config_system::ArchitectureConfig;
-use shared_filesystem::FilesystemRequest;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_filesystem::contract_filesystem_protocol::IParserProtocol;
-use shared_filesystem::contract_filesystem_protocol::IWorkspaceProtocol;
 use std::collections::HashMap;
 use std::sync::Arc;
 use tempfile::TempDir;

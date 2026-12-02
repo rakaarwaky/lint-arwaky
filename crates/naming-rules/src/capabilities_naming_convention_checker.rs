@@ -8,6 +8,7 @@ use crate::utility_naming_checker::{
     basename_of, detect_layer, get_stem, parse_path, rule_exception_set, string_filename_violation,
 };
 use crate::utility_naming_output::{exemption_clause, naming_finding};
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
 use rayon::prelude::{IntoParallelRefIterator, ParallelIterator};
 use regex::Regex;
 use shared::taxonomy_layer_vo::LayerNameVO;
@@ -16,7 +17,6 @@ use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_path_vo::FilePathList;
 use shared::taxonomy_severity_vo::Severity;
 use shared::taxonomy_violation_item_vo::ViolationItem;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
 
 use std::sync::OnceLock;
 

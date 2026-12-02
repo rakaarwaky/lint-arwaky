@@ -1,7 +1,7 @@
 // PURPOSE: utility_import_symbol_extractor — AST-based unused import detection.
+use filesystem::taxonomy_filesystem_vo::ImportEntry;
 use shared::taxonomy_layer_vo::Identity;
 use shared::taxonomy_name_vo::SymbolName;
-use shared_filesystem::taxonomy_filesystem_vo::ImportEntry;
 use std::collections::{HashMap, HashSet};
 
 // ─── Block 2: Module ContractUsage Detection (AST-based) ─────────────────

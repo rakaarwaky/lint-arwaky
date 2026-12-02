@@ -8,14 +8,14 @@ use crate::surface_check_action::{
 use crate::surface_ci_action::run_isolated;
 use doc_rules::taxonomy_doc_rules_request::DocRequest;
 use doc_rules::taxonomy_doc_rules_response::DocResponse;
+use filesystem::FilesystemRequest;
+use filesystem::utility_test_file_discovery;
 use import_rules::taxonomy_import_rules_request::ImportRequest;
 use naming_rules::{BENCHES_DIR, TESTS_DIR, taxonomy_naming_rules_request::NamingRequest};
 use orphan_rules::OrphanRequest;
 use quality_rules::CodeAnalysisRequest;
 use role_rules::taxonomy_role_rules_request::RoleRequest;
 use shared::ViolationItem;
-use shared_filesystem::FilesystemRequest;
-use shared_filesystem::utility_test_file_discovery;
 pub(crate) fn structure_violations_in_scope(
     target: &str,
     agg: &ScanAggregates,
@@ -257,7 +257,7 @@ pub(crate) fn run_single_file_scan(
         .unwrap_or("")
         .to_string();
     let language = detect_language_from_path(scan_root.to_string_lossy().as_ref());
-    let entries = vec![shared_filesystem::taxonomy_filesystem_vo::FileEntry {
+    let entries = vec![filesystem::taxonomy_filesystem_vo::FileEntry {
         path: scan_root.to_path_buf(),
         extension,
         language,
@@ -273,7 +273,7 @@ pub(crate) fn run_single_file_scan(
     let entries = parsed;
     let import_map: std::collections::HashMap<
         String,
-        Vec<shared_filesystem::taxonomy_filesystem_vo::ImportEntry>,
+        Vec<filesystem::taxonomy_filesystem_vo::ImportEntry>,
     > = std::collections::HashMap::new();
     let mut all: Vec<ViolationItem> = Vec::new();
     // Capability panics are logged after the scope filter, so an isolated
@@ -312,7 +312,7 @@ pub(crate) fn run_single_file_scan(
     // nested test file has to reach it. The file itself is the only evidence
     // that scan target can offer, so it is passed as the test set when it sits
     // in one of those directories.
-    let test_entries: Vec<shared_filesystem::taxonomy_filesystem_vo::FileEntry> =
+    let test_entries: Vec<filesystem::taxonomy_filesystem_vo::FileEntry> =
         if utility_test_file_discovery::is_inside_any(
             &scan_root.to_string_lossy(),
             &[TESTS_DIR, BENCHES_DIR],
@@ -453,12 +453,9 @@ mod tests {
         }
     }
     struct NoopConfig;
-    impl shared_config_system::IConfigOrchestratorAggregate for NoopConfig {
-        fn execute(
-            &self,
-            _: shared_config_system::ConfigRequest,
-        ) -> shared_config_system::ConfigResponse {
-            shared_config_system::ConfigResponse::DiscoverWorkspaces {
+    impl config_system::IConfigOrchestratorAggregate for NoopConfig {
+        fn execute(&self, _: config_system::ConfigRequest) -> config_system::ConfigResponse {
+            config_system::ConfigResponse::DiscoverWorkspaces {
                 workspaces: Vec::new(),
             }
         }
@@ -478,7 +475,7 @@ mod tests {
     fn build_aggregates(
         fs_seam: &FilesystemSeam,
         doc_aggregate: Arc<dyn IDocRunnerAggregate>,
-        config_reader: Arc<dyn shared_config_system::IConfigFileReaderAggregate>,
+        config_reader: Arc<dyn config_system::IConfigFileReaderAggregate>,
     ) -> ScanAggregates {
         ScanAggregates {
             quality: Arc::new(NoopQuality),

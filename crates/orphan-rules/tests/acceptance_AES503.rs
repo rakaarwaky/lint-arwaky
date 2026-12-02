@@ -3,6 +3,7 @@
 #[path = "../../shared/tests/mock_filesystem.rs"]
 mod mock_filesystem;
 
+use filesystem::FilesystemRequest;
 use filesystem::agent_filesystem_orchestrator::{
     FilesystemOrchestrator, FilesystemOrchestratorDeps,
 };
@@ -11,6 +12,7 @@ use filesystem::capabilities_dependency_graph::DependencyGraph;
 use filesystem::capabilities_filesystem_io::CapabilitiesFileSystemIO;
 use filesystem::capabilities_tool_resolution::CapabilitiesToolResolution;
 use filesystem::capabilities_workspace_root_finder::CapabilitiesWorkspace;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use mock_filesystem::mock_workspace;
 use orphan_rules_lint_arwaky::ICapabilitiesOrphanProtocol;
 use orphan_rules_lint_arwaky::capabilities_orphan_capabilities_analyzer::CapabilitiesOrphanAnalyzer;
@@ -18,8 +20,6 @@ use orphan_rules_lint_arwaky::utility_orphan_graph::trace_reachability;
 use quality_rules::taxonomy_quality_rules_vo::ReachabilityResult;
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_severity_vo::Severity;
-use shared_filesystem::FilesystemRequest;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 

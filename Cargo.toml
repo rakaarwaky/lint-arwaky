@@ -1,10 +1,6 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/shared/src/cli_commands",
-    "crates/shared/src/config_system",
-    "crates/shared/src/filesystem",
-    "crates/shared/src/tui",
     "crates/shared",
     "crates/filesystem",
     "crates/config-system",
@@ -52,11 +48,7 @@ too_many_arguments = "allow"
 
 [workspace.dependencies]
 # Workspace member crates (path deps; each crate publishes at its own version)
-shared-cli-commands = { package = "shared-cli-commands-lint-arwaky", path = "crates/shared/src/cli_commands" }
 shared = { package = "shared-lint-arwaky", path = "crates/shared" }
-shared-config-system = { package = "shared-config-system-lint-arwaky", path = "crates/shared/src/config_system" }
-shared-filesystem = { package = "shared-filesystem-lint-arwaky", path = "crates/shared/src/filesystem" }
-shared-tui = { package = "shared-tui-lint-arwaky", path = "crates/shared/src/tui" }
 filesystem = { package = "filesystem-lint-arwaky", path = "crates/filesystem" }
 config-system = { package = "config-system-lint-arwaky", path = "crates/config-system" }
 naming-rules = { package = "naming-rules-lint-arwaky", path = "crates/naming-rules" }
@@ -144,10 +136,7 @@ path = "crates/root_tui_main_entry.rs"
 
 [dependencies]
 # Workspace member crates
-shared-cli-commands.workspace = true
 shared.workspace = true
-shared-config-system.workspace = true
-shared-filesystem.workspace = true
 filesystem.workspace = true
 config-system.workspace = true
 naming-rules.workspace = true

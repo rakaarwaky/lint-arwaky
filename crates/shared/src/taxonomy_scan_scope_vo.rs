@@ -1,5 +1,7 @@
-// PURPOSE: ScanRequest VO — request payload for the analysis pipeline
-use shared::taxonomy_format_vo::Format;
+// PURPOSE: Scan-scope taxonomy — request payload and target classification for
+// the analysis pipeline. Shared by every Smart surface (CLI, MCP, TUI) that
+// resolves a user-supplied path into a scan scope.
+use crate::taxonomy_format_vo::Format;
 
 /// Target path for the scan.
 pub struct ScanTarget {

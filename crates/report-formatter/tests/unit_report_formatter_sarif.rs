@@ -1,8 +1,8 @@
 // Unit tests — SarifFormatter (FR-003): SARIF 2.1.0 JSON output.
 use report_formatter_lint_arwaky::capabilities_sarif_formatter::SarifFormatter;
+use shared::DiagnosticSeverity;
 use shared::{AdapterName, ErrorCode, FilePath, LineNumber, LintMessage, Severity};
-use shared_cli_commands::DiagnosticSeverity;
-use shared_cli_commands::{Format, LintResult, PipelineDiagnostic, ScanReport};
+use shared::{Format, LintResult, PipelineDiagnostic, ScanReport};
 
 use report_formatter_lint_arwaky::ISarifFormatProtocol;
 

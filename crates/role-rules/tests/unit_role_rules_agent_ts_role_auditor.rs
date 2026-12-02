@@ -1,10 +1,10 @@
 // Unit tests for the TypeScript agent role auditor — AES405 sub-checks.
+use filesystem::taxonomy_filesystem_vo::FileEntry;
 use role_rules_lint_arwaky::IAgentRoleProtocol;
 use role_rules_lint_arwaky::capabilities_agent_ts_role_auditor::AgentTsRoleAuditor;
 use shared::Severity;
-use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
 
-use shared_filesystem::taxonomy_filesystem_vo::Language;
+use filesystem::taxonomy_filesystem_vo::Language;
 use std::path::PathBuf;
 
 fn auditor() -> AgentTsRoleAuditor {

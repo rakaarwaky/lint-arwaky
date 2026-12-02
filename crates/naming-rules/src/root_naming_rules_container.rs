@@ -4,8 +4,8 @@ use crate::INamingRunnerAggregate;
 use crate::ISuffixPolicyProtocol;
 use crate::ITestFilePrefixProtocol;
 use crate::agent_naming_orchestrator::{NamingOrchestrator, NamingOrchestratorDeps};
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
 use shared::taxonomy_layer_vo::LayerMapVO;
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
 use std::sync::Arc;
 
 // ─── Block 1: Module Declaration ───────────────────────────

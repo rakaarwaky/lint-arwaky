@@ -13,10 +13,10 @@
 // `main_layout[1].width`).
 
 use crate::taxonomy_tui_vo::PanelFocus;
-use ratatui::layout::{Constraint, Direction, Layout, Rect};
-use shared_tui::utility_tui_theme::{
+use crate::utility_tui_theme::{
     PANEL_FILE_LIST_WIDTH_PCT, PANEL_PREVIEW_WIDTH_PCT, PANEL_TREE_WIDTH_PCT, is_full_three_column,
 };
+use ratatui::layout::{Constraint, Direction, Layout, Rect};
 
 /// Computed panel rects for one frame.
 pub struct PanelLayout {

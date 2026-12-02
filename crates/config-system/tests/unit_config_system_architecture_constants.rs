@@ -4,8 +4,8 @@
 // `utility_config_architecture_rules::hardcoded_default_architecture`. These tests
 // pin the behaviour that matters to the rule engine, so a careless edit to the
 // table fails here instead of silently changing what the linter reports.
-use shared_config_system::utility_config_architecture_rules::hardcoded_default_architecture;
-use shared_config_system::utility_config_merger::merge_config;
+use config_system_lint_arwaky::utility_config_architecture_rules::hardcoded_default_architecture;
+use config_system_lint_arwaky::utility_config_merger::merge_config;
 
 fn merged() -> std::collections::HashMap<
     shared::taxonomy_layer_vo::LayerNameVO,
@@ -21,7 +21,7 @@ fn layer(name: &str) -> shared::taxonomy_layer_vo::LayerDefinition {
         .unwrap_or_else(|| panic!("missing layer {name}"))
 }
 
-fn rule(code: &str) -> shared_config_system::ArchitectureRule {
+fn rule(code: &str) -> config_system_lint_arwaky::ArchitectureRule {
     hardcoded_default_architecture()
         .rules
         .into_iter()

@@ -4,9 +4,9 @@
 use quality_rules::ICodeAnalysisAggregate;
 use std::sync::Arc;
 
+use filesystem::FilesystemRequest;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 use shared::FilePath;
-use shared_filesystem::FilesystemRequest;
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
 
 use quality_rules::CodeAnalysisRequest;
 use shared::ViolationItem;

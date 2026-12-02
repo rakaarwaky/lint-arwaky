@@ -7,12 +7,12 @@
 // and the comment strippers that keep the fallback scan from reading prose —
 // live here and are shared by all three.
 
+use filesystem::taxonomy_filesystem_vo::FileEntry;
 use shared::taxonomy_language_vo::Language;
 use shared::taxonomy_language_vo::LanguageInfo;
 use shared::taxonomy_lint_vo::LintResult;
 use shared::taxonomy_path_vo::FilePath;
 use shared::taxonomy_severity_vo::Severity;
-use shared_filesystem::taxonomy_filesystem_vo::FileEntry;
 
 /// The rule code every AES404 utility finding carries.
 ///

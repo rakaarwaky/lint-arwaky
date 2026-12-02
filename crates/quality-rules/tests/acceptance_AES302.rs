@@ -1,8 +1,8 @@
 // PURPOSE: Acceptance test AES302 — min line count below threshold
 // Create a file with <10 lines, verify violation when configured with min_lines > line count
 use quality_rules_lint_arwaky::ILineCheckerProtocol;
+use shared::LintResult;
 use shared::{Count, LayerDefinition};
-use shared_cli_commands::LintResult;
 
 use quality_rules_lint_arwaky::capabilities_line_checker::ArchLineChecker;
 

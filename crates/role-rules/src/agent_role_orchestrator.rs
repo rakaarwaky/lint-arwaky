@@ -17,15 +17,15 @@ use crate::contract_role_protocol::IUtilityRoleProtocol;
 use crate::contract_role_runner_aggregate::IRoleRunnerAggregate;
 use crate::taxonomy_role_rules_request::RoleRequest;
 use crate::taxonomy_role_rules_response::RoleResponse;
+use filesystem::taxonomy_filesystem_vo::{ExternalReferenceMap, FileEntry};
 use rayon::prelude::*;
 use shared::taxonomy_lint_vo::LintResult;
 use shared::taxonomy_severity_vo::Severity;
-use shared_filesystem::taxonomy_filesystem_vo::{ExternalReferenceMap, FileEntry};
 use std::path::Path;
 use std::sync::Arc;
 
-use shared_config_system::taxonomy_config_system_vo::ArchitectureConfig;
-use shared_filesystem::taxonomy_filesystem_vo::Language;
+use config_system::taxonomy_config_system_vo::ArchitectureConfig;
+use filesystem::taxonomy_filesystem_vo::Language;
 
 use crate::utility_agent_role_checker::resolve_feature_protocol_count;
 use crate::utility_role_reference_scanner::build_external_reference_map;
@@ -291,7 +291,7 @@ impl RoleOrchestrator {
         // FR-RoleRules-001: single-segment patterns match when that segment
         // appears anywhere in the path; multi-segment patterns match as a
         // contiguous run. The shared helper handles both separator styles.
-        shared_filesystem::utility_path_filter::is_path_ignored(path, &self.ignored_paths)
+        filesystem::utility_path_filter::is_path_ignored(path, &self.ignored_paths)
     }
 
     fn is_exception(&self, code: &str, filename: &str) -> bool {

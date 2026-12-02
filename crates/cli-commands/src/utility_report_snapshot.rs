@@ -1,9 +1,9 @@
 // PURPOSE: utility_report_snapshot — read and write one scan's counts so the
 // next `report` can say what changed. I/O only; the types live in
 // taxonomy_report_snapshot_vo because a `utility_` file holds no types (AES404).
+use filesystem::utility_filesystem_io::write_string;
 use shared::ReportSnapshot;
 use shared::SnapshotStore;
-use shared_filesystem::utility_filesystem_io::write_string;
 use std::path::{Path, PathBuf};
 
 /// A stable, collision-free key for a target path.

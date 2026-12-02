@@ -9,9 +9,9 @@
 // that contract in permanently (see TEST.md §2.0 Regression Test Convention).
 mod mock_common;
 
+use config_system_lint_arwaky::IConfigMergeProtocol;
 use config_system_lint_arwaky::capabilities_parser_provider::ConfigParserProvider;
 use shared::FilePath;
-use shared_config_system::IConfigMergeProtocol;
 use std::fs;
 use tempfile::TempDir;
 

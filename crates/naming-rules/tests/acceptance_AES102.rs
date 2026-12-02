@@ -243,7 +243,7 @@ fn excepted_file_bypasses_suffix_check() {
 fn check_domain_suffixes_via_trait_api() {
     use naming_rules_lint_arwaky::ISuffixPolicyProtocol;
 
-    let config = shared_config_system::taxonomy_config_system_vo::ArchitectureConfig::default();
+    let config = config_system::taxonomy_config_system_vo::ArchitectureConfig::default();
     let map = strict_capabilities_layer_map();
     let files = FilePathList::new(vec![
         FilePath::new("src/capabilities_user_vo.rs".to_string()).unwrap(),

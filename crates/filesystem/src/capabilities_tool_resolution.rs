@@ -2,10 +2,10 @@
 // Implements IToolResolutionProtocol by delegating to utility_tool_resolution stateless functions.
 // 3-block structure per the AES capability role (AES403).
 
+use crate::contract_filesystem_protocol::IToolResolutionProtocol;
+use crate::utility_tool_resolution;
 use shared::taxonomy_adapter_name_vo::ToolName;
 use shared::taxonomy_path_vo::FilePath;
-use shared_filesystem::contract_filesystem_protocol::IToolResolutionProtocol;
-use shared_filesystem::utility_tool_resolution;
 use std::path::Path;
 
 // ─── Block 1: Module Declaration ───────────────────────────

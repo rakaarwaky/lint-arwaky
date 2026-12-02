@@ -1,7 +1,7 @@
 // Unit tests — ViolationItem construction and fields from various sources.
+use shared::LintResult;
 use shared::ViolationItem;
 use shared::{ColumnNumber, ErrorCode, FilePath, LineNumber, LintMessage, LocationList, Severity};
-use shared_cli_commands::LintResult;
 
 fn make_lint_result(
     file: &str,

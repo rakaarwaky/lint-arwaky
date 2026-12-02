@@ -22,9 +22,9 @@ use crate::capabilities_external_lint_selector::CapabilitiesExternalLintSelector
 use crate::contract_external_lint_protocol::ILinterAdapterProtocol;
 use crate::taxonomy_duration_vo::Timeout;
 use crate::{IExternalLintAggregate, IExternalLintSelectorProtocol};
-use shared_filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
-use shared_filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
-use shared_filesystem::contract_filesystem_protocol::IToolResolutionProtocol;
+use filesystem::contract_filesystem_aggregate::IFilesystemAggregate;
+use filesystem::contract_filesystem_protocol::IFileSystemIOProtocol;
+use filesystem::contract_filesystem_protocol::IToolResolutionProtocol;
 
 pub struct ExternalLintContainer {
     aggregate: Arc<dyn IExternalLintAggregate>,
