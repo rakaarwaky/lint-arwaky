@@ -663,3 +663,10 @@ The tui capability provides a terminal user interface for lint-arwaky: browsing 
 |----------|---------|------|
 | Roadmap | Timeline, phasing, and dependencies | [ROADMAP.md](ROADMAP.md) |
 | Architecture | System boundaries, tech stack, and infra | [ARCHITECTURE.md](ARCHITECTURE.md) |
+
+### Status
+
+> What IS true now, with dates and evidence. The requirements above state what the product SHOULD deliver; this records where the build stands.
+
+- Last reconciled: 2026-12-05. Current release is 3.18.8 (`VERSION` = `Cargo.toml` = `lint-arwaky-cli version` all read 3.18.8 in the checked-out tree). All 21 `PR-LA-001`–`PR-LA-021` items are delivered; per-item State and evidence live in [ROADMAP.md](ROADMAP.md) § Roadmap Status and each crate's `BACKLOG.md`.
+- The document-invariant audit runs as a linter group (`scan --group doc`), not a standalone `docs` subcommand; the PRD's earlier `docs` subcommand wording was corrected in this revision.
