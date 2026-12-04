@@ -85,3 +85,10 @@ AI agents working in this workspace must know the AES 7-layer naming convention,
 | ARCHITECTURE | Layer contract for every crate             | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | ROADMAP      | What ships next, in order                  | [ROADMAP.md](ROADMAP.md)           |
 | PRD          | What the product does and why              | [PRD.md](PRD.md)                   |
+
+### Status
+
+> What IS true now, with dates and evidence. The sections above state how agents SHOULD work here; this records the current toolchain and gate state.
+
+- Last reconciled: 2026-12-05. Toolchain is `stable` (rustc 1.100.1 observed on the build host); the workspace `Cargo.toml` sets `edition = "2024"`.
+- `.github/workflows/ci.yml` carries the merge-blocking jobs: `clippy` (`cargo clippy --all-targets -- -D warnings`), `fmt` (`cargo fmt --all -- --check`), `test` (`cargo nextest run --workspace --lib --tests`), and `lint` (AES Self-Lint via `lint-arwaky-cli check .`, the only self-lint check that blocks merges).
