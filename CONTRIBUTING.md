@@ -41,3 +41,10 @@ Contribute to Lint Arwaky by keeping 7-layer architecture discipline, no-bypass 
 |----------|------------------------------------------------|------|
 | PRD      | Business goals, user stories, and scope        | [PRD.md](PRD.md)|
 | Architecture | System boundaries, tech stack, and infra   | [ARCHITECTURE.md](ARCHITECTURE.md)|
+
+### Status
+
+> What IS true now, with dates and evidence. The sections above state how contributions are accepted; this records the current state of the contribution infrastructure.
+
+- Last reconciled: 2026-12-06. Document templates live in `crates/shared/template/` and are embedded into the binary at build time by `crates/shared/build.rs` (whose `resolve_assets` walk-up is bounded to the workspace root); a template change must regenerate and commit the embedded copy.
+- The installer helper test `scripts/tests/installer_lib_test.sh` is a pure-bash offline suite and runs inside `bash scripts/gates.sh` (Phase 1, alongside the format check).
