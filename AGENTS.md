@@ -24,7 +24,7 @@ AI agents working in this workspace must know the AES 7-layer naming convention,
 
 ## Project Structure
 
-**Target layout (post-migration):** One flat crate per feature — every crate's `src/` co-locates all layers (`agent_*`, `capabilities_*`, `contract_*`, `taxonomy_*`, `utility_*`, `root_*`, `lib.rs`); no per-feature sub-crates under `crates/shared/`. Common member layout: `src/`, `benches/`, `tests/`, `Cargo.toml`, `BACKLOG.md` + `FRD.md` (feature/surface rule crates) or `DESIGN.md` (surface crates) or `DATA.md` (the `shared` folder). The crate rows below show only the level tag `[L<n>]` and any per-crate doc deviations.
+**Flat crate layout:** One flat crate per feature — every crate's `src/` co-locates all layers (`agent_*`, `capabilities_*`, `contract_*`, `taxonomy_*`, `utility_*`, `root_*`, `lib.rs`); no per-feature sub-crates under `crates/shared/`. Common member layout: `src/`, `benches/`, `tests/`, `Cargo.toml`, `BACKLOG.md` + `FRD.md` (feature crates) or `DESIGN.md` (surface crates) or `DATA.md` (the `shared` folder).
 
 ```text
 .
@@ -85,3 +85,10 @@ AI agents working in this workspace must know the AES 7-layer naming convention,
 | ARCHITECTURE | Layer contract for every crate             | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | ROADMAP      | What ships next, in order                  | [ROADMAP.md](ROADMAP.md)           |
 | PRD          | What the product does and why              | [PRD.md](PRD.md)                   |
+
+### Status
+
+> What IS true now, with dates and evidence. The sections above state how agents SHOULD work here; this records the current toolchain and gate state.
+
+- Last reconciled: 2026-12-06. Toolchain is `stable` (rustc 1.100.1 observed on the build host); the workspace `Cargo.toml` sets `edition = "2024"` across all 22 flat workspace members (`crates/shared` plus 21 feature/surface crates).
+- `.github/workflows/ci.yml` carries the merge-blocking jobs: `clippy` (`cargo clippy --all-targets -- -D warnings`), `fmt` (`cargo fmt --all -- --check`), `test` (`cargo nextest run --workspace --lib --tests`), and `lint` (AES Self-Lint via `lint-arwaky-cli check .`).
