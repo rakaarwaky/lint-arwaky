@@ -43,9 +43,9 @@ Metric baselines are recorded here rather than restated elsewhere; a release tha
 
 - Filesystem-derived data as the single source: parse source files into structured entries and imports, build a project-wide dependency graph, perform read/write/discovery/copy/remove and permission operations, probe for external tool binaries, and detect workspace root plus language presence.
 - Safe, deterministic auto-fix corrections (unused-import removal, bypass-marker stripping, mechanical symbol renaming) applied only when requested, with a preview mode reporting would-be changes without touching disk.
-- Terminal surface: one surface command module per subcommand (scan, check, fix, ci, report, git, watch, setup, plugin, config, maintenance, docs) parsing arguments, invoking dispatch, and formatting results.
+- Terminal surface: one surface command module per subcommand (scan, check, fix, ci, report, git, watch, setup, plugin, config, maintenance, doctor) parsing arguments, invoking dispatch, and formatting results. Document-invariant audit is a linter group, not a standalone subcommand: `scan --group doc` runs the AES601–AES610 checks against the document chain and is one of the eight linter groups dispatched by `scan`/`check`.
 - Single source of truth for configuration: discovery across a bounded priority chain, workspace-type detection, merging user settings onto embedded defaults, threshold and adapter validation, ignored-path assembly.
-- Dispatcher action entry points for each workspace verb (check, scan, ci, fix, config, git, setup, watch, docs, import, external, maintenance, naming, orphan, plugin, quality, role, structure, layer scan, version, suppression) merging findings from every enabled rule group into one report.
+- Dispatcher action entry points for each workspace verb (check, scan, ci, fix, config, git, setup, watch, doctor, import, external, maintenance, naming, orphan, plugin, quality, role, structure, layer scan, version, suppression) merging findings from every enabled rule group into one report. Document-invariant audit dispatches through the same group mechanism as the other seven linter groups.
 - Document-invariant audit across AES601–AES610 (all ten recognized documents) with machine-readable violation types; the ARCHITECTURE.md Rule Index is the single source for rule counts (41 rules).
 - External-lint aggregation of Clippy, Rustfmt, cargo-audit, Ruff, Mypy, Bandit, ESLint, Prettier, TSC normalized into unified violations.
 - Real-time file watching with debouncing, filtering, deduplication, and an initial full-project scan.
@@ -88,8 +88,8 @@ Every subcommand returns one of four codes. This section is the single definitio
 | `scan`, `check` | clean | violations found | bad path or invalid target | required tool missing |
 | `ci` | at or below threshold | above threshold | runtime failure | required tool missing |
 | `fix` | every fixable finding applied, or `--dry-run` | findings remain | runtime failure | required tool missing |
-| `docs` | no document violation | document violation found | runtime failure | — |
 | `report` | delta rendered | — | previous snapshot unreadable | — |
+| `scan --group doc` | no document violation | document violation found | runtime failure | — |
 | `doctor`, `adapters` | diagnostic completed | — | runtime failure | missing tools are reported in the body, not as a code |
 | `watch` | session ended cleanly | session ended with violations | runtime failure | required tool missing |
 | MCP `execute_command` | mirrors the CLI verb | mirrors the CLI verb | dispatch or path error (`exit_code: 2`) | mirrors the CLI verb |
@@ -136,7 +136,7 @@ Applies safe, deterministic corrections to source files that violate architectur
 
 #### Proposed Solution
 
-The terminal surface of the tool: one module per subcommand (scan, check, fix, ci, report, git, watch, setup, plugin, config, maintenance, docs) parses arguments, delegates to the dispatcher, and formats the returned result. Report-oriented subcommands render snapshots and per-member deltas through shared output helpers. Every command exits with the code the workspace exit-code contract assigns to its outcome.
+The terminal surface of the tool: one module per subcommand (scan, check, fix, ci, report, git, watch, setup, plugin, config, maintenance, doctor) parses arguments, delegates to the dispatcher, and formats the returned result. Document-invariant audit is invoked as a linter group (`scan --group doc`), not as a standalone subcommand. Report-oriented subcommands render snapshots and per-member deltas through shared output helpers. Every command exits with the code the workspace exit-code contract assigns to its outcome.
 
 #### Main User Flow
 
@@ -221,13 +221,13 @@ Audits every recognized Markdown document against the ten document rules (AES601
 
 #### Main User Flow
 
-1. The auditor runs `lint-arwaky-cli docs .` for a whole-workspace audit or targets a sub-directory.
+1. The auditor runs `lint-arwaky-cli scan . --group doc` for a whole-workspace audit or targets a sub-directory.
 2. The document audit inspects every recognized Markdown document against AES601–AES610.
 3. The auditor reviews the reported findings, each carrying a machine-readable violation type and the offending document path.
 
 #### Acceptance Criteria
 
-- `AC-LA-005-1`: `docs .` audits the ten recognized documents and reports one finding per seam with its AES6xx rule code.
+- `AC-LA-005-1`: `scan . --group doc` audits the ten recognized documents and reports one finding per seam with its AES6xx rule code.
 - `AC-LA-005-2`: A sub-directory run resolves crosslinks and master-document invariants against that audit root, not the workspace root.
 - `AC-LA-005-3`: A document missing a required H2 exits 1 and names the document, the rule code, and the line.
 
