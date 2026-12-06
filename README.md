@@ -38,5 +38,5 @@ Lint Arwaky is a single-tool, multi-language architecture linter for monorepos. 
 
 > What IS true now, with dates and evidence. The sections above state what Lint Arwaky does; this records the current release and how to verify it.
 
-- Last reconciled: 2026-12-05. Current release is 3.18.8 (`VERSION` and `Cargo.toml` both read 3.18.8 in the checked-out tree; `lint-arwaky-cli version` prints `lint-arwaky 3.18.8`).
+- Last reconciled: 2026-12-06. Current release is 3.18.9 (`VERSION` and `Cargo.toml` both read 3.18.9 in the checked-out tree; `lint-arwaky-cli version` prints `lint-arwaky 3.18.9`).
 - Pinned toolchain is `stable` (rustc 1.100.1 observed on the build host); `edition = "2024"` is set on every crate via the workspace `Cargo.toml`.
