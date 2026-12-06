@@ -14,9 +14,10 @@ on:
   workflow_dispatch: {}
 
 # Updates issue state/comments and reads workflow-run state only.
+# (Issue-comment write is covered by `issues: write`; there is no separate
+# `issue-comment` permission scope in GitHub Actions.)
 permissions:
   issues: write
-  issue-comment: write
   actions: read
 
 jobs:
