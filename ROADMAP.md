@@ -180,11 +180,3 @@ This roadmap tracks Lint Arwaky's feature deliveries in priority order: P0 infra
 |--------------|--------------------------------------------------|------|
 | PRD          | Business goals, user stories, and scope          | [PRD.md](PRD.md)|
 | Architecture | System boundaries, tech stack, and infra         | [ARCHITECTURE.md](ARCHITECTURE.md)|
-
-### Status
-
-> What IS true now, with dates and evidence. The main body above states what the roadmap SHOULD do; this section records current state and moves to the issue tracker as it changes.
-
-- Last reconciled: 2026-12-05. `VERSION` and `Cargo.toml` are at 3.18.8 (verified against the checked-out tree); the v3.18.x line supersedes the earlier v3.16.x release declarations recorded in prior revisions of this file.
-- All 21 PR items are State `Done`, with per-crate evidence in each crate's `BACKLOG.md` (gate: `CARGO_INCREMENTAL=0 cargo nextest run --workspace --lib --tests` → Tests job green; per-row Done citations carry the CI run + commit evidence).
-- Release sign-off is recorded in `DEPLOY.md`; persona acceptance in `TEST.md` Section 4. Open audit findings are read from the issue tracker rather than restated here. The former "Audit Remediation (v3.7.1)" milestone is retired — every issue filed against it is closed.
