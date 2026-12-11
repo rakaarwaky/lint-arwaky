@@ -1,6 +1,6 @@
 # Deployment Guide — Lint Arwaky
 
-**Status**: RELEASED (v3.8.0). Tracked in `ROADMAP.md`.
+**Status**: RELEASED (v3.18.12). Tracked in `ROADMAP.md`.
 
 > **Superseded versions:** 3.7.1 and 3.7.2 were declared in `Cargo.toml` and
 > `CHANGELOG.md` but never tagged (PE-3-01 / #623). The previous actual tag was
