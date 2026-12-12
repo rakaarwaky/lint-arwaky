@@ -1,6 +1,5 @@
 // Benchmarks for logging — filter construction and subscriber init cost.
 use criterion::{Criterion, criterion_group, criterion_main};
-use logging_lint_arwaky::ISubscriberInitProtocol;
 use logging_lint_arwaky::LogVerbosity;
 use logging_lint_arwaky::SubscriberInit;
 
@@ -22,8 +21,20 @@ fn bench_filter_construction(c: &mut Criterion) {
 }
 
 fn bench_filter_directive(c: &mut Criterion) {
+    // Measuring a single `&'static str` match lands in the sub-nanosecond
+    // (ps) range, where shared-runner noise dominates — run 48861130092
+    // showed +131% "regression" on unchanged code. Batch 1024 directives
+    // so the measurement sits at µs scale and baseline comparisons stay
+    // meaningful.
     c.bench_function("filter_directive_string", |b| {
-        b.iter(|| LogVerbosity::Debug.filter_directive())
+        let v = std::hint::black_box(LogVerbosity::Debug);
+        b.iter(|| {
+            let mut acc = std::hint::black_box(0usize);
+            for _ in 0..1024 {
+                acc += v.filter_directive().len()
+            }
+            acc
+        })
     });
 }
 
