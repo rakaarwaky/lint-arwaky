@@ -1,8 +1,8 @@
 # shared — BACKLOG
 
 FRD: —
-Architecture: [ARCHITECTURE.md](../ARCHITECTURE.md)
-State: defined in root [ROADMAP.md](../ROADMAP.md) — cited here, not restated
+Architecture: [ARCHITECTURE.md](../../ARCHITECTURE.md)
+State: defined in root [ROADMAP.md](../../ROADMAP.md) — cited here, not restated
 Last Updated: 2026-11-23
 
 ## Progress Overview
@@ -89,8 +89,7 @@ Last Updated: 2026-11-23
 
 | Artifact | Purpose | Link |
 | ---------- | --------- | ------ |
-| PRD.md | Product requirements | [PRD.md](../PRD.md) |
-| FRD.md | Feature requirements (kernel/layer crate pairs with DATA.md; no FRD.md of its own) | [FRD.md](FRD.md) |
+| PRD.md | Product requirements | [PRD.md](../../PRD.md) |
 | DATA.md | Data contracts | [DATA.md](DATA.md) |
-| ROADMAP.md | Roadmap status | [ROADMAP.md](../ROADMAP.md) |
-| ARCHITECTURE.md | Layer contract | [ARCHITECTURE.md](../ARCHITECTURE.md) |
+| ROADMAP.md | Roadmap status | [ROADMAP.md](../../ROADMAP.md) |
+| ARCHITECTURE.md | Layer contract | [ARCHITECTURE.md](../../ARCHITECTURE.md) |

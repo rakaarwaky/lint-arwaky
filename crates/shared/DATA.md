@@ -64,7 +64,7 @@ The shared layer manages cross-cutting value objects, constants, and contracts u
 
 | Artifact | Purpose | Link|
 |----------|---------|------|
-| PRD.md | Product requirements | [PRD.md](../PRD.md)|
+| PRD.md | Product requirements | [PRD.md](../../PRD.md)|
 | BACKLOG.md | Backlog tracking | [BACKLOG.md](BACKLOG.md)|
-| ROADMAP.md | Roadmap status | [ROADMAP.md](../ROADMAP.md)|
-| ARCHITECTURE.md | Layer contract | [ARCHITECTURE.md](../ARCHITECTURE.md)|
+| ROADMAP.md | Roadmap status | [ROADMAP.md](../../ROADMAP.md)|
+| ARCHITECTURE.md | Layer contract | [ARCHITECTURE.md](../../ARCHITECTURE.md)|
