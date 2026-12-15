@@ -88,7 +88,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.BOT_RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           subject=$(git log -1 --format=%s "$MERGE_SHA" | xargs)
-          version=$(printf '%s' "$subject" | sed -E 's/^chore\(release\): v?([0-9]+\.[0-9]+\.[0-9]+).*$//; t; s/.* v([0-9]+\.[0-9]+\.[0-9]+).*$//; t; s/.* v?([0-9]+\.[0-9]+\.[0-9]+).*$//; t; s/.*([0-9]+\.[0-9]+\.[0-9]+).*$//' | xargs)
+          # Extract the first X.Y.Z semver from the subject. The `chore(release):`
+          # branch replaces the whole line with the captured group, so a subject
+          # like "chore(release): v3.18.13 (#1853)" yields "3.18.13" instead of
+          # an empty string (which previously failed the semver check).
+          version=$(printf '%s' "$subject" | sed -E 's/^chore\(release\): v?([0-9]+\.[0-9]+\.[0-9]+).*$/\1/; t; s/.* v([0-9]+\.[0-9]+\.[0-9]+).*$/\1/; t; s/.* v?([0-9]+\.[0-9]+\.[0-9]+).*$/\1/; t; s/.*([0-9]+\.[0-9]+\.[0-9]+).*$/\1/' | xargs)
           if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "Invalid release version from merge commit: ${subject}"
             exit 1
