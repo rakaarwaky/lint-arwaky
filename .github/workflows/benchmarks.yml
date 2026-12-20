@@ -12,6 +12,14 @@ on:
     # 03:20 UTC nightly — off-peak, after other scheduled jobs.
     - cron: "20 3 * * *"
   workflow_dispatch:
+  # Push-merge to main: rotate the cached baseline to the merged code so the
+  # next nightly compares against a fresh same-commit sample instead of a
+  # stale one. The gate is advisory (it never blocks a merge); a hard
+  # regression is still reported by the nightly and shows up on the run
+  # summary.
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
