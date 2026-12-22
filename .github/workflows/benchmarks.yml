@@ -55,9 +55,17 @@ jobs:
           # `target/criterion` via restore-keys — so the "baseline" was a
           # single noisy shared-runner sample and small or large apparent
           # changes alike tripped the hard gate on the same commit.
-          key: criterion-baseline-v2-${{ runner.os }}-${{ hashFiles('crates/*/benches/**/*.rs', 'Cargo.lock') }}
+          # v3 (2026-12-22): the v2 baseline cache poisoned
+          # `filter_directive_string` with an anomalously fast single-sample
+          # measurement, so every nightly run since PR #1859 reported a
+          # ~112,000–141,000% false-positive "regression" for that one
+          # benchmark (runs 50026046382, 50469999970, 50568212289,
+          # 50607654395, 50783058922). Bumping the key invalidates the
+          # poisoned entry and forces a fresh clean baseline re-measure;
+          # subsequent runs compare against the new healthy baseline.
+          key: criterion-baseline-v3-${{ runner.os }}-${{ hashFiles('crates/*/benches/**/*.rs', 'Cargo.lock') }}
           restore-keys: |
-            criterion-baseline-v2-${{ runner.os }}-
+            criterion-baseline-v3-${{ runner.os }}-
 
       - name: Run workspace benchmarks
         run: |
