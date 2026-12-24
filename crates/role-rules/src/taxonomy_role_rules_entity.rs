@@ -33,6 +33,10 @@ pub fn is_aggregate_name(name: Option<&str>) -> bool {
 /// True when a type name looks like a contract protocol seam. A PEP 604
 /// union counts when any member is a protocol; `Optional[X]` and
 /// `Union[A, B]` wrappers are unwrapped.
+///
+/// A name is a protocol seam when it ends with the `Protocol` suffix; the
+/// legacy `I`-prefix is a convention, not a requirement, so `PluginXProtocol`
+/// and `IXProtocol` are both recognised.
 pub fn is_protocol_name(name: &str) -> bool {
     name.split('|').any(is_protocol_name_in)
 }
@@ -62,7 +66,7 @@ pub fn is_protocol_name_in(member: &str) -> bool {
         .unwrap_or(bare)
         .trim()
         .trim_end_matches(['>', ']', ' ', ',']);
-    base.starts_with('I') && base.ends_with("Protocol")
+    base.ends_with("Protocol")
 }
 
 // ─── Capability protocol-name helpers ───────────────────────────────────────
@@ -70,7 +74,7 @@ pub fn is_protocol_name_in(member: &str) -> bool {
 /// True when `trait_name` names a contract protocol trait.
 pub fn is_protocol_trait(trait_name: &str) -> bool {
     let base = trait_name.rsplit("::").next().unwrap_or(trait_name).trim();
-    base.starts_with('I') && base.ends_with("Protocol") && !base.ends_with("Aggregate")
+    base.ends_with("Protocol") && !base.ends_with("Aggregate")
 }
 
 /// True when a Python base class names a contract protocol.
