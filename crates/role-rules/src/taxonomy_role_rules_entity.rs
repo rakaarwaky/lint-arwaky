@@ -80,9 +80,7 @@ pub fn is_protocol_name_in(member: &str) -> bool {
 /// a contract seam; at least one character before the suffix is required.
 pub fn is_protocol_trait(trait_name: &str) -> bool {
     let base = trait_name.rsplit("::").next().unwrap_or(trait_name).trim();
-    base.ends_with("Protocol")
-        && base.len() > "Protocol".len()
-        && !base.ends_with("Aggregate")
+    base.ends_with("Protocol") && base.len() > "Protocol".len() && !base.ends_with("Aggregate")
 }
 
 /// True when a Python base class names a contract protocol.
