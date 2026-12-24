@@ -36,7 +36,8 @@ pub fn is_aggregate_name(name: Option<&str>) -> bool {
 ///
 /// A name is a protocol seam when it ends with the `Protocol` suffix; the
 /// legacy `I`-prefix is a convention, not a requirement, so `PluginXProtocol`
-/// and `IXProtocol` are both recognised.
+/// and `IXProtocol` are both recognised. The bare word `Protocol` alone
+/// (e.g. `typing.Protocol`) is not a contract seam and is excluded.
 pub fn is_protocol_name(name: &str) -> bool {
     name.split('|').any(is_protocol_name_in)
 }
@@ -66,15 +67,22 @@ pub fn is_protocol_name_in(member: &str) -> bool {
         .unwrap_or(bare)
         .trim()
         .trim_end_matches(['>', ']', ' ', ',']);
-    base.ends_with("Protocol")
+    // Require at least one character before the `Protocol` suffix so that the
+    // bare word `Protocol` (e.g. `typing.Protocol`) is not counted as a seam.
+    base.ends_with("Protocol") && base.len() > "Protocol".len()
 }
 
 // ─── Capability protocol-name helpers ───────────────────────────────────────
 
 /// True when `trait_name` names a contract protocol trait.
+///
+/// The bare word `Protocol` (e.g. `typing.Protocol` as a base class) is not
+/// a contract seam; at least one character before the suffix is required.
 pub fn is_protocol_trait(trait_name: &str) -> bool {
     let base = trait_name.rsplit("::").next().unwrap_or(trait_name).trim();
-    base.ends_with("Protocol") && !base.ends_with("Aggregate")
+    base.ends_with("Protocol")
+        && base.len() > "Protocol".len()
+        && !base.ends_with("Aggregate")
 }
 
 /// True when a Python base class names a contract protocol.
