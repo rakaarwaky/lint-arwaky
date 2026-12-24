@@ -177,6 +177,9 @@ fn count_protocol_decls_in_text(path: &Path, text: &str) -> usize {
 ///
 /// Matched on the interface name alone — `I*Aggregate` interfaces are
 /// composite entry points rather than capability seams and are excluded.
+///
+/// Recognises both the `I`-prefixed convention (`IFooProtocol`) and
+/// plain names ending in `Protocol` (`PluginFooProtocol`).
 fn count_typescript_protocol_interfaces(text: &str) -> usize {
     text.lines()
         .filter_map(|line| {
@@ -186,8 +189,7 @@ fn count_typescript_protocol_interfaces(text: &str) -> usize {
                 .chars()
                 .take_while(|c| c.is_alphanumeric() || *c == '_')
                 .collect();
-            (name.starts_with('I') && name.ends_with("Protocol") && !name.contains("Aggregate"))
-                .then_some(())
+            (name.ends_with("Protocol") && !name.contains("Aggregate")).then_some(())
         })
         .count()
 }
@@ -195,7 +197,13 @@ fn count_typescript_protocol_interfaces(text: &str) -> usize {
 /// Count `pub trait I*Protocol` capability seams in Rust source text.
 fn count_rust_protocol_traits(text: &str) -> usize {
     text.lines()
-        .filter(|line| line.trim().starts_with("pub trait I") && is_protocol_decl(line))
+        .filter(|line| {
+            line.trim()
+                .strip_prefix("pub trait ")
+                .or_else(|| line.trim().strip_prefix("trait "))
+                .is_some()
+                && is_protocol_decl(line)
+        })
         .count()
 }
 
@@ -212,7 +220,7 @@ fn count_python_protocol_classes(text: &str) -> usize {
                 .chars()
                 .take_while(|c| *c != '(' && *c != ':' && !c.is_whitespace())
                 .collect();
-            name.starts_with('I') && name.ends_with("Protocol") && !name.contains("Aggregate")
+            name.ends_with("Protocol") && !name.contains("Aggregate")
         })
         .count()
 }
@@ -231,7 +239,7 @@ fn is_protocol_decl(line: &str) -> bool {
         .chars()
         .take_while(|c| c.is_alphanumeric() || *c == '_')
         .collect();
-    name.starts_with('I') && name.ends_with("Protocol") && !name.contains("Aggregate")
+    name.ends_with("Protocol")
 }
 
 /// Method names declared anywhere in the feature's contract module, or
@@ -253,7 +261,9 @@ pub fn contract_method_names(module_dir: &Path) -> Option<HashSet<String>> {
             let mut in_protocol = false;
             for line in text.lines() {
                 let trimmed = line.trim();
-                if trimmed.starts_with("export interface I") && trimmed.contains("Protocol") {
+                if (trimmed.starts_with("export interface ") || trimmed.starts_with("interface "))
+                    && trimmed.contains("Protocol")
+                {
                     in_protocol = true;
                     continue;
                 }
@@ -487,11 +497,14 @@ mod tests {
                      }\n\
                      export interface ITransportProtocol {\n\
                      connect(): void;\n\
+                     }\n\
+                     export interface PluginTransportProtocol {\n\
+                     connect(): void;\n\
                      }\n";
         let count = count_typescript_protocol_interfaces(text);
         assert_eq!(
-            count, 1,
-            "must exclude non-exported interfaces and non-protocol names"
+            count, 2,
+            "non-exported and non-protocol names must be excluded; I-prefixed and plain *Protocol interfaces must be counted"
         );
     }
 
