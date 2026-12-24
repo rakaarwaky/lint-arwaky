@@ -177,7 +177,7 @@ pub fn sections(text: &str) -> Vec<Section> {
         .enumerate()
         .filter(|(_, (level, _, _, _, _))| *level <= 2)
         .map(|(orig_idx, (level, _start, title, line, body_start))| {
-            let body_end = boundary[orig_idx].map_or_else(|| text.len(), |j| all[j].1);
+            let body_end = boundary[orig_idx].map_or(text.len(), |j| all[j].1);
             Section {
                 level: *level,
                 title: title.clone(),
@@ -260,7 +260,7 @@ pub fn h3_subsections(section: &Section) -> Vec<Section> {
             // the parent body.
             let body_end = all
                 .get(i + 1)
-                .map_or_else(|| section.body.len(), |(start, _, _, _)| *start);
+                .map_or(section.body.len(), |(start, _, _, _)| *start);
             Section {
                 level: 3,
                 title: title.clone(),
@@ -304,7 +304,7 @@ pub fn h4_subsections(section: &Section) -> Vec<Section> {
         .map(|(i, (_start, title, line, body_start))| {
             let body_end = all
                 .get(i + 1)
-                .map_or_else(|| section.body.len(), |(start, _, _, _)| *start);
+                .map_or(section.body.len(), |(start, _, _, _)| *start);
             Section {
                 level: 4,
                 title: title.clone(),

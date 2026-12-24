@@ -311,7 +311,11 @@ pub fn resolve_by_language(
                     };
                     let root_candidate = format!(
                         "{}.py",
-                        if is_dotted { raw.replace('.', "/") } else { stem.to_string() }
+                        if is_dotted {
+                            raw.replace('.', "/")
+                        } else {
+                            stem.to_string()
+                        }
                     );
                     let member_dir = src_dir.split('/').take(2).collect::<Vec<_>>().join("/");
                     let domain_prefix = format!("{}/", member_dir);

@@ -273,7 +273,8 @@ fn is_protocol_decl(line: &str) -> bool {
         .chars()
         .take_while(|c| c.is_alphanumeric() || *c == '_')
         .collect();
-    name.ends_with("Protocol")
+    // Bare `Protocol` (e.g. `typing.Protocol`) is not a contract seam.
+    name.ends_with("Protocol") && name.len() > "Protocol".len()
 }
 
 fn count_rust_protocol_traits(text: &str) -> usize {
@@ -298,7 +299,9 @@ fn count_python_protocol_classes(text: &str) -> usize {
                 .chars()
                 .take_while(|c| *c != '(' && *c != ':' && !c.is_whitespace())
                 .collect();
-            name.ends_with("Protocol") && !name.contains("Aggregate")
+            name.ends_with("Protocol")
+                && name.len() > "Protocol".len()
+                && !name.contains("Aggregate")
         })
         .count()
 }
@@ -337,7 +340,10 @@ fn count_typescript_protocol_interfaces(text: &str) -> usize {
                 .chars()
                 .take_while(|c| c.is_alphanumeric() || *c == '_')
                 .collect();
-            (name.ends_with("Protocol") && !name.contains("Aggregate")).then_some(())
+            (name.ends_with("Protocol")
+                && name.len() > "Protocol".len()
+                && !name.contains("Aggregate"))
+            .then_some(())
         })
         .count()
 }
