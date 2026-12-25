@@ -199,6 +199,16 @@ fn known_trait_pattern_std_prelude() {
         "PartialEq"
     ));
     assert!(is_known_trait_pattern(r#"std::io::Write"#, "Write"));
+    assert!(is_known_trait_pattern(r#"std::io::Read"#, "Read"));
+    assert!(is_known_trait_pattern(r#"std::io::Seek"#, "Seek"));
+    assert!(is_known_trait_pattern(
+        r#"std::io::IsTerminal"#,
+        "IsTerminal"
+    ));
+    assert!(!is_known_trait_pattern(
+        r#"std::io::NotATrait"#,
+        "NotATrait"
+    ));
 }
 
 #[test]
@@ -206,4 +216,57 @@ fn known_trait_pattern_suffix() {
     assert!(is_known_trait_pattern(r#"foo::BarExt"#, "BarExt"));
     assert!(is_known_trait_pattern(r#"foo::Stream"#, "Stream"));
     assert!(!is_known_trait_pattern(r#"foo::MyTrait"#, "MyTrait"));
+}
+
+#[test]
+fn end_to_end_is_terminal_no_violation() {
+    let checker = checker();
+    let content = "use std::io::IsTerminal;";
+    let imports = vec![rust_use("std::io::IsTerminal")];
+    let result = checker
+        .check_unused_imports(
+            "/tmp/test/src/main.rs",
+            content,
+            &imports,
+            &[],
+            &HashMap::new(),
+        )
+        .expect("check_unused_imports should succeed");
+    assert!(result.is_empty());
+}
+
+#[test]
+fn aliased_is_terminal_no_violation() {
+    let checker = checker();
+    let content = "use std::io::IsTerminal as Term;";
+    let imports = vec![rust_use("std::io::IsTerminal")];
+    let used_ids = vec![SymbolName::new("Term")];
+    let result = checker
+        .check_unused_imports(
+            "/tmp/test/src/main.rs",
+            content,
+            &imports,
+            &used_ids,
+            &HashMap::new(),
+        )
+        .expect("check_unused_imports should succeed");
+    assert!(result.is_empty());
+}
+
+#[test]
+fn fully_qualified_is_terminal_no_violation() {
+    let checker = checker();
+    let content = "use ::std::io::IsTerminal;";
+    let imports = vec![rust_use("::std::io::IsTerminal")];
+    let used_ids = vec![SymbolName::new("IsTerminal")];
+    let result = checker
+        .check_unused_imports(
+            "/tmp/test/src/main.rs",
+            content,
+            &imports,
+            &used_ids,
+            &HashMap::new(),
+        )
+        .expect("check_unused_imports should succeed");
+    assert!(result.is_empty());
 }
