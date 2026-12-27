@@ -63,9 +63,16 @@ jobs:
           # 50607654395, 50783058922). Bumping the key invalidates the
           # poisoned entry and forces a fresh clean baseline re-measure;
           # subsequent runs compare against the new healthy baseline.
-          key: criterion-baseline-v3-${{ runner.os }}-${{ hashFiles('crates/*/benches/**/*.rs', 'Cargo.lock') }}
+          # v4 (2026-12-27): the v3 baseline (cache key
+          # criterion-baseline-v3-Linux-5b27a42f…) is itself noisy — run
+          # 51932684839 (2026-12-26, nightly + push after v3.18.17)
+          # reported 10 benchmarks exceeding the 80% noise budget, with
+          # `file_io/write_4k` +159.83% and `file_io/read_4k` +182.02%
+          # being the most severe. Bump the key to v4 to invalidate the
+          # noisy baseline and force a fresh clean re-measure.
+          key: criterion-baseline-v4-${{ runner.os }}-${{ hashFiles('crates/*/benches/**/*.rs', 'Cargo.lock') }}
           restore-keys: |
-            criterion-baseline-v3-${{ runner.os }}-
+            criterion-baseline-v4-${{ runner.os }}-
 
       - name: Run workspace benchmarks
         run: |
